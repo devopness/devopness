@@ -3,7 +3,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
@@ -239,7 +239,7 @@ function ProviderProvisionSettingsForm() {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Region and machine configuration`}
         subTitle={`
           Choose the region and ${label.network} on which the ${label.server} will be provisioned,

@@ -3,7 +3,7 @@ import {
   Button,
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Review,
   type OptionProps,
   Select,
@@ -105,7 +105,7 @@ function WorkingDirectoryStep({
 
   return (
     <>
-      <Text
+      <FormText
         title={`Configure ${label.daemon} directory`}
         subTitle={`
           Configure the ${label.application} and directory for your ${label.daemon}

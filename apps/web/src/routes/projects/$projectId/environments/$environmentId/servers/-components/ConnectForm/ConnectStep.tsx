@@ -1,9 +1,4 @@
-import {
-  Alert,
-  CopyToClipboard,
-  Label,
-  FormText as Text,
-} from '@devopness/ui-react'
+import { Alert, CopyToClipboard, Label, FormText } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type useServer from 'src/services/hooks/server'
@@ -27,7 +22,7 @@ function ConnectStep(props: ConnectionStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Connect your ${label.server} to Devopness`}
         subTitle="Follow these steps to connect your server to Devopness"
       />

@@ -3,7 +3,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Select,
   Autocomplete,
   type OptionProps,
@@ -180,7 +180,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title="Define build configuration"
         subTitle={`
           Select the programming language version, then set the directory and

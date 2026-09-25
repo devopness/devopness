@@ -3,7 +3,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Illustration,
   Select,
   type OptionProps,
@@ -209,7 +209,7 @@ function SourceStep({
 
   return (
     <>
-      <Text title={`${formTitlePrefix}: Select Source`} />
+      <FormText title={`${formTitlePrefix}: Select Source`} />
       <Illustration>
         <Img
           src={branchStepImage}

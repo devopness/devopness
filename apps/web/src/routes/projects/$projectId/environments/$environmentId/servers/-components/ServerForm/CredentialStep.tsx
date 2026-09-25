@@ -4,7 +4,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import {
   Label,
   RadioSelectCards,
-  FormText as Text,
+  FormText,
   Illustration,
   type OptionProps,
   Select,
@@ -209,7 +209,7 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Create or connect a ${label.server}`}
         subTitle={`"Devopness can automatically provision a ${label.server} on your ${label.cloudProvider} or connect to an existing ${label.server}.`}
       />

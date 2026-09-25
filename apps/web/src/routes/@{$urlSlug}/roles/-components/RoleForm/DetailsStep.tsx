@@ -2,7 +2,7 @@ import React from 'react'
 import { Input, Label } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import type useRole from 'src/services/hooks/role'
-import { FormText as Text, TextArea } from '@devopness/ui-react'
+import { FormText, TextArea } from '@devopness/ui-react'
 
 type DetailsStepFormData = {
   name: string
@@ -20,7 +20,7 @@ function DetailsStep({ role, mode }: DetailsStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={isAddMode ? 'Create a role' : 'Edit role'}
         subTitle="In Devopness, roles define permissions that control what actions team members can perform. Roles are used to link teams to organizations, projects, or environments with specific access levels."
       />

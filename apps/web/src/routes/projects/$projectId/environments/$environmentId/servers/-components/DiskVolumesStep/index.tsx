@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Radio, FormText as Text, Review } from '@devopness/ui-react'
+import { Radio, FormText, Review } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
@@ -25,7 +25,7 @@ function DiskVolumesStep({
 
   return (
     <>
-      <Text
+      <FormText
         title="Delete Server: disk volumes"
         subTitle="At the time of server deletion, there is the option to retain the disk volumes in your <CSP> server's account, which may result in additional costs, or to delete them definitively all at once, losing all data in the server with no possibility of data recovery."
       />

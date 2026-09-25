@@ -4,7 +4,7 @@ import {
   Input,
   Label,
   RadioSelectCards,
-  FormText as Text,
+  FormText,
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
@@ -231,7 +231,7 @@ function RepositoryStep({
 
   return (
     <>
-      <Text
+      <FormText
         title="Connect your code repository"
         subTitle={`
           Select the Git repository where your source code is hosted and give

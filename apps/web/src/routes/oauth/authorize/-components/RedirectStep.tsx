@@ -1,5 +1,5 @@
 import { getColor, getFont } from 'src/helpers/theme'
-import { FormText as Text } from '@devopness/ui-react'
+import { FormText } from '@devopness/ui-react'
 
 interface RedirectStepProps {
   clientName: string
@@ -8,7 +8,7 @@ interface RedirectStepProps {
 function RedirectStep({ clientName }: RedirectStepProps) {
   return (
     <>
-      <Text
+      <FormText
         title={`Authorize ${clientName}`}
         subTitle={`This enables secure access to your account’s resources through the ${clientName}`}
       />

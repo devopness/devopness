@@ -1,10 +1,5 @@
 import React from 'react'
-import {
-  Label,
-  FormText as Text,
-  Select,
-  type OptionProps,
-} from '@devopness/ui-react'
+import { Label, FormText, Select, type OptionProps } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
@@ -74,7 +69,7 @@ function LinkStep({
 
   return (
     <>
-      <Text
+      <FormText
         title={`Link a ${resourceToBeLinkedHumanReadable}`}
         subTitle={`Choose a ${resourceToBeLinkedHumanReadable} to link to the ${resourceHumanReadable} "${resourceName}"`}
       />

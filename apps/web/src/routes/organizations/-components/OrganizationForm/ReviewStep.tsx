@@ -1,4 +1,4 @@
-import { Alert, FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
+import { Alert, FormText, ReviewBox, Review } from '@devopness/ui-react'
 import {
   resourceTypeHumanReadable as label,
   resourceTypeToIcon,
@@ -23,7 +23,7 @@ function ReviewStep({ originalUrlSlug }: ReviewStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Review ${label.organization} details`}
         subTitle={`Check your ${label.organization} settings before saving.`}
       />

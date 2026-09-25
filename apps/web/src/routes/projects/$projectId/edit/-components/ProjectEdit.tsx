@@ -1,11 +1,5 @@
 import { useEffect, useState } from 'react'
-import {
-  Alert,
-  Input,
-  Label,
-  Container,
-  FormActionButton,
-} from '@devopness/ui-react'
+import { Alert, Input, Label, Container, Button } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
 import ProjectHeader from 'src/components/Projects/Header'
@@ -98,25 +92,26 @@ function EditProjects({ projectId }: EditProjectsProps) {
             required: true,
           })}
         />
-        <GridButtons>
+        <GridButtons style={{ margin: '45px 0' }}>
           <CancelButton>
-            <FormActionButton
+            <Button
+              style={{ borderWidth: '1px' }}
               type="button"
               disabled={loading}
               buttonType="outlinedSecondary"
               onClick={backToProjects}
             >
               CANCEL
-            </FormActionButton>
+            </Button>
           </CancelButton>
           <ConfirmButton>
-            <FormActionButton
+            <Button
               type="submit"
               disabled={isUpdating || isValidating}
               loading={isUpdating}
             >
               CONFIRM
-            </FormActionButton>
+            </Button>
           </ConfirmButton>
         </GridButtons>
       </form>

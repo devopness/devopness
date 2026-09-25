@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Button, RadioSelectCards, FormText as Text } from '@devopness/ui-react'
+import { Button, RadioSelectCards, FormText } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -263,7 +263,7 @@ function StackStep({ application }: StackStepPageProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Select your Application stack`}
         subTitle="Select the stack used in your Application source code. Devopness will automatically configure the build Servers for you to make sure the required stack is available."
       />

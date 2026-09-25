@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import {
-  FormText as Text,
+  FormText,
   Container,
   FormLoading,
   MultiStepForm,
@@ -619,7 +619,7 @@ function RemoveResourceForm<TResourceData = unknown>({
             marginBottom: '1.5rem',
           }}
         >
-          <Text
+          <FormText
             title={formTitle || ''}
             subTitle={formDescription}
           />

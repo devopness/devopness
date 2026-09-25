@@ -1,11 +1,6 @@
 import React, { useEffect, useMemo } from 'react'
 import type { UnpackNestedValue } from 'react-hook-form'
-import {
-  Label,
-  FormText as Text,
-  Select,
-  type OptionProps,
-} from '@devopness/ui-react'
+import { Label, FormText, Select, type OptionProps } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
@@ -97,7 +92,7 @@ function TargetStep({
 
   return (
     <>
-      <Text title={`${formTitlePrefix}: Select ${label.servers}`} />
+      <FormText title={`${formTitlePrefix}: Select ${label.servers}`} />
 
       <Label
         value={label.servers}

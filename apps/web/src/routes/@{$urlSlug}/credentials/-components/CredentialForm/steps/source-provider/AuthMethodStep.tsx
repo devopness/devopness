@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Label, Select, FormText as Text } from '@devopness/ui-react'
+import { Label, Select, FormText } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 interface AuthMethodStepProps {
@@ -66,7 +66,7 @@ function AuthMethodStep({
 
   return (
     <>
-      <Text
+      <FormText
         title={`Connect your ${providerLabel} account`}
         subTitle={`Choose how you want to connect ${providerLabel} to Devopness.`}
       />

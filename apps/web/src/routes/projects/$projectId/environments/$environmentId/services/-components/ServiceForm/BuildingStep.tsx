@@ -4,7 +4,7 @@ import {
   Label,
   LoadStarship,
   RadioSelectCards,
-  FormText as Text,
+  FormText,
   Select,
 } from '@devopness/ui-react'
 import { useStaticServices } from '@hooks/static'
@@ -82,7 +82,7 @@ function BuildingStep() {
 
   return (
     <>
-      <Text
+      <FormText
         title="Manage essential background services for your solution"
         subTitle={`
           Applications often rely on background processes, such as web servers or databases,

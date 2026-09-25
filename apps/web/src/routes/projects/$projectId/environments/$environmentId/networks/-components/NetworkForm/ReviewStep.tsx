@@ -1,4 +1,4 @@
-import { FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
+import { FormText, ReviewBox, Review } from '@devopness/ui-react'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
@@ -24,7 +24,7 @@ function ReviewStep({ environmentId }: ReviewStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Review ${label.network} details`}
         subTitle="Check your settings"
       />

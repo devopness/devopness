@@ -1,9 +1,4 @@
-import {
-  Input,
-  Label,
-  FormText as Text,
-  Illustration,
-} from '@devopness/ui-react'
+import { Input, Label, FormText, Illustration } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
@@ -25,7 +20,7 @@ function CidrBlockStep() {
 
   return (
     <>
-      <Text
+      <FormText
         title="Define CIDR block"
         subTitle={textDefinitions.cidrBlockDetails.subTitle}
       />

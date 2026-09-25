@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
+import { FormText, ReviewBox, Review } from '@devopness/ui-react'
 import { SdkModels } from '@devopness/sdk-js'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import {
@@ -69,7 +69,7 @@ function ReviewStep() {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Review ${label.server} launch actions details`}
         subTitle={`
           Check your settings and also know what actions Devopness will perform

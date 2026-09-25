@@ -7,7 +7,7 @@ import {
   CopyToClipboard,
   Label,
   LoadStarship,
-  FormText as Text,
+  FormText,
   Container,
   TokenStatus,
 } from '@devopness/ui-react'
@@ -99,7 +99,7 @@ function ApiTokenRotateForm() {
     <Container shouldRemoveTopMargin>
       {rotateToken ? (
         <>
-          <Text title="API Token" />
+          <FormText title="API Token" />
 
           <Label
             value="Token Details"

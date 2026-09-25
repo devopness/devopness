@@ -1,10 +1,5 @@
 import type { SdkModels } from '@devopness/sdk-js'
-import {
-  Input,
-  Label,
-  FormText as Text,
-  Illustration,
-} from '@devopness/ui-react'
+import { Input, Label, FormText, Illustration } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
@@ -32,7 +27,7 @@ function DetailsStep({ inputSettings, network }: DetailsStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title="Provide network details"
         subTitle={textDefinitions.cidrBlockDetails.subTitle}
       />

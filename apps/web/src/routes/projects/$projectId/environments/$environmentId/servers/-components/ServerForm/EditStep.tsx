@@ -4,7 +4,7 @@ import {
   Input,
   Label,
   RadioSelectCards,
-  FormText as Text,
+  FormText,
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
@@ -150,7 +150,7 @@ function EditStep({ server }: EditStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Edit ${label.server} settings`}
         subTitle={`
           Here you can update your ${label.server} connection details and resource consumption.

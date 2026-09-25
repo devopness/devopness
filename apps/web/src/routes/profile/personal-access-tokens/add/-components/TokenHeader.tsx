@@ -1,4 +1,4 @@
-import { FormText as Text, Illustration } from '@devopness/ui-react'
+import { FormText, Illustration } from '@devopness/ui-react'
 import NavigationLink from '@components/NavigationLink'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 
@@ -9,7 +9,7 @@ const tokenImage = getImageAssetURLFor('add-project-image.png')
 function TokenHeader() {
   return (
     <>
-      <Text
+      <FormText
         title="Add a Personal Access Token to authenticate on Devopness API"
         subTitle={
           <>

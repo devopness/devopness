@@ -1,6 +1,6 @@
 import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { FormText as Text } from '@devopness/ui-react'
+import { FormText } from '@devopness/ui-react'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getColor, getFont } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -18,7 +18,7 @@ function ProviderRedirectStep({
 
   return (
     <>
-      <Text
+      <FormText
         title={`Complete your ${provider?.label} connection`}
         subTitle={`
           This allows your team to deploy applications directly from ${provider?.label}.

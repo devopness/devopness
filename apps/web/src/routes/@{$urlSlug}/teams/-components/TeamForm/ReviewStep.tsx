@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Alert, FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
+import { Alert, FormText, ReviewBox, Review } from '@devopness/ui-react'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import {
   resourceTypeHumanReadable as label,
@@ -46,7 +46,7 @@ function ReviewStep({ teamName, roles }: ReviewStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title="Review team details"
         subTitle="Check your team settings before submitting"
       />

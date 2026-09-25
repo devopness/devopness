@@ -1,5 +1,5 @@
 import type { UnpackNestedValue } from 'react-hook-form'
-import { FormText as Text, ReviewBox, Review, Table } from '@devopness/ui-react'
+import { FormText, ReviewBox, Review, Table } from '@devopness/ui-react'
 import {
   resourceTypeHumanReadable as label,
   resourceTypeToColor,
@@ -15,7 +15,7 @@ function ReviewStep() {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Review ${label.role} details`}
         subTitle={`Check your ${label.role} settings.`}
       />

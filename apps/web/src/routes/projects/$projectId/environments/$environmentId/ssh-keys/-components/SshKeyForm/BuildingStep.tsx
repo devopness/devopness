@@ -1,7 +1,7 @@
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   TextArea,
   Illustration,
 } from '@devopness/ui-react'
@@ -29,7 +29,7 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title="Simple and centralized management of your team's SSH access"
         subTitle={`
           With Devopness, you can manage the SSH keys

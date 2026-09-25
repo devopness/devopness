@@ -2,7 +2,7 @@ import React from 'react'
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
@@ -77,7 +77,7 @@ function DetailsStep({ pipeline, isEditRoute }: DetailsStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Keep your resources always up-to-date using ${label.pipelines}`}
         subTitle={`
           Use pipelines to automate the deployment of resources in your environment, utilizing both predefined and customizable steps.

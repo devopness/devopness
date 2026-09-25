@@ -1,12 +1,6 @@
 import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import {
-  Alert,
-  Input,
-  Label,
-  FormText as Text,
-  Select,
-} from '@devopness/ui-react'
+import { Alert, Input, Label, FormText, Select } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useStaticCronJobs } from 'src/services/hooks/static/cronJobs'
 import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
@@ -52,7 +46,7 @@ function BuildingStep({
           alertDescription={loadPageError}
         />
       )}
-      <Text
+      <FormText
         title="Schedule Tasks to automate your routine"
         subTitle="A cron job is a task scheduled to run automatically at a specified frequency. You can set the interval and under which user account a command will be executed."
       />

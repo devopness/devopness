@@ -3,7 +3,7 @@ import {
   FlexContainer,
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Review,
 } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
@@ -141,7 +141,7 @@ function ConfirmationStep({
   return (
     <>
       {!hideTitle && (
-        <Text
+        <FormText
           title={`${titlePrefix} ${resource.humanReadableType}: "${resolvedResourceLabel}"`}
         />
       )}

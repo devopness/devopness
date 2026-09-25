@@ -1,4 +1,4 @@
-import { FormText as Text, Illustration } from '@devopness/ui-react'
+import { FormText, Illustration } from '@devopness/ui-react'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import { Img } from './ImageStyled'
@@ -8,7 +8,7 @@ const projectImage = getImageAssetURLFor('add-project-image.png')
 function ProjectHeader() {
   return (
     <>
-      <Text
+      <FormText
         title="Create a project"
         subTitle={`In Devopness, a project is the way to organize infrastructure within your organization. Projects contain environments (like Production, Staging, Development) where your actual resources like applications, servers, credentials, daemons, and more exist. You can grant your organization's teams access to specific projects with different permissions.`}
       />

@@ -4,7 +4,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
   ToggleContentButton,
-  FormText as Text,
+  FormText,
   Review,
 } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
@@ -152,7 +152,7 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Configure your ${provider?.label} credential for secure access`}
         subTitle={
           <>

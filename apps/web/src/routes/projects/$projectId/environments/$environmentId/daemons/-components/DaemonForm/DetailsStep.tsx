@@ -1,7 +1,7 @@
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
@@ -50,7 +50,7 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title="Keep programs/commands alive and restarting automatically when needed."
         subTitle="
         A daemon is used to keep a program alive, always running with the number of configured processes.

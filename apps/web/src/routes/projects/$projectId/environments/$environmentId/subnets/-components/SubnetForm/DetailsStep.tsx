@@ -1,7 +1,7 @@
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Illustration,
   Select,
   type OptionProps,
@@ -22,7 +22,7 @@ function DetailsStep({ typeOptions }: DetailsStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Define ${label.subnet} details`}
         subTitle={textDefinitions.cidrBlockDetails.subTitle}
       />

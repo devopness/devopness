@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import {
   Alert,
   LoadStarship,
-  FormText as Text,
+  FormText,
   ReviewBox,
   Review,
 } from '@devopness/ui-react'
@@ -77,7 +77,7 @@ function ReviewStep({
 
   return (
     <>
-      <Text
+      <FormText
         title="Review team link details"
         subTitle="Check your team link settings before submitting."
       />

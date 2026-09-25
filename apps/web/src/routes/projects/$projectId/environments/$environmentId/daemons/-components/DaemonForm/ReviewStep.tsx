@@ -1,5 +1,5 @@
 import path from 'path'
-import { FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
+import { FormText, ReviewBox, Review } from '@devopness/ui-react'
 import {
   resourceTypeHumanReadable as label,
   resourceTypeToColor,
@@ -21,7 +21,7 @@ function ReviewStep() {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Review ${label.daemon} details`}
         subTitle={`Check your ${label.daemon} settings.`}
       />

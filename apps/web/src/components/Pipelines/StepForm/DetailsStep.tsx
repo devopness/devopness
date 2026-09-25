@@ -1,5 +1,5 @@
 import React from 'react'
-import { Input, Label, FormText as Text, TextArea } from '@devopness/ui-react'
+import { Input, Label, FormText, TextArea } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { usePipelineStep } from 'src/services/hooks/pipelineSteps'
@@ -18,7 +18,7 @@ function DetailsStep({ pipelineStep }: DetailsStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Maximize automation with custom ${label.steps}`}
         subTitle={`
           Run your own commands as custom ${label.steps} to

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import {
   Label,
   RadioSelectCards,
-  FormText as Text,
+  FormText,
   type OptionProps,
 } from '@devopness/ui-react'
 import { useFormContext, useWatch } from 'react-hook-form'
@@ -61,7 +61,7 @@ function ProviderStep({
 
   return (
     <>
-      <Text
+      <FormText
         title={`Select a ${label.credential} provider`}
         subTitle={`
           A ${label.credential} allow users in this environment to access

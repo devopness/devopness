@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Input, Label, FormText as Text } from '@devopness/ui-react'
+import { Input, Label, FormText } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
 import { useFormContext } from 'react-hook-form'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -55,7 +55,7 @@ function SelfHostedForm() {
 
   return (
     <>
-      <Text
+      <FormText
         title="Connect via IP Address"
         subTitle={`
           To connect a custom (existing) server to Devopness, provide IP and

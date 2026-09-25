@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   TextArea,
   Illustration,
   Select,
@@ -46,7 +46,7 @@ function DetailsStep({ environment }: DetailsStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title="Create an environment"
         subTitle={`In Devopness, environments are where your resources actually live. Within a project, you can create multiple environments like Production, Staging, and Development. Each environment contains its own applications, servers, databases, credentials, and other infrastructure resources.`}
       />

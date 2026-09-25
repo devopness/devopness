@@ -1,4 +1,4 @@
-import { FormText as Text } from '@devopness/ui-react'
+import { FormText } from '@devopness/ui-react'
 import { getColor, getFont } from 'src/helpers/theme'
 
 interface RedirectStepProps {
@@ -9,7 +9,7 @@ interface RedirectStepProps {
 function RedirectStep({ projectName, teamName }: RedirectStepProps) {
   return (
     <>
-      <Text
+      <FormText
         title={`Join the ${teamName} team`}
         subTitle={`You've been invited to collaborate on the project ${projectName} as a member of the ${teamName} team.`}
       />

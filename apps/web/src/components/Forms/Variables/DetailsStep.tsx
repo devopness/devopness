@@ -3,7 +3,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   TextArea,
   Select,
   type OptionProps,
@@ -68,7 +68,7 @@ function DetailsStep({
 
   return (
     <>
-      <Text
+      <FormText
         title={`
           Use ${label.variables} to store configuration data used on resource ${label.pipelines}
         `}

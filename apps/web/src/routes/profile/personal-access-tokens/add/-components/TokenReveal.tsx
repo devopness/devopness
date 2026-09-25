@@ -4,7 +4,7 @@ import {
   Button,
   CopyToClipboard,
   Label,
-  FormText as Text,
+  FormText,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 
@@ -20,7 +20,7 @@ function TokenReveal({ token, onFinish }: TokenRevealProps) {
 
   return (
     <>
-      <Text title={`Token generated: ${token?.name}`} />
+      <FormText title={`Token generated: ${token?.name}`} />
 
       <Alert
         type="warning"

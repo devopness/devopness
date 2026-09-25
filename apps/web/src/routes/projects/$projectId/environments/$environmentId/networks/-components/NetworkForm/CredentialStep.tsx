@@ -3,7 +3,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import {
   Label,
   RadioSelectCards,
-  FormText as Text,
+  FormText,
   Illustration,
   Select,
   type OptionProps,
@@ -159,7 +159,7 @@ function CredentialStep({
 
   return (
     <>
-      <Text
+      <FormText
         title={`Connect to your ${label.cloudProvider}`}
         subTitle="Create custom Virtual Private Clouds (VPCs)"
       />

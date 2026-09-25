@@ -1,4 +1,4 @@
-import { FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
+import { FormText, ReviewBox, Review } from '@devopness/ui-react'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import {
   formatResourceTypePluralToHumanReadable,
@@ -41,7 +41,7 @@ function ReviewStep() {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Review ${RESOURCE_TYPE_HUMAN_READABLE} details`}
         subTitle={`Check your ${RESOURCE_TYPE_HUMAN_READABLE} settings.`}
       />

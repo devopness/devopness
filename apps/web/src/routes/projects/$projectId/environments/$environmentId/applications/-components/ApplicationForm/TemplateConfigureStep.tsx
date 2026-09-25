@@ -3,7 +3,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   TextArea,
   Select,
   type OptionProps,
@@ -129,7 +129,7 @@ function TemplateConfigureStep({
 
   return (
     <>
-      <Text
+      <FormText
         title={`Configure ${template.title}`}
         subTitle="Fill in the details below and Devopness will create this application, its services, and related resources."
       />

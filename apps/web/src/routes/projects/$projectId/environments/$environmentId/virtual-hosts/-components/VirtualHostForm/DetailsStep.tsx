@@ -2,7 +2,7 @@ import React from 'react'
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
@@ -44,7 +44,7 @@ function DetailsStep({ virtualHost, virtualHostTypes }: DetailsStepPageProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Provide ${formatResourceTypePluralToHumanReadable('virtual-hosts')} details`}
         subTitle={`
           A ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()} enables

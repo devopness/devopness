@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo } from 'react'
 import {
   RadioSelectCards,
-  FormText as Text,
+  FormText,
   type OptionProps,
 } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
@@ -179,7 +179,7 @@ function SourceStep({
 
   return (
     <>
-      <Text
+      <FormText
         title="How do you want to start?"
         subTitle="Start from your own Git repository or pick a curated template."
         showLine={false}
@@ -229,7 +229,7 @@ function SourceStep({
         />
       ) : (
         <>
-          <Text
+          <FormText
             title="Select a template"
             subTitle="You'll fill in a few details on the next step."
             showLine={false}

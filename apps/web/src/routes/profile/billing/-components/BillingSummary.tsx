@@ -1,10 +1,5 @@
 import React, { useEffect, useMemo } from 'react'
-import {
-  Button,
-  Skeleton,
-  Tooltip,
-  FormText as Text,
-} from '@devopness/ui-react'
+import { Button, Skeleton, Tooltip, FormText } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate } from '@tanstack/react-router'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -548,7 +543,7 @@ function BillingAndPlansSummary() {
         billingManagementUrl={userUrls?.billing_management_url}
       />
       <div style={{ margin: '0 0 1rem' }}>
-        <Text
+        <FormText
           title="Usage by environment"
           subTitle={
             <>Where your subscription credits are currently being used.</>

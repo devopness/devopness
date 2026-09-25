@@ -7,7 +7,7 @@ import {
   Input,
   Label,
   ViewDetailsContent,
-  FormText as Text,
+  FormText,
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
@@ -115,7 +115,7 @@ function ProviderServerOS() {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Choose an operating system (OS) and name the ${label.server}`}
         subTitle={`
           Select the operating system version to be used on the new ${label.server} and give the ${label.server}

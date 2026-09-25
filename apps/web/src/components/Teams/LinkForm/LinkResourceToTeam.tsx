@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import {
-  FormText as Text,
+  FormText,
   Container,
   FormLoading,
   MultiStepForm,
@@ -209,7 +209,7 @@ export function LinkResourceToTeam(props: LinkResourceToTeamProps) {
 
   const renderConfigStep = () => (
     <>
-      <Text
+      <FormText
         title={getTitleForContext('RESOURCE_TO_TEAM', props.resourceLevel)}
         subTitle={getSubtitleForContext(
           'RESOURCE_TO_TEAM',

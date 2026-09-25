@@ -2,7 +2,7 @@ import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import {
   Label,
-  FormText as Text,
+  FormText,
   Illustration,
   Select,
   type OptionProps,
@@ -31,7 +31,7 @@ function RegionStep({ inputs }: RegionStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title="Choose a region"
         subTitle="Set the geographical location to create your VPC."
       />

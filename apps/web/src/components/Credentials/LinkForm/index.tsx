@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import {
   Label,
-  FormText as Text,
+  FormText,
   Container,
   Select,
   type OptionProps,
@@ -108,7 +108,7 @@ export function LinkCredentialForm({
 
   const renderConfigStep = () => (
     <>
-      <Text
+      <FormText
         title="Link Credential to Environment"
         subTitle={`Select an environment to link the credential "${credential?.name ?? ''}" to`}
       />

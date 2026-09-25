@@ -3,7 +3,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Illustration,
   Select,
   type OptionProps,
@@ -123,7 +123,7 @@ function CredentialStep({ projectId, environmentId }: CredentialStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Create a new ${label.subnet}`}
         subTitle="Choose a network to create the subnet in"
       />

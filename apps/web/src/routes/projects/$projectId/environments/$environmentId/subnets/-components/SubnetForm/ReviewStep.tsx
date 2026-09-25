@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { FormText as Text, Review, ReviewBox } from '@devopness/ui-react'
+import { FormText, Review, ReviewBox } from '@devopness/ui-react'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import {
   resourceTypeToBackgroundColor,
@@ -32,7 +32,7 @@ function ReviewStep() {
 
   return (
     <>
-      <Text
+      <FormText
         title="Review subnet details"
         subTitle="Check your subnet settings."
       />

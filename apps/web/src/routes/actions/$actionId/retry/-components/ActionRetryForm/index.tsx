@@ -3,7 +3,7 @@ import { SdkModels, type SdkExceptions } from '@devopness/sdk-js'
 import {
   Alert,
   Container,
-  FormText as Text,
+  FormText,
   FormLoading,
   MultiStepForm,
   type StepperDataProps,
@@ -108,7 +108,7 @@ export function ActionRetryForm({ actionId }: ActionRetryFormProps) {
       validateFields: [],
       component: (
         <>
-          <Text
+          <FormText
             title={`Retry "${action.type_human_readable} ${action.resource.type_human_readable}"`}
             subTitle={
               <>

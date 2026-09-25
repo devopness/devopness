@@ -5,7 +5,7 @@ import {
   Input,
   Label,
   RadioSelectCards,
-  FormText as Text,
+  FormText,
   Container,
   Select,
   type OptionProps,
@@ -162,7 +162,7 @@ function EditStep({ server, projectId, environmentId }: EditStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Edit ${label.server} settings`}
         subTitle={`
           Here you can update your ${label.server} connection details and resource consumption.

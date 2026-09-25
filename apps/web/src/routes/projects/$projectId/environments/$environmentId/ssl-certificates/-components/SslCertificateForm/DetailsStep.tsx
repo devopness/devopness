@@ -1,11 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import {
-  Label,
-  FormText as Text,
-  Select,
-  type OptionProps,
-} from '@devopness/ui-react'
+import { Label, FormText, Select, type OptionProps } from '@devopness/ui-react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -87,7 +82,7 @@ function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title="Increase the security of your application with an SSL Certificate"
         subTitle={`
           Secure the communication between your users and the website ensuring that

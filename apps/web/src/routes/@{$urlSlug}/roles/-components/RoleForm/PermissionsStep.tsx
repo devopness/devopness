@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PermissionCheckboxChip, FormText as Text } from '@devopness/ui-react'
+import { PermissionCheckboxChip, FormText } from '@devopness/ui-react'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import UnfoldLessIcon from '@mui/icons-material/UnfoldLess'
 import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore'
@@ -196,7 +196,7 @@ function PermissionsStep({
 
   return (
     <Container>
-      <Text
+      <FormText
         title={`Access permissions for ${label.team} ${label.members} of this ${label.role}`}
         subTitle="Select which operations will be allowed on each resource type. Combine permissions to create the exact access level you need."
       />

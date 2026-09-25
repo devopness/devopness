@@ -6,7 +6,7 @@ import {
   Radio,
   Review,
   ToggleContentButton,
-  FormText as Text,
+  FormText,
   TextArea,
 } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
@@ -61,7 +61,7 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Manage ${label.application} files and symbolic links`}
         subTitle={`
           Create files that belong to a single deployment, or shared files and

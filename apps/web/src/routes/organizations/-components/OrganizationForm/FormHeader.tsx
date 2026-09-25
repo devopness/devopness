@@ -1,4 +1,4 @@
-import { FormText as Text } from '@devopness/ui-react'
+import { FormText } from '@devopness/ui-react'
 import NavigationLink from '@components/NavigationLink'
 
 interface FormHeaderProps {
@@ -9,7 +9,7 @@ function FormHeader({ mode }: FormHeaderProps) {
   const isAddMode = mode === 'add'
 
   return (
-    <Text
+    <FormText
       title={isAddMode ? 'Create an organization' : 'Edit organization'}
       subTitle={
         <>

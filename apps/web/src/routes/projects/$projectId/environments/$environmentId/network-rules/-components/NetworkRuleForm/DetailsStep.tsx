@@ -3,7 +3,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
@@ -104,7 +104,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
 
   return (
     <>
-      <Text
+      <FormText
         title={`Add new ${label.networkRules} to your firewall`}
         subTitle={`
           When creating your ${label.networkRules}, you define which ports will open on

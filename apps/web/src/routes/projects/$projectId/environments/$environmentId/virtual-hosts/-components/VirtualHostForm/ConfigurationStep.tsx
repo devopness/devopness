@@ -4,7 +4,7 @@ import {
   Button,
   Input,
   Label,
-  FormText as Text,
+  FormText,
   Select,
   Review,
   type OptionProps,
@@ -123,7 +123,7 @@ function ConfigurationStep({
 
   return (
     <>
-      <Text
+      <FormText
         title={`Configure ${formatResourceTypePluralToHumanReadable('virtual-hosts')} settings`}
         subTitle={`
           Configure the application, address, and directory for your ${RESOURCE_TYPE}

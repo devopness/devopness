@@ -5,7 +5,7 @@ import {
   getResourceCardAvatar,
   Label,
   ResourceDataCardList,
-  FormText as Text,
+  FormText,
   TextArea,
   ReviewBox,
   Review,
@@ -146,7 +146,7 @@ function RunStep({
 
   return (
     <>
-      <Text
+      <FormText
         title={`${formTitlePrefix}: "${resourceName}"`}
         subTitle={getOperationSubtitle(operationName)}
       />
