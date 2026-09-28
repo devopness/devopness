@@ -38,10 +38,6 @@ jest.mock('src/components/Forms', () => ({
   ),
 }))
 
-jest.mock('src/components/Pipelines/StepForm/DetailsStep', () => ({
-  DetailsStep: () => <div>details step</div>,
-}))
-
 jest.mock('src/services/hooks/pipelineSteps', () => ({
   usePipelineStep: () => mockedUsePipelineStep(),
 }))

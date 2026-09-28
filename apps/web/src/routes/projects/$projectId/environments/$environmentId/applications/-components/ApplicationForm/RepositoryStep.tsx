@@ -399,6 +399,7 @@ function RepositoryStep({
               }}
               onChange={(e) => {
                 clearErrors('repository')
+                clearErrors('name')
                 onChange(e)
               }}
               onCreateOption={(inputLabel: string) => {
