@@ -39,7 +39,7 @@
     "@mui/material": "^9.4.0",
     "@paddle/paddle-js": "^1.6.5",
     "@segment/analytics-next": "^1.84.3",
-    "@tanstack/react-router": "^1.170.38",
+    "@tanstack/react-router": "^1.170.39",
     "animate.css": "^4.1.1",
     "babel-polyfill": "^6.26.0",
     "cidr-tools": "^13.0.1",
