@@ -596,7 +596,9 @@ function RemoveResourceForm<TResourceData = unknown>({
           isDeleteOperation={isDeleteOperation}
         />
       ),
-      validateFields: [confirmationFieldName, confirmCheckboxInputKey],
+      validateFields: isDeleteOperation
+        ? [confirmationFieldName, confirmCheckboxInputKey]
+        : [confirmationFieldName],
     },
   ]
 

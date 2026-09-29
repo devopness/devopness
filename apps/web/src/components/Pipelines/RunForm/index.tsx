@@ -409,7 +409,7 @@ function RunPipelineForm({
           resourceTypePlural={pipelineResourceTypePlural}
         />
       ),
-      validateFields: ['trigger_comment'],
+      validateFields: [],
     },
   ].filter(isDefined) satisfies FormStepsData<RunPipelineFormData>
 

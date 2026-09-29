@@ -153,7 +153,7 @@ function OrganizationForm({ userName, urlSlug, mode }: OrganizationFormProps) {
               mode={mode}
             />
           ),
-          validateFields: ['name', 'urlSlug'],
+          validateFields: mode === 'edit' ? ['name', 'urlSlug'] : ['name'],
         },
         {
           label: 'Review',

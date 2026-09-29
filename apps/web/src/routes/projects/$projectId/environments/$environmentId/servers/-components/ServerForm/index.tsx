@@ -3,7 +3,7 @@ import { Container } from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCredential } from '@hooks/static'
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useLocation } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
@@ -44,6 +44,11 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
   const [formError, setFormError] =
     useState<SdkExceptions.ErrorResponseData | null>(null)
   const navigate = useNavigate()
+  const location = useLocation()
+
+  const isEditPage =
+    location.pathname !==
+    `/projects/${projectId}/environments/${environmentId}/servers/add`
 
   const { add, isSubmitting, convertToHostname } = useServers({
     environmentId: int(environmentId),
@@ -186,7 +191,12 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
     {
       label: 'Server OS',
       component: <ServerOsStep />,
-      validateFields: ['server_os', 'name', 'hostname', 'os_version_code'],
+      // 'hostname' field is only rendered on edit page
+      // so conditionally passing it only on edit page
+      // to prevent error on the add server page because of field not being present
+      validateFields: isEditPage
+        ? ['server_os', 'name', 'hostname', 'os_version_code']
+        : ['server_os', 'name', 'os_version_code'],
     },
     {
       label: 'Review',
