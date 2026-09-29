@@ -16,7 +16,7 @@
         "@tanstack/react-router": "^1.170.39",
         "animate.css": "^4.1.1",
         "babel-polyfill": "^6.26.0",
-        "cidr-tools": "^13.0.1",
+        "cidr-tools": "^13.0.2",
         "clsx": "^2.1.1",
         "cron-validate": "^1.5.3",
         "cronstrue": "^3.27.0",
@@ -1073,9 +1073,9 @@
 
     "ci-info": ["ci-info@4.4.0", "", {}, "sha512-77PSwercCZU2Fc4sX94eF8k8Pxte6JAwL4/ICZLFjJLqegs7kCuAsqqj/70NQF6TvDpgFjkubQB2FW2ZZddvQg=="],
 
-    "cidr-regex": ["cidr-regex@7.1.0", "", {}, "sha512-BQ5X/OTeC6hrD7k8/rNY93etXfQ3mcjIiYOkYDrB5oThXyOrgoa/jgeQxVglQaDA7UrtEnSEpHBqpfuyriwXsQ=="],
+    "cidr-regex": ["cidr-regex@7.1.2", "", {}, "sha512-D8F5oI0M5PagJvTjyycBf7LG+LufTNLrg0WY9J0cPUuG1dIWC2hFvl5SNQr8btm4Qtl7bS7IPvhw/+30IyhBmA=="],
 
-    "cidr-tools": ["cidr-tools@13.0.1", "", { "dependencies": { "cidr-regex": "^7.1.0", "ip-bigint": "^10.0.1" } }, "sha512-j9aD4mSRkq1djA4jyk2rU2/K4gyio3wUggFVX+NZ2Dn2Fv8p1ZxSNbg4YuJI8eXjbNDp8IEMaiNBsz5BGUayuA=="],
+    "cidr-tools": ["cidr-tools@13.0.2", "", { "dependencies": { "cidr-regex": "^7.1.1", "ip-bigint": "^10.0.1" } }, "sha512-AGL9YhRYJ3zJoOkSkldOsErIuYDdFZTcKdOz12gUANWNfwRvSVquNHKNVeVL5HnHBCG+yWsfe6pSsge0kY8I/A=="],
 
     "cipher-base": ["cipher-base@1.0.7", "", { "dependencies": { "inherits": "^2.0.4", "safe-buffer": "^5.2.1", "to-buffer": "^1.2.2" } }, "sha512-Mz9QMT5fJe7bKI7MH31UilT5cEK5EHHRCccw/YRFsRY47AuNgaV6HY3rscp0/I4Q+tTW/5zoqpSeRRI54TkDWA=="],
 
@@ -2204,6 +2204,10 @@
     "hoist-non-react-statics/react-is": ["react-is@16.13.1", "", {}, "sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ=="],
 
     "import-fresh/resolve-from": ["resolve-from@4.0.0", "", {}, "sha512-pb/MYmXstAkysRFx8piNI1tGFNQIFA3vkE3Gq4EuA1dF6gHp/+vgZqsCGJapvy8N3Q+4o7FwvquPJcnZ7RYy4g=="],
+
+    "ip-bigint/cidr-regex": ["cidr-regex@7.1.0", "", {}, "sha512-BQ5X/OTeC6hrD7k8/rNY93etXfQ3mcjIiYOkYDrB5oThXyOrgoa/jgeQxVglQaDA7UrtEnSEpHBqpfuyriwXsQ=="],
+
+    "is-cidr/cidr-regex": ["cidr-regex@7.1.0", "", {}, "sha512-BQ5X/OTeC6hrD7k8/rNY93etXfQ3mcjIiYOkYDrB5oThXyOrgoa/jgeQxVglQaDA7UrtEnSEpHBqpfuyriwXsQ=="],
 
     "isomorphic-fetch/node-fetch": ["node-fetch@1.7.3", "", { "dependencies": { "encoding": "^0.1.11", "is-stream": "^1.0.1" } }, "sha512-NhZ4CsKx7cYm2vSrBAr2PvFOe6sWDf0UYLRqA6svUYg7+/TSfVAu49jYC4BvQ4Sms9SZgdqGBgroqfDhJdTyKQ=="],
 
