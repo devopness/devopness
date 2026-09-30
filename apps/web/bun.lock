@@ -16,7 +16,7 @@
         "@tanstack/react-router": "^1.170.39",
         "animate.css": "^4.1.1",
         "babel-polyfill": "^6.26.0",
-        "cidr-tools": "^13.0.2",
+        "cidr-tools": "^13.0.4",
         "clsx": "^2.1.1",
         "cron-validate": "^1.5.3",
         "cronstrue": "^3.27.0",
@@ -1075,7 +1075,7 @@
 
     "cidr-regex": ["cidr-regex@7.1.2", "", {}, "sha512-D8F5oI0M5PagJvTjyycBf7LG+LufTNLrg0WY9J0cPUuG1dIWC2hFvl5SNQr8btm4Qtl7bS7IPvhw/+30IyhBmA=="],
 
-    "cidr-tools": ["cidr-tools@13.0.2", "", { "dependencies": { "cidr-regex": "^7.1.1", "ip-bigint": "^10.0.1" } }, "sha512-AGL9YhRYJ3zJoOkSkldOsErIuYDdFZTcKdOz12gUANWNfwRvSVquNHKNVeVL5HnHBCG+yWsfe6pSsge0kY8I/A=="],
+    "cidr-tools": ["cidr-tools@13.0.4", "", { "dependencies": { "cidr-regex": "^7.1.1", "ip-bigint": "^10.0.3" } }, "sha512-2gZGh2NX9csasya2Wat+6gQbO4+lq9BUaY3V+Z0fZXZ6PtZX5mAYLTBk1/Cjp185+m2Te5aPEb+kvapRTGrWkw=="],
 
     "cipher-base": ["cipher-base@1.0.7", "", { "dependencies": { "inherits": "^2.0.4", "safe-buffer": "^5.2.1", "to-buffer": "^1.2.2" } }, "sha512-Mz9QMT5fJe7bKI7MH31UilT5cEK5EHHRCccw/YRFsRY47AuNgaV6HY3rscp0/I4Q+tTW/5zoqpSeRRI54TkDWA=="],
 
@@ -2178,6 +2178,8 @@
     "browserify-sign/readable-stream": ["readable-stream@2.3.8", "", { "dependencies": { "core-util-is": "~1.0.0", "inherits": "~2.0.3", "isarray": "~1.0.0", "process-nextick-args": "~2.0.0", "safe-buffer": "~5.1.1", "string_decoder": "~1.1.1", "util-deprecate": "~1.0.1" } }, "sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA=="],
 
     "chalk-template/chalk": ["chalk@4.1.2", "", { "dependencies": { "ansi-styles": "^4.1.0", "supports-color": "^7.1.0" } }, "sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA=="],
+
+    "cidr-tools/ip-bigint": ["ip-bigint@10.0.4", "", { "dependencies": { "cidr-regex": "^7.1.1" } }, "sha512-gqRmLzWERE3bUOwCGMrFYdPsE7CprYGNFw+NwDA/+sBSu+RJD/Pw6w/lqqW8SSV6QkE0SNFNoQeHYaWb2oEBww=="],
 
     "cliui/wrap-ansi": ["wrap-ansi@7.0.0", "", { "dependencies": { "ansi-styles": "^4.0.0", "string-width": "^4.1.0", "strip-ansi": "^6.0.0" } }, "sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q=="],
 
