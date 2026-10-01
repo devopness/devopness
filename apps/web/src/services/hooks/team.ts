@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
@@ -15,7 +14,6 @@ const useTeam = (
   teamId?: number | undefined,
   options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) => {
-  const [isRemoving, setIsRemoving] = useState(false)
   const { apiMutate, isMutating } = useHandleApiMutate()
 
   const { data, error, isValidating, mutate } = useSWR<
@@ -72,18 +70,14 @@ const useTeam = (
     ) => void,
     errorCallback?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    try {
-      const { resourceId: teamId } = data
-      setIsRemoving(true)
-      const response = await devopnessApi.teams.deleteTeam(teamId)
-      setIsRemoving(false)
-      mutate()
-      return callback(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<unknown>
-      setIsRemoving(false)
-      errorCallback && errorCallback(error)
-    }
+    apiMutate(
+      () => devopnessApi.teams.deleteTeam(data.resourceId),
+      async (response) => {
+        await mutate()
+        return callback(response)
+      },
+      errorCallback
+    )
   }
 
   const invitation = async (
@@ -129,7 +123,7 @@ const useTeam = (
     isError: !!error,
     error,
     isValidating,
-    isRemoving,
+    isRemoving: isMutating,
     isUpdating: isMutating,
     isRemovingTeamMember: isMutating,
     isSendingInvitation: isMutating,

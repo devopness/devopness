@@ -45,7 +45,7 @@ export const useHandleApiMutate = () => {
       fetcher: Fetcher,
       callbackSuccess: (
         response: Awaited<ReturnType<Fetcher>> | any
-      ) => void = callbackSuccessDefault,
+      ) => void | Promise<void> = callbackSuccessDefault,
       callbackError: (
         response: SdkExceptions.ApiError<any>
       ) => void = callbackErrorDefault
@@ -53,7 +53,7 @@ export const useHandleApiMutate = () => {
       try {
         setIsMutating(true)
         const response = await fetcher()
-        return callbackSuccess(response)
+        return await callbackSuccess(response)
       } catch (error) {
         switch ((error as any)?.status) {
           case 402:

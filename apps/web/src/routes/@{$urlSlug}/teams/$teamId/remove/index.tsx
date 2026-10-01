@@ -70,9 +70,9 @@ function RouteComponent() {
       confirmationStepConfig={{
         showLinkedResourcesTable: true,
       }}
-      resourceBaseUrl={`/@${urlSlug}/teams`}
-      cancelRedirect={`/@${urlSlug}/teams`}
-      fallbackRedirect={`/@${urlSlug}/teams`}
+      resourceBaseUrl={`/@${urlSlug}/teams/`}
+      cancelRedirect={`/@${urlSlug}/teams/`}
+      fallbackRedirect={`/@${urlSlug}/teams/`}
     />
   )
 }
