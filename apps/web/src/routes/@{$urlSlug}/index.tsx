@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { CardContent, CardList, LoadStarship } from '@devopness/ui-react'
 import type { CardListProps } from '@devopness/ui-react'
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
 import { CustomDevopnessLink } from 'src/components/NavigationLink/styled'
 import { parseParams } from 'src/constants/params'
 import type {
@@ -140,6 +140,7 @@ function RouteComponent() {
                   target: '_self',
                   to: listUrl,
                 },
+                linkAs: Link,
               },
             ],
             addUrl,

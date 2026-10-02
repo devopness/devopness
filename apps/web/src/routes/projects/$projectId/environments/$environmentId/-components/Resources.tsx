@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import { CardContent, CardList, Tabs } from '@devopness/ui-react'
 import type { CardListProps } from '@devopness/ui-react'
-import { useParams } from '@tanstack/react-router'
+import { Link, useParams } from '@tanstack/react-router'
 import { CustomDevopnessLink } from 'src/components/NavigationLink/styled'
 import { TeamMembershipsSummary } from 'src/components/Teams/TeamMembershipsSummary'
 import type {
@@ -146,6 +146,7 @@ function EnvironmentResources() {
                   target: '_self',
                   to: cardBasePath,
                 },
+                linkAs: Link,
               },
             ],
             addUrl: {

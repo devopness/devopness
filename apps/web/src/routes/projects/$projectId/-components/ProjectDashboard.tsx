@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import { CardContent, CardList, Tabs } from '@devopness/ui-react'
 import type { CardListProps } from '@devopness/ui-react'
-import { useLocation } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import { CustomDevopnessLink } from 'src/components/NavigationLink/styled'
 import { TeamMembershipsSummary } from 'src/components/Teams/TeamMembershipsSummary'
 import type {
@@ -122,6 +122,7 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
                   target: '_self',
                   to: cardBasePath,
                 },
+                linkAs: Link,
               },
             ],
             addUrl: {
