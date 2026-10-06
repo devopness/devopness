@@ -274,7 +274,8 @@ function PrivatePageContent({ children }: PropsWithChildren) {
       ).toLowerCase()
     : ''
   const isLoading =
-    contextBreadcrumb.isLoading || contextBreadcrumb.isValidating
+    !is503BannerVisible &&
+    (contextBreadcrumb.isLoading || contextBreadcrumb.isValidating)
   const { data: staticResourceTypeData } =
     useStaticResourceType(resourceTypePlural)
 

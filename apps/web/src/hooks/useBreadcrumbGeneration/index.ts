@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useStaticResourceType } from '@hooks/static'
 import {
   NavigateFn,
-  useLocation,
   useNavigate,
   useParams as useTanstackRouterParams,
 } from '@tanstack/react-router'
@@ -48,6 +47,7 @@ import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import { resolveOrganizationUrlSlug } from 'src/hooks/useOrganizationContext/resolveOrganizationUrlSlug'
 import type { UseResourceData } from 'src/hooks/useResource'
 import { useResource } from 'src/hooks/useResource'
+import { isApiUnavailable } from 'src/services/devopness/apiAvailability'
 import { useAction } from 'src/services/hooks/action'
 import { useEnvironment } from 'src/services/hooks/environment'
 import { useNetwork } from 'src/services/hooks/network/network'
@@ -293,20 +293,72 @@ const SUBRESOURCE_MAPPER = {
   ]?: NonNullable<NonNullable<ReturnType<typeof getResourceTypePluralFromUrl>>>
 }
 
+/**
+ * Overlay chrome for any API outage kind. Do not wait for breadcrumb
+ * generators to finish: on a cold load with the API down, those fetches
+ * never resolve and `result.data` stays undefined.
+ */
+function applyServiceUnavailableBreadcrumb(
+  result: ReturnType<typeof useBreadcrumbCore>
+): ReturnType<typeof useBreadcrumbCore> {
+  const serviceBreadcrumb: BreadCrumbOption = {
+    label: 'Service unavailable',
+    list: [],
+    badge: {
+      icon: true,
+      name: 'cloudWarning',
+      backgroundColor: getColor('red.500'),
+    },
+    onClick: () => {},
+  }
+  const base = result.data ?? {
+    regex: '',
+    meta: {
+      breadcrumbs: [],
+      subcrumbs: [],
+      breadcrumbsStyle: {
+        borderColor: getColor('red.500'),
+        backgroundColor: getColor('white'),
+      },
+    },
+  }
+
+  return {
+    ...result,
+    isLoading: false,
+    data: {
+      ...base,
+      meta: {
+        ...base.meta,
+        breadcrumbsStyle: {
+          ...base.meta.breadcrumbsStyle,
+          backgroundColor: getColor('red.50'),
+        },
+        breadcrumbs: [serviceBreadcrumb],
+      },
+    },
+  }
+}
+
 function useBreadcrumb() {
   const navigate = useNavigate()
-  const { pathname } = useLocation()
   const params = useTanstackRouterParams({
     strict: false,
   }) as Params
 
-  const [is503BannerVisible, setIs503BannerVisible] = useState(false)
+  /**
+   * Seed from the process-wide flag so a remount (route change or Strict Mode)
+   * still shows the crumb after SWR has paused and no new error event fires.
+   */
+  const [is503BannerVisible, setIs503BannerVisible] = useState(isApiUnavailable)
   useEventListener('@devopness-503-API-Error', () => {
+    /**
+     * Do not clear this on pathname change. The overlay is a platform outage,
+     * not a missing resource, so breadcrumbs must stay on "Service unavailable"
+     * while the user clicks between private routes.
+     */
     setIs503BannerVisible(true)
   })
-  useEffect(() => {
-    setIs503BannerVisible(false)
-  }, [pathname])
 
   const { data: action } = useAction(
     int(params?.actionId),
@@ -460,38 +512,11 @@ function useBreadcrumb() {
     windowInstance: window,
   })
 
-  // Override breadcrumbs when 503 banner is visible
-  if (is503BannerVisible && result.data) {
-    const serviceBreadcrumb: BreadCrumbOption[] = [
-      {
-        label: 'Service unavailable',
-        list: [],
-        badge: {
-          icon: true,
-          name: 'cloudWarning',
-          backgroundColor: getColor('red.500'),
-        },
-        onClick: () => {},
-      },
-    ]
-
-    return {
-      ...result,
-      data: {
-        ...result.data,
-        meta: {
-          ...result.data.meta,
-          breadcrumbsStyle: {
-            ...result.data.meta.breadcrumbsStyle,
-            backgroundColor: getColor('red.50'),
-          },
-          breadcrumbs: [...serviceBreadcrumb],
-        },
-      },
-    }
+  if (is503BannerVisible) {
+    return applyServiceUnavailableBreadcrumb(result)
   }
 
   return result
 }
 
-export { useBreadcrumb, useBreadcrumbCore }
+export { applyServiceUnavailableBreadcrumb, useBreadcrumb, useBreadcrumbCore }

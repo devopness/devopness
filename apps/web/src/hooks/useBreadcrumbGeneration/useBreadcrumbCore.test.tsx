@@ -2,7 +2,7 @@ import '@testing-library/jest-dom'
 
 import { renderHook } from '@testing-library/react'
 
-import { useBreadcrumbCore } from '.'
+import { applyServiceUnavailableBreadcrumb, useBreadcrumbCore } from '.'
 
 const routeVariations = [
   {
@@ -59,4 +59,41 @@ describe('useBreadcrumbCore', () => {
       expect(current.data?.meta.subcrumbs.at(0)?.label).toEqual(subcrumbLabel)
     }
   )
+})
+
+describe('applyServiceUnavailableBreadcrumb', () => {
+  it('shows Service unavailable when breadcrumb data never loaded', () => {
+    const result = applyServiceUnavailableBreadcrumb({
+      data: undefined,
+      isLoading: true,
+    })
+
+    expect(result.isLoading).toBe(false)
+    expect(result.data?.meta.breadcrumbs).toEqual([
+      expect.objectContaining({ label: 'Service unavailable' }),
+    ])
+  })
+
+  it('replaces existing crumbs without waiting for extra fetches', () => {
+    const result = applyServiceUnavailableBreadcrumb({
+      data: {
+        regex: '^/organizations[/]?$',
+        meta: {
+          breadcrumbs: [
+            { label: 'Organizations', list: [], onClick: () => {} },
+          ],
+          subcrumbs: [{ label: 'All organizations', list: [] }],
+          breadcrumbsStyle: {
+            borderColor: '#000',
+            backgroundColor: '#fff',
+          },
+        },
+      },
+      isLoading: false,
+    })
+
+    expect(result.data?.meta.breadcrumbs).toEqual([
+      expect.objectContaining({ label: 'Service unavailable' }),
+    ])
+  })
 })

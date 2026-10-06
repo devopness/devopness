@@ -3,6 +3,7 @@ import React from 'react'
 import '@testing-library/jest-dom'
 
 import failOnConsole from 'jest-fail-on-console'
+import { markApiAvailable } from 'src/services/devopness/apiAvailability'
 import { mutate } from 'swr'
 
 import server from './msw/server'
@@ -37,8 +38,12 @@ beforeAll(() => server.listen())
  * SWR shares its default cache across hook renders. Clear it because cached
  * success data can make a later error test report `isLoading: false` before
  * its mocked error response resolves.
+ *
+ * Also reset the process-wide API-unavailable flag so an outage test cannot
+ * pause SWR for the next file.
  */
 beforeEach(() => {
+  markApiAvailable()
   mutate(() => true, undefined, { revalidate: false })
 })
 

@@ -1,10 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react'
+import { getApiUnavailableOverlayDetail } from 'src/helpers/apiUnavailableOverlay'
+import {
+  isApiUnavailableError,
+  shouldRetryAfterApiError,
+} from 'src/helpers/isApiUnavailableError'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { useAuth } from 'src/services/clerk/auth'
 import type { SWRConfiguration } from 'swr'
 import { useSWRConfig } from 'swr'
 
 import devopnessApi from './devopness/api'
+import {
+  isApiUnavailable,
+  markApiUnavailable,
+} from './devopness/apiAvailability'
 
 type UseGlobalConfig = () => SWRConfiguration
 
@@ -81,6 +90,10 @@ export const useGlobalConfig: UseGlobalConfig = () => {
   dispatchEventNotFoundRef.current = dispatchEventNotFound
   const dispatchEventServerErrorRef = useRef(dispatchEventServerError)
   dispatchEventServerErrorRef.current = dispatchEventServerError
+  const dispatchEventServiceUnavailableRef = useRef(
+    dispatchEventServiceUnavailable
+  )
+  dispatchEventServiceUnavailableRef.current = dispatchEventServiceUnavailable
 
   /**
    * Helper function to clear all SWR cache entries.
@@ -267,7 +280,13 @@ export const useGlobalConfig: UseGlobalConfig = () => {
       revalidate: any,
       { retryCount }: any
     ) => {
-      if (error.status === 404) return
+      /**
+       * Do not retry an unreachable API. Layout hooks (user, breadcrumbs, lists)
+       * would otherwise keep calling a refused host and delay the overlay.
+       */
+      if (!shouldRetryAfterApiError(error, retryCount)) {
+        return
+      }
 
       if (error.status === 401) {
         if (isCriticalLogoutDispatched.current) {
@@ -279,8 +298,6 @@ export const useGlobalConfig: UseGlobalConfig = () => {
         // If the fetcher just tried to refresh and returned a 401, SWR will retry.
         // To avoid loops, `MAX_ATTEMPTS_REFRESH_TOKEN` in the fetcher is key.
         // You can add a small delay here if you want to give the token time to be updated in devopnessApi.
-        if (retryCount >= 1) return // Allow 1 retry after an initial 401
-
         setTimeout(
           () =>
             revalidate({
@@ -290,9 +307,6 @@ export const useGlobalConfig: UseGlobalConfig = () => {
         )
         return
       }
-
-      // For other errors, retry up to 3 times with a delay
-      if (retryCount >= 3) return
 
       setTimeout(
         () =>
@@ -311,6 +325,18 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     async (error: any, key: any) => {
       if (isCriticalLogoutDispatched.current) return
 
+      /**
+       * Connection refused and gateway errors have no useful per-route UI.
+       * Raise the global overlay before the status switch, because network
+       * failures often have no `status` and would fall through to `default`.
+       */
+      if (isApiUnavailableError(error)) {
+        markApiUnavailable()
+        return dispatchEventServiceUnavailableRef.current(
+          getApiUnavailableOverlayDetail(error)
+        )
+      }
+
       switch (error.status) {
         case 401:
           await refreshTokenAndHandleLogout(key)
@@ -324,9 +350,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
         case 404:
           return dispatchEventNotFoundRef.current()
         case 500:
-          return dispatchEventServerError()
-        case 503:
-          return dispatchEventServiceUnavailable()
+          return dispatchEventServerErrorRef.current()
         default:
           break
       }
@@ -339,6 +363,12 @@ export const useGlobalConfig: UseGlobalConfig = () => {
       onErrorRetry,
       use: middlewares,
       onError,
+      /**
+       * Pause new SWR fetches while the overlay is up so navigating between
+       * private routes does not hammer a dead API from breadcrumbs/user/lists.
+       * The first failing request still runs; this only blocks later ones.
+       */
+      isPaused: isApiUnavailable,
     }),
     [onErrorRetry, middlewares, onError]
   )

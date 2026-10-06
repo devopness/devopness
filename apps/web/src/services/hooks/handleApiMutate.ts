@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
+import { getApiUnavailableOverlayDetail } from 'src/helpers/apiUnavailableOverlay'
+import { isApiUnavailableError } from 'src/helpers/isApiUnavailableError'
 import { useNotifications } from 'src/hooks/notification'
 import { useEventListener } from 'src/hooks/useEventListener'
+import { markApiUnavailable } from 'src/services/devopness/apiAvailability'
 import { isValidAction } from 'src/utils/type-guards'
 
 export const useHandleApiMutate = () => {
@@ -55,6 +58,18 @@ export const useHandleApiMutate = () => {
         const response = await fetcher()
         return await callbackSuccess(response)
       } catch (error) {
+        /**
+         * Writes must use the same outage overlay as reads. A refused
+         * connection has no HTTP status, so it would otherwise become a toast
+         * while the rest of the page still looked usable.
+         */
+        if (isApiUnavailableError(error)) {
+          markApiUnavailable()
+          return dispatchEventServiceUnavailable(
+            getApiUnavailableOverlayDetail(error)
+          )
+        }
+
         switch ((error as any)?.status) {
           case 402:
             return dispatchEventPaymentRequired({
@@ -67,8 +82,6 @@ export const useHandleApiMutate = () => {
             return dispatchEventNotFound()
           case 500:
             return dispatchEventServerError()
-          case 503:
-            return dispatchEventServiceUnavailable()
           default:
             break
         }

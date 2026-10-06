@@ -35,11 +35,21 @@ declare global {
      */
     '@devopness-500-API-Error': CustomEvent<{}>
     /**
-     * Event represents Devopness API has returned 503 <Service Unavailable>
+     * Event represents the Devopness API cannot serve the app right now.
+     *
+     * Fired for HTTP 502/503/504 and for network failures such as
+     * ERR_CONNECTION_REFUSED. `kind` selects overlay copy: only HTTP 503 is
+     * "Maintenance Mode". This is a platform outage, not a missing resource,
+     * so listeners must keep the overlay visible across route changes.
      *
      * @see {@link https://api-docs.devopness.com/#tag/API-Reference/Responses}
      */
-    '@devopness-503-API-Error': CustomEvent<{}>
+    '@devopness-503-API-Error': CustomEvent<{
+      kind?: 'maintenance' | 'unreachable' | 'offline'
+      httpStatus?: number
+      code?: string
+      detailMessage?: string
+    }>
   }
 }
 

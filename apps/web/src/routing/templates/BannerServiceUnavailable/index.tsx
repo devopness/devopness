@@ -1,7 +1,19 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { getColor, getFont } from '@devopness/ui-react'
-import { useLocation } from '@tanstack/react-router'
+import {
+  getApiUnavailableOverlayCopy,
+  getApiUnavailableTechnicalSummary,
+  type ApiUnavailableOverlayDetail,
+} from 'src/helpers/apiUnavailableOverlay'
+import {
+  API_HEALTH_POLL_INTERVAL_MS,
+  checkApiHealth,
+} from 'src/helpers/checkApiHealth'
 import { useEventListener } from 'src/hooks/useEventListener'
+import {
+  markApiAvailable,
+  markApiUnavailable,
+} from 'src/services/devopness/apiAvailability'
 
 function formatLastUpdatedTimestamp(date: Date) {
   return new Intl.DateTimeFormat('en-US', {
@@ -33,9 +45,6 @@ const MCP_URL =
   import.meta.env.VITE_DEVOPNESS_URL_MCP ?? 'https://www.devopness.com/mcp/'
 const DISCORD_URL = import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD
 const GITHUB_URL = import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_SUPPORT
-const DEVOPNESS_API_URL =
-  import.meta.env.VITE_DEVOPNESS_URL_API ?? 'https://dev-api.devopness.com'
-const HEALTH_CHECK_URL = `${DEVOPNESS_API_URL.replace(/\/$/, '')}/static/resource-types`
 
 type RetryState = 'idle' | 'checking' | 'restored' | 'still-down'
 
@@ -89,7 +98,17 @@ const easterEggCommands: Record<string, string | ((mins: number) => string)> = {
   },
 }
 
-function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
+function BannerServiceUnavailableContent({
+  timestamp,
+  overlay,
+}: {
+  timestamp: Date
+  /**
+   * First outage signal. Copy follows this kind so connection refused does
+   * not keep the 503 maintenance label.
+   */
+  overlay: ApiUnavailableOverlayDetail
+}) {
   const [retryState, setRetryState] = useState<RetryState>('idle')
   const [tick, setTick] = useState(0)
   const [allowMotion, setAllowMotion] = useState(true)
@@ -99,7 +118,13 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
   const [lastCommand, setLastCommand] = useState<string | null>(null)
   const [isBlinking, setIsBlinking] = useState(true)
   const [currentTip, setCurrentTip] = useState(0)
+  const [lastCheckedAt, setLastCheckedAt] = useState(timestamp)
+  const [isBrowserOnline, setIsBrowserOnline] = useState(
+    typeof navigator === 'undefined' ? true : navigator.onLine
+  )
   const terminalInputRef = useRef<HTMLInputElement>(null)
+  const copy = getApiUnavailableOverlayCopy(overlay)
+  const technicalSummary = getApiUnavailableTechnicalSummary(overlay)
 
   useEffect(() => {
     const interval = setInterval(() => setTick((c) => c + 1), 60_000)
@@ -108,6 +133,22 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
 
   useEffect(() => {
     setCurrentTip(Math.floor(Math.random() * tips.length))
+  }, [])
+
+  /**
+   * Offline mode disables Retry until the browser reports a connection again.
+   */
+  useEffect(() => {
+    const handleOnline = () => setIsBrowserOnline(true)
+    const handleOffline = () => setIsBrowserOnline(false)
+
+    window.addEventListener('online', handleOnline)
+    window.addEventListener('offline', handleOffline)
+
+    return () => {
+      window.removeEventListener('online', handleOnline)
+      window.removeEventListener('offline', handleOffline)
+    }
   }, [])
 
   // Typing animation for terminal output
@@ -154,39 +195,48 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
   }, [])
 
   const maintenanceStartedAt = timestamp
-  const lastUpdatedAt = formatLastUpdatedTimestamp(timestamp)
-  const elapsed = formatLastUpdated(maintenanceStartedAt, new Date())
-  const checkServiceHealth = async () => {
-    const timeoutMs = 1_500
-    const controller = new AbortController()
-    const timeout = window.setTimeout(() => controller.abort(), timeoutMs)
+  const detectedAtLabel = formatLastUpdatedTimestamp(timestamp)
+  const lastCheckedLabel = formatLastUpdatedTimestamp(lastCheckedAt)
+  const detectedElapsed = formatLastUpdated(maintenanceStartedAt, new Date())
+  const lastCheckedElapsed = formatLastUpdated(lastCheckedAt, new Date())
+  void tick
 
-    try {
-      const response = await fetch(HEALTH_CHECK_URL, {
-        method: 'GET',
-        headers: {
-          Accept: 'application/json',
-        },
-        signal: controller.signal,
-      })
-      clearTimeout(timeout)
-      return response.status !== 503
-    } catch {
-      return true
-    } finally {
-      clearTimeout(timeout)
+  /**
+   * Restore the app only after the health helper says the API is answering.
+   * Connection refused must keep this overlay visible.
+   */
+  const restoreIfApiAvailable = useCallback(async () => {
+    const isAvailable = await checkApiHealth()
+    setLastCheckedAt(new Date())
+    if (!isAvailable) {
+      return false
     }
-  }
+
+    markApiAvailable()
+    window.location.reload()
+    return true
+  }, [])
+
+  /**
+   * While the overlay is up, keep probing so users do not have to click Retry
+   * after a short outage. The interval is long enough to avoid request storms.
+   */
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      void restoreIfApiAvailable()
+    }, API_HEALTH_POLL_INTERVAL_MS)
+
+    return () => {
+      window.clearInterval(interval)
+    }
+  }, [restoreIfApiAvailable])
 
   const handleRetry = async () => {
     setRetryState('checking')
 
-    const isAvailable = await checkServiceHealth()
-    if (isAvailable) {
+    const didRestore = await restoreIfApiAvailable()
+    if (didRestore) {
       setRetryState('restored')
-      setTimeout(() => {
-        window.location.reload()
-      }, 600)
       return
     }
 
@@ -198,7 +248,7 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
 
   const retryButtonLabel =
     retryState === 'checking'
-      ? 'Recharging… ⚡'
+      ? copy.checkingLabel
       : retryState === 'restored'
         ? 'Service restored ✨'
         : 'Retry'
@@ -207,11 +257,15 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
     retryState === 'restored'
       ? 'Service is back! Reloading your page now.'
       : retryState === 'still-down'
-        ? 'Still in maintenance. Retry again in a few minutes.'
-        : 'Ready to check again? Click RETRY or reload the page.'
+        ? copy.stillDownNextAction
+        : copy.idleNextAction
 
+  const isOfflineRetryBlocked =
+    copy.retryDisabledWhenOffline && !isBrowserOnline
   const isActionDisabled =
-    retryState === 'checking' || retryState === 'restored'
+    retryState === 'checking' ||
+    retryState === 'restored' ||
+    isOfflineRetryBlocked
   const isButtonInteractive = !isActionDisabled
 
   const handleTerminalSubmit = useCallback(() => {
@@ -459,7 +513,7 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
                     : 'none',
                 }}
               />
-              Maintenance Mode
+              {copy.badge}
             </div>
             <span
               style={{
@@ -469,7 +523,7 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
                 letterSpacing: '0.03em',
               }}
             >
-              STATUS #503
+              STATUS {copy.statusCode}
             </span>
           </div>
 
@@ -509,7 +563,7 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
               [
                 {
                   label: 'Status',
-                  value: 'Service temporarily unavailable',
+                  value: copy.status,
                 },
                 {
                   label: 'Scope',
@@ -537,7 +591,7 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
                   ),
                 },
                 {
-                  label: 'Last updated',
+                  label: 'Detected',
                   value: (
                     <code
                       style={{
@@ -546,7 +600,21 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
                         color: '#00ffff',
                       }}
                     >
-                      {elapsed} ({lastUpdatedAt})
+                      {detectedElapsed} ({detectedAtLabel})
+                    </code>
+                  ),
+                },
+                {
+                  label: 'Last checked',
+                  value: (
+                    <code
+                      style={{
+                        fontFamily: 'ui-monospace, SFMono-Regular, monospace',
+                        fontSize: '0.875rem',
+                        color: '#00ffff',
+                      }}
+                    >
+                      {lastCheckedElapsed} ({lastCheckedLabel})
                     </code>
                   ),
                 },
@@ -580,6 +648,36 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
                 <span>{value}</span>
               </div>
             ))}
+          </div>
+
+          <div
+            style={{
+              padding: '0.75rem 1.75rem',
+              borderBottom: '1px solid #00aa00',
+              color: '#00aa00',
+              fontFamily: 'ui-monospace, SFMono-Regular, monospace',
+              fontSize: '0.75rem',
+            }}
+          >
+            <details>
+              <summary
+                style={{
+                  cursor: 'pointer',
+                  color: '#00ffff',
+                }}
+              >
+                Technical details
+              </summary>
+              <code
+                style={{
+                  display: 'block',
+                  marginTop: '0.5rem',
+                  color: '#00ffff',
+                }}
+              >
+                {technicalSummary}
+              </code>
+            </details>
           </div>
 
           {/* Interactive terminal: type `devopness` to see commands */}
@@ -751,7 +849,7 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
                 fontStyle: 'italic',
               }}
             >
-              we're recharging. be back soon ⚡
+              {copy.footer}
             </span>
             <span
               style={{
@@ -762,7 +860,7 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
                 marginTop: '0.5rem',
               }}
             >
-              💡 {tips[currentTip]}
+              💡 {copy.showPlayfulTips ? tips[currentTip] : copy.seriousTip}
             </span>
             <button
               type="button"
@@ -858,23 +956,46 @@ function BannerServiceUnavailable({ children }: React.PropsWithChildren) {
   const [errorTimestamp, setErrorTimestamp] = useState<Date | undefined>(
     undefined
   )
-  const isBannerVisible = !!errorTimestamp
+  const [overlay, setOverlay] = useState<
+    ApiUnavailableOverlayDetail | undefined
+  >(undefined)
 
   useEventListener('@devopness-503-API-Error', ({ detail }) => {
+    /**
+     * Keep the overlay up across route changes. 404/500 banners reset on
+     * navigation because they are about one resource. This overlay is about
+     * the whole API, so navigating to /organizations or /profile/billing
+     * must not reveal empty list pages.
+     *
+     * Keep the first signal: a later hook must not overwrite maintenance
+     * with unreachable, or the reverse.
+     */
+    markApiUnavailable()
     setErrorTimestamp((prev) => prev || detail.timestamp)
+    setOverlay((prev) => {
+      if (prev) {
+        return prev
+      }
+
+      return {
+        kind: detail.kind ?? 'unreachable',
+        httpStatus: detail.httpStatus,
+        code: detail.code,
+        detailMessage: detail.detailMessage,
+      }
+    })
   })
 
-  const { pathname } = useLocation()
-
-  useEffect(() => {
-    setErrorTimestamp(undefined)
-  }, [pathname])
-
-  if (!isBannerVisible) {
+  if (!errorTimestamp || !overlay) {
     return children
   }
 
-  return <BannerServiceUnavailableContent timestamp={errorTimestamp} />
+  return (
+    <BannerServiceUnavailableContent
+      timestamp={errorTimestamp}
+      overlay={overlay}
+    />
+  )
 }
 
 export { BannerServiceUnavailable }
