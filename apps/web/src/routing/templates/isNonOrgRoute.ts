@@ -40,6 +40,11 @@ type ShouldShowOrgSidebarOptions = {
   pathname: string
   hasOrganizationContext: boolean
   isResolvingOrgContext: boolean
+  /**
+   * Platform outage overlay. Same chrome as /profile/billing: brand only,
+   * no org switcher stuck loading against a dead API.
+   */
+  isApiUnavailable?: boolean
 }
 
 /**
@@ -51,7 +56,9 @@ function shouldShowOrgSidebar({
   pathname,
   hasOrganizationContext,
   isResolvingOrgContext,
+  isApiUnavailable = false,
 }: ShouldShowOrgSidebarOptions) {
+  if (isApiUnavailable) return false
   if (isNonOrgRoute(pathname)) return false
   if (isOrganizationsRoute(pathname)) return true
   if (hasOrganizationContext) return true

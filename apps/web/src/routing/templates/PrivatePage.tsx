@@ -254,6 +254,7 @@ function PrivatePageContent({ children }: PropsWithChildren) {
     pathname,
     hasOrganizationContext,
     isResolvingOrgContext,
+    isApiUnavailable: is503BannerVisible,
   })
   const topBarBrandWidth =
     isDesktop && showOrgSidebar ? sidebarWidth : SIDEBAR_BRAND_ONLY_WIDTH_PX

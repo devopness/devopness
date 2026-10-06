@@ -34,6 +34,14 @@ function getBreadCrumbTooltipTitle(
   index: number,
   pathname: string = window.location.pathname
 ): string {
+  /**
+   * Outage chrome is not an org/user/project crumb. Prefixing it as
+   * "Organization: Service unavailable" would imply the org itself is down.
+   */
+  if (label === 'Service unavailable') {
+    return label
+  }
+
   // Path matchers
   const isActionRoute = pathname.match(/^\/actions\/\d+/)
   const isBillingRoute = pathname.match('/billing')

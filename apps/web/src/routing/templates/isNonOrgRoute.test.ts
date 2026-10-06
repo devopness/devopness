@@ -89,4 +89,42 @@ describe('shouldShowOrgSidebar', () => {
       })
     ).toBe(false)
   })
+
+  it('shows sidebar when the API is available', () => {
+    expect(
+      shouldShowOrgSidebar({
+        pathname: '/organizations',
+        ...noContext,
+        isApiUnavailable: false,
+      })
+    ).toBe(true)
+
+    expect(
+      shouldShowOrgSidebar({
+        pathname: '/@acme/projects',
+        hasOrganizationContext: true,
+        isResolvingOrgContext: false,
+        isApiUnavailable: false,
+      })
+    ).toBe(true)
+  })
+
+  it('hides sidebar during an API outage, including /organizations', () => {
+    expect(
+      shouldShowOrgSidebar({
+        pathname: '/organizations',
+        ...noContext,
+        isApiUnavailable: true,
+      })
+    ).toBe(false)
+
+    expect(
+      shouldShowOrgSidebar({
+        pathname: '/@acme/projects',
+        hasOrganizationContext: true,
+        isResolvingOrgContext: true,
+        isApiUnavailable: true,
+      })
+    ).toBe(false)
+  })
 })

@@ -191,4 +191,16 @@ describe('getBreadCrumbTooltipTitle', () => {
       })
     })
   })
+
+  it('does not prefix Service unavailable as an organization', () => {
+    expect(
+      getBreadCrumbTooltipTitle('Service unavailable', 1, '/@acme/projects')
+    ).toBe('Service unavailable')
+    expect(
+      getBreadCrumbTooltipTitle('Service unavailable', 1, '/profile/billing')
+    ).toBe('Service unavailable')
+    expect(
+      getBreadCrumbTooltipTitle('Service unavailable', 1, '/projects/123')
+    ).toBe('Service unavailable')
+  })
 })
