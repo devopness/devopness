@@ -247,8 +247,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             buttonType: 'Default',
             typeAction: SubMenuButtonType.NavigationLink,
             url: '/profile/personal-access-tokens/add',
-            isExternalUrl: false,
-            target: '_self',
           },
         ],
       },

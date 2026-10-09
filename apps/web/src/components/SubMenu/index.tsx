@@ -489,10 +489,6 @@ function CrudButtons({
                   label: 'Archive',
                   brokenSequence: true,
                   color: 'red.500',
-                  linkProps: {
-                    hideExternalUrlIcon: true,
-                    target: '_self' as const,
-                  },
                   onClick: () =>
                     navigate({ to: navigateUrl('archive') as any }),
                 },
@@ -501,10 +497,6 @@ function CrudButtons({
                   label: 'Unarchive',
                   brokenSequence: true,
                   color: 'red.500',
-                  linkProps: {
-                    hideExternalUrlIcon: true,
-                    target: '_self' as const,
-                  },
                   onClick: () =>
                     navigate({ to: navigateUrl('unarchive') as any }),
                 },

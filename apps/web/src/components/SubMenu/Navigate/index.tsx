@@ -63,10 +63,6 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
         onClick: option.onClick,
         tooltip: option.tooltip as string,
         color: option.color,
-        url: option.url,
-        linkProps: {
-          hideExternalUrlIcon: true,
-        },
         brokenSequence: option.brokenSequence,
       }
 

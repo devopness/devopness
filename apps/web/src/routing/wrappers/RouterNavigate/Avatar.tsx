@@ -84,12 +84,6 @@ function Avatar() {
       },
       label: 'Teams Invitations',
       onClick: () => navigate({ to: '/profile/teams/invitations' }),
-      url: '/profile/teams/invitations',
-      linkProps: {
-        hideExternalUrlIcon: true,
-        color: 'black',
-        target: '_self' as const,
-      },
     },
     {
       badge: {
@@ -99,12 +93,6 @@ function Avatar() {
       },
       label: 'Billing & Plans',
       onClick: () => navigate({ to: '/profile/billing' }),
-      url: '/profile/billing',
-      linkProps: {
-        hideExternalUrlIcon: true,
-        color: 'black',
-        target: '_self' as const,
-      },
     },
     {
       badge: {
@@ -114,12 +102,6 @@ function Avatar() {
       },
       label: 'Personal Access Tokens',
       onClick: () => navigate({ to: '/profile/personal-access-tokens' }),
-      url: '/profile/personal-access-tokens',
-      linkProps: {
-        hideExternalUrlIcon: true,
-        color: 'black',
-        target: '_self' as const,
-      },
     },
     {
       badge: {
@@ -129,12 +111,6 @@ function Avatar() {
       },
       label: 'Join our Discord',
       url: import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD,
-      linkProps: {
-        color: 'black',
-        style: {
-          display: 'flex',
-        },
-      },
     },
     {
       badge: {
@@ -144,10 +120,6 @@ function Avatar() {
       },
       label: 'Sign out',
       onClick: async () => await logout(),
-      linkProps: {
-        hideExternalUrlIcon: true,
-        color: 'black',
-      },
     },
   ]
 

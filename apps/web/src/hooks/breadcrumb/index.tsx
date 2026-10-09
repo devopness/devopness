@@ -299,11 +299,6 @@ const navigationModuleOptions = (
       ({
         ...getDropdownModuleOption(resourceTypePlural),
         brokenSequence: false,
-        url: path.join(navigateBasePathEnvironment, resourceTypePlural),
-        linkProps: {
-          hideExternalUrlIcon: true,
-          target: '_self' as const,
-        },
         onClick: () =>
           navigate({
             to: path.join(navigateBasePathEnvironment, resourceTypePlural),
