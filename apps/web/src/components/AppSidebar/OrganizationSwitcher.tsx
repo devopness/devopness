@@ -39,11 +39,6 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
     const organizationOptions: DropdownOption[] = organizations.map((org) => ({
       label: org.name,
       isActive: org.url_slug === urlSlug,
-      url: `/@${org.url_slug}`,
-      linkProps: {
-        hideExternalUrlIcon: true,
-        target: '_self',
-      },
       badge: {
         icon: true,
         name: organizationIcon,
@@ -72,11 +67,6 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
           name: organizationIcon,
           color: 'black',
         },
-        url: '/organizations',
-        linkProps: {
-          hideExternalUrlIcon: true,
-          target: '_self',
-        },
         onClick: () => navigate({ to: '/organizations' }),
       },
       {
@@ -85,11 +75,6 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
           icon: true,
           name: 'plus',
           color: 'black',
-        },
-        url: '/organizations/add',
-        linkProps: {
-          hideExternalUrlIcon: true,
-          target: '_self',
         },
         onClick: () => navigate({ to: '/organizations/add' }),
       },
