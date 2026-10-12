@@ -33,14 +33,19 @@ export const getTextContent = (node: React.ReactNode): string => {
 
   // Handle React elements (components, DOM elements)
   if (React.isValidElement(node)) {
+    const elementProps = node.props as {
+      children?: React.ReactNode
+      value?: React.ReactNode
+    }
+
     // First try to get text from children, as this is more common
-    if (isDefined(node.props.children)) {
-      return getTextContent(node.props.children)
+    if (isDefined(elementProps.children)) {
+      return getTextContent(elementProps.children)
     }
     // Fallback to value prop if children don't exist
     // This is useful for form elements like <input value="text" />
-    if (isDefined(node.props.value)) {
-      return getTextContent(node.props.value)
+    if (isDefined(elementProps.value)) {
+      return getTextContent(elementProps.value)
     }
   }
 

@@ -3,9 +3,9 @@ import { SdkModels } from '@devopness/sdk-js'
 import {
   Button,
   getColor,
-  Link,
   LoadStarship,
   TokenStatus,
+  NavigationLink,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate } from '@tanstack/react-router'
@@ -54,13 +54,13 @@ function PersonalAccessTokensSummary() {
             : '-'
 
         const formattedName = (
-          <Link
+          <NavigationLink
             to={`/profile/personal-access-tokens/${token.id}`}
             target="_self"
             hideExternalUrlIcon
           >
             {token.name}
-          </Link>
+          </NavigationLink>
         )
 
         return {

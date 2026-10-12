@@ -1,5 +1,7 @@
-import type { LinkProps as DevopnessLinkProps } from '@devopness/ui-react'
-import { Link as DevopnessLink } from '@devopness/ui-react'
+import {
+  NavigationLink as DevopnessLink,
+  type NavigationLinkProps as DevopnessLinkProps,
+} from '@devopness/ui-react'
 
 import { CustomDevopnessLink } from './styled'
 

@@ -1,3 +1,4 @@
+import React from 'react'
 import { Fragment, memo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { ArrowHead, Tooltip } from '@devopness/ui-react'
@@ -105,7 +106,7 @@ interface CrumbProgressViewerProps {
    * Badge loading variations
    */
   typeWrapperIcon: 'wrapperRoundIcon' | 'wrapperSquareIcon'
-  children: JSX.Element
+  children: React.ReactElement
 }
 
 const mountModuleDescription = (

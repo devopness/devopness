@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link, getColor } from '@devopness/ui-react'
+import { getColor, NavigationLink } from '@devopness/ui-react'
 import { formatTimestamp } from 'src/utils/timeFormatters'
 
 import { TruncatedLink } from './styled'
@@ -48,7 +48,7 @@ function BannerErrorTechnicalDetails({
       ) : null}
       <p style={{ margin: '0' }}>
         If the problem persists, please{' '}
-        <Link
+        <NavigationLink
           to={import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_SUPPORT}
           style={{
             fontSize: 'inherit',
@@ -58,7 +58,7 @@ function BannerErrorTechnicalDetails({
           }}
         >
           contact our team
-        </Link>
+        </NavigationLink>
         , including these technical details:
       </p>
       <ul>

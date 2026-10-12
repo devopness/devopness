@@ -1,3 +1,4 @@
+import React from 'react'
 import {
   CheckBox,
   FlexContainer,
@@ -56,7 +57,7 @@ type ConfirmationStepConfig = {
    * When provided and `showLinkedResourcesTable` is enabled, this table replaces
    * the default `ResourceLinksTable` used by the remove confirmation flow.
    */
-  linkedResourcesTable?: JSX.Element
+  linkedResourcesTable?: React.ReactElement
   customDangerMessage?: string
   /**
    * When true, hides the default confirmation step title.

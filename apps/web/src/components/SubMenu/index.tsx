@@ -1,7 +1,13 @@
 import { types } from 'util'
 import React, { Fragment, useMemo } from 'react'
 import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
-import { Button, Dropdown, Link, Popover, Tooltip } from '@devopness/ui-react'
+import {
+  Button,
+  Dropdown,
+  Popover,
+  Tooltip,
+  NavigationLink as Link,
+} from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import {
   useLocation,
@@ -50,7 +56,7 @@ type SubMenuButtonProps = Omit<ButtonProps, 'onClick'> & {
   /**
    * Button description
    */
-  label?: string | JSX.Element
+  label?: string | React.ReactElement
   /**
    * Action type: dropdown
    * Navigation options available from the drop-down menu

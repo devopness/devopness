@@ -1,4 +1,4 @@
-import { getColor, getFont, Link } from '@devopness/ui-react'
+import { getColor, getFont, NavigationLink } from '@devopness/ui-react'
 
 /**
  * Active Plan Banner Content
@@ -74,7 +74,7 @@ function BannerActivePlan({
             <li>Open the Customer Portal and cancel your current plan.</li>
             <li>Come back here and choose a new plan.</li>
           </ol>
-          <Link
+          <NavigationLink
             to={customerPortalUrl}
             target="_blank"
             style={{
@@ -88,7 +88,7 @@ function BannerActivePlan({
             }}
           >
             Open Customer Portal
-          </Link>
+          </NavigationLink>
         </div>
       </div>
     </div>

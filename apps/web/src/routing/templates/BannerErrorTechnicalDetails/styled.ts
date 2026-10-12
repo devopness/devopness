@@ -1,7 +1,7 @@
-import { Link } from '@devopness/ui-react'
+import { NavigationLink } from '@devopness/ui-react'
 import styled from 'styled-components'
 
-const TruncatedLink = styled(Link)`
+const TruncatedLink = styled(NavigationLink)`
   font-size: '1.25rem';
   line-height: '1.75rem';
   display: inline-block;
