@@ -72,7 +72,7 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
-    "@babel/preset-typescript": "^7.29.7",
+    "@babel/preset-typescript": "^8.0.7",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@faker-js/faker": "^10.6.0",
