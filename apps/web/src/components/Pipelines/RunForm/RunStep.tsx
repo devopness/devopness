@@ -266,12 +266,12 @@ function RunStep({
           <Table
             columns={[
               {
-                accessor: 'name',
-                Header: label.server,
+                accessorKey: 'name',
+                header: label.server,
               },
               {
-                accessor: 'provider',
-                Header: 'Provider',
+                accessorKey: 'provider',
+                header: 'Provider',
               },
             ]}
             data={data}

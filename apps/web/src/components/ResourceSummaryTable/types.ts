@@ -1,11 +1,5 @@
 import type React from 'react'
-import type {
-  ButtonProps,
-  Icon,
-  Table,
-  TableWrapperProps,
-} from '@devopness/ui-react'
-import type { Column } from 'react-table'
+import type { ButtonProps, Icon, Table, TableColumn } from '@devopness/ui-react'
 import type { ActionButtons } from 'src/components/SubMenu'
 import type usePagination from 'src/hooks/usePagination'
 
@@ -21,7 +15,7 @@ type TableData = {
   [key in string]: React.ReactNode | any
 }
 
-type TableColumns = Column<TableData>[]
+type TableColumns = TableColumn<TableData>[]
 
 type CustomAction = Omit<ButtonProps, 'children' | 'onClick'> & {
   /** Button text */
@@ -138,8 +132,10 @@ type ResourceSummaryTableProps = {
   emptyTableImage?: string
   emptyTableMessage?: string
   disabledDeployTooltipMessage?: string
-  tableWrapperProps?: TableWrapperProps
-  tableProps?: React.ComponentPropsWithoutRef<typeof Table>
+  tableWrapperProps?: {
+    height?: string
+  }
+  tableProps?: React.ComponentPropsWithoutRef<typeof Table<TableData>>
   resourceTypeHumanReadable?: string
   onAdd?: () => void
   onLink?: () => void

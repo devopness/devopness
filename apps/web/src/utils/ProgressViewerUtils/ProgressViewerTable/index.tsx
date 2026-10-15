@@ -7,8 +7,10 @@ import {
   Tooltip,
   Table,
   TableCellWrapper,
+  type TableColumn,
+  type TableRow,
+  type TableRowOriginalProps,
 } from '@devopness/ui-react'
-import type { Column, Row, RowOriginalProps } from 'react-table'
 import NavigationLink from 'src/components/NavigationLink'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import loadingTableCells from 'src/constants/loadingTableCells'
@@ -397,7 +399,7 @@ function ProgressViewerTable({
       return []
     }, [openedAction])
 
-  const customSubRowInjection = (row: Row<ProgressViewerTableData>) => {
+  const customSubRowInjection = (row: TableRow<ProgressViewerTableData>) => {
     const { resource_id, order } = row.original
     if (resource_id && order) {
       const stepLog = findActionLogStep(resource_id, order)
@@ -407,15 +409,15 @@ function ProgressViewerTable({
   }
 
   const targetColumnName = progressViewerTableData[0]?.resourceType
-  const columns: Column<ProgressViewerTableData>[] = [
+  const columns: TableColumn<ProgressViewerTableData>[] = [
     {
-      accessor: 'name',
-      Header: targetColumnName || 'Target',
-      Cell: (data) => {
-        if (!isDefined(data.value))
+      accessorKey: 'name',
+      header: targetColumnName || 'Target',
+      cell: (data) => {
+        if (!isDefined(data.getValue()))
           return <TableCellWrapper value={EMPTY_CONTENT} />
         if (data.row.original.rowType !== RowTypes.Row)
-          return <TableCellWrapper value={data.value} />
+          return <TableCellWrapper value={data.getValue() as string} />
 
         const { resourceType } = data.row.original
         const icon: Icon | undefined =
@@ -435,7 +437,7 @@ function ProgressViewerTable({
             icon={icon}
             value={
               <Tooltip
-                title={data.value}
+                title={data.getValue() as string}
                 enableOnlyWithEllipsisPoints
               >
                 <NavigationLink
@@ -446,7 +448,7 @@ function ProgressViewerTable({
                     data.row.original.resource_id!
                   )}
                 >
-                  {data.value}
+                  {data.getValue() as string}
                 </NavigationLink>
               </Tooltip>
             }
@@ -455,48 +457,54 @@ function ProgressViewerTable({
       },
     },
     {
-      accessor: 'duration',
-      Header: 'Duration',
-      Cell: (data) =>
-        data.row.values?.duration ? (
+      accessorKey: 'duration',
+      header: 'Duration',
+      cell: (data) =>
+        data.row.original.duration ? (
           <Timer
-            {...data.row.values.duration}
-            status={data.row.values.duration.status.key}
+            {...data.row.getValue('duration')}
+            status={
+              data.row.original.duration.status.key as SdkModels.ActionStatus
+            }
           />
         ) : (
           <TableCellWrapper value={EMPTY_CONTENT} />
         ),
     },
     {
-      accessor: 'status',
-      Header: 'Status',
-      Cell: (data) => {
-        const failedStatus = data.rows.find(
-          ({ values }) => values.status.key === SdkModels.ActionStatus.Failed
-        )
+      accessorKey: 'status',
+      header: 'Status',
+      cell: (data) => {
+        const failedStatus = data.table
+          .getRowModel()
+          .rows.find(
+            (row) => row.original.status.key === SdkModels.ActionStatus.Failed
+          )
 
         if (
           failedStatus &&
-          data.row.values.status.key === SdkModels.ActionStatus.Pending
+          data.row.original.status.key === SdkModels.ActionStatus.Pending
         )
           return (
             <Status
               status={SdkModels.ActionStatus.Failed}
               statusHumanReadable={
-                failedStatus.values.status.statusHumanReadable
+                failedStatus.original.status.statusHumanReadable as string
               }
               statusReasonHumanReadable={
-                failedStatus.values.status.statusReasonHumanReadable
+                failedStatus.original.status.statusReasonHumanReadable as string
               }
             />
           )
 
-        return data.row.values?.status ? (
+        return data.row.original.status ? (
           <Status
-            status={data.row.values.status.key}
-            statusHumanReadable={data.row.values.status.statusHumanReadable}
+            status={data.row.original.status.key as SdkModels.ActionStatus}
+            statusHumanReadable={
+              data.row.original.status.statusHumanReadable as string
+            }
             statusReasonHumanReadable={
-              data.row.values.status.statusReasonHumanReadable
+              data.row.original.status.statusReasonHumanReadable as string
             }
           />
         ) : (
@@ -507,16 +515,16 @@ function ProgressViewerTable({
     {
       // Build our expander column
       id: 'expander', // Make sure it has an ID
-      accessor: 'expanded',
-      Header: '',
-      Cell: (data) => {
+      accessorKey: 'expanded',
+      header: '',
+      cell: (data) => {
         if (openedAction?.resource?.id) {
           const {
             rowType,
             subRows,
             status,
             order,
-          }: RowOriginalProps<ProgressViewerTableData> = data.row.original
+          }: TableRowOriginalProps<ProgressViewerTableData> = data.row.original
           const { Row, SubRow } = RowTypes
 
           const targetIsWaiting =
@@ -526,16 +534,16 @@ function ProgressViewerTable({
           const rowIsExpandedDefault = data.row.original.expanded
           const actionTargetId = data.row.original.actionTargetId
 
-          if (targetIsWaiting || data.row.canExpand) {
+          if (targetIsWaiting || data.row.getCanExpand()) {
             return (
               <Button
                 type="button"
                 typeSize="medium"
-                icon={data.row.isExpanded ? 'arrowUp' : 'arrowDown'}
+                icon={data.row.getIsExpanded() ? 'arrowUp' : 'arrowDown'}
                 revertOrientation
                 buttonType="outlinedAuxiliary"
                 onClick={() => {
-                  data.row.toggleRowExpanded()
+                  data.row.toggleExpanded()
                 }}
                 disabled={targetIsWaiting || rowIsExpandedDefault}
                 loading={targetIsWaiting}
@@ -548,12 +556,12 @@ function ProgressViewerTable({
               <Button
                 type="button"
                 typeSize="medium"
-                icon={data.row.isExpanded ? 'arrowUp' : 'arrowDown'}
+                icon={data.row.getIsExpanded() ? 'arrowUp' : 'arrowDown'}
                 onClick={() => {
                   if (actionTargetId && order) {
                     handleFetchActionStepLog(actionTargetId, order)
                   }
-                  data.row.toggleRowExpanded()
+                  data.row.toggleExpanded()
                 }}
                 disabled={
                   !isActionStatusFinished(status.key) || rowIsExpandedDefault

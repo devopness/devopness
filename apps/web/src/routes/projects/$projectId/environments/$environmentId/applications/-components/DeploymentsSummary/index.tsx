@@ -10,9 +10,10 @@ import {
   ViewDetailsContent,
   ActionsContainer,
   Table,
+  type TableColumn,
+  type TableCellProps,
 } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
-import type { CellProps, Column } from 'react-table'
 import NavigationLink from 'src/components/NavigationLink'
 import loadingTableCells from 'src/constants/loadingTableCells'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -69,7 +70,7 @@ function DeploymentsSummary() {
     })
   )
 
-  const counterComponent = (data: CellProps<DeploymentData>) => {
+  const counterComponent = (data: TableCellProps<DeploymentData>) => {
     const deploy = data.row.original
 
     const { Failed, Pending, Completed } = SdkModels.ActionStatus
@@ -89,12 +90,12 @@ function DeploymentsSummary() {
     )
   }
 
-  const columns = useMemo<Column<DeploymentData>[]>(
+  const columns = useMemo<TableColumn<DeploymentData>[]>(
     () => [
       {
-        accessor: 'status',
-        Header: 'Status',
-        Cell: (data) => {
+        accessorKey: 'status',
+        header: 'Status',
+        cell: (data) => {
           const deploy = data.row.original
 
           return deploy.status ? (
@@ -109,10 +110,10 @@ function DeploymentsSummary() {
         },
       },
       {
-        accessor: 'created_at',
-        Header: 'Start Time',
-        Cell: (data) => {
-          const createAtTooltip = `${formatDateTime(data.value)} (by ${
+        accessorKey: 'created_at',
+        header: 'Start Time',
+        cell: (data) => {
+          const createAtTooltip = `${formatDateTime(data.getValue() as string)} (by ${
             data.row.original.triggered_from?.name
           })`
           return (
@@ -126,14 +127,14 @@ function DeploymentsSummary() {
         },
       },
       {
-        accessor: 'duration',
-        Header: 'Duration',
-        Cell: (data) => counterComponent(data),
+        accessorKey: 'duration',
+        header: 'Duration',
+        cell: (data) => counterComponent(data),
       },
       {
-        accessor: 'action_data',
-        Header: 'source',
-        Cell: (data) => {
+        accessorKey: 'action_data',
+        header: 'source',
+        cell: (data) => {
           const { label: _, ...props } = resourceDataToDetails.current_version({
             last_deployments: {
               live: {
@@ -151,9 +152,9 @@ function DeploymentsSummary() {
         },
       },
       {
-        accessor: 'actions',
-        Header: '',
-        Cell: (data) => (
+        accessorKey: 'actions',
+        header: '',
+        cell: (data) => (
           <ActionsContainer key={data.row.id}>
             <Button
               type="button"

@@ -7,7 +7,6 @@ import {
   TableLoading,
   TableLoadingRowVariation,
 } from '@devopness/ui-react'
-import type { Column } from 'react-table'
 import NavigationLink from 'src/components/NavigationLink'
 import { ActionButtons } from 'src/components/SubMenu'
 import { EMPTY_CONTENT } from 'src/constants/content'
@@ -26,6 +25,11 @@ import type {
 
 const ACTION_ICON_SIZE = 18
 
+type LoadingColumn = {
+  accessorKey: string
+  header: string | (() => unknown)
+}
+
 /**
  * Creates loading table cells information, used in TableWrapper,
  * based on table schema and column data
@@ -35,19 +39,19 @@ function generateLoadingSkeleton({
   data,
 }: {
   actions: ResourceSummaryTableProps['actions']
-  data: Array<Pick<Column<TableData>, 'accessor' | 'Header'>>
+  data: LoadingColumn[]
 }) {
   return data.map(
-    ({ accessor, Header }) =>
+    ({ accessorKey, header }) =>
       ({
-        name: typeof Header === 'function' ? '' : getTextContent(Header),
+        name: typeof header === 'function' ? '' : getTextContent(header),
         rowVariation:
-          accessor !== 'actions'
+          accessorKey !== 'actions'
             ? TableLoadingRowVariation.BAR_EFFECT
             : Object.keys(actions ?? {}).length > 1
               ? TableLoadingRowVariation.TWO_BUTTONS_EFFECT
               : TableLoadingRowVariation.ONE_BUTTON_EFFECT,
-        alignEnd: accessor === 'actions',
+        alignEnd: accessorKey === 'actions',
       }) satisfies Parameters<typeof TableLoading>[0]['cells'][number]
   )
 }
@@ -71,29 +75,31 @@ function ResourceSummaryTable({
   const columns = (
     [
       ...schema.map(({ alignColumn, name, header, tooltip }) => ({
-        accessor: name,
+        accessorKey: name,
         alignColumn,
-        Header: !isDefined(tooltip) ? (
-          header
-        ) : (
-          <>
-            <span>{header}</span>
-            <Tooltip
-              title={tooltip}
-              placement="right-start"
-              styles={{
-                color: getColor('white'),
-              }}
-              style={{
-                padding: '0 2px',
-                height: '1rem',
-              }}
-            >
-              <QuestionIcon />
-            </Tooltip>
-          </>
-        ),
-        Cell: ({ value }: any) => {
+        header: !isDefined(tooltip)
+          ? header
+          : () => (
+              <>
+                <span>{header}</span>
+                <Tooltip
+                  title={tooltip}
+                  placement="right-start"
+                  styles={{
+                    color: getColor('white'),
+                  }}
+                  style={{
+                    padding: '0 2px',
+                    height: '1rem',
+                  }}
+                >
+                  <QuestionIcon />
+                </Tooltip>
+              </>
+            ),
+        cell: (data: any) => {
+          const value = data?.getValue()
+
           if (!isDefined(value)) return <>{EMPTY_CONTENT}</>
 
           return (
@@ -109,8 +115,8 @@ function ResourceSummaryTable({
         },
       })),
       {
-        accessor: 'actions',
-        Header: isDefined(
+        accessorKey: 'actions',
+        header: isDefined(
           actions?.link ?? actions?.add ?? actions?.customActions
         )
           ? () => (
@@ -175,7 +181,7 @@ function ResourceSummaryTable({
               </>
             )
           : '',
-        Cell: ({ row }: any) => (
+        cell: ({ row }) => (
           <ActionsContainer key={row.id}>
             {/* Custom cell actions */}
             {actions?.customActions
@@ -392,22 +398,22 @@ function ResourceSummaryTable({
       },
     ] satisfies TableColumns
   )
-    // Create default header field using accessor, when header is undefined
+    // Create default header field using accessorKey, when header is undefined
     .map((column) => ({
       ...column,
-      Header:
-        'Header' in column && isDefined(column.Header)
-          ? column.Header
-          : column.accessor.split('_').join(' '),
+      header:
+        'header' in column && isDefined(column.header)
+          ? column.header
+          : column.accessorKey.split('_').join(' '),
     }))
 
-  // Remove duplicate column declarations, using 'accessor' field as unique identifier
+  // Remove duplicate column declarations, using 'accessorKey' field as unique identifier
   const uniqueColumns = useMemo(
     () => [
       ...new Map(
         columns
           .slice(0, !isDefined(actions) ? -1 : undefined)
-          .map((column) => [column.accessor, column])
+          .map((column) => [column.accessorKey, column])
       ).values(),
     ],
     [actions, columns]

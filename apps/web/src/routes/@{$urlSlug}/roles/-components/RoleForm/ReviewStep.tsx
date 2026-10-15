@@ -35,20 +35,24 @@ function ReviewStep() {
       <Table
         columns={[
           {
-            accessor: 'human_readable',
-            Header: 'Resource Type',
+            accessorKey: 'human_readable',
+            header: 'Resource Type',
           },
           {
-            accessor: 'operations',
-            Header: 'Permissions',
-            Cell: ({ value }: { value?: any[] }) =>
-              value
-                ?.map(
-                  ({ human_readable }: { human_readable: any }) =>
-                    human_readable
-                )
-                .toSorted()
-                .join(', ') ?? '',
+            accessorKey: 'operations',
+            header: 'Permissions',
+            cell: (data) => {
+              const value = data.getValue() as
+                | Array<{ human_readable: string }>
+                | undefined
+
+              return (
+                value
+                  ?.map(({ human_readable }) => human_readable)
+                  .toSorted()
+                  .join(', ') ?? ''
+              )
+            },
           },
         ]}
         data={

@@ -5,10 +5,10 @@ import {
   Tooltip,
   type TableMovingDataParams,
   TableRowDragDrop,
+  type TableColumn,
 } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useMediaQuery } from '@mui/material'
-import type { Column } from 'react-table'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceName } from 'src/components/ResourcesSummary/utils'
 import { EMPTY_CONTENT } from 'src/constants/content'
@@ -104,12 +104,12 @@ function PipelineSteps() {
     'return-to-pipeline-steps': '1',
   }).toString()
 
-  const columns: Column<StepData>[] = useMemo(
+  const columns: TableColumn<StepData>[] = useMemo(
     () => [
       {
-        accessor: 'name',
-        Header: 'name',
-        Cell: (data) =>
+        accessorKey: 'name',
+        header: 'name',
+        cell: (data) =>
           ResourceName({
             name: getResourceName(data.row.original as any),
             resourceType: 'steps',
@@ -122,9 +122,9 @@ function PipelineSteps() {
           }),
       },
       {
-        accessor: 'command',
-        Header: 'command',
-        Cell: (data) => {
+        accessorKey: 'command',
+        header: 'command',
+        cell: (data) => {
           if (!data.row.original.command) {
             return <>{EMPTY_CONTENT}</>
           }
@@ -144,9 +144,9 @@ function PipelineSteps() {
         },
       },
       {
-        accessor: 'updated_at',
-        Header: 'updated at',
-        Cell: (data) => {
+        accessorKey: 'updated_at',
+        header: 'updated at',
+        cell: (data) => {
           if (!data.row.original.updated_at) {
             return <>{EMPTY_CONTENT}</>
           }
@@ -155,8 +155,8 @@ function PipelineSteps() {
         },
       },
       {
-        accessor: 'actions',
-        Header: () => (
+        accessorKey: 'actions',
+        header: () => (
           <ConditionalWrapper
             condition={isCustomStepsAllowed}
             wrapper={(children) => (
@@ -184,7 +184,7 @@ function PipelineSteps() {
             </Button>
           </ConditionalWrapper>
         ),
-        Cell: (data) => {
+        cell: (data) => {
           if (data.row.original.is_auto_generated || isDragging) {
             return <></>
           }
