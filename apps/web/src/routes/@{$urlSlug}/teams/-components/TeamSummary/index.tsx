@@ -4,6 +4,7 @@ import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
+import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import usePagination from 'src/hooks/usePagination'
 import { useTeams } from 'src/services/hooks/teams'
 import { formatDateTime } from 'src/utils/timeFormatters'
@@ -20,6 +21,8 @@ interface TeamSummaryProps {
 function TeamSummary({ urlSlug }: TeamSummaryProps) {
   const navigate = useNavigate()
   const isMobile = useMediaQuery('(max-width:600px)')
+  const { isLoading: isLoadingPermissions, isUserAllowedTo } =
+    useUserPermissions({ organizationId: urlSlug })
 
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
@@ -93,7 +96,12 @@ function TeamSummary({ urlSlug }: TeamSummaryProps) {
   }
 
   if (!isLoading && !teams.length) {
-    return <EmptyState url={`/@${urlSlug}/teams/add`} />
+    return (
+      <EmptyState
+        url={`/@${urlSlug}/teams/add`}
+        disabled={isLoadingPermissions || !isUserAllowedTo('team:create')}
+      />
+    )
   }
 
   return (

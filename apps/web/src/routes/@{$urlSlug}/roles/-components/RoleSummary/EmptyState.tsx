@@ -6,9 +6,10 @@ import { resourceTypeToIcon } from 'src/constants/resourceTypes'
 
 type EmptyStateProps = {
   url: string
+  disabled?: boolean
 }
 
-function EmptyState({ url }: EmptyStateProps) {
+function EmptyState({ url, disabled }: EmptyStateProps) {
   return (
     <EmptyPage
       icon={resourceTypeToIcon['role']}
@@ -18,6 +19,8 @@ function EmptyState({ url }: EmptyStateProps) {
       buttonProps={{
         label: `add role`,
         url,
+        disabled,
+        disabledTooltip: `You don't have permission to create roles.`,
       }}
     />
   )

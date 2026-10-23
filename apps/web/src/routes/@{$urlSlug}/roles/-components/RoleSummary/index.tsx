@@ -4,6 +4,7 @@ import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
+import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import usePagination from 'src/hooks/usePagination'
 import { useRoles } from 'src/services/hooks/roles'
 import { formatDateTime } from 'src/utils/timeFormatters'
@@ -20,6 +21,8 @@ interface RoleSummaryProps {
 function RoleSummary({ urlSlug }: RoleSummaryProps) {
   const navigate = useNavigate()
   const isMobile = useMediaQuery('(max-width:600px)')
+  const { isLoading: isLoadingPermissions, isUserAllowedTo } =
+    useUserPermissions({ organizationId: urlSlug })
 
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
@@ -98,7 +101,12 @@ function RoleSummary({ urlSlug }: RoleSummaryProps) {
   }
 
   if (!isLoading && !roles.length) {
-    return <EmptyState url={`/@${urlSlug}/roles/add`} />
+    return (
+      <EmptyState
+        url={`/@${urlSlug}/roles/add`}
+        disabled={isLoadingPermissions || !isUserAllowedTo('role:create')}
+      />
+    )
   }
 
   return (
