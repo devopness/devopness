@@ -157,6 +157,7 @@ function EnvironmentResources() {
                 !isUserAllowedTo(`${resource_type}:create`),
               disabledTooltip: `You don't have permission to create ${resource_type_human_readable}`,
               tooltip: `Add ${resource_type_human_readable}`,
+              as: Link,
             },
             icon: resourceTypeToIcon[resource_type as ResourceType],
             indicator: summary.count,
@@ -164,6 +165,7 @@ function EnvironmentResources() {
             url: {
               target: '_self',
               to: cardBasePath,
+              as: Link,
             },
           } as const satisfies CardListProps['data'][number]
         }

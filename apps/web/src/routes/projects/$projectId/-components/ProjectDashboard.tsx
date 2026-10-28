@@ -136,6 +136,7 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
                 ? `Only the organization owner can manage ${resource_type_human_readable_plural}.`
                 : `You don't have permission to create ${resource_type_human_readable}`,
               tooltip: `Add ${resource_type_human_readable}`,
+              as: Link,
             },
             icon: resourceTypeToIcon[resource_type as ResourceType],
             indicator: summary.count,
@@ -143,6 +144,7 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
             url: {
               target: '_self',
               to: cardBasePath,
+              as: Link,
             },
           } satisfies CardListProps['data'][number]
         }

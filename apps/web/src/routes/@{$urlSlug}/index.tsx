@@ -99,6 +99,7 @@ function RouteComponent() {
               !isUserAllowedTo(`${resource_type}:create`),
             disabledTooltip: `You don't have permission to create ${resource_type_human_readable}`,
             tooltip: `Add ${resource_type_human_readable}`,
+            as: Link,
           }
 
           const resourceTypePluralTyped =
@@ -150,6 +151,7 @@ function RouteComponent() {
             url: {
               target: '_self',
               to: listUrl,
+              as: Link,
             },
           } satisfies CardListProps['data'][number]
         }
