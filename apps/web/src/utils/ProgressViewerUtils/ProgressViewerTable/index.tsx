@@ -94,6 +94,27 @@ interface ActionLog {
   actionLogOutput: string
 }
 
+function getInitiallyExpandedRows(
+  rows: readonly ProgressViewerTableData[]
+): Record<string, boolean> {
+  const expandedRows: Record<string, boolean> = {}
+
+  const visitRows = (
+    currentRows: readonly ProgressViewerTableData[],
+    parentId?: string
+  ) => {
+    currentRows.forEach((row, index) => {
+      const rowId = parentId ? `${parentId}.${index}` : String(index)
+
+      if (row.expanded) expandedRows[rowId] = true
+      if (row.subRows.length > 0) visitRows(row.subRows, rowId)
+    })
+  }
+
+  visitRows(rows)
+  return expandedRows
+}
+
 const lineColorByStatus = {
   row: (status: SdkModels.ActionStatus) => {
     switch (status) {
@@ -408,6 +429,22 @@ function ProgressViewerTable({
     return <div />
   }
 
+  const [expandedRows, setExpandedRows] = useState<Record<string, boolean>>(
+    () => getInitiallyExpandedRows(progressViewerTableData)
+  )
+
+  const toggleExpandedRow = useCallback((rowId: string) => {
+    setExpandedRows((previousExpandedRows) => {
+      const nextExpandedRows = { ...previousExpandedRows }
+      if (nextExpandedRows[rowId]) {
+        delete nextExpandedRows[rowId]
+      } else {
+        nextExpandedRows[rowId] = true
+      }
+      return nextExpandedRows
+    })
+  }, [])
+
   const targetColumnName = progressViewerTableData[0]?.resourceType
   const columns: TableColumn<ProgressViewerTableData>[] = [
     {
@@ -534,7 +571,7 @@ function ProgressViewerTable({
           const rowIsExpandedDefault = data.row.original.expanded
           const actionTargetId = data.row.original.actionTargetId
 
-          if (targetIsWaiting || data.row.getCanExpand()) {
+          if (rowType === Row && (targetIsWaiting || data.row.getCanExpand())) {
             return (
               <Button
                 type="button"
@@ -542,8 +579,9 @@ function ProgressViewerTable({
                 icon={data.row.getIsExpanded() ? 'arrowUp' : 'arrowDown'}
                 revertOrientation
                 buttonType="outlinedAuxiliary"
-                onClick={() => {
-                  data.row.toggleExpanded()
+                onClick={(event) => {
+                  event.stopPropagation()
+                  toggleExpandedRow(data.row.id)
                 }}
                 disabled={targetIsWaiting || rowIsExpandedDefault}
                 loading={targetIsWaiting}
@@ -557,11 +595,12 @@ function ProgressViewerTable({
                 type="button"
                 typeSize="medium"
                 icon={data.row.getIsExpanded() ? 'arrowUp' : 'arrowDown'}
-                onClick={() => {
+                onClick={(event) => {
+                  event.stopPropagation()
                   if (actionTargetId && order) {
                     handleFetchActionStepLog(actionTargetId, order)
                   }
-                  data.row.toggleExpanded()
+                  toggleExpandedRow(data.row.id)
                 }}
                 disabled={
                   !isActionStatusFinished(status.key) || rowIsExpandedDefault
@@ -639,6 +678,10 @@ function ProgressViewerTable({
       ? undefined
       : 'indented'
 
+  useEffect(() => {
+    setExpandedRows(getInitiallyExpandedRows(progressViewerTableData))
+  }, [openedAction?.id, progressViewerTableData.length])
+
   return (
     <FlexContainer>
       <DrawerContainer $active={hasRelatedActions}>
@@ -655,6 +698,7 @@ function ProgressViewerTable({
           hoverColor={currentRoute().background}
           layout={layout}
           customSubRowInjection={customSubRowInjection}
+          state={{ expanded: expandedRows }}
         />
       </DrawerContainer>
       <ProgressViewerDrawer
