@@ -84,7 +84,7 @@
     "@types/jest": "^30.0.0",
     "@types/lodash": "^4.17.27",
     "@types/minimatch": "^6.0.0",
-    "@types/node": "^26.6.5",
+    "@types/node": "^26.6.6",
     "@types/prop-types": "^15.7.15",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
