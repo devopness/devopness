@@ -8,6 +8,7 @@ import usePagination from 'src/hooks/usePagination'
 import { useResourceViewMode } from 'src/hooks/useResourceViewMode'
 import { useAuth } from 'src/services/clerk/auth'
 import { useProjects } from 'src/services/hooks/projects'
+import { useUserPermissions } from 'src/hooks/useUserPermissions'
 
 import { OrganizationProjectsMobileCards } from './-components/ProjectsMobileCards'
 
@@ -39,6 +40,8 @@ function RouteComponent() {
   const { isLoaded: isAuthInitialized } = useAuth()
   const { urlSlug } = Route.useParams()
   const isMobile = useMediaQuery('(max-width:600px)')
+  const { isLoading: isLoadingPermissions, isUserAllowedTo } =
+    useUserPermissions({ organizationId: urlSlug })
 
   const { view, setView } = useResourceViewMode({
     defaultView: 'grid',
@@ -75,6 +78,12 @@ function RouteComponent() {
     return <LoadStarship />
   }
 
+  const createProjectDisabled =
+    !isLoadingPermissions && !isUserAllowedTo('project:create')
+
+  const createProjectDisabledTooltip =
+    "You don't have permission to create projects."
+
   if (isMobile) {
     return (
       <OrganizationProjectsMobileCards
@@ -83,6 +92,8 @@ function RouteComponent() {
         pageCount={pageCount}
         pagination={pagination}
         urlSlug={urlSlug}
+        disabledAdd={createProjectDisabled}
+        disabledAddTooltip={createProjectDisabledTooltip}
       />
     )
   }
@@ -113,6 +124,8 @@ function RouteComponent() {
         <ResourceCardGrid
           resources={formattedProjects}
           resourceType="Project"
+          createResourceDisabled={createProjectDisabled}
+          createResourceDisabledReason={createProjectDisabledTooltip}
           onCreateResource={handleCreateResource}
           pageCount={pageCount}
           pagination={pagination}

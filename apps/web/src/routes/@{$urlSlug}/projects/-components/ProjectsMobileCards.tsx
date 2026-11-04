@@ -14,6 +14,8 @@ interface OrganizationProjectsMobileCardsProps {
   isLoading?: boolean
   pageCount?: number
   pagination?: any
+  disabledAdd?: boolean
+  disabledAddTooltip?: string
   urlSlug: string
 }
 
@@ -22,6 +24,8 @@ export function OrganizationProjectsMobileCards({
   isLoading,
   pageCount,
   pagination,
+  disabledAdd,
+  disabledAddTooltip,
   urlSlug,
 }: OrganizationProjectsMobileCardsProps) {
   const navigate = useNavigate()
@@ -66,6 +70,8 @@ export function OrganizationProjectsMobileCards({
       pageCount={pageCount}
       pagination={pagination}
       paddingTop="40px"
+      disabledAdd={disabledAdd}
+      disabledAddTooltip={disabledAddTooltip}
       onAdd={() =>
         navigate({
           to: '/@{$urlSlug}/projects/add',
