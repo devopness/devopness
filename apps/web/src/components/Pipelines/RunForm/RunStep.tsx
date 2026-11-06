@@ -268,10 +268,12 @@ function RunStep({
               {
                 accessorKey: 'name',
                 header: label.server,
+                cell: ({ getValue }) => getValue(),
               },
               {
                 accessorKey: 'provider',
                 header: 'Provider',
+                cell: ({ getValue }) => getValue(),
               },
             ]}
             data={data}
