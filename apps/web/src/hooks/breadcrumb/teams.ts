@@ -102,17 +102,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [
               {
                 label: TeamBreadcrumbLabels.AllTeams,
-                onClick: () =>
-                  navigate({
-                    to: `/@${urlSlug}/teams`,
-                  }),
+                url: `/@${urlSlug}/teams`,
               },
               {
                 label: TeamBreadcrumbLabels.AddTeam,
-                onClick: () =>
-                  navigate({
-                    to: `/@${urlSlug}/teams/add`,
-                  }),
+                url: `/@${urlSlug}/teams/add`,
               },
             ],
           },
@@ -156,37 +150,27 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: teamName,
-              list: true
-                ? [
-                    {
-                      label: TeamBreadcrumbLabels.AllTeams,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams`,
-                        }),
-                      activeColor: getColor('purple.400'),
-                    },
-                    {
-                      label: TeamBreadcrumbLabels.AddTeam,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams/add`,
-                        }),
-                    },
-                  ]
-                : [],
-              onClick: () =>
-                navigate({
-                  to: `/@${urlSlug}/teams/${teamId}`,
-                }),
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}`,
+              },
+              list: [
+                {
+                  label: TeamBreadcrumbLabels.AllTeams,
+                  url: `/@${urlSlug}/teams`,
+                  activeColor: getColor('purple.400'),
+                },
+                {
+                  label: TeamBreadcrumbLabels.AddTeam,
+                  url: `/@${urlSlug}/teams/add`,
+                },
+              ],
             },
             {
               label: TeamBreadcrumbLabels.Invitations,
               list: [],
-              onClick: () =>
-                navigate({
-                  to: `/@${urlSlug}/teams/${teamId}#invitations`,
-                }),
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}#invitations`,
+              },
             },
             {
               label: TeamBreadcrumbLabels.Remove,
@@ -228,37 +212,27 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: teamName,
-              list: true
-                ? [
-                    {
-                      label: TeamBreadcrumbLabels.AllTeams,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams`,
-                        }),
-                      activeColor: getColor('purple.400'),
-                    },
-                    {
-                      label: TeamBreadcrumbLabels.AddTeam,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams/add`,
-                        }),
-                    },
-                  ]
-                : [],
-              onClick: () =>
-                navigate({
-                  to: `/@${urlSlug}/teams/${teamId}`,
-                }),
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}`,
+              },
+              list: [
+                {
+                  label: TeamBreadcrumbLabels.AllTeams,
+                  url: `/@${urlSlug}/teams`,
+                  activeColor: getColor('purple.400'),
+                },
+                {
+                  label: TeamBreadcrumbLabels.AddTeam,
+                  url: `/@${urlSlug}/teams/add`,
+                },
+              ],
             },
             {
               label: TeamBreadcrumbLabels.Invitations,
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}#invitations`,
+              },
               list: [],
-              onClick: () =>
-                navigate({
-                  to: `/@${urlSlug}/teams/${teamId}#invitations`,
-                }),
             },
             {
               label: TeamBreadcrumbLabels.Add,
@@ -300,37 +274,27 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: teamName,
-              list: true
-                ? [
-                    {
-                      label: TeamBreadcrumbLabels.AllTeams,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams`,
-                        }),
-                      activeColor: getColor('purple.400'),
-                    },
-                    {
-                      label: TeamBreadcrumbLabels.AddTeam,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams/add`,
-                        }),
-                    },
-                  ]
-                : [],
-              onClick: () =>
-                navigate({
-                  to: `/@${urlSlug}/teams/${teamId}`,
-                }),
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}`,
+              },
+              list: [
+                {
+                  label: TeamBreadcrumbLabels.AllTeams,
+                  url: `/@${urlSlug}/teams`,
+                  activeColor: getColor('purple.400'),
+                },
+                {
+                  label: TeamBreadcrumbLabels.AddTeam,
+                  url: `/@${urlSlug}/teams/add`,
+                },
+              ],
             },
             {
               label: TeamBreadcrumbLabels.Environments,
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}#environments`,
+              },
               list: [],
-              onClick: () =>
-                navigate({
-                  to: `/@${urlSlug}/teams/${teamId}#environments`,
-                }),
             },
             {
               label: TeamBreadcrumbLabels.Link,
@@ -372,36 +336,26 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: teamName,
-              list: true
-                ? [
-                    {
-                      label: TeamBreadcrumbLabels.AllTeams,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams`,
-                        }),
-                    },
-                    {
-                      label: TeamBreadcrumbLabels.AddTeam,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams/add`,
-                        }),
-                    },
-                  ]
-                : [],
-              onClick: () =>
-                navigate({
-                  to: `/@${urlSlug}/teams/${teamId}`,
-                }),
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}`,
+              },
+              list: [
+                {
+                  label: TeamBreadcrumbLabels.AllTeams,
+                  url: `/@${urlSlug}/teams`,
+                },
+                {
+                  label: TeamBreadcrumbLabels.AddTeam,
+                  url: `/@${urlSlug}/teams/add`,
+                },
+              ],
             },
             {
               label: TeamBreadcrumbLabels.Environments,
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}#environments`,
+              },
               list: [],
-              onClick: () =>
-                navigate({
-                  to: `/@${urlSlug}/teams/${teamId}#environments`,
-                }),
             },
             {
               label: TeamBreadcrumbLabels.Unlink,
@@ -432,8 +386,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: TeamBreadcrumbLabels.AllTeams,
+            link: {
+              url: `/@${urlSlug}/teams`,
+            },
             list: [],
-            onClick: () => navigate({ to: `/@${urlSlug}/teams` }),
           },
           {
             label: TeamBreadcrumbLabels.Add,
@@ -472,29 +428,20 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: teamName,
-            list: true
-              ? [
-                  {
-                    label: TeamBreadcrumbLabels.AllTeams,
-                    onClick: () =>
-                      navigate({
-                        to: `/@${urlSlug}/teams`,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: TeamBreadcrumbLabels.Add,
-                    onClick: () =>
-                      navigate({
-                        to: `/@${urlSlug}/teams/add`,
-                      }),
-                  },
-                ]
-              : [],
-            onClick: () =>
-              navigate({
-                to: `/@${urlSlug}/teams/${teamId}`,
-              }),
+            link: {
+              url: `/@${urlSlug}/teams/${teamId}`,
+            },
+            list: [
+              {
+                label: TeamBreadcrumbLabels.AllTeams,
+                url: `/@${urlSlug}/teams`,
+                activeColor: getColor('purple.400'),
+              },
+              {
+                label: TeamBreadcrumbLabels.Add,
+                url: `/@${urlSlug}/teams/add`,
+              },
+            ],
           },
           {
             label: TeamBreadcrumbLabels.Edit,
@@ -533,29 +480,20 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: teamName,
-            list: true
-              ? [
-                  {
-                    label: TeamBreadcrumbLabels.AllTeams,
-                    onClick: () =>
-                      navigate({
-                        to: `/@${urlSlug}/teams`,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: TeamBreadcrumbLabels.AddTeam,
-                    onClick: () =>
-                      navigate({
-                        to: `/@${urlSlug}/teams/add`,
-                      }),
-                  },
-                ]
-              : [],
-            onClick: () =>
-              navigate({
-                to: `/@${urlSlug}/teams/${teamId}`,
-              }),
+            link: {
+              url: `/@${urlSlug}/teams/${teamId}`,
+            },
+            list: [
+              {
+                label: TeamBreadcrumbLabels.AllTeams,
+                url: `/@${urlSlug}/teams`,
+                activeColor: getColor('purple.400'),
+              },
+              {
+                label: TeamBreadcrumbLabels.AddTeam,
+                url: `/@${urlSlug}/teams/add`,
+              },
+            ],
           },
           {
             label: TeamBreadcrumbLabels.Remove,
@@ -597,51 +535,34 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: teamName,
-              list: true
-                ? [
-                    {
-                      label: TeamBreadcrumbLabels.AllTeams,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams`,
-                        }),
-                      activeColor: getColor('purple.400'),
-                    },
-                    {
-                      label: TeamBreadcrumbLabels.AddTeam,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams/add`,
-                        }),
-                    },
-                  ]
-                : [],
-              onClick: () =>
-                navigate({
-                  to: `/@${urlSlug}/teams/${teamId}`,
-                }),
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}`,
+              },
+              list: [
+                {
+                  label: TeamBreadcrumbLabels.AllTeams,
+                  url: `/@${urlSlug}/teams`,
+                  activeColor: getColor('purple.400'),
+                },
+                {
+                  label: TeamBreadcrumbLabels.AddTeam,
+                  url: `/@${urlSlug}/teams/add`,
+                },
+              ],
             },
             {
               label: settingNames['member'],
-              list: true
-                ? [
-                    {
-                      label: TeamBreadcrumbLabels.AllMembers,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams/${teamId}#members`,
-                        }),
-                      activeColor: getColor('purple.400'),
-                    },
-                    {
-                      label: TeamBreadcrumbLabels.InviteMember,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams/${teamId}/invitations/add`,
-                        }),
-                    },
-                  ]
-                : [],
+              list: [
+                {
+                  label: TeamBreadcrumbLabels.AllMembers,
+                  url: `/@${urlSlug}/teams/${teamId}#members`,
+                  activeColor: getColor('purple.400'),
+                },
+                {
+                  label: TeamBreadcrumbLabels.InviteMember,
+                  url: `/@${urlSlug}/teams/${teamId}/invitations/add`,
+                },
+              ],
             },
           ],
           submenu: {
@@ -685,55 +606,37 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: teamName,
-              list: true
-                ? [
-                    {
-                      label: TeamBreadcrumbLabels.AllTeams,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams`,
-                        }),
-                      activeColor: getColor('purple.400'),
-                    },
-                    {
-                      label: TeamBreadcrumbLabels.AddTeam,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams/add`,
-                        }),
-                    },
-                  ]
-                : [],
-              onClick: () =>
-                navigate({
-                  to: `/@${urlSlug}/teams/${teamId}`,
-                }),
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}`,
+              },
+              list: [
+                {
+                  label: TeamBreadcrumbLabels.AllTeams,
+                  url: `/@${urlSlug}/teams`,
+                  activeColor: getColor('purple.400'),
+                },
+                {
+                  label: TeamBreadcrumbLabels.AddTeam,
+                  url: `/@${urlSlug}/teams/add`,
+                },
+              ],
             },
             {
               label: settingNames['member'],
-              list: true
-                ? [
-                    {
-                      label: TeamBreadcrumbLabels.AllMembers,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams/${teamId}#members`,
-                        }),
-                      activeColor: getColor('purple.400'),
-                    },
-                    {
-                      label: TeamBreadcrumbLabels.InviteMember,
-                      onClick: () =>
-                        navigate({
-                          to: `/@${urlSlug}/teams/${teamId}/invitations/add`,
-                        }),
-                    },
-                  ]
-                : [],
-              onClick: () =>
-                navigate({
-                  to: `/@${urlSlug}/teams/${teamId}/members/${memberId}`,
-                }),
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}/members/${memberId}`,
+              },
+              list: [
+                {
+                  label: TeamBreadcrumbLabels.AllMembers,
+                  url: `/@${urlSlug}/teams/${teamId}#members`,
+                  activeColor: getColor('purple.400'),
+                },
+                {
+                  label: TeamBreadcrumbLabels.InviteMember,
+                  url: `/@${urlSlug}/teams/${teamId}/invitations/add`,
+                },
+              ],
             },
             {
               label: 'Remove',
@@ -768,23 +671,26 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: teamName || 'Team',
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}`,
+              },
               list: [
                 {
                   label: 'All teams',
-                  onClick: () => navigate({ to: `/@${urlSlug}/teams` }),
+                  url: `/@${urlSlug}/teams`,
                 },
                 {
                   label: 'Add team',
-                  onClick: () => navigate({ to: `/@${urlSlug}/teams/add` }),
+                  url: `/@${urlSlug}/teams/add`,
                 },
               ],
-              onClick: () => navigate({ to: `/@${urlSlug}/teams/${teamId}` }),
             },
             {
               label: 'Projects',
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}#projects`,
+              },
               list: [],
-              onClick: () =>
-                navigate({ to: `/@${urlSlug}/teams/${teamId}#projects` }),
             },
             {
               label: 'Link',
@@ -819,23 +725,26 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: teamName || 'Team',
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}`,
+              },
               list: [
                 {
                   label: 'All teams',
-                  onClick: () => navigate({ to: `/@${urlSlug}/teams` }),
+                  url: `/@${urlSlug}/teams`,
                 },
                 {
                   label: 'Add team',
-                  onClick: () => navigate({ to: `/@${urlSlug}/teams/add` }),
+                  url: `/@${urlSlug}/teams/add`,
                 },
               ],
-              onClick: () => navigate({ to: `/@${urlSlug}/teams/${teamId}` }),
             },
             {
               label: 'Projects',
+              link: {
+                url: `/@${urlSlug}/teams/${teamId}#projects`,
+              },
               list: [],
-              onClick: () =>
-                navigate({ to: `/@${urlSlug}/teams/${teamId}#projects` }),
             },
             {
               label: 'Unlink',

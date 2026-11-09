@@ -245,6 +245,7 @@ function PrivatePageContent({ children }: PropsWithChildren) {
   const submenuNavigateCrumbs = hideSubmenuNavigateCrumbs
     ? []
     : currentBreadcrumb.meta.subcrumbs
+
   const breadcrumbBackgroundColor =
     currentBreadcrumb.meta.breadcrumbsStyle.backgroundColor
   const { hasOrganizationContext, isLoading: isResolvingOrgContext } =

@@ -4,13 +4,7 @@ import getIconBadge from './utils/getIconBadge'
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex: '/projects/[0-9]+/edit[/]?$',
-    generate: ({
-      staticData: data,
-      resourceName,
-      navigate,
-      projectId,
-      project,
-    }) => {
+    generate: ({ staticData: data, resourceName, projectId, project }) => {
       const orgProjectsPath = project?.organization?.url_slug
         ? `/@${project.organization.url_slug}/projects`
         : import.meta.env.VITE_DEVOPNESS_WEB_APP_HOMEPAGE
@@ -25,17 +19,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: resourceName,
+              link: {
+                url: `/projects/${projectId}`,
+              },
               list: [
                 {
                   label: 'All projects',
-                  onClick: () => navigate({ to: orgProjectsPath }),
+                  url: orgProjectsPath,
                 },
                 {
                   label: 'Add project',
-                  onClick: () => navigate({ to: orgAddProjectPath }),
+                  url: orgAddProjectPath,
                 },
               ],
-              onClick: () => navigate({ to: `/projects/${projectId}` }),
             },
             {
               label: 'Edit',
@@ -67,15 +63,17 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/remove[/]?$',
-    generate: ({ staticData: data, projectName, navigate, projectId }) => ({
+    generate: ({ staticData: data, projectName, projectId }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
             label: projectName,
+            link: {
+              url: `/projects/${projectId}`,
+            },
             list: [],
-            onClick: () => navigate({ to: `/projects/${projectId}` }),
           },
           {
             label: 'Remove',
@@ -126,8 +124,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: 'All projects',
+            link: {
+              url: `/@${urlSlug}/projects`,
+            },
             list: [],
-            onClick: () => navigate({ to: `/@${urlSlug}/projects` }),
           },
           {
             label: 'Add project',
@@ -139,13 +139,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '^/projects/[0-9]+/teams/link[/]?$',
-    generate: ({
-      staticData: data,
-      urlSlug,
-      projectName,
-      projectId,
-      navigate,
-    }) => ({
+    generate: ({ staticData: data, projectId }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -160,8 +154,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: 'All teams',
+            link: {
+              url: `/projects/${projectId}#teams`,
+            },
             list: [],
-            onClick: () => navigate({ to: `/projects/${projectId}#teams` }),
           },
           {
             label: 'Link',
@@ -173,13 +169,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '^/projects/[0-9]+/teams/[0-9]+/unlink[/]?$',
-    generate: ({
-      staticData: data,
-      projectName,
-      projectId,
-      resourceName: teamName,
-      navigate,
-    }) => ({
+    generate: ({ staticData: data, projectId, resourceName: teamName }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -194,18 +184,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: teamName || 'Team',
+            link: {
+              url: `/projects/${projectId}#teams`,
+            },
             list: [
               {
                 label: 'All teams',
-                onClick: () => navigate({ to: `/projects/${projectId}#teams` }),
+                url: `/projects/${projectId}#teams`,
               },
               {
                 label: 'Link team',
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/teams/link` }),
+                url: `/projects/${projectId}/teams/link`,
               },
             ],
-            onClick: () => navigate({ to: `/projects/${projectId}#teams` }),
           },
           {
             label: 'Unlink',

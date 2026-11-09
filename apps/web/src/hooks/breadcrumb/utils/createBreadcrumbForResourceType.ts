@@ -119,10 +119,9 @@ function createBreadcrumbForResourceType(
             {
               label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               list: [],
-              onClick: () =>
-                navigate({
-                  to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                }),
+              link: {
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
+              },
             },
             {
               label: 'Add',
@@ -157,10 +156,9 @@ function createBreadcrumbForResourceType(
             {
               label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               list: [],
-              onClick: () =>
-                navigate({
-                  to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                }),
+              link: {
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
+              },
             },
             {
               label: 'Actions',
@@ -205,17 +203,11 @@ function createBreadcrumbForResourceType(
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                 },
               ],
             },
@@ -273,24 +265,17 @@ function createBreadcrumbForResourceType(
           subcrumbs: [
             {
               label: resourceName,
-              onClick: () =>
-                navigate({
-                  to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                }),
+              link: {
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+              },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                 },
               ],
             },
@@ -333,24 +318,17 @@ function createBreadcrumbForResourceType(
           subcrumbs: [
             {
               label: resourceName,
-              onClick: () =>
-                navigate({
-                  to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                }),
+              link: {
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+              },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                 },
               ],
             },
@@ -406,34 +384,26 @@ function createBreadcrumbForResourceType(
           subcrumbs: [
             {
               label: resourceName,
-              onClick: () =>
-                navigate({
-                  to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                }),
+              link: {
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+              },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                 },
               ],
             },
             {
               label: 'Actions',
               list: [],
-              onClick: () =>
-                navigate({
-                  to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/actions`,
-                }),
+              link: {
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/actions`,
+              },
             },
             {
               label: 'Targets',
@@ -474,24 +444,17 @@ function createBreadcrumbForResourceType(
           subcrumbs: [
             {
               label: resourceName,
-              onClick: () =>
-                navigate({
-                  to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                }),
+              link: {
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+              },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                 },
               ],
             },
@@ -534,24 +497,17 @@ function createBreadcrumbForResourceType(
           subcrumbs: [
             {
               label: resourceName,
-              onClick: () =>
-                navigate({
-                  to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                }),
+              link: {
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+              },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                 },
               ],
             },
@@ -595,24 +551,17 @@ function createBreadcrumbForResourceType(
           subcrumbs: [
             {
               label: resourceName,
-              onClick: () =>
-                navigate({
-                  to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                }),
+              link: {
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+              },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                  onClick: () =>
-                    navigate({
-                      to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                    }),
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                 },
               ],
             },
@@ -665,24 +614,17 @@ function createBreadcrumbForResourceType(
                   subcrumbs: [
                     {
                       label: resourceName,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                      },
                       list: [
                         {
                           label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                         },
                         {
                           label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                         },
                       ],
                     },
@@ -691,10 +633,9 @@ function createBreadcrumbForResourceType(
                         resourceTypePluralToHumanReadablePlural[
                           settingNamePlural
                         ],
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
+                      },
                       list: [],
                     },
                     {
@@ -745,24 +686,17 @@ function createBreadcrumbForResourceType(
                     subcrumbs: [
                       {
                         label: resourceName,
-                        onClick: () =>
-                          navigate({
-                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                          }),
+                        link: {
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                        },
                         list: [
                           {
                             label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                           },
                           {
                             label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                           },
                         ],
                       },
@@ -776,10 +710,7 @@ function createBreadcrumbForResourceType(
                               resourceTypePluralToHumanReadablePlural[
                                 settingNamePlural
                               ].toLowerCase(),
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
                           },
                           {
                             label:
@@ -787,10 +718,7 @@ function createBreadcrumbForResourceType(
                               formatResourceTypePluralToHumanReadable(
                                 settingNamePlural
                               ).toLowerCase(),
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
                           },
                         ],
                       },
@@ -856,34 +784,26 @@ function createBreadcrumbForResourceType(
                     subcrumbs: [
                       {
                         label: resourceName,
-                        onClick: () =>
-                          navigate({
-                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                          }),
+                        link: {
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                        },
                         list: [
                           {
                             label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                           },
                           {
                             label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                           },
                         ],
                       },
                       {
                         label:
                           settingNames[formatTextToSingular(settingNamePlural)],
-                        onClick: () =>
-                          navigate({
-                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
-                          }),
+                        link: {
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
+                        },
                         list: [
                           {
                             label:
@@ -891,10 +811,7 @@ function createBreadcrumbForResourceType(
                               resourceTypePluralToHumanReadablePlural[
                                 settingNamePlural
                               ].toLowerCase(),
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
                           },
                           {
                             label:
@@ -902,10 +819,7 @@ function createBreadcrumbForResourceType(
                               formatResourceTypePluralToHumanReadable(
                                 settingNamePlural
                               ).toLowerCase(),
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
                           },
                         ],
                       },
@@ -963,34 +877,26 @@ function createBreadcrumbForResourceType(
                     subcrumbs: [
                       {
                         label: resourceName,
-                        onClick: () =>
-                          navigate({
-                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                          }),
+                        link: {
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                        },
                         list: [
                           {
                             label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                           },
                           {
                             label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                           },
                         ],
                       },
                       {
                         label:
                           settingNames[formatTextToSingular(settingNamePlural)],
-                        onClick: () =>
-                          navigate({
-                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
-                          }),
+                        link: {
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
+                        },
                         list: [
                           {
                             label:
@@ -998,10 +904,7 @@ function createBreadcrumbForResourceType(
                               resourceTypePluralToHumanReadablePlural[
                                 settingNamePlural
                               ].toLowerCase(),
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
                           },
                           {
                             label:
@@ -1009,10 +912,7 @@ function createBreadcrumbForResourceType(
                               formatResourceTypePluralToHumanReadable(
                                 settingNamePlural
                               ).toLowerCase(),
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
                           },
                         ],
                       },
@@ -1070,34 +970,26 @@ function createBreadcrumbForResourceType(
                     subcrumbs: [
                       {
                         label: resourceName,
-                        onClick: () =>
-                          navigate({
-                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                          }),
+                        link: {
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                        },
                         list: [
                           {
                             label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                           },
                           {
                             label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                           },
                         ],
                       },
                       {
                         label:
                           settingNames[formatTextToSingular(settingNamePlural)],
-                        onClick: () =>
-                          navigate({
-                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
-                          }),
+                        link: {
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
+                        },
                         list: [
                           {
                             label:
@@ -1105,10 +997,7 @@ function createBreadcrumbForResourceType(
                               resourceTypePluralToHumanReadablePlural[
                                 settingNamePlural
                               ].toLowerCase(),
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
                           },
                           {
                             label:
@@ -1116,10 +1005,7 @@ function createBreadcrumbForResourceType(
                               formatResourceTypePluralToHumanReadable(
                                 settingNamePlural
                               ).toLowerCase(),
-                            onClick: () =>
-                              navigate({
-                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
-                              }),
+                            url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
                           },
                         ],
                       },
@@ -1182,33 +1068,25 @@ function createBreadcrumbForResourceType(
                   subcrumbs: [
                     {
                       label: resourceName,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                      },
                       list: [
                         {
                           label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                         },
                         {
                           label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                         },
                       ],
                     },
                     {
                       label: settingNames['pipeline'],
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}`,
+                      },
                       list: [
                         {
                           label:
@@ -1216,10 +1094,7 @@ function createBreadcrumbForResourceType(
                             resourceTypePluralToHumanReadablePlural[
                               'pipelines'
                             ],
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#pipelines`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#pipelines`,
                         },
                         {
                           label:
@@ -1229,19 +1104,15 @@ function createBreadcrumbForResourceType(
                                 'pipelines'
                               ]
                             ),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/add`,
                         },
                       ],
                     },
                     {
                       label: 'Steps',
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}#steps`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}#steps`,
+                      },
                       list: [],
                     },
                     {
@@ -1294,33 +1165,25 @@ function createBreadcrumbForResourceType(
                   subcrumbs: [
                     {
                       label: resourceName,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                      },
                       list: [
                         {
                           label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                         },
                         {
                           label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                         },
                       ],
                     },
                     {
                       label: settingNames['pipeline'],
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}`,
+                      },
                       list: [
                         {
                           label:
@@ -1328,10 +1191,7 @@ function createBreadcrumbForResourceType(
                             resourceTypePluralToHumanReadablePlural[
                               'pipelines'
                             ],
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#pipelines`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#pipelines`,
                         },
                         {
                           label:
@@ -1341,10 +1201,7 @@ function createBreadcrumbForResourceType(
                                 'pipelines'
                               ]
                             ),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/add`,
                         },
                       ],
                     },
@@ -1353,17 +1210,11 @@ function createBreadcrumbForResourceType(
                       list: [
                         {
                           label: 'All ' + label.steps,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}#steps`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}#steps`,
                         },
                         {
                           label: 'Add ' + label.step,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}/steps/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}/steps/add`,
                         },
                       ],
                     },
@@ -1420,33 +1271,25 @@ function createBreadcrumbForResourceType(
                   subcrumbs: [
                     {
                       label: resourceName,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}`,
+                      },
                       list: [
                         {
                           label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                         },
                         {
                           label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                         },
                       ],
                     },
                     {
                       label: settingNames['pipeline'],
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/${pipelineId}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/${pipelineId}`,
+                      },
                       list: [
                         {
                           label:
@@ -1454,10 +1297,7 @@ function createBreadcrumbForResourceType(
                             resourceTypePluralToHumanReadablePlural[
                               'pipelines'
                             ],
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}#pipelines`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}#pipelines`,
                         },
                         {
                           label:
@@ -1467,33 +1307,23 @@ function createBreadcrumbForResourceType(
                                 'pipelines'
                               ]
                             ),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/add`,
                         },
                       ],
                     },
                     {
                       label: settingNames['step'],
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/${pipelineId}/steps/${pipelineStepId}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/${pipelineId}/steps/${pipelineStepId}`,
+                      },
                       list: [
                         {
                           label: 'All ' + label.steps,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/${pipelineId}#steps`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/${pipelineId}#steps`,
                         },
                         {
                           label: 'Add ' + label.step,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/${pipelineId}/steps/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/${pipelineId}/steps/add`,
                         },
                       ],
                     },
@@ -1547,33 +1377,25 @@ function createBreadcrumbForResourceType(
                   subcrumbs: [
                     {
                       label: resourceName,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                      },
                       list: [
                         {
                           label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                         },
                         {
                           label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                         },
                       ],
                     },
                     {
                       label: settingNames['pipeline'],
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}`,
+                      },
                       list: [
                         {
                           label:
@@ -1581,10 +1403,7 @@ function createBreadcrumbForResourceType(
                             resourceTypePluralToHumanReadablePlural[
                               'pipelines'
                             ],
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#pipelines`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#pipelines`,
                         },
                         {
                           label:
@@ -1594,33 +1413,23 @@ function createBreadcrumbForResourceType(
                                 'pipelines'
                               ]
                             ),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/add`,
                         },
                       ],
                     },
                     {
                       label: settingNames['step'],
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}/steps/${pipelineStepId}`,
-                        }),
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}/steps/${pipelineStepId}`,
+                      },
                       list: [
                         {
                           label: 'All ' + label.steps,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}#steps`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}#steps`,
                         },
                         {
                           label: 'Add ' + label.step,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}/steps/add`,
-                            }),
+                          url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/pipelines/${pipelineId}/steps/add`,
                         },
                       ],
                     },
@@ -1671,33 +1480,25 @@ function createBreadcrumbForResourceType(
             subcrumbs: [
               {
                 label: resourceName,
-                onClick: () =>
-                  navigate({
-                    to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                  }),
+                link: {
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                },
                 list: [
                   {
                     label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                    onClick: () =>
-                      navigate({
-                        to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                      }),
+                    url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                   },
                   {
                     label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                    onClick: () =>
-                      navigate({
-                        to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                      }),
+                    url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                   },
                 ],
               },
               {
                 label: getLinkedResourceLabel(),
-                onClick: () =>
-                  navigate({
-                    to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${getResourceTypeToBeLinked() ?? 'details'}`,
-                  }),
+                link: {
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${getResourceTypeToBeLinked() ?? 'details'}`,
+                },
                 list: [],
               },
               {
@@ -1745,33 +1546,25 @@ function createBreadcrumbForResourceType(
             subcrumbs: [
               {
                 label: resourceName,
-                onClick: () =>
-                  navigate({
-                    to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                  }),
+                link: {
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                },
                 list: [
                   {
                     label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                    onClick: () =>
-                      navigate({
-                        to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                      }),
+                    url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                   },
                   {
                     label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                    onClick: () =>
-                      navigate({
-                        to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                      }),
+                    url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
                   },
                 ],
               },
               {
                 label: getLinkedResourceLabel(),
-                onClick: () =>
-                  navigate({
-                    to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${getResourceTypeToBeLinked() ?? 'details'}`,
-                  }),
+                link: {
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${getResourceTypeToBeLinked() ?? 'details'}`,
+                },
                 list: [],
               },
               {

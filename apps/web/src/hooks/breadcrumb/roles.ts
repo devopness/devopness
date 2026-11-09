@@ -62,8 +62,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: `All ${label.roles}`,
+            link: {
+              url: `/@${urlSlug}/roles`,
+            },
             list: [],
-            onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
           },
           {
             label: 'Add',
@@ -99,18 +101,16 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: roleName,
-            list: true
-              ? [
-                  {
-                    label: `All ${label.roles}`,
-                    onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
-                  },
-                  {
-                    label: `Add ${label.role}`,
-                    onClick: () => navigate({ to: `/@${urlSlug}/roles/add` }),
-                  },
-                ]
-              : [],
+            list: [
+              {
+                label: `All ${label.roles}`,
+                url: `/@${urlSlug}/roles`,
+              },
+              {
+                label: `Add ${label.role}`,
+                url: `/@${urlSlug}/roles/add`,
+              },
+            ],
           },
         ],
         submenu: {
@@ -146,19 +146,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: roleName,
-            list: true
-              ? [
-                  {
-                    label: `All ${label.roles}`,
-                    onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
-                  },
-                  {
-                    label: `Add ${label.role}`,
-                    onClick: () => navigate({ to: `/@${urlSlug}/roles/add` }),
-                  },
-                ]
-              : [],
-            onClick: () => navigate({ to: `/@${urlSlug}/roles/${roleId}` }),
+            link: {
+              url: `/@${urlSlug}/roles/${roleId}`,
+            },
+            list: [
+              {
+                label: `All ${label.roles}`,
+                url: `/@${urlSlug}/roles`,
+              },
+              {
+                label: `Add ${label.role}`,
+                url: `/@${urlSlug}/roles/add`,
+              },
+            ],
           },
           {
             label: 'Edit',
@@ -194,19 +194,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: roleName,
-            list: true
-              ? [
-                  {
-                    label: `All ${label.roles}`,
-                    onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
-                  },
-                  {
-                    label: `Add ${label.role}`,
-                    onClick: () => navigate({ to: `/@${urlSlug}/roles/add` }),
-                  },
-                ]
-              : [],
-            onClick: () => navigate({ to: `/@${urlSlug}/roles/${roleId}` }),
+            link: {
+              url: `/@${urlSlug}/roles/${roleId}`,
+            },
+            list: [
+              {
+                label: `All ${label.roles}`,
+                url: `/@${urlSlug}/roles`,
+              },
+              {
+                label: `Add ${label.role}`,
+                url: `/@${urlSlug}/roles/add`,
+              },
+            ],
           },
           {
             label: 'Remove',

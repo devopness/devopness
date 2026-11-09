@@ -69,8 +69,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: `All ${label.credentials}`,
+            link: {
+              url: `/@${urlSlug}/credentials`,
+            },
             list: [],
-            onClick: () => navigate({ to: `/@${urlSlug}/credentials` }),
           },
           {
             label: 'Add',
@@ -106,18 +108,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: credentialName,
+            link: {
+              url: `/@${urlSlug}/credentials/${credentialId}`,
+            },
             list: [
               {
                 label: `All ${label.credentials}`,
-                onClick: () => navigate({ to: `/@${urlSlug}/credentials` }),
+                url: `/@${urlSlug}/credentials`,
               },
               {
                 label: `Add ${label.credential}`,
-                onClick: () => navigate({ to: `/@${urlSlug}/credentials/add` }),
+                url: `/@${urlSlug}/credentials/add`,
               },
             ],
-            onClick: () =>
-              navigate({ to: `/@${urlSlug}/credentials/${credentialId}` }),
           },
           {
             label: 'Edit',
@@ -153,18 +156,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: credentialName,
+            link: {
+              url: `/@${urlSlug}/credentials/${credentialId}`,
+            },
             list: [
               {
                 label: `All ${label.credentials}`,
-                onClick: () => navigate({ to: `/@${urlSlug}/credentials` }),
+                url: `/@${urlSlug}/credentials`,
               },
               {
                 label: `Add ${label.credential}`,
-                onClick: () => navigate({ to: `/@${urlSlug}/credentials/add` }),
+                url: `/@${urlSlug}/credentials/add`,
               },
             ],
-            onClick: () =>
-              navigate({ to: `/@${urlSlug}/credentials/${credentialId}` }),
           },
           {
             label: 'Remove',
@@ -200,18 +204,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: credentialName,
+            link: {
+              url: `/@${urlSlug}/credentials/${credentialId}`,
+            },
             list: [
               {
                 label: `All ${label.credentials}`,
-                onClick: () => navigate({ to: `/@${urlSlug}/credentials` }),
+                url: `/@${urlSlug}/credentials`,
               },
               {
                 label: `Add ${label.credential}`,
-                onClick: () => navigate({ to: `/@${urlSlug}/credentials/add` }),
+                url: `/@${urlSlug}/credentials/add`,
               },
             ],
-            onClick: () =>
-              navigate({ to: `/@${urlSlug}/credentials/${credentialId}` }),
           },
           {
             label: 'Actions',
@@ -248,18 +253,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: credentialName,
+            link: {
+              url: `/@${urlSlug}/credentials/${credentialId}`,
+            },
             list: [
               {
                 label: `All ${label.credentials}`,
-                onClick: () => navigate({ to: `/@${urlSlug}/credentials` }),
+                url: `/@${urlSlug}/credentials`,
               },
               {
                 label: `Add ${label.credential}`,
-                onClick: () => navigate({ to: `/@${urlSlug}/credentials/add` }),
+                url: `/@${urlSlug}/credentials/add`,
               },
             ],
-            onClick: () =>
-              navigate({ to: `/@${urlSlug}/credentials/${credentialId}` }),
           },
           {
             label: resourceOperation,
@@ -298,11 +304,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [
               {
                 label: `All ${label.credentials}`,
-                onClick: () => navigate({ to: `/@${urlSlug}/credentials` }),
+                url: `/@${urlSlug}/credentials`,
               },
               {
                 label: `Add ${label.credential}`,
-                onClick: () => navigate({ to: `/@${urlSlug}/credentials/add` }),
+                url: `/@${urlSlug}/credentials/add`,
               },
             ],
           },
@@ -343,19 +349,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: credentialName,
+              link: {
+                url: `/@${urlSlug}/credentials/${credentialId}`,
+              },
               list: [
                 {
                   label: `All ${label.credentials}`,
-                  onClick: () => navigate({ to: `/@${urlSlug}/credentials` }),
+                  url: `/@${urlSlug}/credentials`,
                 },
                 {
                   label: `Add ${label.credential}`,
-                  onClick: () =>
-                    navigate({ to: `/@${urlSlug}/credentials/add` }),
+                  url: `/@${urlSlug}/credentials/add`,
                 },
               ],
-              onClick: () =>
-                navigate({ to: `/@${urlSlug}/credentials/${credentialId}` }),
             },
             {
               label: 'Link Environment',
@@ -395,19 +401,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: credentialName,
+              link: {
+                url: `/@${urlSlug}/credentials/${credentialId}`,
+              },
               list: [
                 {
                   label: `All ${label.credentials}`,
-                  onClick: () => navigate({ to: `/@${urlSlug}/credentials` }),
+                  url: `/@${urlSlug}/credentials`,
                 },
                 {
                   label: `Add ${label.credential}`,
-                  onClick: () =>
-                    navigate({ to: `/@${urlSlug}/credentials/add` }),
+                  url: `/@${urlSlug}/credentials/add`,
                 },
               ],
-              onClick: () =>
-                navigate({ to: `/@${urlSlug}/credentials/${credentialId}` }),
             },
             {
               label: 'Unlink Environment',
@@ -479,28 +485,21 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: resourceName,
+            link: {
+              url: `/projects/${projectId}/environments/${environmentId}#credentials`,
+            },
             list: [
               {
                 label: 'All Credentials',
-                onClick: () =>
-                  navigate({
-                    to: `/projects/${projectId}/environments/${environmentId}#credentials`,
-                  }),
+                url: `/projects/${projectId}/environments/${environmentId}#credentials`,
                 activeColor: getColor('purple.400'),
               },
               {
                 label: 'Link Credential',
-                onClick: () =>
-                  navigate({
-                    to: `/projects/${projectId}/environments/${environmentId}/credentials/link`,
-                  }),
+                url: `/projects/${projectId}/environments/${environmentId}/credentials/link`,
                 activeColor: getColor('purple.400'),
               },
             ],
-            onClick: () =>
-              navigate({
-                to: `/projects/${projectId}/environments/${environmentId}#credentials`,
-              }),
           },
           {
             label: 'Unlink',

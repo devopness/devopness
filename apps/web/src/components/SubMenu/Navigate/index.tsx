@@ -11,6 +11,7 @@ import {
   Tooltip,
 } from '@devopness/ui-react'
 import type { PopoverOrigin } from '@mui/material'
+import { Link } from '@tanstack/react-router'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 import NavigationLink from 'src/components/NavigationLink'
 
@@ -60,6 +61,12 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
     (option) => {
       const mappedOption: LocalDropdownOption = {
         label: option.label,
+        url: option.url,
+        linkProps: {
+          as: Link,
+          target: '_self',
+          hideExternalUrlIcon: true,
+        },
         onClick: option.onClick,
         tooltip: option.tooltip as string,
         color: option.color,

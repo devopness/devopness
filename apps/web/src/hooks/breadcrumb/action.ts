@@ -165,17 +165,11 @@ function generateActionSubcrumbs(
       ? [
           {
             label: `All ${resourceTypeHumanReadablePlural}`,
-            onClick: () =>
-              navigate({
-                to: `${navigateBasePath}/${navigateCrumbSettings.navigationPath}/` as any,
-              }),
+            url: `${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`,
           },
           {
             label: `Add ${resourceTypeHumanReadable}`,
-            onClick: () =>
-              navigate({
-                to: `${navigateBasePath}/${navigateCrumbSettings.navigationPath}/add` as any,
-              }),
+            url: `${navigateBasePath}/${navigateCrumbSettings.navigationPath}/add`,
           },
         ]
       : []

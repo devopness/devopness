@@ -20,16 +20,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [
               {
                 label: 'Active ' + label.environments,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments` }),
+                url: `/projects/${projectId}/environments`,
                 activeColor: getColor('purple.400'),
               },
               {
                 label: 'Archived ' + label.environments,
-                onClick: () =>
-                  navigate({
-                    to: `/projects/${projectId}/environments/archived`,
-                  }),
+                url: `/projects/${projectId}/environments/archived`,
               },
             ],
           },
@@ -52,16 +48,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [
               {
                 label: 'Active ' + label.environments,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments` }),
+                url: `/projects/${projectId}/environments`,
                 activeColor: getColor('purple.400'),
               },
               {
                 label: 'Archived ' + label.environments,
-                onClick: () =>
-                  navigate({
-                    to: `/projects/${projectId}/environments/archived`,
-                  }),
+                url: `/projects/${projectId}/environments/archived`,
               },
             ],
           },
@@ -71,7 +63,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/environments/add[/]?$',
-    generate: ({ staticData: data, navigate, projectId }) => ({
+    generate: ({ staticData: data, projectId }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: data.sharedBreadcrumbs,
@@ -79,8 +71,9 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             label: 'All ' + label.environments,
             list: [],
-            onClick: () =>
-              navigate({ to: `/projects/${projectId}/environments` }),
+            link: {
+              url: `/projects/${projectId}/environments`,
+            },
           },
           {
             label: 'Add',
@@ -105,22 +98,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: environmentName,
+            link: {
+              url: `/projects/${projectId}/environments/${environmentId}`,
+            },
             list: [
               {
                 label: 'All ' + label.environments,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments` }),
+                url: `/projects/${projectId}/environments`,
               },
               {
                 label: 'Add ' + label.environment,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments/add` }),
+                url: `/projects/${projectId}/environments/add`,
               },
             ],
-            onClick: () =>
-              navigate({
-                to: `/projects/${projectId}/environments/${environmentId}`,
-              }),
           },
           {
             label: 'Actions',
@@ -169,22 +159,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: environmentName,
+            link: {
+              url: `/projects/${projectId}/environments/${environmentId}`,
+            },
             list: [
               {
                 label: 'All ' + label.environments,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments` }),
+                url: `/projects/${projectId}/environments`,
               },
               {
                 label: 'Add ' + label.environment,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments/add` }),
+                url: `/projects/${projectId}/environments/add`,
               },
             ],
-            onClick: () =>
-              navigate({
-                to: `/projects/${projectId}/environments/${environmentId}`,
-              }),
           },
           {
             label: 'Edit',
@@ -209,22 +196,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: environmentName,
+            link: {
+              url: `/projects/${projectId}/environments/${environmentId}`,
+            },
             list: [
               {
                 label: 'All ' + label.environments,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments` }),
+                url: `/projects/${projectId}/environments`,
               },
               {
                 label: 'Add ' + label.environment,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments/add` }),
+                url: `/projects/${projectId}/environments/add`,
               },
             ],
-            onClick: () =>
-              navigate({
-                to: `/projects/${projectId}/environments/${environmentId}`,
-              }),
           },
           {
             label: 'Archive',
@@ -249,22 +233,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: environmentName,
+            link: {
+              url: `/projects/${projectId}/environments/${environmentId}`,
+            },
             list: [
               {
                 label: 'All ' + label.environments,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments` }),
+                url: `/projects/${projectId}/environments`,
               },
               {
                 label: 'Add ' + label.environment,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments/add` }),
+                url: `/projects/${projectId}/environments/add`,
               },
             ],
-            onClick: () =>
-              navigate({
-                to: `/projects/${projectId}/environments/${environmentId}`,
-              }),
           },
           {
             label: 'Unarchive',
@@ -289,22 +270,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: environmentName,
+            link: {
+              url: `/projects/${projectId}/environments/${environmentId}`,
+            },
             list: [
               {
                 label: 'All ' + label.environments,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments` }),
+                url: `/projects/${projectId}/environments`,
               },
               {
                 label: 'Add ' + label.environment,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/environments/add` }),
+                url: `/projects/${projectId}/environments/add`,
               },
             ],
-            onClick: () =>
-              navigate({
-                to: `/projects/${projectId}/environments/${environmentId}`,
-              }),
           },
           {
             label: 'Remove',
@@ -335,11 +313,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: 'All ' + label.teams,
+            link: {
+              url: `/projects/${projectId}/environments/${environmentId}#teams`,
+            },
             list: [],
-            onClick: () =>
-              navigate({
-                to: `/projects/${projectId}/environments/${environmentId}#teams`,
-              }),
           },
           {
             label: 'Link',
@@ -376,28 +353,21 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: resourceName,
+            link: {
+              url: `/projects/${projectId}/environments/${environmentId}#teams`,
+            },
             list: [
               {
                 label: 'All ' + label.teams,
-                onClick: () =>
-                  navigate({
-                    to: `/projects/${projectId}/environments/${environmentId}#teams`,
-                  }),
+                url: `/projects/${projectId}/environments/${environmentId}#teams`,
                 activeColor: getColor('purple.400'),
               },
               {
                 label: 'Link ' + label.team,
-                onClick: () =>
-                  navigate({
-                    to: `/projects/${projectId}/environments/${environmentId}/teams/link`,
-                  }),
+                url: `/projects/${projectId}/environments/${environmentId}/teams/link`,
                 activeColor: getColor('purple.400'),
               },
             ],
-            onClick: () =>
-              navigate({
-                to: `/projects/${projectId}/environments/${environmentId}#teams`,
-              }),
           },
           {
             label: 'Unlink',

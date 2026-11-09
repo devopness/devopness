@@ -37,21 +37,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: organizationName,
+              link: {
+                url: `/@${organizationUrlSlug}`,
+              },
               list: [
                 {
                   label: 'All organizations',
-                  onClick: () => navigate({ to: '/organizations' }),
+                  url: '/organizations',
                 },
                 {
                   label: 'Add organization',
-                  onClick: () => navigate({ to: '/organizations/add' }),
+                  url: '/organizations/add',
                 },
               ],
-              onClick: () =>
-                navigate({
-                  to: '/@{$urlSlug}',
-                  params: { urlSlug: organizationUrlSlug as string },
-                }),
             },
             {
               label: 'Edit organization',
@@ -77,21 +75,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: organizationName,
+              link: {
+                url: `/@${organizationUrlSlug}`,
+              },
               list: [
                 {
                   label: 'All organizations',
-                  onClick: () => navigate({ to: '/organizations' }),
+                  url: '/organizations',
                 },
                 {
                   label: 'Add organization',
-                  onClick: () => navigate({ to: '/organizations/add' }),
+                  url: '/organizations/add',
                 },
               ],
-              onClick: () =>
-                navigate({
-                  to: '/@{$urlSlug}',
-                  params: { urlSlug: organizationUrlSlug as string },
-                }),
             },
             {
               label: 'Remove',

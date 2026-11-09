@@ -46,18 +46,19 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           subcrumbs: [
             {
               label: resourceName,
+              link: {
+                url: `${navigateBasePath}/${resourceId}/`,
+              },
               list: [
                 {
                   label: 'All applications',
-                  onClick: () => navigate({ to: `${navigateBasePath}/` }),
+                  url: `${navigateBasePath}/`,
                 },
                 {
                   label: 'Add application',
-                  onClick: () => navigate({ to: `${navigateBasePath}/add/` }),
+                  url: `${navigateBasePath}/add/`,
                 },
               ],
-              onClick: () =>
-                navigate({ to: `${navigateBasePath}/${resourceId}/` }),
             },
             {
               label: 'Deployments',

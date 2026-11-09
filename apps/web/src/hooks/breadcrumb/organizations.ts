@@ -65,12 +65,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: 'All organizations',
-            list: [],
-            onClick: () => {
-              navigate({
-                to: '/organizations',
-              })
+            link: {
+              url: '/organizations',
             },
+            list: [],
           },
           {
             label: 'Add',

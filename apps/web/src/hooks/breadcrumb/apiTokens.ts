@@ -72,9 +72,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: `All ${label.apiTokens}`,
+            link: {
+              url: `/projects/${projectId}/api-tokens`,
+            },
             list: [],
-            onClick: () =>
-              navigate({ to: `/projects/${projectId}/api-tokens` }),
           },
           {
             label: 'Add',
@@ -115,13 +116,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [
               {
                 label: `All ${label.apiTokens}`,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/api-tokens` }),
+                url: `/projects/${projectId}/api-tokens`,
               },
               {
                 label: `Add ${label.apiToken}`,
-                onClick: () =>
-                  navigate({ to: `/projects/${projectId}/api-tokens/add` }),
+                url: `/projects/${projectId}/api-tokens/add`,
               },
             ],
           },
@@ -164,13 +163,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: tokenName,
-            list: [],
-            onClick: () => {
-              if (!projectToken?.id) return
-              navigate({
-                to: `/projects/${projectId}/api-tokens/${projectToken.id}`,
-              })
+            link: {
+              url: projectToken
+                ? `/projects/${projectId}/api-tokens/${projectToken?.id}`
+                : ``,
             },
+            list: [],
           },
           {
             label: 'Rotate',
@@ -202,9 +200,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: `All ${label.apiTokens}`,
+            link: {
+              url: `/projects/${projectId}/api-tokens`,
+            },
             list: [],
-            onClick: () =>
-              navigate({ to: `/projects/${projectId}/api-tokens` }),
           },
           {
             label: 'Revoke',
@@ -274,8 +273,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: `All ${label.personalAccessTokens}`,
+            link: {
+              url: '/profile/personal-access-tokens',
+            },
             list: [],
-            onClick: () => navigate({ to: '/profile/personal-access-tokens' }),
           },
           {
             label: 'Add',
@@ -315,13 +316,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [
               {
                 label: `All ${label.personalAccessTokens}`,
-                onClick: () =>
-                  navigate({ to: '/profile/personal-access-tokens' }),
+                url: '/profile/personal-access-tokens',
               },
               {
                 label: `Add ${label.personalAccessToken}`,
-                onClick: () =>
-                  navigate({ to: '/profile/personal-access-tokens/add' }),
+                url: '/profile/personal-access-tokens/add',
               },
             ],
           },
@@ -358,8 +357,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: `All ${label.personalAccessTokens}`,
+            link: {
+              url: '/profile/personal-access-tokens',
+            },
             list: [],
-            onClick: () => navigate({ to: '/profile/personal-access-tokens' }),
           },
           {
             label: 'Revoke',
