@@ -97,7 +97,7 @@
     "jest-environment-jsdom": "^30.5.2",
     "jest-fail-on-console": "^3.3.4",
     "jest-fixed-jsdom": "^0.0.11",
-    "minimatch": "^11.0.4",
+    "minimatch": "^11.0.5",
     "msw": "^2.15.0",
     "process": "^0.11.10",
     "ts-jest": "^29.4.15",
