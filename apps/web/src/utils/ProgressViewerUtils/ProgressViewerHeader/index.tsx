@@ -31,9 +31,7 @@ const MODULE_ICONS = resourceTypePluralOptions
     {} as Record<ResourceType, ProgressViewerHeaderData['moduleIcon']>
   )
 
-const getModuleIcon = (
-  resourceType: 'deployment' | ResourceType | undefined
-) =>
+const getModuleIcon = (resourceType: 'deployment' | ResourceType | undefined) =>
   isDefined(resourceType) && isObjectKeyValidator(MODULE_ICONS)(resourceType)
     ? MODULE_ICONS[resourceType]
     : MODULE_ICONS.application
