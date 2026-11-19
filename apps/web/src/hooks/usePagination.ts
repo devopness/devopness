@@ -44,6 +44,14 @@ export const usePagination = (props?: UsePaginationProps) => {
   const shouldUpdatePageUrlParam = !props?.ignoreUrlParams
   const [pageCount, setPageCount] = useState<number | null>(null)
   const tanStackNavigate = useNavigate()
+  // Read the hash from the browser URL instead of `useLocation()` because this
+  // hook is shared by components and tests that do not always run inside a
+  // `RouterProvider`. Using the router hook here would make pagination fail in
+  // those cases, while `window.location.hash` still preserves the active tab.
+  const currentHash =
+    typeof window !== 'undefined'
+      ? window.location.hash.replace('#', '') || undefined
+      : undefined
 
   const navigate = (path: string) => {
     const [pathname, search] = path.split('?')
@@ -53,7 +61,11 @@ export const usePagination = (props?: UsePaginationProps) => {
           page: parseInt(searchParams.get('page') || '1', 10),
         }
       : undefined
-    tanStackNavigate({ to: pathname, search: searchObject })
+    tanStackNavigate({
+      to: pathname,
+      search: searchObject,
+      hash: currentHash,
+    })
   }
   const [currentPage, setCurrentPage] = useState<number | null>(
     parseInt(getUrlParam('page') || '') || null
