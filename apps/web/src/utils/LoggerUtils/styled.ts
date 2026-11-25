@@ -6,6 +6,32 @@ interface ContainerLazyLogProps {
   $heightSearchbar: number
 }
 
+// Styles copied from @melloware/react-logviewer's SearchBar buttons so this
+// copy action, portaled into the search bar, renders like the library's own.
+export const StyledCopyLogButton = styled.button`
+  background: none;
+  border: none;
+  margin-right: 10px;
+  color: #464646;
+  fill: #464646;
+  /* Uniform padding keeps the SVG aligned with the library's icons: its
+   * 3px/1px padding plus our vertical-align: middle shifts ours 1px down. */
+  padding: 3px;
+  font-family: ${getFont('mono')};
+  font-size: 12px;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  svg {
+    height: 15px;
+    fill: currentColor;
+    vertical-align: middle;
+  }
+`
+
 export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
   display: block;
   position: relative;

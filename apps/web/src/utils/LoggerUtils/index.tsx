@@ -1,6 +1,8 @@
+import { useEffect, useRef, useState } from 'react'
 import { LazyLog } from '@melloware/react-logviewer'
 import { isDefined } from 'src/utils/type-guards'
 
+import { CopyLogButton } from './CopyLogButton'
 import { ContainerLazyLog } from './styled'
 
 const LOADING_MESSAGE = 'Loading...'
@@ -33,6 +35,8 @@ interface LoggerUtilsProps {
 }
 
 function LoggerUtils({ text }: LoggerUtilsProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [searchBar, setSearchBar] = useState<HTMLElement | null>(null)
   const logText = isDefined(text) ? text || EMPTY_LOG_MESSAGE : LOADING_MESSAGE
 
   const logLineCount =
@@ -42,8 +46,22 @@ function LoggerUtils({ text }: LoggerUtilsProps) {
 
   const containerHeight = getContainerHeight(visibleLineCount)
 
+  // LazyLog renders the SearchBar itself and does not expose its element, so
+  // find it in the DOM after mount to give CopyLogButton a portal target.
+  // Re-run when the log changes because LazyLog can rebuild its search bar.
+  useEffect(() => {
+    setSearchBar(
+      containerRef.current?.querySelector<HTMLElement>(
+        '.react-lazylog-searchbar'
+      ) ?? null
+    )
+  }, [text])
+
   return (
-    <ContainerLazyLog $heightSearchbar={DEFAULT_SEARCHBAR_HEIGHT}>
+    <ContainerLazyLog
+      ref={containerRef}
+      $heightSearchbar={DEFAULT_SEARCHBAR_HEIGHT}
+    >
       <LazyLog
         overscanRowCount={logLineCount}
         height={containerHeight}
@@ -55,6 +73,11 @@ function LoggerUtils({ text }: LoggerUtilsProps) {
         rowHeight={20}
         selectableLines
         lineClassName="react-lazylog-line"
+      />
+      <CopyLogButton
+        searchBar={searchBar}
+        text={text}
+        logText={logText}
       />
     </ContainerLazyLog>
   )
