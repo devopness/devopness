@@ -143,7 +143,10 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
         }}
         content={
           collapsed ? (
-            <Tooltip title="Select organization">
+            <Tooltip
+              title="Select organization"
+              placement="right"
+            >
               <SwitcherTooltipTarget>{trigger}</SwitcherTooltipTarget>
             </Tooltip>
           ) : (

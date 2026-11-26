@@ -2,7 +2,6 @@ import styled from 'styled-components'
 
 import {
   SIDEBAR_COLLAPSED_ICON_INSET_PX,
-  SIDEBAR_COLLAPSED_ITEM_PADDING_LEFT_PX,
   SIDEBAR_COLLAPSED_SIDE_PADDING_PX,
   sidebarWidthCSSValue,
 } from '../../constants/sidebar'
@@ -180,19 +179,13 @@ export const SidebarNavList = styled.nav`
   }
 `
 
-export const SidebarNavLink = styled.div<{
-  $active: boolean
-  $collapsed: boolean
-}>`
+export const SidebarNavLink = styled.div<{ $active: boolean }>`
   display: flex;
   align-items: center;
   justify-content: flex-start;
   gap: 10px;
   min-height: 36px;
-  padding: ${({ $collapsed }) =>
-    $collapsed
-      ? `8px 8px 8px ${SIDEBAR_COLLAPSED_ITEM_PADDING_LEFT_PX}px`
-      : '8px 12px'};
+  padding: 8px 12px;
   border-radius: 8px;
   background: ${({ $active }) =>
     $active ? getColor('slate.300') : 'transparent'};
@@ -240,9 +233,7 @@ export const OrganizationSwitcherTrigger = styled.button<{
   min-height: 36px;
   max-height: 36px;
   padding: ${({ $collapsed }) =>
-    $collapsed
-      ? `8px 8px 8px ${SIDEBAR_COLLAPSED_ITEM_PADDING_LEFT_PX}px`
-      : '8px 12px'};
+    $collapsed ? `8px 8px 8px 14px` : '8px 12px'};
   justify-content: flex-start;
   box-sizing: border-box;
   border: none;
@@ -296,6 +287,7 @@ export const OrganizationSwitcherRoot = styled.div`
   width: 100%;
   min-width: 0;
   align-self: stretch;
+  margin-top: 2px;
 
   /* Dropdown content anchor */
   & > div {

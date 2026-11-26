@@ -103,7 +103,6 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
           const navItem = (
             <SidebarNavLink
               $active={isActive}
-              $collapsed={collapsed}
               aria-current={isActive ? 'page' : undefined}
               role="button"
               tabIndex={0}
@@ -130,6 +129,7 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
 
           return (
             <Tooltip
+              placement="right"
               key={item.id}
               title={item.tooltip}
             >

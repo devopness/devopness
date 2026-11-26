@@ -32,10 +32,6 @@ export const SIDEBAR_COLLAPSED_ICON_INSET_PX =
     2 +
   SIDEBAR_ITEM_PADDING_PX
 
-/** Left padding for collapsed nav/switcher rows inside a side-padded section. */
-export const SIDEBAR_COLLAPSED_ITEM_PADDING_LEFT_PX =
-  SIDEBAR_COLLAPSED_ICON_INSET_PX - SIDEBAR_COLLAPSED_SIDE_PADDING_PX
-
 export function sidebarWidthCSSValue(widthPx: number): string {
   return `${widthPx}px`
 }

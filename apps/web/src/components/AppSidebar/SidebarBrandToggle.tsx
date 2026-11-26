@@ -113,7 +113,10 @@ function SidebarBrandToggle({
     : 'Go to organization home'
 
   return (
-    <Tooltip title={tooltipTitle}>
+    <Tooltip
+      title={tooltipTitle}
+      placement="right"
+    >
       <BrandCrumbButton
         type="button"
         aria-label={
