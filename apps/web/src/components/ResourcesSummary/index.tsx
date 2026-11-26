@@ -126,6 +126,8 @@ interface DynamicResourceEmptyPageProps {
    * Example: "/project/123/servers/add"
    */
   customAddPageUrl?: string
+  disabled?: boolean
+  disabledTooltip?: string
 }
 
 // Added an optional `resourceType` prop to pass the value directly to ResourcesSummary.
@@ -277,6 +279,8 @@ function DynamicResourceEmptyPage({
   customAddButtonText,
   customUserActionText,
   customAddPageUrl,
+  disabled,
+  disabledTooltip,
 }: DynamicResourceEmptyPageProps) {
   const { pathname } = useLocation()
   const isResourceDefined = isDefined(resourceType)
@@ -320,6 +324,8 @@ function DynamicResourceEmptyPage({
       buttonProps={{
         label: addButtonText,
         url: customAddPageUrl ?? joinPaths([pathname as `/`, 'add']),
+        disabled,
+        disabledTooltip,
       }}
     />
   )
@@ -705,8 +711,10 @@ function DataFetchingResourcesSummary(props: ResourcesSummaryProps) {
     // Show empty table on profile/invitations page
     resourceType !== 'user-team-invitations'
   ) {
-    const customTeamsResourcesEmptyPageProps =
-      handleTeamsResourcesCustomEmptyPageProps(resourceType, pathname)
+    const customTeamsResourcesEmptyPageProps = {
+      ...props.emptyPageProps,
+      ...handleTeamsResourcesCustomEmptyPageProps(resourceType, pathname),
+    }
 
     return (
       <DynamicResourceEmptyPage
@@ -791,9 +799,10 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
      * emptyPageProps from the function parameters directly to
      * DynamicResourceEmptyPage component
      */
-    const customTeamsResourcesEmptyPageProps =
-      handleTeamsResourcesCustomEmptyPageProps(resourceType, pathname) ??
-      emptyPageProps
+    const customTeamsResourcesEmptyPageProps = {
+      ...emptyPageProps,
+      ...handleTeamsResourcesCustomEmptyPageProps(resourceType, pathname),
+    }
 
     return (
       <DynamicResourceEmptyPage
