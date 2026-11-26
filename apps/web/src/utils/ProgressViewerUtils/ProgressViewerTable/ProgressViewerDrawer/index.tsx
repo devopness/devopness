@@ -2,6 +2,7 @@ import React from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import type { CardProps } from '@devopness/ui-react'
 import { Card, IconComponent as Icon } from '@devopness/ui-react'
+import { Link } from '@tanstack/react-router'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import {
   formatResourceTypePluralToSingular,
@@ -172,6 +173,7 @@ function ListCards({ relatedActions }: ListCardsProps) {
           {...action}
           key={`${action.title}_${actionId}`}
           url={{
+            as: Link,
             target: '_self',
             to: joinPaths(['/', 'actions', String(actionId) as ':actionId']),
           }}
@@ -185,6 +187,7 @@ function ListCards({ relatedActions }: ListCardsProps) {
                 },
               },
               url: {
+                as: Link,
                 target: '_self',
                 to: joinPaths([
                   '/',

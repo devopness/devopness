@@ -79,7 +79,7 @@ export const getIconColor = (status: SdkModels.ActionStatus) => {
 
 const gridTemplateWithOneColumn = css`
   grid-template-areas: 'icon title';
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
 `
 
 export const Crumb = styled.span<CrumbProps>`
@@ -105,13 +105,16 @@ export const Crumb = styled.span<CrumbProps>`
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
   }
 `
 
 export const TextContent = styled.div`
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
   ${ellipsisStyle}
 `
 
@@ -147,18 +150,27 @@ export const Link = styled.a`
 `
 
 export const ModuleText = styled.span`
-  grid-area: title;
+  display: block;
+  min-width: 0;
   font-size: 14px;
   font-weight: bold;
   color: ${getColor('blue.800')};
+  ${ellipsisStyle}
 `
 
 export const SubModuleTextContainer = styled.div`
   display: flex;
+  min-width: 0;
   gap: 2px;
   flex-direction: column;
   font-size: 13px;
   font-weight: normal;
   ${ellipsisStyle}
+
+  & > * {
+    display: block;
+    min-width: 0;
+    ${ellipsisStyle}
+  }
 `
 export const SubModuleText = styled.span``

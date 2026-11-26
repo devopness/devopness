@@ -75,6 +75,10 @@ export const SecondLine = styled.div<StatusProps>`
   border-bottom-style: solid;
   border-bottom-width: 1px;
   transition: all ease 0.4s;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 2fr 1fr;
+  }
 `
 
 export const ThirdLine = styled.div<StatusProps>`

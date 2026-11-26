@@ -262,7 +262,12 @@ function ProgressViewerHeader({
           {isLoading ? (
             <CrumbLoading widthLoadingBar={240} />
           ) : (
-            <>Status Reason: {statusReasonHumanReadable}</>
+            <Tooltip
+              enableOnlyWithEllipsisPoints
+              title={statusReasonHumanReadable}
+            >
+              Status Reason: {statusReasonHumanReadable}
+            </Tooltip>
           )}
         </TopicContent>
         <TopicContent
