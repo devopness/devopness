@@ -27,11 +27,9 @@ import {
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
-import { useNotifications } from 'src/hooks/notification'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { BannerNotFoundContent as NotFound } from 'src/routing/templates/BannerNotFound'
-import { useUser } from 'src/services/hooks/user/user'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName } from 'src/utils/resourceType'
@@ -349,8 +347,6 @@ function DataFetchingResourcesSummary(props: ResourcesSummaryProps) {
     networkId,
     urlSlug,
   } = useRouteResourceType(props)
-  const { user } = useUser()
-
   const effectiveResourceType = resourceTypeProp ?? resourceTypeParam
 
   const isArchivedEnvironmentsRoute = location.pathname.includes(
@@ -386,7 +382,6 @@ function DataFetchingResourcesSummary(props: ResourcesSummaryProps) {
     },
     isArchived: isArchivedEnvironmentsRoute,
   })
-  const { triggerNotification } = useNotifications()
   const { data: staticResourceTypeData } = useStaticResourceType(resourceType)
 
   /**
@@ -620,16 +615,19 @@ function DataFetchingResourcesSummary(props: ResourcesSummaryProps) {
               // not /@workspace-slug/projects/{projectId}/{resourceType}
               const isWorkspaceProjectsRoute =
                 urlSlug && resourceType === 'projects'
-              const summaryBasePath = isWorkspaceProjectsRoute
-                ? joinPaths([
-                    '/',
-                    'projects',
-                    String(getResourceId(fields)) as ':projectId',
-                  ])
-                : joinPaths([
-                    location.pathname as '/',
-                    String(getResourceId(fields)) as ':resourceId',
-                  ])
+              const isOrganizationRoute = resourceType === 'organizations'
+              const summaryBasePath = isOrganizationRoute
+                ? detailsPageUrl
+                : isWorkspaceProjectsRoute
+                  ? joinPaths([
+                      '/',
+                      'projects',
+                      String(getResourceId(fields)) as ':projectId',
+                    ])
+                  : joinPaths([
+                      location.pathname as '/',
+                      String(getResourceId(fields)) as ':resourceId',
+                    ])
 
               return {
                 ...summaryFields,
