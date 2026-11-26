@@ -1,12 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import {
-  Label,
-  LoadStarship,
-  RadioSelectCards,
-  FormText,
-  Select,
-} from '@devopness/ui-react'
+import { Label, RadioSelectCards, FormText, Select } from '@devopness/ui-react'
 import { useStaticServices } from '@hooks/static'
 import { Controller, useFormContext } from 'react-hook-form'
 import { BannerErrorBoundary } from 'src/routing/templates/BannerErrorBoundary'
@@ -72,10 +66,6 @@ function BuildingStep() {
     }
   }, [supportedVersions, watchFieldType, watchFieldVersion, setValue])
 
-  if (isLoading) {
-    return <LoadStarship isFullContainer />
-  }
-
   if (isError) {
     return <BannerErrorBoundary />
   }
@@ -100,6 +90,7 @@ function BuildingStep() {
               value: type.value,
               icon: type.value,
             }))}
+            isLoading={isLoading}
             name="type"
             error={formState.errors?.type}
             inputProps={{
