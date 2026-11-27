@@ -1,4 +1,3 @@
-import type { UnpackNestedValue } from 'react-hook-form'
 import { FormText, ReviewBox, Review, Table } from '@devopness/ui-react'
 import {
   resourceTypeHumanReadable as label,
@@ -6,12 +5,12 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 
 import type { FormData } from './index'
 
 function ReviewStep() {
-  const formValues = useFormValues<FormData>()
+  const formValues = useFormValuesV7<FormData>()
 
   return (
     <>
@@ -60,7 +59,7 @@ function ReviewStep() {
             .toSorted()
             .map(
               (resourceType) => formValues.permissions?.[resourceType] ?? {}
-            ) ?? []) as UnpackNestedValue<FormData['permissions']>[number][]
+            ) ?? []) as Array<{ human_readable: string }>
         }
         hoverColor={getColor('indigo.10')}
         alignEndLastColumn={false}

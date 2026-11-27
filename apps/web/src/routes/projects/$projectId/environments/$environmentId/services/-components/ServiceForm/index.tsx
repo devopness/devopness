@@ -3,8 +3,8 @@ import { Container, type OptionProps } from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
@@ -15,7 +15,10 @@ import { isDefined } from 'src/utils/type-guards'
 import BuildingStep from './BuildingStep'
 
 interface FormData {
-  type: OptionProps<SdkModels.ServiceType>
+  type: SdkModels.StaticServiceType & {
+    label: string
+    icon: string
+  }
   version: OptionProps<string>
 }
 
@@ -82,7 +85,10 @@ function ServiceForm({ projectId, environmentId }: ServiceFormProps) {
           message: parsedError.formError.apiMessage,
           errors: error.errors,
         })
-        useFormMethods.setError(...parsedError.fieldError)
+        const [fieldName, fieldError] = parsedError.fieldError
+        if (fieldName === 'type' || fieldName === 'version') {
+          useFormMethods.setError(fieldName, fieldError)
+        }
       }
     )
   }

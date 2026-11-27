@@ -1,12 +1,5 @@
-import { useState } from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from 'tests-utils/custom-render'
+import { FormProvider, useForm } from 'react-hook-form-v7'
+import { act, fireEvent, render, screen } from 'tests-utils/custom-render'
 
 import { PermissionsStep } from './PermissionsStep'
 

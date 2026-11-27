@@ -1,6 +1,5 @@
-import React from 'react'
 import { Input, Label, FormText, TextArea } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 
@@ -14,7 +13,7 @@ type DetailsStepProps = {
 }
 
 function DetailsStep({ pipelineStep }: DetailsStepProps) {
-  const { formState, register } = useFormContext()
+  const { formState, register } = useFormContext<DetailsStepFormData>()
 
   return (
     <>
@@ -36,10 +35,9 @@ function DetailsStep({ pipelineStep }: DetailsStepProps) {
       />
       <Input
         type="text"
-        name="name"
         placeholder={`${label.step} name`}
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
         defaultValue={pipelineStep?.name ?? undefined}
@@ -54,10 +52,9 @@ function DetailsStep({ pipelineStep }: DetailsStepProps) {
       <TextArea
         aria-label="command"
         key="command"
-        name="command"
         placeholder='echo "start application"'
         error={formState.errors?.command}
-        inputRef={register({
+        {...register('command', {
           required: true,
         })}
         defaultValue={pipelineStep?.command}

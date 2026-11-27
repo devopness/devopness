@@ -10,8 +10,8 @@ import { useStaticPermissions } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import isEmpty from 'lodash/isEmpty'
 import queryString from 'query-string'
-import type { SubmitHandler, UnpackNestedValue } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   clearNestedPermissionError,
@@ -108,6 +108,7 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
         (permissionsObject, resource_type) => ({
           ...permissionsObject,
           [resource_type]: {
+            resource_type,
             human_readable: staticOperationMapper[resource_type].human_readable,
             operations: permissions[resource_type].map((operation) => ({
               name: operation,
@@ -118,7 +119,7 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
             })),
           },
         }),
-        {} as UnpackNestedValue<FormData['permissions']>[number]
+        {} as FormData['permissions']
       )
 
       useFormMethods.setValue('permissions', permissionsAsFormValue)

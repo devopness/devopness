@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Alert, Input, Label, Container, Button } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import { useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { useForm } from 'react-hook-form-v7'
 import ProjectHeader from 'src/components/Projects/Header'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
@@ -11,6 +12,10 @@ import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
 interface EditProjectsProps {
   projectId: number
+}
+
+interface EditProjectFormData {
+  name: string
 }
 
 function EditProjects({ projectId }: EditProjectsProps) {
@@ -31,15 +36,13 @@ function EditProjects({ projectId }: EditProjectsProps) {
   })
   const { triggerNotification } = useNotifications()
 
-  const { register, handleSubmit, formState, setValue, setError } = useForm()
+  const { register, handleSubmit, formState, setValue, setError } =
+    useForm<EditProjectFormData>()
   const backToProjects = (): void => {
     navigate({ to: '..' })
   }
 
-  interface onSubmitProps {
-    name: string
-  }
-  const onSubmit = async ({ name }: onSubmitProps) => {
+  const onSubmit: SubmitHandler<EditProjectFormData> = async ({ name }) => {
     setFormError(null)
     await modify.update(
       {
@@ -56,7 +59,10 @@ function EditProjects({ projectId }: EditProjectsProps) {
       (error) => {
         const parsedError = parseApiError(error as Error)
         setFormError(parsedError.formError)
-        setError(...parsedError.fieldError)
+        const [fieldName, fieldError] = parsedError.fieldError
+        if (fieldName === 'name') {
+          setError(fieldName, fieldError)
+        }
       }
     )
   }
@@ -82,13 +88,12 @@ function EditProjects({ projectId }: EditProjectsProps) {
           helpValue={`The name of your project.`}
         />
         <Input
-          name="name"
           type="text"
           placeholder="Your project"
           disabled={isUpdating || isValidating}
           error={formState.errors?.name}
           defaultValue={project?.name}
-          ref={register({
+          {...register('name', {
             required: true,
           })}
         />

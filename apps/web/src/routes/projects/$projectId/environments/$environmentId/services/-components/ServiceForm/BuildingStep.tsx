@@ -2,22 +2,22 @@ import { useEffect, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Label, RadioSelectCards, FormText, Select } from '@devopness/ui-react'
 import { useStaticServices } from '@hooks/static'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { BannerErrorBoundary } from 'src/routing/templates/BannerErrorBoundary'
+
+import type { ServiceFormData } from '.'
 
 interface SelectOption {
   label: string
-  value: any
+  value: string
 }
 
-interface ServiceType extends SdkModels.StaticServiceType {
-  label: string
-  icon: string
-}
+type ServiceType = ServiceFormData['type']
 
 function BuildingStep() {
   const [supportedVersions, setSupportedVersions] = useState<SelectOption[]>([])
-  const { control, formState, watch, setValue } = useFormContext()
+  const { control, formState, watch, setValue, resetField } =
+    useFormContext<ServiceFormData>()
 
   const { data: staticServices, isLoading, isError } = useStaticServices(true)
 
@@ -31,7 +31,7 @@ function BuildingStep() {
 
   const handleSupportedVersions = (service: ServiceType): void => {
     // Clear version and old versions list immediately to prevent showing stale data
-    setValue('version', null)
+    resetField('version')
     setSupportedVersions([])
 
     const supportedVersions: SelectOption[] = service.supported_versions.map(
@@ -57,12 +57,11 @@ function BuildingStep() {
 
   // Auto-select first version when versions list loads
   useEffect(() => {
-    if (
-      watchFieldType &&
-      watchFieldVersion === null &&
-      supportedVersions.length > 0
-    ) {
-      setValue('version', supportedVersions.at(0))
+    if (watchFieldType && !watchFieldVersion && supportedVersions.length > 0) {
+      const firstSupportedVersion = supportedVersions.at(0)
+      if (firstSupportedVersion) {
+        setValue('version', firstSupportedVersion)
+      }
     }
   }, [supportedVersions, watchFieldType, watchFieldVersion, setValue])
 
@@ -83,7 +82,7 @@ function BuildingStep() {
       <Label value="Service" />
       <Controller
         control={control}
-        render={({ onChange, ref }) => (
+        render={({ field: { onChange }, fieldState }) => (
           <RadioSelectCards
             data={typeOptions.map((type) => ({
               label: type.human_readable,
@@ -92,7 +91,7 @@ function BuildingStep() {
             }))}
             isLoading={isLoading}
             name="type"
-            error={formState.errors?.type}
+            error={fieldState.error}
             inputProps={{
               onChange: ({ target }) => {
                 const selectedType = typeOptions.find(
@@ -103,7 +102,6 @@ function BuildingStep() {
                   handleSupportedVersions(selectedType)
                 }
               },
-              ref,
             }}
           />
         )}
@@ -112,18 +110,19 @@ function BuildingStep() {
         rules={{
           required: true,
         }}
-        defaultValue={null}
       />
 
       <Label value="Version" />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field: { name, onBlur, onChange, value }, fieldState }) => (
           <Select
-            inputRef={ref}
             options={supportedVersions}
-            error={formState.errors?.version}
-            {...controllerProps}
+            error={fieldState.error}
+            name={name}
+            onBlur={onBlur}
+            onChange={onChange}
+            value={value}
           />
         )}
         key="version"
@@ -131,7 +130,6 @@ function BuildingStep() {
         rules={{
           required: true,
         }}
-        defaultValue={null}
       />
     </>
   )

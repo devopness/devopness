@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { render, screen } from 'tests-utils/custom-render'
 
-import { PipelineStepForm } from '.'
+import { PipelineStepForm } from './index'
 
 const mockedUsePipelineStep = jest.fn()
 const mockedUseNotifications = jest.fn()
@@ -23,8 +23,14 @@ jest.mock('src/components/Forms', () => ({
     onSubmit: (data: { name: string; command: string }) => void
   }) => (
     <>
-      <button onClick={onCancel}>cancel</button>
       <button
+        type="button"
+        onClick={onCancel}
+      >
+        Cancel
+      </button>
+      <button
+        type="button"
         onClick={() =>
           onSubmit({
             name: 'Custom step',
@@ -32,10 +38,14 @@ jest.mock('src/components/Forms', () => ({
           })
         }
       >
-        submit
+        Confirm
       </button>
     </>
   ),
+}))
+
+jest.mock('./DetailsStep', () => ({
+  DetailsStep: () => null,
 }))
 
 jest.mock('src/services/hooks/pipelineSteps', () => ({
@@ -51,6 +61,7 @@ describe('PipelineStepForm', () => {
     '/projects/1051/environments/6454/applications/3316/pipelines/122082'
 
   beforeEach(() => {
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined)
     const navigate = jest.fn()
     ;(useNavigate as jest.Mock).mockReturnValue(navigate)
 
@@ -135,5 +146,9 @@ describe('PipelineStepForm', () => {
     expect(navigate).toHaveBeenLastCalledWith({
       to: `${pipelineDetailsUrl}/steps/143856`,
     })
+  })
+
+  afterEach(() => {
+    ;(console.warn as jest.Mock | undefined)?.mockRestore?.()
   })
 })

@@ -5,15 +5,14 @@ import UnfoldLessIcon from '@mui/icons-material/UnfoldLess'
 import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore'
 import Skeleton from '@mui/material/Skeleton'
 import isEmpty from 'lodash/isEmpty'
-import type { NestedValue } from 'react-hook-form'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import {
   clearNestedPermissionError,
   extractNestedPermissionError,
 } from 'src/helpers/form-errors'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type { useStaticPermissions } from 'src/services/hooks/static'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -37,7 +36,7 @@ type PermissionRelation = ReturnType<
 >['data'][number]
 
 type PermissionsStepFormData = {
-  permissions: NestedValue<{
+  permissions: {
     [resource_type in string]: Required<
       Pick<PermissionRelation, 'resource_type' | 'human_readable'>
     > & {
@@ -50,7 +49,7 @@ type PermissionsStepFormData = {
         >
       >[]
     }
-  }>
+  }
 }
 
 type PermissionsStepProps = {
@@ -66,7 +65,7 @@ function PermissionsStep({
     useFormContext<PermissionsStepFormData>()
 
   const { permissions: selectedPermissions } =
-    useFormValues<PermissionsStepFormData>()
+    useFormValuesV7<PermissionsStepFormData>()
 
   const [expandedAccordions, setExpandedAccordions] = useState<
     Record<string, boolean>

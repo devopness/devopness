@@ -1,6 +1,5 @@
-import React from 'react'
 import { Input, Label } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form-v7'
 import type useRole from 'src/services/hooks/role'
 import { FormText, TextArea } from '@devopness/ui-react'
 
@@ -32,9 +31,8 @@ function DetailsStep({ role, mode }: DetailsStepProps) {
       <Input
         type="text"
         key="name"
-        name="name"
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
         defaultValue={role?.name}
@@ -48,9 +46,8 @@ function DetailsStep({ role, mode }: DetailsStepProps) {
       />
       <TextArea
         key="description"
-        name="description"
         error={formState.errors?.description}
-        inputRef={register()}
+        {...register('description')}
         defaultValue={role?.description}
         placeholder="Can deploy applications and manage environment settings"
       />
