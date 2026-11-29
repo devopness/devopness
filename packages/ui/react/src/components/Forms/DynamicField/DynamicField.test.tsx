@@ -56,6 +56,26 @@ describe('DynamicField', () => {
     expect(screen.getByRole('combobox')).toBeInTheDocument()
   })
 
+  it.each([
+    ['string', 'Username', 'textbox'],
+    ['boolean', 'Active', 'combobox'],
+  ] as const)(
+    'renders an accessible label for %s fields',
+    (type, label, role) => {
+      render(
+        <DynamicField
+          name="field"
+          validation={{ type, min: 0, max: type === 'boolean' ? 1 : 100 }}
+          labelProps={{ value: label, helpValue: 'Field help' }}
+        />
+      )
+
+      expect(screen.getByText(label)).toBeInTheDocument()
+      expect(screen.getByRole(role, { name: label })).toBeInTheDocument()
+      expect(screen.getByRole('img', { name: 'Help' })).toBeInTheDocument()
+    }
+  )
+
   it('calls onChange when input value changes', () => {
     const onChange = vi.fn()
     render(

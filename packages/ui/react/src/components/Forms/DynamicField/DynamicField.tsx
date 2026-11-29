@@ -135,6 +135,7 @@ const MapField = ({ type, inputRef, labelProps, ...props }: MapFieldProps) =>
     ),
     boolean: (
       <Select
+        labelProps={labelProps}
         inputRef={inputRef as RefObject<HTMLSelectElement | null>}
         {...props}
         options={[
