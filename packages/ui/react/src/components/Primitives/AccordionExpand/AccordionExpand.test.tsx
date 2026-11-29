@@ -94,4 +94,38 @@ describe('AccordionExpand', () => {
 
     expect(isNavigationAllowed).toBe(true)
   })
+
+  it('does not render a navigation link or external icon for a disabled item with url', () => {
+    const { container } = render(
+      <AccordionExpand
+        label="Test Accordion"
+        items={[{ label: 'Disabled Link', url: '/test', isDisabled: true }]}
+        navigationComponent={NavigationLink}
+      />
+    )
+    fireEvent.click(screen.getByText('Test Accordion'))
+
+    expect(screen.getByText('Disabled Link')).toBeInTheDocument()
+    expect(container.querySelector('a')).toBeNull()
+    expect(screen.queryByRole('link')).not.toBeInTheDocument()
+    expect(
+      container.querySelector('svg[aria-label="openInNewWindow"]')
+    ).not.toBeInTheDocument()
+  })
+
+  it('renders a navigation link and external icon for an enabled item with url', () => {
+    const { container } = render(
+      <AccordionExpand
+        label="Test Accordion"
+        items={[{ label: 'Enabled Link', url: '/test' }]}
+        navigationComponent={NavigationLink}
+      />
+    )
+    fireEvent.click(screen.getByText('Test Accordion'))
+
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/test')
+    expect(
+      container.querySelector('svg[aria-label="openInNewWindow"]')
+    ).toBeInTheDocument()
+  })
 })

@@ -163,7 +163,7 @@ const AccordionExpand = ({
               </div>
             )
 
-            if (option.url && navigationComponent) {
+            if (option.url && navigationComponent && !option.isDisabled) {
               const Nav = navigationComponent
               return (
                 <Nav
