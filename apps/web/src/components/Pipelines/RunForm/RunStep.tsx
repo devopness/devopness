@@ -13,8 +13,7 @@ import {
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
-import { Controller, useFormContext } from 'react-hook-form'
-import type { UnpackNestedValue } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import {
   ResourceName,
   ResourceProvider,
@@ -22,7 +21,7 @@ import {
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { joinPaths } from 'src/utils/joinPaths'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
@@ -61,7 +60,7 @@ function RunStep({
     source_type: sourceTypeField,
     source_ref: sourceRefField,
     targets,
-  } = useFormValues<Partial<UnpackNestedValue<RunPipelineFormData>>>()
+  } = useFormValuesV7<Partial<RunPipelineFormData>>()
   const shouldShowTriggerCommentField = supportsTriggerComment
 
   const sourceTypeName = sourceTypeField?.label
@@ -236,15 +235,14 @@ function RunStep({
             control={control}
             name="trigger_comment"
             defaultValue=""
-            render={({ ref, ...controllerProps }) => (
+            render={({ field }) => (
               <>
                 <Label
                   value="Comment (Optional)"
                   helpValue="Optional comment to explain why this deploy is being triggered."
                 />
                 <TextArea
-                  {...controllerProps}
-                  inputRef={ref}
+                  {...field}
                   error={formState.errors.trigger_comment}
                   maxLength={255}
                   placeholder="Example: Redeploying to apply updated environment variables."

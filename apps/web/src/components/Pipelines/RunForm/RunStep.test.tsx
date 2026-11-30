@@ -1,6 +1,6 @@
 import { useMediaQuery } from '@mui/material'
 import { render, screen } from '@testing-library/react'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 
 import { RunStep } from './RunStep'
 
@@ -17,12 +17,12 @@ function RunStepWrapper({
 }: {
   supportsTriggerComment: boolean
 }) {
-  const methods = useForm<any>({
+  const methods = useForm<{ trigger_comment?: string }>({
     defaultValues: {},
   })
 
   return (
-    <FormProvider<any> {...methods}>
+    <FormProvider<{ trigger_comment?: string }> {...methods}>
       <RunStep
         environmentUrl="/projects/:projectId/environments/:environmentId"
         formTitlePrefix="Deploy"

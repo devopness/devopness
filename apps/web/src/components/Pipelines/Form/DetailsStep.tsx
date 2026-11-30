@@ -7,8 +7,8 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
-import type { Validate } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import type { Validate } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import type { usePipeline } from 'src/services/hooks/pipeline'
@@ -29,7 +29,9 @@ const MAX_PARALLEL_ACTIONS_MIN = 0
  */
 const MAX_PARALLEL_ACTIONS_MAX = 10
 
-const validateMaxParallelActions: Validate = (value) => {
+const validateMaxParallelActions: Validate<string, DetailsStepFormData> = (
+  value
+) => {
   const parsedValue = Number(value ?? 0)
 
   if (parsedValue < MAX_PARALLEL_ACTIONS_MIN) {
@@ -92,19 +94,18 @@ function DetailsStep({ pipeline, isEditRoute }: DetailsStepProps) {
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field, fieldState }) => (
           <Select
-            inputRef={ref}
             options={operationOptions}
-            error={formState.errors?.operation}
+            placeholder="Select..."
+            error={fieldState.error}
             isLoading={isLoading}
             isReadOnly={isEditRoute}
-            {...controllerProps}
+            {...field}
           />
         )}
         key="operation"
         name="operation"
-        placeholder="Select..."
         rules={{
           required: true,
         }}
@@ -123,9 +124,8 @@ function DetailsStep({ pipeline, isEditRoute }: DetailsStepProps) {
       />
       <Input
         type="text"
-        name="name"
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
         defaultValue={pipeline?.name}
@@ -142,13 +142,12 @@ function DetailsStep({ pipeline, isEditRoute }: DetailsStepProps) {
       />
       <Input
         type="number"
-        name="max_parallel_actions"
         min={MAX_PARALLEL_ACTIONS_MIN}
         max={MAX_PARALLEL_ACTIONS_MAX}
         placeholder="0 (Unlimited), 1 (an action at a time) ... "
         error={formState.errors?.max_parallel_actions}
         defaultValue={pipeline?.max_parallel_actions}
-        ref={register({
+        {...register('max_parallel_actions', {
           validate: validateMaxParallelActions,
         })}
       />

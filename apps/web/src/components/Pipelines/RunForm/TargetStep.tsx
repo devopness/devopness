@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo } from 'react'
-import type { UnpackNestedValue } from 'react-hook-form'
+import { useEffect, useMemo } from 'react'
+import type { SdkModels } from '@devopness/sdk-js'
+import { Controller } from 'react-hook-form-v7'
 import { Label, FormText, Select, type OptionProps } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import type { useServers } from 'src/services/hooks/servers'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -19,12 +20,10 @@ type TargetStepProps = {
 }
 
 type TargetStepFormData = {
-  targets?: UnpackNestedValue<
-    OptionProps<
-      | ReturnType<typeof useServers>['data'][number]
-      | (typeof ADD_NEW_TARGET)['value']
-    >[]
-  >
+  targets?: OptionProps<
+    | ReturnType<typeof useServers>['data'][number]
+    | (typeof ADD_NEW_TARGET)['value']
+  >[]
 }
 
 const ADD_NEW_TARGET = buildAddNewResourceTypeOption({
@@ -44,7 +43,7 @@ function TargetStep({
   formTitlePrefix,
   servers,
 }: TargetStepProps) {
-  const { clearErrors, formState, register, setValue } =
+  const { clearErrors, control, setValue } =
     useFormContext<TargetStepFormData>()
 
   const targets = useMemo(
@@ -75,7 +74,7 @@ function TargetStep({
     [defaultTargets, targets]
   )
 
-  const currentValues = useFormValues<TargetStepFormData>()
+  const currentValues = useFormValuesV7<TargetStepFormData>()
 
   // Set default targets when they become available (after async load completes)
   useEffect(() => {
@@ -101,37 +100,42 @@ function TargetStep({
           ${label.servers} already linked to this resource are pre-selected by default.
         `}
       />
-      <Select<
-        NonNullable<
-          UnpackNestedValue<TargetStepFormData['targets']>
-        >[number]['value']
-      >
-        defaultValue={defaultTargetsOptions}
-        error={formState.errors?.targets}
-        inputRef={
-          register('targets', {
-            required: true,
-            validate: (value) => {
-              if (value.length === 0) {
-                return 'At least one server is required'
-              }
-            },
-          }) as unknown as React.MutableRefObject<any>
-        }
-        isMulti
+      <Controller
+        control={control}
         name="targets"
-        options={targets}
-        onChange={(value) => {
-          // Environments with one available server select it automatically. Select emits
-          // that choice as one option, so normalize it to the multi-server form shape used
-          // by validation, review, and action submission.
-          setValue(
-            'targets',
-            isDefined(value) ? (Array.isArray(value) ? value : [value]) : []
-          )
-          clearErrors('targets')
+        defaultValue={defaultTargetsOptions ?? []}
+        rules={{
+          required: true,
+          validate: (value) => {
+            if (!value || value.length === 0) {
+              return 'At least one server is required'
+            }
+          },
         }}
-        placeholder={`Select ${label.servers} to run the operation`}
+        render={({ field: { name, onBlur, onChange, value }, fieldState }) => (
+          <Select<SdkModels.ServerRelation | (typeof ADD_NEW_TARGET)['value']>
+            error={fieldState.error}
+            isMulti
+            name={name}
+            onBlur={onBlur}
+            options={targets}
+            onChange={(selected) => {
+              // Environments with one available server select it automatically. Select emits
+              // that choice as one option, so normalize it to the multi-server form shape used
+              // by validation, review, and action submission.
+              onChange(
+                isDefined(selected)
+                  ? Array.isArray(selected)
+                    ? selected
+                    : [selected]
+                  : []
+              )
+              clearErrors('targets')
+            }}
+            placeholder={`Select ${label.servers} to run the operation`}
+            value={value}
+          />
+        )}
       />
     </>
   )

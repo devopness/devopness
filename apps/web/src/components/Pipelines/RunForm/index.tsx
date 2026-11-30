@@ -10,8 +10,8 @@ import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import camelCase from 'lodash/camelCase'
 import startCase from 'lodash/startCase'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   ALLOWED_TARGET_RESOURCE_TYPES,
@@ -187,10 +187,10 @@ function RunPipelineForm({
 
           useFormMethods.setValue('source_ref', {
             label: lastDeployedRef.name,
-            iconNameLabel: lastDeployment.source_type satisfies Icon,
+            icon: lastDeployment.source_type satisfies Icon,
             value: lastDeployedRef,
             labelDescription: `(${commit.hash.slice(0, 8)}) ${commit.message}`,
-            iconNameLabelDescription:
+            labelDescriptionIconName:
               lastDeployment.source_type === 'branch'
                 ? ('commit' satisfies Icon)
                 : undefined,

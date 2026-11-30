@@ -8,13 +8,12 @@ import {
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import type { Icon } from 'src/helpers/iconLoader'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
@@ -26,23 +25,18 @@ import { formatPipelineToFormOption } from './utils'
 const branchStepImage = getImageAssetURLFor('deploy_application.png')
 
 type SourceStepFormData = {
-  pipeline?: NestedValue<
-    OptionProps<
-      | Pick<
-          SdkModels.PipelineRelation,
-          'id' | 'name' | 'operation' | 'operation_human_readable'
-        >
-      | (typeof ADD_NEW_PIPELINE)['value']
-    >
-  >
-  source_type?: NestedValue<
-    OptionProps<(typeof deployVariables)[number]['name']>
-  >
-  source_ref?:
-    | NestedValue<
-        OptionProps<SdkModels.RepositoryBranch | SdkModels.RepositoryTag>
+  pipeline?: OptionProps<
+    | Pick<
+        SdkModels.PipelineRelation,
+        'id' | 'name' | 'operation' | 'operation_human_readable'
       >
+    | (typeof ADD_NEW_PIPELINE)['value']
+  >
+  source_type?: OptionProps<(typeof deployVariables)[number]['name']>
+  source_ref?:
+    | OptionProps<SdkModels.RepositoryBranch | SdkModels.RepositoryTag>
     | string
+    | null
 }
 
 type SourceStepProps = {
@@ -143,8 +137,8 @@ function SourceStep({
   branches,
   tags,
 }: SourceStepProps) {
-  const { source_type, pipeline } = useFormValues<SourceStepFormData>()
-  const { formState, control } = useFormContext<SourceStepFormData>()
+  const { source_type, pipeline } = useFormValuesV7<SourceStepFormData>()
+  const { control, setValue } = useFormContext<SourceStepFormData>()
   const pipelineOptions = useMemo(
     () => [
       ...(pipelines?.map(formatPipelineToFormOption) ?? []),
@@ -156,10 +150,10 @@ function SourceStep({
   const tagOptions =
     tags?.map((tag) => ({
       label: tag.name,
-      iconNameLabel: 'tag' satisfies Icon,
+      icon: 'tag' satisfies Icon,
       value: tag,
       labelDescription: '',
-      iconNameLabelDescription: undefined,
+      labelDescriptionIconName: undefined,
     })) ?? []
   const isDeployPipeline =
     isDefined(pipeline) &&
@@ -220,23 +214,17 @@ function SourceStep({
       <Label value="Pipeline" />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select<
-            UnpackNestedValue<
-              NonNullable<SourceStepFormData['pipeline']>
-            >['value']
-          >
-            inputRef={ref}
+        render={({ field, fieldState }) => (
+          <Select<NonNullable<SourceStepFormData['pipeline']>['value']>
             options={pipelineOptions}
-            error={formState.errors?.pipeline}
+            placeholder="Select..."
+            error={fieldState.error}
             isLoading={loading?.pipelines}
-            {...controllerProps}
+            {...field}
           />
         )}
         name="pipeline"
-        aria-label="pipeline"
         key="pipeline"
-        placeholder="Select..."
         rules={{
           required: true,
         }}
@@ -249,26 +237,34 @@ function SourceStep({
           <Label value="Source" />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
+            render={({ field, fieldState }) => (
               <Select
-                inputRef={ref}
                 options={deployVariables.map(({ human_readable, name }) => ({
                   label: human_readable,
                   value: name,
                 }))}
-                error={formState.errors?.source_type}
-                defaultValue={{
-                  label: deployVariables[0].human_readable,
-                  value: deployVariables[0].name,
-                }}
+                placeholder="Select..."
+                aria-label="source_type"
+                error={fieldState.error}
                 isLoading={loading.variables}
-                {...controllerProps}
+                {...field}
+                onChange={(selected) => {
+                  field.onChange(selected)
+
+                  if (!isDefined(selected) || !('value' in selected)) return
+
+                  if (selected.value === 'commit') {
+                    setValue('source_ref', '')
+                  } else if (selected.value === 'branch') {
+                    setValue('source_ref', branchOptions[0] ?? null)
+                  } else if (selected.value === 'tag') {
+                    setValue('source_ref', tagOptions[0] ?? null)
+                  }
+                }}
               />
             )}
             name="source_type"
-            aria-label="source_type"
             key="source_type"
-            placeholder="Select..."
             rules={{
               required: true,
             }}
@@ -288,22 +284,25 @@ function SourceStep({
                   />
                   <Controller
                     control={control}
-                    render={({ ref, ...controllerProps }) =>
+                    render={({ field, fieldState }) =>
                       name === 'commit' ? (
                         <Input
                           type="text"
-                          ref={ref}
-                          error={formState.errors.source_ref}
-                          {...controllerProps}
-                          value={controllerProps.value ?? ''}
+                          error={fieldState.error}
+                          {...field}
+                          value={
+                            typeof field.value === 'string' ? field.value : ''
+                          }
                         />
                       ) : (
                         <Select
                           {...getVariableOptions(name)}
-                          error={formState.errors.source_ref}
-                          inputRef={ref}
+                          error={fieldState.error}
                           isLoading={loading.variables}
-                          {...controllerProps}
+                          {...field}
+                          value={
+                            typeof field.value === 'string' ? null : field.value
+                          }
                         />
                       )
                     }
