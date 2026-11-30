@@ -1,5 +1,6 @@
 import { Label, Select } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
+import type { TeamToResourceFormData } from './types'
 
 interface EnvironmentSelectorProps {
   environmentOptions: Array<{
@@ -17,21 +18,20 @@ function EnvironmentSelector({
   isLoading,
   disabled,
 }: EnvironmentSelectorProps) {
-  const { control, formState } = useFormContext()
+  const { control } = useFormContext<TeamToResourceFormData>()
 
   return (
     <>
       <Label value="Environment" />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field, fieldState }) => (
           <Select
-            inputRef={ref}
             options={environmentOptions}
-            error={formState.errors?.environment_id}
+            error={fieldState.error}
             isLoading={isLoading}
             isDisabled={disabled}
-            {...controllerProps}
+            {...field}
           />
         )}
         key="environment_id"
@@ -39,7 +39,6 @@ function EnvironmentSelector({
         rules={{
           required: true,
         }}
-        defaultValue={null}
       />
     </>
   )

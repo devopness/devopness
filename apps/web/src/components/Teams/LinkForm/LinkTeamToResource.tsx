@@ -8,8 +8,8 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import type { Control } from 'react-hook-form'
-import { FormProvider, useForm, useWatch } from 'react-hook-form'
+import type { Control } from 'react-hook-form-v7'
+import { FormProvider, useForm, useWatch } from 'react-hook-form-v7'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import { useEnvironments } from 'src/services/hooks/environments'
@@ -75,19 +75,22 @@ export function LinkTeamToResource({
     fieldList
   )
 
-  const projectIdValue = useWatch({
+  const projectIdValue = useWatch<TeamToResourceFormData, 'project_id'>({
     name: 'project_id',
     control: form.control,
-  }) as { value: string } | undefined
+  })
 
-  const environmentIdValue = useWatch({
-    name: 'environment_id',
+  const environmentIdValue = useWatch<TeamToResourceFormData, 'environment_id'>(
+    {
+      name: 'environment_id',
+      control: form.control,
+    }
+  )
+
+  const roleIdValue = useWatch<TeamToResourceFormData, 'role_id'>({
+    name: 'role_id',
     control: form.control,
-  }) as { value: string } | undefined
-
-  const roleIdValue = useWatch({ name: 'role_id', control: form.control }) as
-    | { value: string }
-    | undefined
+  })
 
   const selectedProject = useSelectedById(
     formData.data.projects,
@@ -265,14 +268,8 @@ function useFormData({
 
   const selectedProjectId = useWatch({ name: 'project_id', control })
 
-  const isSelectOption = (value: unknown): value is { value: string } =>
-    typeof value === 'object' &&
-    value !== null &&
-    'value' in value &&
-    typeof (value as { value: unknown }).value === 'string'
-
   const projectId =
-    resourceLevel === 'ENVIRONMENT' && isSelectOption(selectedProjectId)
+    resourceLevel === 'ENVIRONMENT' && selectedProjectId?.value
       ? int(selectedProjectId.value)
       : undefined
 

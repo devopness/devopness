@@ -1,5 +1,6 @@
 import { Label, Select } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
+import type { TeamToResourceFormData } from './types'
 
 interface ProjectSelectorProps {
   projectOptions: Array<{
@@ -12,20 +13,19 @@ interface ProjectSelectorProps {
 }
 
 function ProjectSelector({ projectOptions, isLoading }: ProjectSelectorProps) {
-  const { control, formState } = useFormContext()
+  const { control } = useFormContext<TeamToResourceFormData>()
 
   return (
     <>
       <Label value="Project" />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field, fieldState }) => (
           <Select
-            inputRef={ref}
             options={projectOptions}
-            error={formState.errors?.project_id}
+            error={fieldState.error}
             isLoading={isLoading}
-            {...controllerProps}
+            {...field}
           />
         )}
         key="project_id"
@@ -33,7 +33,6 @@ function ProjectSelector({ projectOptions, isLoading }: ProjectSelectorProps) {
         rules={{
           required: true,
         }}
-        defaultValue={null}
       />
     </>
   )

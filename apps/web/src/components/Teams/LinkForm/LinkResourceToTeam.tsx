@@ -9,8 +9,8 @@ import {
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
-import type { Control } from 'react-hook-form'
-import { FormProvider, useForm, useWatch } from 'react-hook-form'
+import type { Control } from 'react-hook-form-v7'
+import { FormProvider, useForm, useWatch } from 'react-hook-form-v7'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import { useEnvironment } from 'src/services/hooks/environment'
@@ -71,12 +71,14 @@ export function LinkResourceToTeam(props: LinkResourceToTeamProps) {
     fieldList
   )
 
-  const teamIdValue = useWatch({ name: 'team_id', control: form.control }) as
-    | { value: string }
-    | undefined
-  const roleIdValue = useWatch({ name: 'role_id', control: form.control }) as
-    | { value: string }
-    | undefined
+  const teamIdValue = useWatch<ResourceToTeamFormData, 'team_id'>({
+    name: 'team_id',
+    control: form.control,
+  })
+  const roleIdValue = useWatch<ResourceToTeamFormData, 'role_id'>({
+    name: 'role_id',
+    control: form.control,
+  })
 
   const selectedTeam = useSelectedById(formData.data.teams, teamIdValue?.value)
   const selectedRole = useSelectedById(formData.data.roles, roleIdValue?.value)

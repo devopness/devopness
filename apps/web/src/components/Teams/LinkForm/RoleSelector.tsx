@@ -1,6 +1,6 @@
 import { Label, Select } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
-import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import { Controller, useFormContext } from 'react-hook-form-v7'
+import type { LinkTeamFormData } from './types'
 
 interface RoleSelectorProps {
   roleOptions: Array<{
@@ -14,7 +14,7 @@ interface RoleSelectorProps {
 }
 
 function RoleSelector({ roleOptions, isLoading }: RoleSelectorProps) {
-  const { control, formState } = useFormContext()
+  const { control } = useFormContext<LinkTeamFormData>()
 
   return (
     <>
@@ -24,13 +24,12 @@ function RoleSelector({ roleOptions, isLoading }: RoleSelectorProps) {
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field, fieldState }) => (
           <Select
-            inputRef={ref}
             options={roleOptions}
-            error={formState.errors?.role_id}
+            error={fieldState.error}
             isLoading={isLoading}
-            {...controllerProps}
+            {...field}
           />
         )}
         key="role_id"
@@ -38,7 +37,6 @@ function RoleSelector({ roleOptions, isLoading }: RoleSelectorProps) {
         rules={{
           required: true,
         }}
-        defaultValue={null}
       />
     </>
   )

@@ -1,6 +1,6 @@
 import { Label, Select } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
-import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import { Controller, useFormContext } from 'react-hook-form-v7'
+import type { ResourceToTeamFormData } from './types'
 
 interface TeamSelectorProps {
   teamOptions: Array<{
@@ -13,7 +13,7 @@ interface TeamSelectorProps {
 }
 
 function TeamSelector({ teamOptions, isLoading }: TeamSelectorProps) {
-  const { control, formState } = useFormContext()
+  const { control } = useFormContext<ResourceToTeamFormData>()
 
   return (
     <>
@@ -23,13 +23,12 @@ function TeamSelector({ teamOptions, isLoading }: TeamSelectorProps) {
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field, fieldState }) => (
           <Select
-            inputRef={ref}
             options={teamOptions}
-            error={formState.errors?.team_id}
+            error={fieldState.error}
             isLoading={isLoading}
-            {...controllerProps}
+            {...field}
           />
         )}
         key="team_id"
@@ -37,7 +36,6 @@ function TeamSelector({ teamOptions, isLoading }: TeamSelectorProps) {
         rules={{
           required: true,
         }}
-        defaultValue={null}
       />
     </>
   )
