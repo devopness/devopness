@@ -102,11 +102,11 @@
     "storybook": "10.6.7",
     "typescript": "^7.0.2",
     "unplugin-dts": "^1.1.2",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vite-plugin-dts": "^5.1.2",
     "vite-plus": "1.8.0",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "react": "^19.3.0",
