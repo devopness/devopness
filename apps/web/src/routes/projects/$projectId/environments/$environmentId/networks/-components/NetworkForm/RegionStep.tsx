@@ -1,5 +1,5 @@
 import React from 'react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import {
   Label,
   FormText,
@@ -12,22 +12,24 @@ import { addNetworkImage } from './index'
 import { Img } from './styled'
 
 type RegionStepFormData = {
-  region: OptionProps<string>
-  zone?: OptionProps<string>
+  region?: OptionProps<string> | null
+  zone?: OptionProps<string> | null
+}
+
+type RegionStepInput = {
+  id: string
+  label: string
+  key: keyof RegionStepFormData
+  initialValue?: OptionProps<string>
+  options: OptionProps<string>[]
 }
 
 type RegionStepProps = {
-  inputs: {
-    id: string
-    label: string
-    key: string
-    initialValue?: OptionProps
-    options: OptionProps[]
-  }[]
+  inputs: RegionStepInput[]
 }
 
 function RegionStep({ inputs }: RegionStepProps) {
-  const { control, formState } = useFormContext()
+  const { control } = useFormContext<RegionStepFormData>()
 
   return (
     <>
@@ -45,13 +47,12 @@ function RegionStep({ inputs }: RegionStepProps) {
           <Label value={label} />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
+            render={({ field, fieldState }) => (
               <Select
-                inputRef={ref}
                 options={options}
-                error={formState.errors ? formState.errors[key] : null}
+                error={fieldState.error}
                 isReadOnly={!!initialValue}
-                {...controllerProps}
+                {...field}
               />
             )}
             name={key}
@@ -67,4 +68,4 @@ function RegionStep({ inputs }: RegionStepProps) {
 }
 
 export { RegionStep }
-export type { RegionStepFormData }
+export type { RegionStepFormData, RegionStepInput }

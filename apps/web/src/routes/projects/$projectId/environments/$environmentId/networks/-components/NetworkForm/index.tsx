@@ -8,8 +8,8 @@ import {
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm, useWatch } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm, useWatch } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -25,6 +25,7 @@ import { CredentialStep } from './CredentialStep'
 import type { DetailsStepFormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'
 import type { RegionStepFormData } from './RegionStep'
+import type { RegionStepInput } from './RegionStep'
 import { RegionStep } from './RegionStep'
 import { ReviewStep } from './ReviewStep'
 
@@ -120,7 +121,7 @@ function NetworkForm({
               cloudServiceCode as SdkModels.ServerCloudServiceCode,
             settings: {
               cidr_block: cidr_block,
-              region: region?.value,
+              region: region!.value,
             },
           },
         },
@@ -192,7 +193,7 @@ function NetworkForm({
 
   const getRegionStepInputs = (
     scope: SdkModels.CloudProviderServiceResourceTypeScope | undefined
-  ) => {
+  ): RegionStepInput[] => {
     switch (scope) {
       case SdkModels.CloudProviderServiceResourceTypeScope.Global:
         return [

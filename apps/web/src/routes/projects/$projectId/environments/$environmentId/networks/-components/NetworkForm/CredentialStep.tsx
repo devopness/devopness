@@ -10,12 +10,11 @@ import {
 } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation } from '@tanstack/react-router'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import type { useNetwork } from 'src/services/hooks/network/network'
 import { Redirect } from 'src/utils/router-redirect'
@@ -26,14 +25,16 @@ import type { RegionStepFormData } from './RegionStep'
 import { Img } from './styled'
 
 type CredentialStepFormData = {
-  credential_provider: NestedValue<OptionProps<string>>
-  credential: NestedValue<
-    OptionProps<
-      | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
-      | ReturnType<typeof buildAddNewResourceTypeOption>['value']
-    >
-  >
+  credential_provider: OptionProps<string>
+  credential: OptionProps<
+    | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
+    | ReturnType<typeof buildAddNewResourceTypeOption>['value']
+  > | null
 } & RegionStepFormData
+
+type CredentialOptionValue = NonNullable<
+  CredentialStepFormData['credential']
+>['value']
 
 type CredentialStepProps = {
   network: ReturnType<typeof useNetwork>['data']
@@ -58,7 +59,7 @@ function CredentialStep({
     watch,
   } = useFormContext<CredentialStepFormData>()
   const { credential_provider: credentialProvider, credential } =
-    useFormValues<CredentialStepFormData>()
+    useFormValuesV7<CredentialStepFormData>()
   const {
     data: staticCredentialData,
     isLoading: isLoadingCredentialProviders,
@@ -131,11 +132,13 @@ function CredentialStep({
   }, [register])
 
   useEffect(() => {
+    const networkProvider = networkProviderOptions[0]
+
     if (
-      isDefined(networkProviderOptions.at(0)) &&
-      credentialProvider?.value !== networkProviderOptions.at(0)?.value
+      isDefined(networkProvider) &&
+      credentialProvider?.value !== networkProvider.value
     ) {
-      setValue('credential_provider', networkProviderOptions.at(0))
+      setValue('credential_provider', networkProvider)
     }
   }, [networkProviderOptions, credentialProvider?.value, setValue])
 
@@ -199,16 +202,13 @@ function CredentialStep({
       <Label value={label.credential} />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select<
-            UnpackNestedValue<CredentialStepFormData['credential']>['value']
-          >
-            inputRef={ref}
+        render={({ field, fieldState }) => (
+          <Select<CredentialOptionValue>
             options={credentialOptions}
-            error={formState.errors?.credential}
+            error={fieldState.error}
             isDisabled={shouldDisableCredentialSelector}
             isClearable
-            {...controllerProps}
+            {...field}
           />
         )}
         key="credential"

@@ -1,6 +1,6 @@
 import type { SdkModels } from '@devopness/sdk-js'
 import { Input, Label, FormText, Illustration } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form-v7'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
 import type { useNetwork } from 'src/services/hooks/network/network'
@@ -21,7 +21,7 @@ type DetailsStepProps = {
 }
 
 function DetailsStep({ inputSettings, network }: DetailsStepProps) {
-  const { register, formState } = useFormContext()
+  const { register, formState } = useFormContext<DetailsStepFormData>()
   const hasCidrBlock =
     inputSettings?.some(({ name }) => name === 'cidr_block') || false
 
@@ -43,10 +43,9 @@ function DetailsStep({ inputSettings, network }: DetailsStepProps) {
       <Input
         type="text"
         key="name"
-        name="name"
         placeholder="my-network"
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
         defaultValue={network?.name}
@@ -61,10 +60,9 @@ function DetailsStep({ inputSettings, network }: DetailsStepProps) {
         <Input
           type="text"
           key="provision_input.settings.cidr_block"
-          name="cidr_block"
           placeholder={textDefinitions.cidrBlockPlaceholder}
           error={formState.errors?.cidr_block}
-          ref={register({
+          {...register('cidr_block', {
             required: true,
             validate: (value) => validateCidrBlock(value),
           })}
