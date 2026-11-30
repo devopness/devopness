@@ -7,7 +7,7 @@
       "dependencies": {
         "@clerk/clerk-react": "^5.61.3",
         "@devopness/sdk-js": "3.6.6",
-        "@devopness/ui-react": "2.213.2",
+        "@devopness/ui-react": "2.213.3",
         "@melloware/react-logviewer": "~6.6.0",
         "@mui/icons-material": "^9.6.0",
         "@mui/material": "^9.6.0",
@@ -202,7 +202,7 @@
 
     "@devopness/sdk-js": ["@devopness/sdk-js@3.6.6", "", { "dependencies": { "@types/parse-link-header": "^2.0.3", "axios": "^1.21.1", "parse-link-header": "^2.0.0" } }, "sha512-EkyJy88E7Aa6bsc77HQfSPEFFJANE8wNvXUh1d47J1MLK6o6RbnxvjnLByaVVdKnBZt3rO+E6XBUhEso62mGVQ=="],
 
-    "@devopness/ui-react": ["@devopness/ui-react@2.213.2", "", { "dependencies": { "@mui/icons-material": "9.5.0", "@mui/material": "9.5.0", "@mui/styled-engine-sc": "9.5.0", "@radix-ui/react-slot": "^1.4.0", "@radix-ui/themes": "^3.3.0", "@tanstack/react-table": "^9.3.1", "classnames": "^2.5.1", "framer-motion": "^14.9.1", "ldrs": "^1.1.9", "lodash": "^4.18.1", "material-ui-popup-state": "^5.3.7", "path-browserify": "^1.0.1", "react-dnd": "16.0.1", "react-dnd-html5-backend": "16.0.1", "react-icons": "^5.7.0", "react-select": "^5.10.2", "react-spinners": "^0.17.1", "styled-components": "^6.6.0" }, "peerDependencies": { "react": "^19.3.0", "react-dom": "^19.3.0" } }, "sha512-uWFl4YLhhTJuAzrfZFZkFSLREVpo61fMWKhfkZEnj6JnDiR5wHYn4O5nz9CvzWwiROXc2PuPOWat3HWLBkCfmQ=="],
+    "@devopness/ui-react": ["@devopness/ui-react@2.213.3", "", { "dependencies": { "@mui/icons-material": "9.5.0", "@mui/material": "9.5.0", "@mui/styled-engine-sc": "9.5.0", "@radix-ui/react-slot": "^1.4.0", "@radix-ui/themes": "^3.3.0", "@tanstack/react-table": "^9.3.1", "classnames": "^2.5.1", "framer-motion": "^14.14.0", "ldrs": "^1.1.9", "lodash": "^4.18.1", "material-ui-popup-state": "^5.3.7", "path-browserify": "^1.0.1", "react-dnd": "16.0.1", "react-dnd-html5-backend": "16.0.1", "react-icons": "^5.7.0", "react-select": "^5.10.2", "react-spinners": "^0.17.1", "styled-components": "^6.6.0" }, "peerDependencies": { "react": "^19.3.0", "react-dom": "^19.3.0" } }, "sha512-qz8E8wwzDA1i3hxsDPhUEHmm5WMJd/f49jzR9RalNgkjSZ4lV2q/N7idY/o+rvuQDirets4Rn42xpYBXQO2lBw=="],
 
     "@emnapi/core": ["@emnapi/core@2.0.0-beta.2", "", { "dependencies": { "@emnapi/wasi-threads": "2.2.0", "tslib": "^2.4.0" } }, "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A=="],
 
