@@ -60,10 +60,10 @@
     "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "devDependencies": {
-    "@openapitools/openapi-generator-cli": "^2.42.2",
+    "@openapitools/openapi-generator-cli": "^2.44.0",
     "axios-mock-adapter": "^2.1.0",
     "husky": "9.1.7",
-    "vite-plus": "1.7.0",
+    "vite-plus": "1.8.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {
