@@ -427,17 +427,6 @@ const Dropdown = ({
                             }
                             option.linkProps?.onClick?.(event)
                           }}
-                          onKeyDown={(event) => {
-                            option.linkProps?.onKeyDown?.(event)
-                            if (
-                              event.defaultPrevented ||
-                              event.key !== 'Enter'
-                            ) {
-                              return
-                            }
-                            event.preventDefault()
-                            event.currentTarget.click()
-                          }}
                         >
                           <MenuOption
                             id={`option_${index.toString()}`}

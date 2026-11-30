@@ -428,7 +428,7 @@ describe('Dropdown', () => {
 
         await user.click(screen.getByText('Menu'))
         pressKey('ArrowDown')
-        pressKey('Enter')
+        await user.keyboard('{Enter}')
 
         await waitFor(() => {
           expect(onSelect).toHaveBeenCalledTimes(1)
@@ -440,6 +440,79 @@ describe('Dropdown', () => {
       } finally {
         document.removeEventListener('click', captureClick)
       }
+    })
+
+    it('keeps native link activation and modifier keys on Enter', async () => {
+      const onSelect = vi.fn()
+      const keyDownEvents: KeyboardEvent[] = []
+      const clickEvents: MouseEvent[] = []
+      const captureKeyDown = (event: KeyboardEvent) => {
+        keyDownEvents.push(event)
+      }
+      const captureClick = (event: Event) => {
+        clickEvents.push(event as MouseEvent)
+      }
+      document.addEventListener('keydown', captureKeyDown)
+      document.addEventListener('click', captureClick)
+
+      try {
+        render(
+          <Dropdown
+            id="test-dropdown"
+            anchorType="button"
+            label="Menu"
+            options={[{ label: 'Modifier Link', url: '/modifier-link' }]}
+            onSelect={onSelect}
+          />
+        )
+
+        await user.click(screen.getByText('Menu'))
+        pressKey('ArrowDown')
+        clickEvents.length = 0
+
+        await user.keyboard('{Control>}{Enter}{/Control}')
+
+        const enterKeyDown = keyDownEvents.find(
+          (event) => event.key === 'Enter'
+        )
+        expect(enterKeyDown).toBeDefined()
+        expect(enterKeyDown?.ctrlKey).toBe(true)
+        expect(enterKeyDown?.defaultPrevented).toBe(false)
+        expect(clickEvents.filter((event) => !event.ctrlKey)).toHaveLength(0)
+      } finally {
+        document.removeEventListener('keydown', captureKeyDown)
+        document.removeEventListener('click', captureClick)
+      }
+    })
+
+    it('lets a consumer link key handler cancel native link activation', async () => {
+      const onSelect = vi.fn()
+      const linkOnKeyDown = vi.fn((event: ReactKeyboardEvent) => {
+        event.preventDefault()
+      })
+
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[
+            {
+              label: 'Cancelled Link',
+              url: '/cancelled-link',
+              linkProps: { onKeyDown: linkOnKeyDown },
+            },
+          ]}
+          onSelect={onSelect}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      pressKey('ArrowDown')
+      await user.keyboard('{Enter}')
+
+      expect(linkOnKeyDown).toHaveBeenCalledTimes(1)
+      expect(onSelect).not.toHaveBeenCalled()
     })
 
     it('calls the consumer link onClick handler once when a link option is clicked', async () => {
