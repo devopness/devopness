@@ -1,5 +1,11 @@
 # @devopness/ui-react
 
+## 2.213.4
+
+### Patch Changes
+
+- [#3873](https://github.com/devopness/devopness/pull/3873) [`08089c0`](https://github.com/devopness/devopness/commit/08089c07f5baebbc70232ff77b7e1e17a17514ac) Thanks [@pratik340](https://github.com/pratik340)! - Fix Boolean field labels not rendering in DynamicField.
+
 ## 2.213.3
 
 ### Patch Changes
