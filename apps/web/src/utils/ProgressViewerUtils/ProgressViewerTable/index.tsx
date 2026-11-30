@@ -253,8 +253,8 @@ function ProgressViewerTable({
 
   const { data: openedActionStepLog } = useLog(
     openedAction?.id,
-    selectedLog?.targetId ?? 0,
-    selectedLog?.order ?? 0
+    selectedLog?.targetId,
+    selectedLog?.order
   )
 
   const findActionLogStep = useCallback(

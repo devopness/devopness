@@ -13,8 +13,8 @@ const fetcher = ([actionId, targetId, actionStepOrder]: [
 
 const useLog = (
   actionId: number | undefined,
-  targetId: number,
-  actionStepOrder: number,
+  targetId: number | undefined,
+  actionStepOrder: number | undefined,
   options: SWRConfiguration<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
@@ -24,12 +24,15 @@ const useLog = (
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(isDefined(actionId), [
-      actionId,
-      targetId,
-      actionStepOrder,
-      `action/${actionId}/targets/${targetId}/steps/${actionStepOrder}/logs`,
-    ]),
+    handleFetchSWR(
+      isDefined(actionId) && isDefined(targetId) && isDefined(actionStepOrder),
+      [
+        actionId,
+        targetId,
+        actionStepOrder,
+        `action/${actionId}/targets/${targetId}/steps/${actionStepOrder}/logs`,
+      ]
+    ),
     fetcher,
     options
   )
