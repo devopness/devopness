@@ -8,12 +8,9 @@ import {
   Tooltip,
   NavigationLink as Link,
 } from '@devopness/ui-react'
+import { Link as RouterLink } from '@tanstack/react-router'
 import { useMediaQuery } from '@mui/material'
-import {
-  useLocation,
-  useNavigate,
-  type NavigateFn,
-} from '@tanstack/react-router'
+import { useLocation, type NavigateFn } from '@tanstack/react-router'
 import type { HelpCenter } from 'src/components/HelpCenter'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
@@ -354,7 +351,6 @@ function ActionButtons({
   ActionButtonsProps & {
     styles?: React.CSSProperties
   }) {
-  const navigate = useNavigate()
   const { resourceTypeHumanReadable, ...addProps } = navigateButtons.add ?? {}
 
   return (
@@ -417,15 +413,24 @@ function ActionButtons({
                   ...navigateButtons.actions.operations.map(
                     ({ name, label, ...operation }) => ({
                       label: label,
-                      onClick: () => navigate({ to: navigateUrl(name) as any }),
+                      url: navigateUrl(name),
+                      linkProps: {
+                        as: RouterLink,
+                        target: '_self' as const,
+                        hideExternalUrlIcon: true,
+                      },
                       ...operation,
                     })
                   ),
                   {
                     label: 'View previous actions',
                     brokenSequence: true,
-                    onClick: () =>
-                      navigate({ to: navigateUrl('actions') as any }),
+                    url: navigateUrl('actions'),
+                    linkProps: {
+                      as: RouterLink,
+                      target: '_self' as const,
+                      hideExternalUrlIcon: true,
+                    },
                   },
                 ] satisfies DropdownOption[]
               }
@@ -495,16 +500,24 @@ function CrudButtons({
                   label: 'Archive',
                   brokenSequence: true,
                   color: 'red.500',
-                  onClick: () =>
-                    navigate({ to: navigateUrl('archive') as any }),
+                  url: navigateUrl('archive'),
+                  linkProps: {
+                    as: RouterLink,
+                    target: '_self',
+                    hideExternalUrlIcon: true,
+                  },
                 },
                 {
                   key: 'unarchive',
                   label: 'Unarchive',
                   brokenSequence: true,
                   color: 'red.500',
-                  onClick: () =>
-                    navigate({ to: navigateUrl('unarchive') as any }),
+                  url: navigateUrl('unarchive'),
+                  linkProps: {
+                    as: RouterLink,
+                    target: '_self',
+                    hideExternalUrlIcon: true,
+                  },
                 },
               ] satisfies Array<
                 DropdownOption & {

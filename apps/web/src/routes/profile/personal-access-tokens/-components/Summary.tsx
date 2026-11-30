@@ -5,10 +5,9 @@ import {
   getColor,
   LoadStarship,
   TokenStatus,
-  NavigationLink,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
@@ -54,13 +53,9 @@ function PersonalAccessTokensSummary() {
             : '-'
 
         const formattedName = (
-          <NavigationLink
-            to={`/profile/personal-access-tokens/${token.id}`}
-            target="_self"
-            hideExternalUrlIcon
-          >
+          <Link to={`/profile/personal-access-tokens/${token.id}` as string}>
             {token.name}
-          </NavigationLink>
+          </Link>
         )
 
         return {

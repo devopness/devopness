@@ -15,6 +15,7 @@ TODO: flatten this route tree in a separate PR if we move to a simpler layout la
 - Run `bun run tan:generate-routes` after changing route files
 - Prefer keeping shared UI in `src/components/` when more than one route needs it
 - Keep shared routing helpers in `src/routing/`
+- See [`src/routing/README.md`](../routing/README.md#choosing-a-link-component) for when to use TanStack `Link` versus the app or UI-library `NavigationLink`
 
 ## Rules
 

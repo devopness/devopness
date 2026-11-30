@@ -146,6 +146,8 @@ export const Route = createFileRoute(
 
 ### Navigation
 
+**Link components:** Use TanStack Router's `Link` for internal navigation when route typing or router options are needed. Use `src/components/NavigationLink` for app-internal links that need shared Devopness styling. Use `NavigationLink` from `@devopness/ui-react` for external URLs; it renders a regular anchor by default. Reusable UI package components must stay router-agnostic and can accept `as={Link}` from the app when client-side navigation is needed. See [`src/routing/README.md`](src/routing/README.md#choosing-a-link-component).
+
 **In route components — use typed routes with params:**
 
 ```typescript

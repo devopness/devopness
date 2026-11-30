@@ -41,7 +41,7 @@ export type LinkProps = DevopnessLinkProps & {
  *
  * Wraps `@devopness/ui-react` Link
  *
- * Adds ReachLink Wrapper for usage in internal routing
+ * Uses TanStack Router for app-internal navigation
  */
 export default function NavigationLink({
   isExternalUrl = false,
