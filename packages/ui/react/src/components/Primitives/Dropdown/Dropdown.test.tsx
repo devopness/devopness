@@ -1,7 +1,9 @@
 import '@testing-library/jest-dom'
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 
 import { Dropdown } from '.'
 import { getColor } from 'src/colors'
@@ -206,6 +208,396 @@ describe('Dropdown', () => {
       await user.click(screen.getByText('Menu'))
       await user.click(screen.getByText('Disabled Option'))
 
+      expect(onSelect).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('keyboard navigation', () => {
+    const pressKey = (key: string) =>
+      fireEvent.keyDown(document.activeElement as HTMLElement, { key })
+
+    it('moves focus with arrow keys, skips disabled options, and wraps', async () => {
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[
+            { label: 'First' },
+            { label: 'Disabled', isDisabled: true },
+            { label: 'Second' },
+            { label: 'Third' },
+          ]}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      pressKey('ArrowDown')
+
+      expect(screen.getByText('First').closest('div')).toHaveFocus()
+
+      pressKey('ArrowDown')
+      expect(screen.getByText('Second').closest('div')).toHaveFocus()
+
+      pressKey('ArrowDown')
+      expect(screen.getByText('Third').closest('div')).toHaveFocus()
+
+      pressKey('ArrowDown')
+      expect(screen.getByText('First').closest('div')).toHaveFocus()
+
+      pressKey('ArrowUp')
+      expect(screen.getByText('Third').closest('div')).toHaveFocus()
+    })
+
+    it('moves focus between enabled links and skips disabled links', async () => {
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[
+            {
+              label: 'Disabled first',
+              url: '/disabled-first',
+              isDisabled: true,
+            },
+            { label: 'First link', url: '/first' },
+            {
+              label: 'Disabled middle',
+              url: '/disabled-middle',
+              isDisabled: true,
+            },
+            { label: 'Second link', url: '/second' },
+            { label: 'Disabled last', url: '/disabled-last', isDisabled: true },
+          ]}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      pressKey('ArrowDown')
+
+      expect(screen.getByText('First link').closest('a')).toHaveFocus()
+
+      pressKey('ArrowDown')
+      expect(screen.getByText('Second link').closest('a')).toHaveFocus()
+
+      pressKey('ArrowDown')
+      expect(screen.getByText('First link').closest('a')).toHaveFocus()
+
+      pressKey('ArrowUp')
+      expect(screen.getByText('Second link').closest('a')).toHaveFocus()
+    })
+
+    it('preserves Tab order and skips disabled options', async () => {
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[
+            { label: 'Disabled action', isDisabled: true },
+            { label: 'First action' },
+            { label: 'Disabled link', url: '/disabled', isDisabled: true },
+            { label: 'Second action' },
+            { label: 'Link', url: '/link' },
+          ]}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      await user.tab()
+
+      expect(screen.getByText('First action').closest('div')).toHaveFocus()
+
+      await user.tab()
+      expect(screen.getByText('Second action').closest('div')).toHaveFocus()
+
+      await user.tab()
+      expect(screen.getByText('Link').closest('a')).toHaveFocus()
+    })
+
+    it('returns focus to the trigger when Escape closes the dropdown', async () => {
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[{ label: 'First' }, { label: 'Second' }]}
+        />
+      )
+
+      const trigger = screen.getByTestId('dropdown-button')
+      await user.click(trigger)
+      pressKey('ArrowDown')
+
+      expect(screen.getByText('First').closest('div')).toHaveFocus()
+
+      await user.keyboard('{Escape}')
+
+      await waitFor(() => {
+        expect(trigger).toHaveFocus()
+        expect(screen.queryByText('First')).not.toBeInTheDocument()
+      })
+    })
+
+    it('activates a focused action option with Enter', async () => {
+      const onSelect = vi.fn()
+      const option = { label: 'Enter Action' }
+
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[option]}
+          onSelect={onSelect}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      pressKey('ArrowDown')
+      pressKey('Enter')
+
+      await waitFor(() => {
+        expect(onSelect).toHaveBeenCalledTimes(1)
+        expect(onSelect).toHaveBeenCalledWith(option)
+      })
+    })
+
+    it('activates a focused action option with Space without scrolling', async () => {
+      const onSelect = vi.fn()
+      const onClick = vi.fn()
+      const keyDownEvents: KeyboardEvent[] = []
+      const captureKeyDown = (event: KeyboardEvent) => {
+        keyDownEvents.push(event)
+      }
+      document.addEventListener('keydown', captureKeyDown)
+
+      try {
+        render(
+          <Dropdown
+            id="test-dropdown"
+            anchorType="button"
+            label="Menu"
+            options={[{ label: 'Space Action', onClick }]}
+            onSelect={onSelect}
+          />
+        )
+
+        await user.click(screen.getByText('Menu'))
+        pressKey('ArrowDown')
+        pressKey(' ')
+
+        await waitFor(() => {
+          expect(onClick).toHaveBeenCalledTimes(1)
+        })
+        expect(onSelect).not.toHaveBeenCalled()
+
+        const spaceEvent = keyDownEvents[keyDownEvents.length - 1]
+        expect(spaceEvent.key).toBe(' ')
+        expect(spaceEvent.defaultPrevented).toBe(true)
+      } finally {
+        document.removeEventListener('keydown', captureKeyDown)
+      }
+    })
+
+    it('activates a focused link option with Enter and calls onSelect once', async () => {
+      const onSelect = vi.fn()
+      const linkOnClick = vi.fn()
+      const option = {
+        label: 'Enter Link',
+        url: '/enter-link',
+        linkProps: { onClick: linkOnClick },
+      }
+      const clickEvents: Event[] = []
+      const captureClick = (event: Event) => {
+        clickEvents.push(event)
+      }
+      document.addEventListener('click', captureClick)
+
+      try {
+        render(
+          <Dropdown
+            id="test-dropdown"
+            anchorType="button"
+            label="Menu"
+            options={[option]}
+            onSelect={onSelect}
+          />
+        )
+
+        await user.click(screen.getByText('Menu'))
+        pressKey('ArrowDown')
+        pressKey('Enter')
+
+        await waitFor(() => {
+          expect(onSelect).toHaveBeenCalledTimes(1)
+        })
+        expect(onSelect).toHaveBeenCalledWith(option)
+        expect(linkOnClick).toHaveBeenCalledTimes(1)
+        expect(clickEvents.length).toBeGreaterThan(0)
+        expect(clickEvents[clickEvents.length - 1].defaultPrevented).toBe(false)
+      } finally {
+        document.removeEventListener('click', captureClick)
+      }
+    })
+
+    it('calls the consumer link onClick handler once when a link option is clicked', async () => {
+      const onSelect = vi.fn()
+      const linkOnClick = vi.fn()
+
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[
+            {
+              label: 'Clicked Link',
+              url: '/clicked-link',
+              linkProps: { onClick: linkOnClick },
+            },
+          ]}
+          onSelect={onSelect}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      await user.click(screen.getByText('Clicked Link'))
+
+      expect(linkOnClick).toHaveBeenCalledTimes(1)
+      expect(onSelect).toHaveBeenCalledTimes(1)
+    })
+
+    it('calls the consumer popover onKeyDown handler and keeps option navigation', async () => {
+      const onKeyDown = vi.fn()
+
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[{ label: 'First' }, { label: 'Second' }]}
+          popoverProps={{ onKeyDown }}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      pressKey('ArrowDown')
+
+      expect(onKeyDown).toHaveBeenCalledTimes(1)
+      expect(screen.getByText('First').closest('div')).toHaveFocus()
+    })
+
+    it('skips option navigation when the consumer prevents the key event', async () => {
+      const onKeyDown = vi.fn((event: ReactKeyboardEvent<HTMLDivElement>) => {
+        event.preventDefault()
+      })
+
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[{ label: 'First' }, { label: 'Second' }]}
+          popoverProps={{ onKeyDown }}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      pressKey('ArrowDown')
+
+      expect(onKeyDown).toHaveBeenCalledTimes(1)
+      expect(screen.getByText('First').closest('div')).not.toHaveFocus()
+    })
+
+    it('focuses the last enabled option when ArrowUp is pressed on an open dropdown', async () => {
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[
+            { label: 'First' },
+            { label: 'Second' },
+            { label: 'Disabled', isDisabled: true },
+          ]}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      pressKey('ArrowUp')
+
+      expect(screen.getByText('Second').closest('div')).toHaveFocus()
+    })
+
+    it('wraps to the last option on ArrowUp and steps back between options', async () => {
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[{ label: 'First' }, { label: 'Second' }]}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      pressKey('ArrowDown')
+
+      expect(screen.getByText('First').closest('div')).toHaveFocus()
+
+      pressKey('ArrowUp')
+      expect(screen.getByText('Second').closest('div')).toHaveFocus()
+
+      pressKey('ArrowDown')
+      expect(screen.getByText('First').closest('div')).toHaveFocus()
+
+      pressKey('ArrowDown')
+      expect(screen.getByText('Second').closest('div')).toHaveFocus()
+
+      pressKey('ArrowUp')
+      expect(screen.getByText('First').closest('div')).toHaveFocus()
+    })
+
+    it('does not move focus when there are no options', async () => {
+      const onSelect = vi.fn()
+
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[]}
+          onSelect={onSelect}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      pressKey('ArrowDown')
+      pressKey('ArrowUp')
+
+      expect(screen.queryAllByRole('menuitem')).toHaveLength(0)
+      expect(onSelect).not.toHaveBeenCalled()
+    })
+
+    it('does not focus disabled options when every option is disabled', async () => {
+      const onSelect = vi.fn()
+
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[{ label: 'Disabled', isDisabled: true }]}
+          onSelect={onSelect}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+      pressKey('ArrowDown')
+      pressKey('ArrowUp')
+
+      expect(screen.getByText('Disabled').closest('div')).not.toHaveFocus()
       expect(onSelect).not.toHaveBeenCalled()
     })
   })

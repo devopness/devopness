@@ -63,7 +63,8 @@ const MenuOption = styled.div<
     props.$isActive &&
     !props.disabled &&
     setBackgroundActive(props.$activeBackgroundColor)}
-  &:hover {
+  &:hover,
+  &:focus-within {
     border-radius: 0;
     background-color: ${getColor('purple.250')};
   }
