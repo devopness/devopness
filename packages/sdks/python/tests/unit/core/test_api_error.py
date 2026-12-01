@@ -1,3 +1,5 @@
+import copy
+import pickle
 import unittest
 from unittest.mock import Mock, patch
 
@@ -287,3 +289,60 @@ class DevopnessApiErrorTests(unittest.TestCase):
                 "Status Code: 500\n"
                 "Message: Server error '500 Internal Server Error'"
             ) in string_output
+
+
+class TestDevopnessApiErrorSerialization(unittest.TestCase):
+    def build_error(self) -> DevopnessApiError:
+        request = httpx.Request("POST", "https://api.devopness.com/projects")
+        response = httpx.Response(
+            status_code=422,
+            json={
+                "message": "Validation failed",
+                "errors": {"name": ["This field is required."]},
+            },
+            request=request,
+        )
+        with self.assertRaises(httpx.HTTPStatusError) as context:
+            response.raise_for_status()
+
+        return DevopnessApiError(context.exception)
+
+    def assert_error_fields(
+        self,
+        actual: DevopnessApiError,
+        expected: DevopnessApiError,
+    ) -> None:
+        self.assertIsInstance(actual, DevopnessApiError)
+        self.assertEqual(actual.status_code, expected.status_code)
+        self.assertEqual(actual.response_text, expected.response_text)
+        self.assertEqual(actual.request_url, expected.request_url)
+        self.assertEqual(actual.request_method, expected.request_method)
+        self.assertEqual(actual.message, expected.message)
+        self.assertEqual(actual.errors, expected.errors)
+        self.assertEqual(str(actual), str(expected))
+
+    def test_pickle_round_trip(self) -> None:
+        error = self.build_error()
+
+        for protocol in range(pickle.HIGHEST_PROTOCOL + 1):
+            with self.subTest(protocol=protocol):
+                restored = pickle.loads(pickle.dumps(error, protocol=protocol))
+
+                self.assertIsNot(restored, error)
+                self.assert_error_fields(restored, error)
+
+    def test_copy(self) -> None:
+        error = self.build_error()
+
+        copied = copy.copy(error)
+
+        self.assertIsNot(copied, error)
+        self.assert_error_fields(copied, error)
+
+    def test_deepcopy(self) -> None:
+        error = self.build_error()
+
+        copied = copy.deepcopy(error)
+
+        self.assertIsNot(copied, error)
+        self.assert_error_fields(copied, error)

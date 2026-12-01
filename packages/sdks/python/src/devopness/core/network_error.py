@@ -2,6 +2,7 @@
 Devopness API Python SDK - Painless essential DevOps to everyone
 """
 
+import copyreg
 import functools
 from collections.abc import Callable
 
@@ -42,6 +43,11 @@ class DevopnessNetworkError(DevopnessSdkError):
         self.exception = exception
 
         super().__init__()
+
+    def __reduce__(
+        self,
+    ) -> tuple[object, tuple[type["DevopnessNetworkError"]], dict[str, object]]:
+        return (copyreg.__newobj__, (self.__class__,), dict(self.__dict__))
 
     def __str__(self) -> str:
         return (
