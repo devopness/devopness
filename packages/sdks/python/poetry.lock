@@ -428,15 +428,15 @@ files = [
 
 [[package]]
 name = "openapi-generator-cli"
-version = "7.27.0"
+version = "7.28.0"
 description = "CLI for openapi generator"
 optional = false
 python-versions = "<4,>=3.10"
 groups = ["dev"]
 markers = "python_version < \"4.0\""
 files = [
-    {file = "openapi_generator_cli-7.27.0-py3-none-any.whl", hash = "sha256:0e5b8b2894ebcd775250b1b1b6cae82d6405532dff74ab66b68766edfa59a576"},
-    {file = "openapi_generator_cli-7.27.0.tar.gz", hash = "sha256:f7b8989353031df78a0f9317a22066a5ec7eb80330c2e6e7ad1288068b0bc756"},
+    {file = "openapi_generator_cli-7.28.0-py3-none-any.whl", hash = "sha256:e9805cefb696c313d02ed450d7bbdaa01bdc1e087120598eeb414f2463fc0e07"},
+    {file = "openapi_generator_cli-7.28.0.tar.gz", hash = "sha256:17a04bc3eb085796cba56a6304fa7402674c3c95e64ca78226f908b046298173"},
 ]
 
 [package.extras]
@@ -705,4 +705,4 @@ typing-extensions = ">=4.15.0"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11"
-content-hash = "9b96cf60a2fea47ef2796a34b8b81e5386a33489b706eb138a57fe50339606a4"
+content-hash = "4e6e5efad6c8a3bb1666173a05b199d3e9c71f2125d230f8a9ab8b7f12291651"
