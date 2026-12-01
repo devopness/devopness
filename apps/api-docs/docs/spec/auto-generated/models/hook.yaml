@@ -82,6 +82,11 @@ properties:
     example: X-Custom-Header
     type: string
     nullable: true
+  secret_signature_has_algorithm_prefix:
+    description: 'Whether the signature header value includes the algorithm prefix, for example `sha256=<hex>`. When false, the header contains only the raw hex HMAC.'
+    example: true
+    type: boolean
+    nullable: true
   created_by_user:
     $ref: '#/components/schemas/UserRelation'
   created_at:
@@ -113,6 +118,7 @@ required:
   - secret
   - secret_algorithm
   - secret_header_name
+  - secret_signature_has_algorithm_prefix
   - created_by_user
   - created_at
   - updated_at

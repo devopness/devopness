@@ -305,6 +305,8 @@ HookRequestResponseBody:
   $ref: ./auto-generated/models/hook-request-response-body.yaml
 HookRequestResponseHeaders:
   $ref: ./auto-generated/models/hook-request-response-headers.yaml
+HookSecretAlgorithm:
+  $ref: ./auto-generated/models/hook-secret-algorithm.yaml
 HookTriggerPayload:
   $ref: ./auto-generated/models/hook-trigger-payload.yaml
 HookTriggerResponse:
