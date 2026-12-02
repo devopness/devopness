@@ -1,5 +1,6 @@
 import { ActionService } from "./services/ActionService";
-import { ApiBaseService, Configuration, ConfigurationOptions } from "./services/ApiBaseService";
+import { ApiBaseService } from "./services/ApiBaseService";
+import { ClientState, Configuration, ConfigurationOptions } from "./services/ApiBaseService";
 import { ApiTokenService } from "./services/ApiTokenService";
 import { ApplicationService } from "./services/ApplicationService";
 import { CredentialService } from "./services/CredentialService";
@@ -64,58 +65,73 @@ export class DevopnessApiClient {
   variables: VariableService;
   virtualHosts: VirtualHostService;
 
+  private readonly clientState: ClientState;
+
   constructor(options?: ConfigurationOptions) {
-    ApiBaseService.configuration = new Configuration(options || {});
+    // keep the legacy static surface observable-equivalent to the pre-isolation
+    // SDK: the newest client re-seeds the shared static configuration and its
+    // apiToken, so direct-constructed services and the static accessors keep
+    // the base 05ccab09 semantics. Client-owned services never read these.
+    // one Configuration per client, instantiated exactly once: the static
+    // legacy slot re-seed and the client's own ClientState share the same
+    // instance. Client-owned services never read the static slot.
+    const configuration = new Configuration(options || {});
+    ApiBaseService.configuration = configuration;
+    ApiBaseService.apiToken = configuration.apiToken;
+
+    // one state per client instance: every service below shares it, so an
+    // independently configured client can never see another client's tokens
+    this.clientState = new ClientState(configuration);
 
     // we initialize the services explicitly, instead of auto initialize them on property declaration in the beginning of the class,
-    // cause some (or all) of them depend on `ApiBaseService.configuration` property be set. Furthermore, we ensure all assertions
+    // cause some (or all) of them depend on the per-client `clientState` be set. Furthermore, we ensure all assertions
     // for non provided required parameters are quickly returned to the end user before spending time loading extra resources
-    this.actions = new ActionService();
-    this.apiTokens = new ApiTokenService();
-    this.applications = new ApplicationService();
-    this.credentials = new CredentialService();
-    this.cronjobs = new CronJobService();
-    this.daemons = new DaemonService();
-    this.environments = new EnvironmentService();
-    this.hookRequests = new HookRequestService();
-    this.hooks = new HookService();
-    this.logs = new LogService();
-    this.networkRules = new NetworkRuleService();
-    this.networks = new NetworkService();
-    this.organizations = new OrganizationService();
-    this.pipelines = new PipelineService();
-    this.projects = new ProjectService();
-    this.resourceEvents = new ResourceEventService();
-    this.resourceLinks = new ResourceLinkService();
-    this.roles = new RoleService();
-    this.search = new SearchService();
-    this.servers = new ServerService();
-    this.services = new ServiceService();
-    this.socialAccounts = new SocialAccountService();
-    this.sshKeys = new SshKeyService();
-    this.sslCertificates = new SslCertificateService();
-    this.static = new StaticService();
-    this.subnets = new SubnetService();
-    this.teamInvitations = new TeamInvitationService();
-    this.teams = new TeamService();
-    this.users = new UserService();
-    this.variables = new VariableService();
-    this.virtualHosts = new VirtualHostService();
+    this.actions = new ActionService(this.clientState);
+    this.apiTokens = new ApiTokenService(this.clientState);
+    this.applications = new ApplicationService(this.clientState);
+    this.credentials = new CredentialService(this.clientState);
+    this.cronjobs = new CronJobService(this.clientState);
+    this.daemons = new DaemonService(this.clientState);
+    this.environments = new EnvironmentService(this.clientState);
+    this.hookRequests = new HookRequestService(this.clientState);
+    this.hooks = new HookService(this.clientState);
+    this.logs = new LogService(this.clientState);
+    this.networkRules = new NetworkRuleService(this.clientState);
+    this.networks = new NetworkService(this.clientState);
+    this.organizations = new OrganizationService(this.clientState);
+    this.pipelines = new PipelineService(this.clientState);
+    this.projects = new ProjectService(this.clientState);
+    this.resourceEvents = new ResourceEventService(this.clientState);
+    this.resourceLinks = new ResourceLinkService(this.clientState);
+    this.roles = new RoleService(this.clientState);
+    this.search = new SearchService(this.clientState);
+    this.servers = new ServerService(this.clientState);
+    this.services = new ServiceService(this.clientState);
+    this.socialAccounts = new SocialAccountService(this.clientState);
+    this.sshKeys = new SshKeyService(this.clientState);
+    this.sslCertificates = new SslCertificateService(this.clientState);
+    this.static = new StaticService(this.clientState);
+    this.subnets = new SubnetService(this.clientState);
+    this.teamInvitations = new TeamInvitationService(this.clientState);
+    this.teams = new TeamService(this.clientState);
+    this.users = new UserService(this.clientState);
+    this.variables = new VariableService(this.clientState);
+    this.virtualHosts = new VirtualHostService(this.clientState);
     this.onTokenExpired = () => {
       // do nothing.
     };
   }
 
   public get apiToken(): string | undefined {
-    return ApiBaseService.apiToken;
+    return this.clientState.apiToken;
   }
 
   public set apiToken(value: string | undefined) {
-    ApiBaseService.apiToken = value;
+    this.clientState.apiToken = value;
   }
 
   public get accessToken(): string {
-    return ApiBaseService.accessToken;
+    return this.clientState.accessToken;
   }
 
   public set accessToken(accessToken: string) {
@@ -132,17 +148,16 @@ export class DevopnessApiClient {
       );
     }
 
-    ApiBaseService.accessToken = accessToken;
+    this.clientState.accessToken = accessToken;
   }
 
   /**
    *
    * @summary Sets the callback function to be executed when the access token expires.
-   * @static
    * @param {function(string)} callback - The callback function to be executed.
    * This function should accept a single string parameter representing the expired access token.
    */
   public set onTokenExpired(callback: (accessToken: string) => void) {
-    ApiBaseService.onTokenExpired = callback;
+    this.clientState.onTokenExpired = callback;
   }
 }
