@@ -37,12 +37,12 @@ The current Devopness subscription plans are listed on [Pricing](https://devopne
 
 Summary:
 
-| Plan           | Monthly price                                 | Action credit packs (per month)                                                                 |
-| :------------- | :-------------------------------------------- | :---------------------------------------------------------------------------------------------- |
-| **Free**       | $0/month                                      | 50 credits / month                                                                              |
-| **Pro**        | from $20/month (up to $100/month)             | 200 ($20), 500 ($35), 1,000 ($55), 1,500 ($75), or 2,200 ($100) credits / month              |
-| **Growth**     | from $145/month (up to $400/month)            | 3,500 ($145), 5,000 ($185), 10,000 ($300), 15,000 ($400), or 20,000+ credits / month          |
-| **Enterprise** | Custom                                        | Custom — contact Devopness for pricing                                                          |
+| Plan           | Monthly price                      | Action credit packs (per month)                                                      |
+| :------------- | :--------------------------------- | :----------------------------------------------------------------------------------- |
+| **Free**       | $0/month                           | 50 credits / month                                                                   |
+| **Pro**        | from $20/month (up to $100/month)  | 200 ($20), 500 ($35), 1,000 ($55), 1,500 ($75), or 2,200 ($100) credits / month      |
+| **Growth**     | from $145/month (up to $400/month) | 3,500 ($145), 5,000 ($185), 10,000 ($300), 15,000 ($400), or 20,000+ credits / month |
+| **Enterprise** | Custom                             | Custom — contact Devopness for pricing                                               |
 
 Upgrade options, credit packs, and the price for your selected pack are shown in the Devopness web app when you manage billing.
 
