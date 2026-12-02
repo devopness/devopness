@@ -66,5 +66,21 @@ for (const entry of readdirSync(buildOutputDir)) {
   });
 }
 
+const sitemapPath = join(buildOutputDir, "sitemap.xml");
+const robotsPath = join(buildOutputDir, "robots.txt");
+if (!existsSync(sitemapPath) || !existsSync(robotsPath)) {
+  throw new Error("post-build: expected sitemap.xml and robots.txt in build output");
+}
+
+const sitemap = readFileSync(sitemapPath, "utf8");
+if (!sitemap.includes("https://devopness.com/docs/")) {
+  throw new Error("post-build: sitemap.xml must use https://devopness.com/docs/ URLs");
+}
+
+const robots = readFileSync(robotsPath, "utf8");
+if (!robots.includes("https://devopness.com/docs/sitemap.xml")) {
+  throw new Error("post-build: robots.txt must reference https://devopness.com/docs/sitemap.xml");
+}
+
 // eslint-disable-next-line no-console
 console.log("post-build: copied out/ contents into out/docs/");

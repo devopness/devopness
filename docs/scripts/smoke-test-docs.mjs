@@ -22,6 +22,10 @@ const canaries = new Map([
     ["Get started with Devopness", "Deploy applications and provision cloud infrastructure"],
   ],
   [`${basePath}/api/`, ["Devopness API Reference", "REST API endpoints"]],
+  [
+    `${basePath}/users/subscriptions/`,
+    ["Billing and Plans", "Pro", "Growth", "$20/month", "$145/month"],
+  ],
 ]);
 
 // Ordered by specificity: the last entry is the catch-all for manual pages.
@@ -63,6 +67,8 @@ async function main() {
   console.log(
     `smoke-test: checking ${new Set(routesToCheck).size} routes (${perSection} per section, seed ${seed})`,
   );
+
+  await assertSeoArtifacts(publicRoot);
 
   const server = createStaticServer(buildRoot);
   const port = await listen(server);
@@ -184,6 +190,8 @@ async function checkRoute(baseUrl, route) {
       throw new Error(`${route} is missing expected content: ${snippet}`);
   }
 
+  assertCanonicalTag(route, html);
+
   await checkAssets(baseUrl, route, html);
   console.log(`smoke-test: ok ${route}`);
 }
@@ -200,6 +208,45 @@ async function checkAssets(baseUrl, route, html) {
     if (response.status !== 200) {
       throw new Error(`${route} asset ${asset} returned HTTP ${response.status}`);
     }
+  }
+}
+
+function assertCanonicalTag(route, html) {
+  const canonicalMatch =
+    html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i) ??
+    html.match(/<link[^>]+href="([^"]+)"[^>]+rel="canonical"/i);
+
+  if (!canonicalMatch) {
+    throw new Error(`${route} is missing a canonical link tag`);
+  }
+
+  const canonical = canonicalMatch[1];
+  if (!canonical.startsWith("https://devopness.com/docs/")) {
+    throw new Error(`${route} canonical must use apex host; found ${canonical}`);
+  }
+}
+
+async function assertSeoArtifacts(publicRoot) {
+  const sitemapPath = path.join(publicRoot, "sitemap.xml");
+  const robotsPath = path.join(publicRoot, "robots.txt");
+
+  try {
+    const [sitemap, robots] = await Promise.all([
+      readFile(sitemapPath, "utf8"),
+      readFile(robotsPath, "utf8"),
+    ]);
+
+    if (!sitemap.includes("https://devopness.com/docs/")) {
+      throw new Error("sitemap.xml must list absolute URLs on https://devopness.com/docs/");
+    }
+    if (!robots.includes("https://devopness.com/docs/sitemap.xml")) {
+      throw new Error('robots.txt must reference "https://devopness.com/docs/sitemap.xml"');
+    }
+  } catch (error) {
+    if (error && typeof error === "object" && error.code === "ENOENT") {
+      throw new Error("expected sitemap.xml and robots.txt in the built docs output");
+    }
+    throw error;
   }
 }
 

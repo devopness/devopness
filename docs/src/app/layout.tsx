@@ -12,13 +12,18 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const docsHomeCanonical = new URL("/docs/", `${siteConfig.url}/`).href;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.docsUrl),
+  metadataBase: new URL(`${siteConfig.url}/`),
   title: {
     default: siteConfig.title,
     template: `%s | ${siteConfig.title}`,
   },
   description: siteConfig.tagline,
+  alternates: {
+    canonical: docsHomeCanonical,
+  },
   icons: {
     icon: siteConfig.assets.favicon,
   },
