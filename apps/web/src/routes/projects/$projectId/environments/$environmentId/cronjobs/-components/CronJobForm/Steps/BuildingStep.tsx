@@ -1,17 +1,13 @@
 import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Alert, Input, Label, FormText, Select } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { useStaticCronJobs } from 'src/services/hooks/static/cronJobs'
 import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
 import { textDefinitions } from 'src/utils/text-definitions'
 
 import CronExpressionEditor from '../../CronExpressionEditor'
-
-interface SelectOption {
-  label: string
-  value: any
-}
+import type { CronJobsFormProps, SelectOption } from '..'
 
 interface BuildingStepProps {
   userOptions: SelectOption[]
@@ -25,7 +21,7 @@ function BuildingStep({
   loadPageError,
   isEditing,
 }: BuildingStepProps) {
-  const { register, control, formState } = useFormContext()
+  const { register, control, formState } = useFormContext<CronJobsFormProps>()
   const { data: staticCronJobOptions } = useStaticCronJobs()
 
   const frequencyOptions =
@@ -60,10 +56,9 @@ function BuildingStep({
       <Input
         type="text"
         key="name"
-        name="name"
         placeholder="My cron job"
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
       />
@@ -75,10 +70,9 @@ function BuildingStep({
       <Input
         type="text"
         key="command"
-        name="command"
         placeholder='echo "Painless DevOps to everyone!"'
         error={formState.errors?.command}
-        ref={register({
+        {...register('command', {
           required: true,
         })}
       />
@@ -97,17 +91,16 @@ function BuildingStep({
           />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
+            render={({ field, fieldState }) => (
               <Select
-                inputRef={ref}
                 options={userOptions}
-                error={formState.errors?.run_as_user}
-                {...controllerProps}
+                placeholder="Select a user"
+                error={fieldState.error}
+                {...field}
               />
             )}
             key="run_as_user"
             name="run_as_user"
-            placeholder="Select a user"
             rules={{
               required: true,
             }}
@@ -127,12 +120,16 @@ function BuildingStep({
             name="pattern"
             rules={{ required: true }}
             defaultValue=""
-            render={({ value, onChange, ...controllerProps }) => (
+            render={({ field }) => (
               <CronExpressionEditor
-                value={value || ''}
+                value={field.value || ''}
                 options={frequencyOptions}
-                setInputValue={onChange}
-                controllerProps={controllerProps}
+                setInputValue={field.onChange}
+                controllerProps={{
+                  name: field.name,
+                  onBlur: field.onBlur,
+                  ref: field.ref,
+                }}
               />
             )}
           />

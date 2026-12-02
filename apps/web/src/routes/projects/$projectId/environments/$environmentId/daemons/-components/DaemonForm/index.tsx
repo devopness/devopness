@@ -7,8 +7,8 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { useNotifications } from 'src/hooks/notification'
 import { useDaemon } from 'src/services/hooks/daemons'
 import { useProject } from 'src/services/hooks/project'
@@ -107,7 +107,7 @@ function DaemonForm({
         command: data.command,
         working_directory: data.working_directory ?? '',
         process_count: data.process_count,
-        run_as_user: data.run_as_user.value,
+        run_as_user: data.run_as_user!.value,
         application_id:
           data.application?.value !== 'redirect'
             ? (data.application?.value ?? null)

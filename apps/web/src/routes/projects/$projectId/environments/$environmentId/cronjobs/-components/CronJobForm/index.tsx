@@ -3,8 +3,8 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import { Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import useCronJob from 'src/services/hooks/cronJob'
@@ -23,7 +23,7 @@ interface CronJobsFormProps {
   name: string
   command: string
   pattern: string
-  run_as_user: SelectOption
+  run_as_user: SelectOption | null
 }
 
 interface CronJobFormProps {
@@ -83,7 +83,7 @@ function CronJobForm({
           pattern: cronJob.pattern,
         }
       : {
-          run_as_user: userOptions.at(0),
+          run_as_user: userOptions.at(0) ?? null,
           pattern: '',
         },
   })
@@ -93,7 +93,7 @@ function CronJobForm({
       name: cronjob.name,
       command: cronjob.command,
       pattern: cronjob.pattern,
-      run_as_user: cronjob.run_as_user.value,
+      run_as_user: cronjob.run_as_user!.value,
       linked_resources:
         isDefined(linkedResourceType) && isDefined(linkedResourceId)
           ? [

@@ -8,8 +8,7 @@ import {
   type OptionProps,
   Select,
 } from '@devopness/ui-react'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { RootDirectoryPrefix } from 'src/components/Forms/RootDirectoryPrefix'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -17,7 +16,7 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useApplications } from 'src/services/hooks/applications'
 import type { useDaemon } from 'src/services/hooks/daemon'
 import int from 'src/utils/int'
@@ -25,7 +24,7 @@ import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
 type WorkingDirectoryStepFormData = {
-  application?: NestedValue<OptionProps<number | 'redirect'>>
+  application?: OptionProps<number | 'redirect'> | null
   working_directory?: string | null
 }
 
@@ -91,7 +90,7 @@ function WorkingDirectoryStep({
     [data]
   )
 
-  const formValues = useFormValues<WorkingDirectoryStepFormData>()
+  const formValues = useFormValuesV7<WorkingDirectoryStepFormData>()
 
   if (formValues.application?.value === 'redirect') {
     return (
@@ -149,27 +148,27 @@ function WorkingDirectoryStep({
       >
         <Controller
           control={control}
-          render={({ ref, onChange, ...controllerProps }) => (
-            <Select<
-              NonNullable<
-                UnpackNestedValue<WorkingDirectoryStepFormData['application']>
-              >['value']
-            >
+          render={({
+            field: { name, onBlur, onChange, value },
+            fieldState,
+          }) => (
+            <Select<number | 'redirect'>
               isClearable={!isApplicationReadOnly && !isApplicationEditReadOnly}
-              inputRef={ref}
               options={applicationOptions}
-              error={formState.errors?.application}
+              error={fieldState.error}
               isLoading={isLoadingApplications}
               isReadOnly={isApplicationReadOnly || isApplicationEditReadOnly}
               shouldAutoSelectSingleOption={false}
               onChange={async (e) => {
                 // await onChange is needed to trigger repository
                 // validation with the updated value
-                await (onChange(e) as unknown as Promise<void>)
+                await onChange(e)
                 clearErrors('working_directory')
                 setValue('working_directory', '')
               }}
-              {...controllerProps}
+              name={name}
+              onBlur={onBlur}
+              value={value}
             />
           )}
           key="application"
@@ -248,10 +247,9 @@ function WorkingDirectoryStep({
           <Input
             type="text"
             key="working_directory"
-            name="working_directory"
             placeholder={isDefined(application) ? 'app' : '/app'}
             error={formState.errors?.working_directory}
-            ref={register({
+            {...register('working_directory', {
               required: !isDefined(application),
             })}
             defaultValue={daemon?.working_directory ?? ''}

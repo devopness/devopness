@@ -5,7 +5,7 @@ import {
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import type { useDaemon } from 'src/services/hooks/daemon'
 import type { useProject } from 'src/services/hooks/project'
 import { isDefined } from 'src/utils/type-guards'
@@ -16,7 +16,7 @@ type DetailsStepFormData = {
   name: string
   command: string
   process_count: number
-  run_as_user: OptionProps<string>
+  run_as_user: OptionProps<string> | null
 }
 
 type DetailsStepProps = {
@@ -63,10 +63,9 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
       <Input
         type="text"
         key="name"
-        name="name"
         placeholder="Name your daemon"
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
         defaultValue={daemon?.name}
@@ -79,10 +78,9 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
       <Input
         type="text"
         key="command"
-        name="command"
         placeholder="php artisan horizon"
         error={formState.errors?.command}
-        ref={register({
+        {...register('command', {
           required: true,
         })}
         defaultValue={daemon?.command}
@@ -102,18 +100,17 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
           />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
+            render={({ field, fieldState }) => (
               <Select
-                inputRef={ref}
                 options={userOptions ?? []}
+                placeholder="Select a user"
                 isDisabled={!isDefined(userOptions)}
-                error={formState.errors?.run_as_user}
-                {...controllerProps}
+                error={fieldState.error}
+                {...field}
               />
             )}
             key="run_as_user"
             name="run_as_user"
-            placeholder="Select a user"
             rules={{
               required: true,
             }}
@@ -128,12 +125,11 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
           <Input
             type="number"
             key="process_count"
-            name="process_count"
             min={MIN_PROCESS_COUNT}
             max={MAX_PROCESS_COUNT}
             defaultValue={daemon?.process_count ?? MIN_PROCESS_COUNT}
             error={formState.errors?.process_count}
-            ref={register({
+            {...register('process_count', {
               max: {
                 value: MAX_PROCESS_COUNT,
                 message: `The maximum process number is ${MAX_PROCESS_COUNT}`,
