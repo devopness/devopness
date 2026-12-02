@@ -1,5 +1,22 @@
 # @devopness/sdk-js
 
+## 3.6.7
+
+### Patch Changes
+
+- [#3898](https://github.com/devopness/devopness/pull/3898) [`8762052`](https://github.com/devopness/devopness/commit/876205203336a445a18711b9c13c8b3cad73c9ff) Thanks [@devopness-automations](https://github.com/devopness-automations)! - ### Create hooks with a custom secret
+
+  - Incoming hook creation can now accept `secret` instead of always letting Devopness generate one.
+  - Example: create a hook with `secret: "my-signing-secret"` when you already manage the secret outside Devopness.
+
+  ### Control signature prefix handling
+  - Incoming hooks can now define whether the signature header includes the algorithm prefix through `secret_signature_has_algorithm_prefix`.
+  - Example: set it to `true` when the provider sends signatures like `sha256=<hex>`, or `false` when the header contains only the raw hex value.
+
+  ### Update hook secrets without recreating the hook
+  - Existing incoming hooks can now replace their signing secret through `secret`.
+  - Existing incoming hooks can also update `secret_signature_has_algorithm_prefix` without creating a new hook.
+
 ## 3.6.6
 
 ### Patch Changes

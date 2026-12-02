@@ -13,11 +13,11 @@
   },
   "dependencies": {
     "dotenv-expand": "^1000.0.0",
-    "fumadocs-core": "16.19.6",
+    "fumadocs-core": "16.19.7",
     "fumadocs-mdx": "15.6.4",
     "fumadocs-openapi": "^12.6.7",
-    "fumadocs-ui": "16.19.6",
-    "lucide-react": "^1.77.0",
+    "fumadocs-ui": "16.19.7",
+    "lucide-react": "^1.83.0",
     "next": "16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -28,12 +28,12 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.2.18",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.2.4",
     "typescript": "^7.0.2",
-    "vite-plus": "1.7.0"
+    "vite-plus": "1.8.0"
   }
 }
