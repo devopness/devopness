@@ -13,6 +13,7 @@
 
 
 import { TriggerWhenConditionType } from './trigger-when-condition-type';
+import { WebhookConditionOperator } from './webhook-condition-operator';
 
 /**
  * 
@@ -33,11 +34,17 @@ export interface TriggerWhenCondition {
      */
     type: TriggerWhenConditionType;
     /**
-     * A dot-notation path of the request body attribute to be used as the value to evaluate this condition.
+     * A dot-notation path of the request body attribute to be used as the value to evaluate this condition. Wildcards such as `labels.*.name` are allowed for array payloads.
      * @type {string}
      * @memberof TriggerWhenCondition
      */
     path: string;
+    /**
+     * 
+     * @type {WebhookConditionOperator}
+     * @memberof TriggerWhenCondition
+     */
+    operator?: WebhookConditionOperator;
     /**
      * List of accepted values for this condition.
      * @type {Array<boolean | number | string>}
