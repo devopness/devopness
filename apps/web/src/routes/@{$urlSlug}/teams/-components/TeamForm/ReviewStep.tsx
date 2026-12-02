@@ -9,7 +9,7 @@ import {
 } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type { useRoles } from 'src/services/hooks/roles'
 
 import type { TeamFormData } from './index'
@@ -20,7 +20,7 @@ interface ReviewStepProps {
 }
 
 function ReviewStep({ teamName, roles }: ReviewStepProps) {
-  const formValues = useFormValues<TeamFormData>()
+  const formValues = useFormValuesV7<TeamFormData>()
 
   const selectedRoleId =
     formValues.role?.value !== 'redirect' ? formValues.role?.value : undefined

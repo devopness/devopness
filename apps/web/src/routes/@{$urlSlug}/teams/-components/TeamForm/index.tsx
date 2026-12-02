@@ -8,7 +8,7 @@ import {
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { useRoles } from 'src/services/hooks/roles'
@@ -24,7 +24,7 @@ import { ReviewStep } from './ReviewStep'
 
 interface TeamFormData {
   name: string
-  role?: { value: number | string; label: string }
+  role?: { value: number | string; label: string } | null
 }
 
 const ADD_ROLE_VALUE = 'add-new-role'

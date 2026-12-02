@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Button, Input, Label, Review, Select } from '@devopness/ui-react'
 import queryString from 'query-string'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type { useTeam } from 'src/services/hooks/team'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
@@ -40,8 +40,8 @@ function DetailsStep({
   mode,
   shouldEnableRoleEdit,
 }: DetailsStepProps) {
-  const { register, errors, control, formState } = useFormContext()
-  const formValues = useFormValues<TeamFormData>()
+  const { register, control, formState } = useFormContext<TeamFormData>()
+  const formValues = useFormValuesV7<TeamFormData>()
 
   const isEditMode = mode === 'edit'
 
@@ -74,12 +74,11 @@ function DetailsStep({
       />
       <Input
         key="team_name"
-        name="name"
         type="text"
         placeholder="Developers"
         defaultValue={team?.name}
-        error={errors?.name}
-        ref={register({
+        error={formState.errors?.name}
+        {...register('name', {
           required: true,
         })}
       />
@@ -98,16 +97,15 @@ function DetailsStep({
       >
         <Controller
           control={control}
-          render={({ ref, ...controllerProps }) => (
+          render={({ field, fieldState }) => (
             <Select<number | string>
               isClearable={!isRoleEditReadOnly}
-              inputRef={ref}
               options={roleOptions}
-              error={formState.errors?.role}
+              error={fieldState.error}
               isLoading={isLoadingRoles}
               isReadOnly={isRoleEditReadOnly}
               shouldAutoSelectSingleOption={false}
-              {...controllerProps}
+              {...field}
             />
           )}
           key="role"

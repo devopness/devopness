@@ -1,13 +1,14 @@
 import { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Input, Label, Select } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 
 import Header from './Header'
+import type { TeamInvitationFormData } from './index'
 
 function DetailsStep() {
-  const { register, errors, control, watch, formState, setValue, unregister } =
-    useFormContext()
+  const { register, control, watch, formState, setValue, unregister } =
+    useFormContext<TeamInvitationFormData>()
 
   // Watch with subscription to ensure re-renders on change
   const invitationType = watch('type')
@@ -45,7 +46,7 @@ function DetailsStep() {
         name="type"
         key="type"
         rules={{ required: true }}
-        render={({ ref, onChange, value, ...restProps }) => {
+        render={({ field: { name, onBlur, onChange, value }, fieldState }) => {
           const selectedOption = selectOptions.find(
             (option) => option.value === value
           )
@@ -53,16 +54,17 @@ function DetailsStep() {
             <Select
               options={selectOptions}
               onChange={(newValue) => {
-                const option = newValue as {
-                  value: string
-                  label: string
-                } | null
-                onChange(option?.value || '')
+                if (!newValue || !('value' in newValue)) {
+                  onChange('')
+                  return
+                }
+
+                onChange(newValue.value)
               }}
               value={selectedOption}
-              error={formState.errors?.type}
-              inputRef={ref}
-              {...restProps}
+              error={fieldState.error}
+              name={name}
+              onBlur={onBlur}
             />
           )
         }}
@@ -75,11 +77,10 @@ function DetailsStep() {
             helpValue="The email address of the person to invite. Example: developer@company.com"
           />
           <Input
-            name="email"
             type="email"
             placeholder="example@mail.com"
             error={formState.errors?.email}
-            ref={register({
+            {...register('email', {
               required: isPrivate,
             })}
           />
