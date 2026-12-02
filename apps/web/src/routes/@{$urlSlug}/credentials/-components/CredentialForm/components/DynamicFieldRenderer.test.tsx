@@ -1,4 +1,4 @@
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { render, screen } from 'tests-utils/custom-render'
 
 import { DynamicFieldRenderer } from './DynamicFieldRenderer'

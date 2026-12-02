@@ -1,8 +1,13 @@
 import type { SdkModels } from '@devopness/sdk-js'
 import { CheckBox, Input, Label, TextArea } from '@devopness/ui-react'
-import type { UseFormMethods } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import type { RegisterOptions } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { isDefined } from 'src/utils/type-guards'
+
+type DynamicFieldFormData = Record<
+  string,
+  string | number | boolean | undefined
+>
 
 type InputSetting = SdkModels.ProviderInputSettings & {
   validation?: SdkModels.ProviderInputSettings['validation'] & {
@@ -38,15 +43,7 @@ function DynamicFieldRenderer({
   inputSettings,
   placeholdersByFieldName = {},
 }: DynamicFieldRendererProps) {
-  const formMethods = useFormContext()
-  // Type cast required because provider input settings from the API define field names dynamically
-  // (e.g., 'api_key', 'project_id') that can't be known at compile time. React Hook Form's generic
-  // type parameter would require a union of all possible field names, which isn't practical here.
-  // This is safe because:
-  // 1. Field names come from validated API responses (SdkModels.ProviderInputSettings)
-  // 2. Runtime validation happens via validationRules
-  // 3. The form schema is dynamically built from inputSettings, ensuring consistency
-  const genericFormMethods = formMethods as unknown as UseFormMethods
+  const formMethods = useFormContext<DynamicFieldFormData>()
 
   const visibleInputSettings = getVisibleInputSettings(inputSettings)
 
@@ -73,7 +70,8 @@ function DynamicFieldRenderer({
 
         const placeholder = placeholdersByFieldName[name]
 
-        const validationRules: Record<string, unknown> = {}
+        const validationRules: RegisterOptions<DynamicFieldFormData, string> =
+          {}
 
         if (validation.required) validationRules.required = true
 
@@ -123,10 +121,9 @@ function DynamicFieldRenderer({
               label={{
                 value: name_human_readable,
               }}
-              name={name}
               autoComplete="off"
-              inputRef={genericFormMethods.register(validationRules)}
-              error={genericFormMethods.errors?.[name]}
+              {...formMethods.register(name, validationRules)}
+              error={formMethods.formState.errors?.[name]}
               defaultValue={default_value ?? ''}
               placeholder={placeholder}
             />
@@ -144,16 +141,17 @@ function DynamicFieldRenderer({
             <div key={name}>
               <Label value={name_human_readable} />
               <Controller
-                control={genericFormMethods.control}
+                control={formMethods.control}
                 name={name}
                 rules={validationRules}
                 defaultValue={defaultChecked}
-                render={({ ref: _ref, ...field }) => (
+                render={({ field }) => (
                   <CheckBox
-                    {...field}
-                    checked={field.value}
+                    checked={field.value === true}
+                    name={field.name}
+                    onBlur={field.onBlur}
                     onChange={(e) => field.onChange(e.target.checked)}
-                    hasError={genericFormMethods.errors?.[name]}
+                    hasError={Boolean(formMethods.formState.errors?.[name])}
                     isControlled={false}
                   />
                 )}
@@ -176,11 +174,10 @@ function DynamicFieldRenderer({
             labelProps={{
               value: name_human_readable,
             }}
-            name={name}
             type={inputType}
             autoComplete={sensitive ? 'new-password' : 'off'}
-            ref={genericFormMethods.register(validationRules)}
-            error={genericFormMethods.errors?.[name]}
+            {...formMethods.register(name, validationRules)}
+            error={formMethods.formState.errors?.[name]}
             defaultValue={default_value ?? ''}
             placeholder={placeholder}
           />

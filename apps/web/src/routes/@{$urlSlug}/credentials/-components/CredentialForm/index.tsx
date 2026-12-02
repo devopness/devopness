@@ -3,14 +3,15 @@ import {
   Container,
   FormLoading,
   MultiStepForm,
+  type OptionProps,
   type StepperDataProps,
 } from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation, useNavigate } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm, useWatch } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm, useWatch } from 'react-hook-form-v7'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import { useCredential } from 'src/services/hooks/credentials'
@@ -31,7 +32,7 @@ import { ProviderRedirectStep } from './steps/source-provider/ProviderRedirectSt
 
 type MutateCredentialFormData = ProviderStepFormData &
   CredentialStepFormData & {
-    auth_method?: string
+    auth_method?: string | OptionProps<string>
   }
 
 interface CredentialFormProps {
@@ -156,7 +157,7 @@ function CredentialForm({
   // Form state stores auth_method as object {value, label} in add mode (from SelectCustom),
   // but as string in edit mode (from credential.provider_auth_type). This normalizes both.
   const getAuthTypeValue = (
-    authMethod: string | { value: string } | undefined
+    authMethod: string | { value?: string } | undefined
   ): string | undefined => {
     if (!authMethod) return undefined
 

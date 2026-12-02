@@ -1,7 +1,11 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Label, Select, FormText } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Label, Select, FormText, type OptionProps } from '@devopness/ui-react'
+import { Controller, useFormContext } from 'react-hook-form-v7'
+
+interface AuthMethodFormData {
+  auth_method?: string | OptionProps<string>
+}
 
 interface AuthMethodStepProps {
   providerCode: string
@@ -18,7 +22,8 @@ function AuthMethodStep({
   mode = 'add',
   credentialName,
 }: AuthMethodStepProps) {
-  const { formState, register, control, errors, watch } = useFormContext()
+  const { formState, control, setValue, watch } =
+    useFormContext<AuthMethodFormData>()
 
   const authMethodOptions = useMemo(
     () =>
@@ -64,6 +69,14 @@ function AuthMethodStep({
     )
   }, [authMethods, authMethodOptions, currentAuthMethodValue])
 
+  useEffect(() => {
+    if (mode !== 'add' || currentAuthMethodValue || !defaultAuthMethod) return
+
+    setValue('auth_method', defaultAuthMethod, {
+      shouldValidate: true,
+    })
+  }, [currentAuthMethodValue, defaultAuthMethod, mode, setValue])
+
   return (
     <>
       <FormText
@@ -77,28 +90,28 @@ function AuthMethodStep({
       />
       <Controller
         control={control}
-        render={({ ref, value, onChange, ...controllerProps }) => {
+        render={({ field: { name, onBlur, onChange, value }, fieldState }) => {
           // Convert string value to option object
           const selectedValue =
             typeof value === 'string'
               ? authMethodOptions.find((opt) => opt.value === value)
-              : value
+              : authMethodOptions.find((opt) => opt.value === value?.value)
 
           return (
             <Select
-              inputRef={ref}
               options={authMethodOptions}
-              error={formState.errors?.auth_method}
+              error={fieldState.error ?? formState.errors?.auth_method}
               isDisabled={mode === 'edit'}
+              placeholder="Select..."
               value={selectedValue}
+              name={name}
+              onBlur={onBlur}
               onChange={onChange}
-              {...controllerProps}
             />
           )
         }}
         name="auth_method"
         key="auth_method"
-        placeholder="Select..."
         rules={{
           required: true,
         }}

@@ -7,12 +7,12 @@ import {
   FormText,
   Review,
 } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form-v7'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type { useCredential } from 'src/services/hooks/credentials'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
@@ -120,7 +120,7 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
   >()
 
   const { provider: providerDataFromForm } =
-    useFormValues<ProviderStepFormData>()
+    useFormValuesV7<ProviderStepFormData>()
   // Prioritize the credential prop as the source of truth for provider labels in edit mode
   // to avoid UI flickers or 'undefined' values while form state is synchronizing.
   const provider = credential
@@ -217,13 +217,12 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
           helpValue: 'A name to easily identify your credential',
         }}
         key={credential ? `edit-${credential.id}` : defaultCredentialName}
-        name="name"
         type="text"
         autoComplete="off"
-        ref={formMethods.register({
+        {...formMethods.register('name', {
           required: true,
         })}
-        error={formMethods.errors?.name}
+        error={formMethods.formState.errors?.name}
         defaultValue={credential?.name ?? defaultCredentialName}
       />
     </>

@@ -1,37 +1,39 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import {
   Label,
   RadioSelectCards,
   FormText,
-  type OptionProps,
+  type RadioSelectCardsItem,
 } from '@devopness/ui-react'
-import { useFormContext, useWatch } from 'react-hook-form'
+import { useFormContext, useWatch } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useCredential } from 'src/services/hooks/credentials'
-import type { Unwrap } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+
+type ProviderCode = NonNullable<
+  ReturnType<typeof useCredential>['data']
+>['provider']['code']
 
 type ProviderStepFormData = {
   provider_type: NonNullable<
     ReturnType<typeof useCredential>['data']
   >['provider_type']
-  provider: OptionProps<
-    NonNullable<ReturnType<typeof useCredential>['data']>['provider']['code']
-  >
+  provider: {
+    value: ProviderCode
+    label: string
+    icon?: RadioSelectCardsItem['icon']
+  }
+}
+
+type ProviderOption = Omit<RadioSelectCardsItem, 'label' | 'value'> & {
+  value: ProviderCode
+  label: string
+  credential_type: ProviderStepFormData['provider_type']
 }
 
 type ProviderStepProps = {
   credential: ReturnType<typeof useCredential>['data']
-  providers: Array<
-    Unwrap<
-      NonNullable<
-        React.ComponentPropsWithoutRef<typeof RadioSelectCards>['data']
-      >[number] & {
-        value: ProviderStepFormData['provider']['value']
-        credential_type: ProviderStepFormData['provider_type']
-      }
-    >
-  >
+  providers: ProviderOption[]
   selectedValue?: string
 }
 
@@ -49,7 +51,7 @@ function ProviderStep({
   // this component's mapped data (selected cards).
   const watchedProvider = useWatch({
     name: 'provider',
-  }) as ProviderStepFormData['provider']
+  })
   const localSelectedValue = watchedProvider?.value ?? selectedValue
 
   useEffect(() => {
