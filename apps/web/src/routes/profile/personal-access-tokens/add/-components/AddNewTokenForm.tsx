@@ -4,9 +4,10 @@ import {
   Container,
   MultiStepForm,
   type StepperDataProps,
+  type OptionProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { useNotifications } from 'src/hooks/notification'
 import { useUserToken } from 'src/services/hooks/user'
 
@@ -15,7 +16,7 @@ import { TokenReveal } from './TokenReveal'
 
 interface NewTokenFormProps {
   name: string
-  expiration: object & { value: string; label: string }
+  expiration: OptionProps<string>
 }
 
 function NewTokenForm() {

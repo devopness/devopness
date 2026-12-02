@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { Container } from '@devopness/ui-react'
+import { Container, type OptionProps } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
@@ -12,8 +12,8 @@ import { TokenReveal } from './TokenReveal'
 
 interface ApiTokenFormProps {
   name: string
-  expiration: object & { value: string; label: string }
-  role: object & { value: number | string; label: string }
+  expiration: OptionProps<string>
+  role: OptionProps<number | string> | null
 }
 
 function ApiTokenForm({ projectId }: { projectId: number }) {
@@ -36,7 +36,7 @@ function ApiTokenForm({ projectId }: { projectId: number }) {
   const onSubmit = (token: ApiTokenFormProps) => {
     const tokenCreate = {
       name: token.name,
-      roleId: token.role.value as number,
+      roleId: token.role?.value as number,
       expiresAt: token.expiration?.value,
     }
 
@@ -99,3 +99,4 @@ function ApiTokenForm({ projectId }: { projectId: number }) {
 }
 
 export { ApiTokenForm }
+export type { ApiTokenFormProps }

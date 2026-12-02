@@ -1,5 +1,5 @@
 import { Input, Label, Select } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import {
   ApiTokenExpirationInterval,
   formatAPITokenExpirationLabel,
@@ -7,22 +7,16 @@ import {
 } from 'src/utils/timeFormatters'
 
 import { TokenHeader } from './TokenHeader'
-
-type FormValues = {
-  name: string
-  expiration: string
-}
+import type { NewTokenFormProps } from './AddNewTokenForm'
 
 const DEFAULT_EXPIRATION_VALUE = ApiTokenExpirationInterval.DAYS_IN_MONTH
 
 function FormStep() {
-  const { register, errors, control } = useFormContext<FormValues>()
+  const { register, formState, control } = useFormContext<NewTokenFormProps>()
 
   /**
    * This is the expiration option that is recommended for use.
    */
-  let recommendedExpiration: object = {}
-
   const allowedExpirations = Object.values(ApiTokenExpirationInterval)
     .filter(
       (value): value is ApiTokenExpirationInterval => typeof value === 'number'
@@ -33,12 +27,13 @@ function FormStep() {
         label: formatAPITokenExpirationLabel(expiration),
       }
 
-      if (expiration === DEFAULT_EXPIRATION_VALUE) {
-        recommendedExpiration = option
-      }
-
       return option
     })
+  const recommendedExpiration =
+    allowedExpirations.find(
+      ({ value }) =>
+        value === getAPITokenExpirationDate(DEFAULT_EXPIRATION_VALUE)
+    ) ?? allowedExpirations[0]
 
   return (
     <>
@@ -49,11 +44,10 @@ function FormStep() {
       />
       <Input
         key="token_name"
-        name="name"
         type="text"
         placeholder="My token"
-        error={errors?.name}
-        ref={register({
+        error={formState.errors?.name}
+        {...register('name', {
           required: true,
         })}
       />
@@ -69,13 +63,12 @@ function FormStep() {
           required: true,
         }}
         defaultValue={recommendedExpiration}
-        render={({ ref, ...fieldWithoutRef }) => (
+        render={({ field, fieldState }) => (
           <Select
             key="token_expiration"
             options={allowedExpirations}
-            error={errors?.expiration}
-            inputRef={ref}
-            {...fieldWithoutRef}
+            error={fieldState.error}
+            {...field}
           />
         )}
       />

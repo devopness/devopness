@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { Input, Label, Select } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
-import { Controller, useFormContext, useWatch } from 'react-hook-form'
+import { Controller, useFormContext, useWatch } from 'react-hook-form-v7'
 import { useProject } from 'src/services/hooks/project'
 import { useRoles } from 'src/services/hooks/roles'
 import {
@@ -11,12 +11,7 @@ import {
 } from 'src/utils/timeFormatters'
 
 import { TokenHeader } from './TokenHeader'
-
-type FormValues = {
-  name: string
-  expiration: string
-  role: object & { value: number | string; label: string }
-}
+import type { ApiTokenFormProps } from '.'
 const ADD_NEW_ID = 'ADD_NEW'
 const getAddNewOption = (label: string) => ({
   label: label,
@@ -33,7 +28,7 @@ interface FormStepProps {
 
 function FormStep({ projectId }: FormStepProps) {
   const navigate = useNavigate()
-  const { register, errors, control } = useFormContext<FormValues>()
+  const { register, formState, control } = useFormContext<ApiTokenFormProps>()
 
   const { data: project } = useProject(projectId)
 
@@ -42,10 +37,10 @@ function FormStep({ projectId }: FormStepProps) {
   const { data: roles } = useRoles({ urlSlug })
 
   // Watch the role field for changes
-  const selectedRole = useWatch({
+  const selectedRole = useWatch<ApiTokenFormProps, 'role'>({
     control,
     name: 'role',
-  }) as FormValues['role'] | undefined
+  })
 
   // Redirect to role add page when "Create a new role" is selected
   useEffect(() => {
@@ -83,8 +78,6 @@ function FormStep({ projectId }: FormStepProps) {
   /**
    * This is the expiration option that is recommended for use.
    */
-  let recommendedExpiration: object = {}
-
   const allowedExpirations = Object.values(ApiTokenExpirationInterval)
     .filter(
       (value): value is ApiTokenExpirationInterval => typeof value === 'number'
@@ -95,12 +88,13 @@ function FormStep({ projectId }: FormStepProps) {
         label: formatAPITokenExpirationLabel(expiration),
       }
 
-      if (expiration === DEFAULT_EXPIRATION_VALUE) {
-        recommendedExpiration = option
-      }
-
       return option
     })
+  const recommendedExpiration =
+    allowedExpirations.find(
+      ({ value }) =>
+        value === getAPITokenExpirationDate(DEFAULT_EXPIRATION_VALUE)
+    ) ?? allowedExpirations[0]
 
   return (
     <>
@@ -111,11 +105,10 @@ function FormStep({ projectId }: FormStepProps) {
       />
       <Input
         key="token_name"
-        name="name"
         type="text"
         placeholder="Project X Token"
-        error={errors?.name}
-        ref={register({
+        error={formState.errors?.name}
+        {...register('name', {
           required: true,
         })}
       />
@@ -131,13 +124,12 @@ function FormStep({ projectId }: FormStepProps) {
           required: true,
         }}
         defaultValue={recommendedExpiration}
-        render={({ ref, ...fieldWithoutRef }) => (
+        render={({ field, fieldState }) => (
           <Select
             key="token_expiration"
             options={allowedExpirations}
-            error={errors?.expiration}
-            inputRef={ref}
-            {...fieldWithoutRef}
+            error={fieldState.error}
+            {...field}
           />
         )}
       />
@@ -153,14 +145,13 @@ function FormStep({ projectId }: FormStepProps) {
           required: true,
         }}
         defaultValue={null}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field, fieldState }) => (
           <Select
             key="role"
-            inputRef={ref}
             options={roleOptions}
-            error={errors?.role}
+            error={fieldState.error}
             isLoading={false}
-            {...controllerProps}
+            {...field}
           />
         )}
       />

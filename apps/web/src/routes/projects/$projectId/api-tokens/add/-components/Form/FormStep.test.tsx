@@ -1,9 +1,10 @@
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { useProject } from 'src/services/hooks/project'
 import { useRoles } from 'src/services/hooks/roles'
 import { render } from 'tests-utils/custom-render'
 
 import { FormStep } from './FormStep'
+import type { ApiTokenFormProps } from '.'
 
 jest.mock('@tanstack/react-router', () => ({
   useNavigate: jest.fn(() => jest.fn()),
@@ -31,12 +32,12 @@ const mockedUseProject = useProject as jest.MockedFunction<typeof useProject>
 const mockedUseRoles = useRoles as jest.MockedFunction<typeof useRoles>
 
 function FormStepWrapper() {
-  const methods = useForm<any>({
+  const methods = useForm<ApiTokenFormProps>({
     defaultValues: {},
   })
 
   return (
-    <FormProvider<any> {...methods}>
+    <FormProvider {...methods}>
       <FormStep projectId={1} />
     </FormProvider>
   )

@@ -1,5 +1,9 @@
 import { useState } from 'react'
-import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
+import {
+  MultiStepForm,
+  type OptionProps,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import {
   Alert,
@@ -13,7 +17,7 @@ import {
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate, useParams } from '@tanstack/react-router'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { useNotifications } from 'src/hooks/notification'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import { formatDateTime } from 'src/utils/timeFormatters'
@@ -22,7 +26,7 @@ import { FormStep } from './FormStep'
 import { StyledPre } from './styled'
 
 interface TokenFormProps {
-  expiration: object & { value: string; label: string }
+  expiration: OptionProps<string>
 }
 
 function ApiTokenRotateForm() {
@@ -176,3 +180,4 @@ function ApiTokenRotateForm() {
 }
 
 export { ApiTokenRotateForm }
+export type { TokenFormProps }
