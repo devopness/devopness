@@ -10,7 +10,7 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCloudProviderServices } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import {
   ConfirmationStep,
   confirmCheckboxInputKey,
@@ -316,7 +316,7 @@ function RemoveResourceForm<TResourceData = unknown>({
 
   const confirmationFieldName =
     confirmationStepConfig?.confirmationFieldName ?? resourceNameInputKey
-  const useFormMethods = useForm({
+  const useFormMethods = useForm<Record<string, string | boolean>>({
     defaultValues: {
       deletePersistentDisks: 'no',
       [confirmCheckboxInputKey]: false,

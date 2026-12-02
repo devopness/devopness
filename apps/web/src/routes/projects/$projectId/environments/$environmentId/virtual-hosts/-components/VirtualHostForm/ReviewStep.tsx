@@ -8,7 +8,7 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { ConfigurationStepFormData } from './ConfigurationStep'
@@ -23,7 +23,7 @@ const RESOURCE_TYPE_HUMAN_READABLE =
   formatResourceTypePluralToHumanReadable(RESOURCE_TYPE_PLURAL)
 
 function ReviewStep() {
-  const formValues = useFormValues<FormData>()
+  const formValues = useFormValuesV7<FormData>()
 
   const application = formValues.application
   const isApplicationLinked = isDefined(application)

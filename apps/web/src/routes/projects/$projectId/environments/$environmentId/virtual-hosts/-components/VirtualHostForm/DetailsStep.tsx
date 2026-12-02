@@ -7,18 +7,15 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import type { useStaticResource } from '@hooks/static'
-import { Controller, useFormContext } from 'react-hook-form'
-import type { NestedValue } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type { useVirtualHost } from 'src/services/hooks/virtualHost'
 import { isDefined } from 'src/utils/type-guards'
 
 type DetailsStepFormData = {
-  type: NestedValue<
-    OptionProps<
-      NonNullable<DetailsStepPageProps['virtualHostTypes']>[number]['name']
-    >
+  type: OptionProps<
+    NonNullable<DetailsStepPageProps['virtualHostTypes']>[number]['name']
   >
   name: string
 }
@@ -35,7 +32,7 @@ type DetailsStepPageProps = {
 function DetailsStep({ virtualHost, virtualHostTypes }: DetailsStepPageProps) {
   const { register, formState, control } = useFormContext<DetailsStepFormData>()
 
-  const formValues = useFormValues<DetailsStepFormData>()
+  const formValues = useFormValuesV7<DetailsStepFormData>()
 
   const virtualHostTypeOptions = (virtualHostTypes?.map((virtualHostType) => ({
     label: virtualHostType.name_human_readable,
@@ -68,13 +65,12 @@ function DetailsStep({ virtualHost, virtualHostTypes }: DetailsStepPageProps) {
         control={control}
         key="type"
         name="type"
-        render={({ ref, ...controllerProps }) => (
+        render={({ field, fieldState }) => (
           <Select
-            inputRef={ref}
             options={virtualHostTypeOptions}
-            error={formState.errors?.type}
+            error={fieldState.error}
             isReadOnly={isDefined(virtualHost)}
-            {...controllerProps}
+            {...field}
           />
         )}
         rules={{
@@ -97,14 +93,13 @@ function DetailsStep({ virtualHost, virtualHostTypes }: DetailsStepPageProps) {
       <Input
         type="text"
         key="name"
-        name="name"
         placeholder={
           formValues.type?.value === 'ip-based'
             ? '32.211.239.97'
             : 'www.my-awesome-application.com'
         }
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
         defaultValue={virtualHost?.name}

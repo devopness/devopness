@@ -9,8 +9,7 @@ import {
   Review,
   type OptionProps,
 } from '@devopness/ui-react'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { RootDirectoryPrefix } from 'src/components/Forms/RootDirectoryPrefix'
 import NavigationLink from 'src/components/NavigationLink'
 import {
@@ -21,7 +20,7 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useApplications } from 'src/services/hooks/applications'
 import type { useVirtualHost } from 'src/services/hooks/virtualHost'
 import int from 'src/utils/int'
@@ -29,7 +28,7 @@ import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
 type ConfigurationStepFormData = {
-  application?: NestedValue<OptionProps<number | 'redirect'>>
+  application?: OptionProps<number | 'redirect'> | null
   root_directory?: string
   application_listen_address?: string
 }
@@ -99,7 +98,7 @@ function ConfigurationStep({
     [data]
   )
 
-  const formValues = useFormValues<ConfigurationStepFormData>()
+  const formValues = useFormValuesV7<ConfigurationStepFormData>()
 
   if (formValues.application?.value === 'redirect') {
     return (
@@ -166,26 +165,26 @@ function ConfigurationStep({
       >
         <Controller
           control={control}
-          render={({ ref, onChange, ...controllerProps }) => (
-            <Select<
-              NonNullable<
-                UnpackNestedValue<ConfigurationStepFormData['application']>
-              >['value']
-            >
+          render={({
+            field: { name, onBlur, onChange, value },
+            fieldState,
+          }) => (
+            <Select<number | 'redirect'>
               isClearable={!isApplicationReadOnly && !isApplicationEditReadOnly}
-              inputRef={ref}
               options={applicationOptions}
-              error={formState.errors?.application}
+              error={fieldState.error}
               isLoading={isLoadingApplications}
               isReadOnly={isApplicationReadOnly || isApplicationEditReadOnly}
               onChange={async (e) => {
                 // await onChange is needed to trigger repository
                 // validation with the updated source provider value
-                await (onChange(e) as unknown as Promise<void>)
+                await onChange(e)
                 clearErrors('root_directory')
                 setValue('root_directory', '')
               }}
-              {...controllerProps}
+              name={name}
+              onBlur={onBlur}
+              value={value}
             />
           )}
           key="application"
@@ -266,10 +265,9 @@ function ConfigurationStep({
           <Input
             type="text"
             key="root_directory"
-            name="root_directory"
             placeholder={isApplicationLinked ? 'public' : '/public'}
             error={formState.errors?.root_directory}
-            ref={register()}
+            {...register('root_directory')}
             defaultValue={virtualHost?.root_directory ?? undefined}
           />
         </div>
@@ -290,10 +288,9 @@ function ConfigurationStep({
       <Input
         type="text"
         key="application_listen_address"
-        name="application_listen_address"
         placeholder="http://localhost:3000"
         error={formState.errors?.application_listen_address}
-        ref={register()}
+        {...register('application_listen_address')}
         defaultValue={virtualHost?.application_listen_address ?? undefined}
       />
     </>

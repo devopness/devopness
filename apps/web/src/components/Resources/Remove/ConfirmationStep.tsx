@@ -7,7 +7,7 @@ import {
   FormText,
   Review,
 } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { ResourceLinksTable } from 'src/components/ResourcesSummary/linksTable'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
@@ -94,7 +94,8 @@ function ConfirmationStep({
   customDangerMessage,
   hideTitle = false,
 }: ConfirmationStepProps) {
-  const { register, errors, control } = useFormContext()
+  const { register, control, formState } =
+    useFormContext<Record<string, string | boolean>>()
   const resolvedResourceLabel =
     resourceLabel ?? resource.name ?? resource.humanReadableType
   const resolvedResourceLabelDisplay =
@@ -190,14 +191,13 @@ function ConfirmationStep({
             }
           />
           <Input
-            name={confirmationFieldName}
             type="text"
-            ref={register({
+            {...register(confirmationFieldName, {
               required: true,
               validate: (value) =>
                 value === resolvedResourceLabel || resourceNameErrorMsg,
             })}
-            error={errors[confirmationFieldName]}
+            error={formState.errors[confirmationFieldName]}
             data-testid={confirmationFieldName}
           />
           <ConditionalComponent condition={isDeleteOperation}>
@@ -209,12 +209,12 @@ function ConfirmationStep({
                 rules={{
                   required: true,
                 }}
-                render={({ ref: _ref, ...field }) => (
+                render={({ field, fieldState }) => (
                   <CheckBox
                     {...field}
-                    checked={field.value}
+                    checked={field.value === true}
                     onChange={(e) => field.onChange(e.target.checked)}
-                    hasError={errors[confirmCheckboxInputKey]}
+                    hasError={Boolean(fieldState.error)}
                     isControlled={false}
                   />
                 )}
