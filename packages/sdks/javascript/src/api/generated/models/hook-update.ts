@@ -59,6 +59,18 @@ export interface HookUpdate {
      */
     secret_header_name?: string;
     /**
+     * The signing secret used by incoming hooks. Provide a value here to replace the existing secret without changing the hook identity. Must not be greater than 255 characters.
+     * @type {string}
+     * @memberof HookUpdate
+     */
+    secret?: string;
+    /**
+     * Whether the signature header value includes the algorithm prefix, for example `sha256=<hex>`. When false, the header must contain only the raw hex HMAC. This field is required when <code>requires_secret</code> is <code>true</code>.
+     * @type {boolean}
+     * @memberof HookUpdate
+     */
+    secret_signature_has_algorithm_prefix?: boolean;
+    /**
      * 
      * @type {HookTriggerWhen}
      * @memberof HookUpdate
