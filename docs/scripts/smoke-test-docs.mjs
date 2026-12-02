@@ -24,7 +24,7 @@ const canaries = new Map([
   [`${basePath}/api/`, ["Devopness API Reference", "REST API endpoints"]],
   [
     `${basePath}/users/subscriptions/`,
-    ["Billing and Plans", "Pro", "Growth", "$20/month", "$145/month"],
+    ["Billing and Plans", "Pro", "Growth", "from $20/month", "from $145/month"],
   ],
 ]);
 

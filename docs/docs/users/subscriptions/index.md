@@ -33,16 +33,18 @@ For details, see Usage limits, our [/docs/users/subscriptions/faq], and the live
 
 ## Subscription plans
 
-The current Devopness subscription plans are listed on [Pricing](https://devopness.com/pricing/). Summary:
+The current Devopness subscription plans are listed on [Pricing](https://devopness.com/pricing/). Paid plan prices depend on the Action Credit pack you choose each month (the pricing page shows **$ 20/month** for Pro and **$ 145/month** for Growth as the starting amounts).
 
-| Plan           | Price      | Action credits included (per month)                                   |
-| :------------- | :--------- | :-------------------------------------------------------------------- |
-| **Free**       | $0/month   | 50 credits / month                                                    |
-| **Pro**        | $20/month  | 200, 500, 1,000, 1,500, or 2,200 credits / month (selectable pack)    |
-| **Growth**     | $145/month | 3,500, 5,000, 10,000, 15,000, or 20,000+ credits / month (selectable) |
-| **Enterprise** | Custom     | Custom — contact Devopness for pricing                                |
+Summary:
 
-Upgrade options and credit packs are shown in the Devopness web app when you manage billing.
+| Plan           | Monthly price                                 | Action credit packs (per month)                                                                 |
+| :------------- | :-------------------------------------------- | :---------------------------------------------------------------------------------------------- |
+| **Free**       | $0/month                                      | 50 credits / month                                                                              |
+| **Pro**        | from $20/month (up to $100/month)             | 200 ($20), 500 ($35), 1,000 ($55), 1,500 ($75), or 2,200 ($100) credits / month              |
+| **Growth**     | from $145/month (up to $400/month)            | 3,500 ($145), 5,000 ($185), 10,000 ($300), 15,000 ($400), or 20,000+ credits / month          |
+| **Enterprise** | Custom                                        | Custom — contact Devopness for pricing                                                          |
+
+Upgrade options, credit packs, and the price for your selected pack are shown in the Devopness web app when you manage billing.
 
 ## Billing date and subscription renewal
 
