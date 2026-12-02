@@ -20040,6 +20040,7 @@
                 "name": "Only trigger incoming hook on PRs of a given pull request author",
                 "type": "request_body",
                 "path": "sender.login",
+                "operator": "equals",
                 "accepted_values": [
                   "some-one"
                 ]
@@ -26402,9 +26403,12 @@
             "$ref": "#/components/schemas/TriggerWhenConditionType"
           },
           "path": {
-            "description": "A dot-notation path of the request body attribute to be used as the value to evaluate this condition.",
+            "description": "A dot-notation path of the request body attribute to be used as the value to evaluate this condition. Wildcards such as `labels.*.name` are allowed for array payloads.",
             "example": "pullrequest.author.nickname",
             "type": "string"
+          },
+          "operator": {
+            "$ref": "#/components/schemas/WebhookConditionOperator"
           },
           "accepted_values": {
             "type": "array",
@@ -27516,6 +27520,16 @@
           "id",
           "name"
         ]
+      },
+      "WebhookConditionOperator": {
+        "type": "string",
+        "description": "Comparison modes allowed for incoming webhook trigger conditions.",
+        "enum": [
+          "equals",
+          "contains",
+          "not_contains"
+        ],
+        "example": "contains"
       },
       "ListActionsFilterParameter": {
         "type": "object",
