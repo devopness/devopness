@@ -2,7 +2,10 @@
 
 /**
  * CloudFront Function (viewer-request) to 301 non-canonical docs hosts to
- * `https://devopness.com/docs/...` with a single hop and matching paths.
+ * `https://<CANONICAL_HOST>/docs/...` with a single hop and matching paths.
+ *
+ * CloudFront Functions cannot read `DEVOPNESS_URL_SITE`; keep `CANONICAL_HOST` in sync with
+ * production `docs/.env` (see `.env.example`).
  *
  * Attach to distributions that serve docs on:
  * - `www.devopness.com` (paths under `/docs/`)
@@ -10,6 +13,8 @@
  *
  * Does not handle apex `devopness.com` marketing routes outside `/docs/`.
  */
+var CANONICAL_HOST = "devopness.com";
+
 function handler(event) {
   var request = event.request;
   var host = request.headers.host.value.toLowerCase();
@@ -46,7 +51,7 @@ function handler(event) {
       statusCode: 301,
       statusDescription: "Moved Permanently",
       headers: {
-        location: { value: "https://devopness.com" + ensureTrailingSlash(targetPath) + query },
+        location: { value: "https://" + CANONICAL_HOST + ensureTrailingSlash(targetPath) + query },
         "cache-control": { value: "public, max-age=300" },
       },
     };

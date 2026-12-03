@@ -8,7 +8,6 @@ import { LLMCopyButton, ViewOptions } from "@/components/ai/page-actions";
 import { CanonicalApiRoot } from "@/components/canonical-api-root";
 import { OpenAPIPage } from "@/components/openapi-page";
 import { getGithubDocsEditUrl, getGithubDocsRawUrl } from "@/lib/constants";
-import { getDocsCanonicalUrl } from "@/lib/docs-canonical";
 import { isRedundantDocsHref, normalizeInternalDocUrl } from "@/lib/internal-doc-links";
 import { getApiReferenceSource, isOpenAPIPageData } from "@/lib/openapi";
 import { getMDXComponents } from "@/mdx-components";
@@ -110,16 +109,16 @@ export async function generateMetadata(props: {
     notFound();
   }
 
-  const canonical = getDocsCanonicalUrl(page.url);
+  const canonicalPath = page.url.endsWith("/") ? page.url : `${page.url}/`;
 
   return {
     title: page.data.title,
     description: page.data.description,
     alternates: {
-      canonical,
+      canonical: canonicalPath,
     },
     openGraph: {
-      url: canonical,
+      url: canonicalPath,
     },
   };
 }

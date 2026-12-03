@@ -35,8 +35,20 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
-const buildOutputDir = join(dirname(fileURLToPath(import.meta.url)), "..", "out");
+const docsDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+const buildOutputDir = join(docsDir, "out");
 const buildOutputDocsDir = join(buildOutputDir, "docs");
+
+const envPath = join(docsDir, ".env");
+if (!existsSync(envPath)) {
+  throw new Error(`post-build: expected ${envPath} with DEVOPNESS_URL_SITE`);
+}
+const siteUrlMatch = readFileSync(envPath, "utf8").match(/^DEVOPNESS_URL_SITE="([^"]+)"/m);
+if (!siteUrlMatch) {
+  throw new Error("post-build: DEVOPNESS_URL_SITE is missing from docs/.env");
+}
+const docsUrlPrefix = `${siteUrlMatch[1].replace(/\/$/, "")}/docs/`;
+const docsSitemapUrl = `${siteUrlMatch[1].replace(/\/$/, "")}/docs/sitemap.xml`;
 
 const notFoundHtmlPath = join(buildOutputDir, "404.html");
 if (!existsSync(notFoundHtmlPath)) {
@@ -73,13 +85,13 @@ if (!existsSync(sitemapPath) || !existsSync(robotsPath)) {
 }
 
 const sitemap = readFileSync(sitemapPath, "utf8");
-if (!sitemap.includes("https://devopness.com/docs/")) {
-  throw new Error("post-build: sitemap.xml must use https://devopness.com/docs/ URLs");
+if (!sitemap.includes(docsUrlPrefix)) {
+  throw new Error(`post-build: sitemap.xml must use ${docsUrlPrefix} URLs`);
 }
 
 const robots = readFileSync(robotsPath, "utf8");
-if (!robots.includes("https://devopness.com/docs/sitemap.xml")) {
-  throw new Error("post-build: robots.txt must reference https://devopness.com/docs/sitemap.xml");
+if (!robots.includes(docsSitemapUrl)) {
+  throw new Error(`post-build: robots.txt must reference ${docsSitemapUrl}`);
 }
 
 // eslint-disable-next-line no-console

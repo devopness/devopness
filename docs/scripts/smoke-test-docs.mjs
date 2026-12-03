@@ -8,6 +8,7 @@
  */
 
 import { createServer } from "node:http";
+import { existsSync, readFileSync } from "node:fs";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
@@ -15,6 +16,17 @@ const buildRoot = path.resolve(process.cwd(), process.env.DOCS_SMOKE_BUILD_DIR ?
 const publicRoot = path.join(buildRoot, process.env.DOCS_SMOKE_PUBLIC_ROOT ?? "docs");
 const basePath = process.env.DOCS_SMOKE_BASE_PATH ?? "/docs";
 const seed = process.env.DOCS_SMOKE_SEED ?? process.env.GITHUB_SHA ?? "docs-smoke-v1";
+
+const envPath = path.join(process.cwd(), ".env");
+if (!existsSync(envPath)) {
+  throw new Error(`smoke-test: expected ${envPath} with DEVOPNESS_URL_SITE`);
+}
+const siteUrlMatch = readFileSync(envPath, "utf8").match(/^DEVOPNESS_URL_SITE="([^"]+)"/m);
+if (!siteUrlMatch) {
+  throw new Error("smoke-test: DEVOPNESS_URL_SITE is missing from docs/.env");
+}
+const docsCanonicalPrefix = `${siteUrlMatch[1].replace(/\/$/, "")}/docs/`;
+const docsSitemapUrl = `${siteUrlMatch[1].replace(/\/$/, "")}/docs/sitemap.xml`;
 
 const canaries = new Map([
   [
@@ -221,8 +233,8 @@ function assertCanonicalTag(route, html) {
   }
 
   const canonical = canonicalMatch[1];
-  if (!canonical.startsWith("https://devopness.com/docs/")) {
-    throw new Error(`${route} canonical must use apex host; found ${canonical}`);
+  if (!canonical.startsWith(docsCanonicalPrefix)) {
+    throw new Error(`${route} canonical must use ${docsCanonicalPrefix}; found ${canonical}`);
   }
 }
 
@@ -236,11 +248,11 @@ async function assertSeoArtifacts(publicRoot) {
       readFile(robotsPath, "utf8"),
     ]);
 
-    if (!sitemap.includes("https://devopness.com/docs/")) {
-      throw new Error("sitemap.xml must list absolute URLs on https://devopness.com/docs/");
+    if (!sitemap.includes(docsCanonicalPrefix)) {
+      throw new Error(`sitemap.xml must list absolute URLs on ${docsCanonicalPrefix}`);
     }
-    if (!robots.includes("https://devopness.com/docs/sitemap.xml")) {
-      throw new Error('robots.txt must reference "https://devopness.com/docs/sitemap.xml"');
+    if (!robots.includes(docsSitemapUrl)) {
+      throw new Error(`robots.txt must reference ${docsSitemapUrl}`);
     }
   } catch (error) {
     if (error && typeof error === "object" && error.code === "ENOENT") {

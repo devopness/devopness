@@ -1,3 +1,8 @@
+/**
+ * Static robots.txt for the docs export; points crawlers at the docs sitemap.
+ *
+ * @see https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots
+ */
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/lib/constants";
@@ -10,6 +15,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/docs/",
     },
-    sitemap: `${siteConfig.url}/docs/sitemap.xml`,
+    sitemap: `${siteConfig.docsUrl}/sitemap.xml`,
   };
 }
