@@ -110,6 +110,7 @@ export async function generateMetadata(props: {
   }
 
   const canonicalPath = page.url.endsWith("/") ? page.url : `${page.url}/`;
+  const openGraphImage = "/og/docs/image.png";
 
   return {
     title: page.data.title,
@@ -118,7 +119,10 @@ export async function generateMetadata(props: {
       canonical: canonicalPath,
     },
     openGraph: {
+      title: page.data.title,
+      description: page.data.description,
       url: canonicalPath,
+      images: openGraphImage,
     },
   };
 }

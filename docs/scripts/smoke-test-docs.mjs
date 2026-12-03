@@ -8,6 +8,7 @@
  */
 
 import { createServer } from "node:http";
+import { existsSync } from "node:fs";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
@@ -195,6 +196,7 @@ async function checkRoute(baseUrl, route) {
   }
 
   assertCanonicalTag(route, html);
+  await assertOgImageTag(baseUrl, route, html);
 
   await checkAssets(baseUrl, route, html);
   console.log(`smoke-test: ok ${route}`);
@@ -212,6 +214,53 @@ async function checkAssets(baseUrl, route, html) {
     if (response.status !== 200) {
       throw new Error(`${route} asset ${asset} returned HTTP ${response.status}`);
     }
+  }
+}
+
+function extractMetaContent(html, property) {
+  const patterns = [
+    new RegExp(`(?:property|name)="${property}"[^>]+content="([^"]+)"`, "i"),
+    new RegExp(`content="([^"]+)"[^>]+(?:property|name)="${property}"`, "i"),
+  ];
+  for (const pattern of patterns) {
+    const match = html.match(pattern);
+    if (match) return match[1];
+  }
+  return undefined;
+}
+
+function expectedOgImageUrl(route) {
+  if (route.startsWith(`${basePath}/api/`)) {
+    return `${docsCanonicalPrefix}og/docs/image.png`;
+  }
+  const routePath = route.slice(basePath.length).replace(/^\/+|\/+$/g, "");
+  const relative = routePath ? `og/docs/${routePath}/image.png` : "og/docs/image.png";
+  return `${docsCanonicalPrefix}${relative}`;
+}
+
+async function assertOgImageTag(baseUrl, route, html) {
+  const ogImage = extractMetaContent(html, "og:image");
+  if (!ogImage) {
+    throw new Error(`${route} is missing og:image`);
+  }
+
+  const expected = expectedOgImageUrl(route);
+  if (ogImage !== expected) {
+    throw new Error(`${route} og:image must be ${expected}; found ${ogImage}`);
+  }
+
+  const relative = ogImage.slice(docsCanonicalPrefix.length);
+  const disk = path.join(publicRoot, relative);
+  if (!existsSync(disk)) {
+    throw new Error(`${route} og:image file missing at ${disk}`);
+  }
+
+  const pathname = new URL(ogImage).pathname;
+  const response = await fetch(`${baseUrl}${pathname}`, {
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (response.status !== 200) {
+    throw new Error(`${route} og:image ${pathname} returned HTTP ${response.status}`);
   }
 }
 
