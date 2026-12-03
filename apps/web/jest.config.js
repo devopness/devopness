@@ -28,14 +28,6 @@ module.exports = {
     '^@components/(.*)$': '<rootDir>/src/components/$1',
     '^@assets/(.*)$': '<rootDir>/src/assets/$1',
     '^@hooks/static': '<rootDir>/src/services/hooks/static/index.ts',
-    /**
-     * WORKAROUND: MSW 2.13.0+ introduced `rettime` which is an ESM-only package.
-     * Jest in CJS mode struggles to transform `.mjs` files in `node_modules`.
-     * Mapping to its TypeScript source allows `ts-jest` to handle it correctly.
-     *
-     * TODO: [FUTURE IMPROVEMENT]: Evaluate a possible migration to Vitest to avoid complex ESM/CJS interop hacks and ts-jest issues.
-     */
-    '^rettime$': '<rootDir>/node_modules/rettime/src/index.ts',
   },
   transform: {
     '\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
@@ -55,12 +47,8 @@ module.exports = {
    * On TypeScript 5.6.3, ts-jest fails to transform modules, and causes errors
    */
   transformIgnorePatterns: [
-    /**
-     * We must NOT ignore (i.e., we MUST transform) these packages because:
-     * - They are ESM-only and need to be converted to CJS for Jest.
-     * - They use `import.meta` or other modern syntax not natively supported by Jest's default loader.
-     */
-    'node_modules/(?!(.bun|cidr-tools|ip-regex|cidr-regex|ip-bigint|is-cidr|@faker-js/faker|@tanstack/|msw|@mswjs|@open-draft|rettime|outvariant|strict-event-emitter|until-async))',
+    // Keep ESM-only packages native under Jest's VM-module support.
+    'node_modules/(?!(.bun))',
   ],
   coverageDirectory: 'coverage',
 
@@ -68,7 +56,8 @@ module.exports = {
 
   clearMocks: true,
 
-  maxWorkers: 1,
+  // Keep the ESM-heavy suite from accumulating in a single Node process.
+  maxWorkers: 2,
   testEnvironmentOptions: {
     /**
      * MSW 2.x uses `exports` in its `package.json` to provide different bundles.
