@@ -71,12 +71,6 @@ def _to_query_value(value: QueryStringParam) -> str:
     Returns the string form of a query parameter value.
 
     Booleans are lowercased to match the API contract and the JavaScript SDK.
-
-    Args:
-        value (QueryStringParam): The query parameter value.
-
-    Returns:
-        str: The serialized value.
     """
     if isinstance(value, bool):
         return "true" if value else "false"
