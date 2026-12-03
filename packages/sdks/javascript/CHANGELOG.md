@@ -1,5 +1,24 @@
 # @devopness/sdk-js
 
+## 3.6.8
+
+### Patch Changes
+
+- [#3910](https://github.com/devopness/devopness/pull/3910) [`e55e38d`](https://github.com/devopness/devopness/commit/e55e38d1b4dbf953bf53437698db2f2e8f26d457) Thanks [@pratik340](https://github.com/pratik340)! - Fix query string serialization to preserve explicitly supplied `false` boolean values (e.g. `include_virtual_variables=false`), which were previously omitted from API requests.
+
+- [#3908](https://github.com/devopness/devopness/pull/3908) [`efacaf3`](https://github.com/devopness/devopness/commit/efacaf3a4746176bee9b397b14f00ef6d3fa44e6) Thanks [@devopness-automations](https://github.com/devopness-automations)! - Added support for webhook trigger condition operators.
+
+  Incoming webhook trigger conditions can now express comparison modes beyond exact equality,
+  including `equals`, `contains`, and `not_contains`.
+
+  This unlocks richer webhook filtering for array-like payloads and makes it possible to keep
+  more of the trigger logic in the webhook layer instead of deferring it to application code.
+
+  With this update, webhook conditions can now cover cases such as:
+  - matching a field exactly,
+  - checking whether an array field contains a value,
+  - rejecting events when a value is already present
+
 ## 3.6.7
 
 ### Patch Changes
