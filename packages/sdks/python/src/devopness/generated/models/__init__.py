@@ -702,6 +702,10 @@ from .virtual_host_options import VirtualHostOptions, VirtualHostOptionsPlain
 from .virtual_host_relation import VirtualHostRelation, VirtualHostRelationPlain
 from .virtual_host_type import VirtualHostType, VirtualHostTypePlain
 from .virtual_host_update import VirtualHostUpdate, VirtualHostUpdatePlain
+from .webhook_condition_operator import (
+    WebhookConditionOperator,
+    WebhookConditionOperatorPlain,
+)
 
 __all__ = [
     "Action",
@@ -1436,4 +1440,6 @@ __all__ = [
     "VirtualHostTypePlain",
     "VirtualHostUpdate",
     "VirtualHostUpdatePlain",
+    "WebhookConditionOperator",
+    "WebhookConditionOperatorPlain",
 ]

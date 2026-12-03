@@ -352,3 +352,4 @@ export * from './virtual-host-options';
 export * from './virtual-host-relation';
 export * from './virtual-host-type';
 export * from './virtual-host-update';
+export * from './webhook-condition-operator';

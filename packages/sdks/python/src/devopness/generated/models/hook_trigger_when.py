@@ -54,6 +54,7 @@ class HookTriggerWhen(DevopnessBaseModel):
                         "name": "Only trigger incoming hook on PRs of a given pull request author",
                         "type": "request_body",
                         "path": "sender.login",
+                        "operator": "equals",
                         "accepted_values": ["some-one"],
                     }
                 ]
