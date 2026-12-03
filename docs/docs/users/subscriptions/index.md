@@ -77,6 +77,8 @@ Below you have a table with the current applied limits, per plan, followed by an
 | **Max execution time, per action step**                      | 10 minutes | 15 minutes | 15 minutes | Custom     |
 | **Max API requests, per minute**                             | 30         | 60         | 120        | Custom     |
 
+When configuring a server or pipeline, setting `max_parallel_actions` to `0` uses your plan's maximum allowance shown in the table above.
+
 - **Max parallel actions, per server**: Users can control how many actions can run simultaneously on each server, so the server resources are used the way that is most suitable for each user environment
 
 - **Max parallel actions, per pipeline**: User pipelines may run custom action steps that could lead to race conditions if executed concurrently. Devopness allows user to define which pipelines can have multiple actions executing it at the same time and how many parallel actions are allowed to be started running that pipeline.
