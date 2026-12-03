@@ -8,31 +8,32 @@
     "lint": "vp check",
     "lint:fix": "vp check --fix",
     "postinstall": "fumadocs-mdx",
-    "start": "next start"
+    "start": "next start",
+    "smoke:docs": "node scripts/smoke-test-docs.mjs"
   },
   "dependencies": {
     "dotenv-expand": "^1000.0.0",
-    "fumadocs-core": "16.17.8",
-    "fumadocs-mdx": "15.4.10",
-    "fumadocs-openapi": "^12.5.5",
-    "fumadocs-ui": "16.17.8",
-    "lucide-react": "^1.59.0",
-    "next": "16.4.3",
+    "fumadocs-core": "16.19.7",
+    "fumadocs-mdx": "15.6.4",
+    "fumadocs-openapi": "^12.6.7",
+    "fumadocs-ui": "16.19.7",
+    "lucide-react": "^1.83.0",
+    "next": "16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remark-directive": "^4.0.0",
-    "tailwind-merge": "^3.7.0",
+    "tailwind-merge": "^3.7.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.5",
-    "@types/react": "^19.2.18",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "postcss": "^8.5.30",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.2.4",
     "typescript": "^7.0.2",
-    "vite-plus": "1.4.0"
+    "vite-plus": "1.8.0"
   }
 }

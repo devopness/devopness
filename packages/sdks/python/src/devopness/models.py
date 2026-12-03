@@ -261,6 +261,8 @@ from .generated.models import (
     HookRequestPlain,
     HookRequestRelation,
     HookRequestRelationPlain,
+    HookSecretAlgorithm,
+    HookSecretAlgorithmPlain,
     HookSettings,
     HookSettingsPlain,
     HookTriggerResponse,
@@ -733,6 +735,8 @@ from .generated.models import (
     VirtualHostTypePlain,
     VirtualHostUpdate,
     VirtualHostUpdatePlain,
+    WebhookConditionOperator,
+    WebhookConditionOperatorPlain,
 )
 
 __all__ = [
@@ -994,6 +998,8 @@ __all__ = [
     "HookRequestPlain",
     "HookRequestRelation",
     "HookRequestRelationPlain",
+    "HookSecretAlgorithm",
+    "HookSecretAlgorithmPlain",
     "HookSettings",
     "HookSettingsPlain",
     "HookTriggerResponse",
@@ -1466,4 +1472,6 @@ __all__ = [
     "VirtualHostTypePlain",
     "VirtualHostUpdate",
     "VirtualHostUpdatePlain",
+    "WebhookConditionOperator",
+    "WebhookConditionOperatorPlain",
 ]

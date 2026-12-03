@@ -1,5 +1,39 @@
 # @devopness/sdk-js
 
+## 3.6.7
+
+### Patch Changes
+
+- [#3898](https://github.com/devopness/devopness/pull/3898) [`8762052`](https://github.com/devopness/devopness/commit/876205203336a445a18711b9c13c8b3cad73c9ff) Thanks [@devopness-automations](https://github.com/devopness-automations)! - ### Create hooks with a custom secret
+
+  - Incoming hook creation can now accept `secret` instead of always letting Devopness generate one.
+  - Example: create a hook with `secret: "my-signing-secret"` when you already manage the secret outside Devopness.
+
+  ### Control signature prefix handling
+  - Incoming hooks can now define whether the signature header includes the algorithm prefix through `secret_signature_has_algorithm_prefix`.
+  - Example: set it to `true` when the provider sends signatures like `sha256=<hex>`, or `false` when the header contains only the raw hex value.
+
+  ### Update hook secrets without recreating the hook
+  - Existing incoming hooks can now replace their signing secret through `secret`.
+  - Existing incoming hooks can also update `secret_signature_has_algorithm_prefix` without creating a new hook.
+
+## 3.6.6
+
+### Patch Changes
+
+- [#3844](https://github.com/devopness/devopness/pull/3844) [`f7bdd3f`](https://github.com/devopness/devopness/commit/f7bdd3f4b9f28582fb1dc2d0f6f5c0c40b0e207f) Thanks [@devopness-automations](https://github.com/devopness-automations)! - Fixed incoming hook triggers so you can send the payload that should reach the hook.
+
+  ```ts
+  import { DevopnessApiClient } from "@devopness/sdk-js";
+
+  const devopness = new DevopnessApiClient();
+
+  await devopness.hooks.triggerHook(hookId, {
+    event_id: 123,
+    title: "Fix login flow",
+  });
+  ```
+
 ## 3.6.5
 
 ### Patch Changes

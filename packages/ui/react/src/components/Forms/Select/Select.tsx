@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useId, useRef } from 'react'
 import type {
   Props as SelectPropsBase,
   GroupBase,
@@ -18,7 +18,10 @@ import {
   Placeholder,
 } from './CustomComponents'
 import { ReactSelect, Container, ReactCreatableSelect } from './Select.styled'
+import { getColor } from 'src/colors'
 import { ErrorMessage } from 'src/components/Primitives'
+import type { LabelProps } from 'src/components/Primitives/Label'
+import { Label } from 'src/components/Primitives/Label'
 import type { Icon } from 'src/icons'
 import { isDefined, typedMemo } from 'src/utils/type-guards'
 
@@ -47,6 +50,7 @@ type SelectProps<TOption> = Omit<
   'noOptionsMessage'
 > &
   Pick<Parameters<typeof ErrorMessage>[0], 'error'> & {
+    labelProps?: LabelProps
     /** Ref to the underlying input element (may be callback inputRef or object ref) */
     inputRef?: React.RefObject<HTMLSelectElement | null>
     /** Options available in the dropdown */
@@ -112,6 +116,8 @@ const reactSelectCustomComponents = {
  */
 const Select = <TOption,>({
   inputRef,
+  inputId,
+  labelProps,
   error,
   isReadOnly,
   defaultValue,
@@ -124,6 +130,8 @@ const Select = <TOption,>({
   shouldAutoSelectSingleOption = true,
   ...restProps
 }: SelectProps<TOption>) => {
+  const generatedId = useId()
+  const selectInputId = inputId ?? generatedId
   const customStyles: StylesConfig<OptionProps<TOption>> = {
     control: (base: CSSObjectWithLabel): CSSObjectWithLabel => ({
       ...base,
@@ -157,6 +165,14 @@ const Select = <TOption,>({
       ...provided,
       flexShrink: 1,
       minWidth: '2px',
+    }),
+    option: (provided, state) => ({
+      ...provided,
+      backgroundColor: state.isSelected
+        ? getColor('purple.800')
+        : state.isFocused
+          ? getColor('purple.275')
+          : 'transparent',
     }),
   }
 
@@ -235,7 +251,14 @@ const Select = <TOption,>({
 
   return (
     <Container>
+      {labelProps && (
+        <Label
+          {...labelProps}
+          htmlFor={selectInputId}
+        />
+      )}
       <SelectComponent
+        inputId={selectInputId}
         inputRef={inputRef}
         classNamePrefix="devopness"
         className={`translate ${className ?? ''}`}
