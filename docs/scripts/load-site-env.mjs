@@ -2,9 +2,9 @@ import "dotenv-expand/config";
 
 import { validateEnv } from "../src/lib/env.mjs";
 
+// Post-build and smoke scripts run outside Next.js; load env the same way as next.config.mjs.
 validateEnv();
 
-/** Apex site URL without a trailing slash (from `DEVOPNESS_URL_SITE`). */
 export function getDevopnessSiteUrl() {
   const url = process.env.DEVOPNESS_URL_SITE;
   if (!url) {
@@ -13,7 +13,6 @@ export function getDevopnessSiteUrl() {
   return url.replace(/\/$/, "");
 }
 
-/** Canonical docs base prefix, e.g. `https://devopness.com/docs/`. */
 export function getDocsCanonicalPrefix() {
   return `${getDevopnessSiteUrl()}/docs/`;
 }
