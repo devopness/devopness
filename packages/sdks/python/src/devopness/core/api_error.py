@@ -3,7 +3,6 @@ Devopness API Python SDK - Painless essential DevOps to everyone
 """
 
 import contextlib
-import copyreg
 import json
 
 import httpx
@@ -72,7 +71,7 @@ class DevopnessApiError(DevopnessSdkError):
     def __reduce__(
         self,
     ) -> tuple[object, tuple[type["DevopnessApiError"]], dict[str, object]]:
-        return (copyreg.__newobj__, (self.__class__,), dict(self.__dict__))
+        return (self.__class__.__new__, (self.__class__,), dict(self.__dict__))
 
     def __str__(self) -> str:
         lines = [
