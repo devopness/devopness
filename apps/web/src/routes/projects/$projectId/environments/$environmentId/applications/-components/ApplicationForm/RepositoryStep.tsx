@@ -9,14 +9,13 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { FormLoading, Review } from '@devopness/ui-react'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type { useApplication } from 'src/services/hooks/application'
 import { useCredential } from 'src/services/hooks/credentials'
 import { useRepositoriesByCredential } from 'src/services/hooks/repositoriesBySourceProvider'
@@ -30,9 +29,9 @@ import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
 import { SourceCredentialSelect } from './SourceCredentialSelect'
 
 type RepositoryStepFormData = {
-  credential_provider: NestedValue<OptionProps<string>>
-  credential_id: NestedValue<OptionProps<number | 'add-credential'>>
-  repository: NestedValue<OptionProps<string>>
+  credential_provider: OptionProps<string> | null
+  credential_id: OptionProps<number | 'add-credential'> | null
+  repository: OptionProps<string> | null
   name: string
 }
 
@@ -43,9 +42,13 @@ type RepositoryStepPageProps = {
   organizationSlug?: string
 }
 
-function validateRepositoryFormat(field: { label: string }) {
+function validateRepositoryFormat(
+  field: OptionProps<string> | null | undefined
+) {
+  if (!isDefined(field)) return true
+
   return (
-    field.label.match(/[\w.]+\/[\w.]+/) ||
+    Boolean(field.label.match(/[\w.]+\/[\w.]+/)) ||
     'repository does not match "owner/repository" format'
   )
 }
@@ -66,7 +69,7 @@ function RepositoryStep({
     setShowSourceProviderEditWarningMessage,
   ] = useState(false)
 
-  const formValues = useFormValues<Partial<RepositoryStepFormData>>()
+  const formValues = useFormValuesV7<Partial<RepositoryStepFormData>>()
 
   const defaultApplicationName = isDefined(application)
     ? application.name
@@ -109,6 +112,15 @@ function RepositoryStep({
     trigger,
     setError,
   } = useFormContext<RepositoryStepFormData>()
+
+  useEffect(() => {
+    if (isDefined(application) || !isDefined(formValues.repository)) return
+
+    setValue('name', defaultApplicationName, {
+      shouldDirty: true,
+      shouldValidate: true,
+    })
+  }, [application, defaultApplicationName, formValues.repository, setValue])
 
   const {
     data: currentSourceProviderRepositories,
@@ -368,10 +380,11 @@ function RepositoryStep({
       >
         <Controller
           control={control}
-          render={({ ref, onChange, ...controllerProps }) => (
-            <Select<
-              UnpackNestedValue<RepositoryStepFormData['repository']>['value']
-            >
+          render={({
+            field: { name, onBlur, onChange, value },
+            fieldState,
+          }) => (
+            <Select<NonNullable<RepositoryStepFormData['repository']>['value']>
               noOptionsMessage={
                 !isDefined(formValues.credential_provider)
                   ? `No options, please select a ${label.sourceProvider}`
@@ -380,9 +393,10 @@ function RepositoryStep({
               placeholder={`${
                 formValues.credential_provider?.label ?? ''
               } owner/repository or paste a repository URL`}
-              inputRef={ref}
               options={repositories}
-              error={formState.errors?.repository}
+              error={fieldState.error ?? formState.errors?.repository}
+              name={name}
+              onBlur={onBlur}
               isLoading={
                 isDefined(formValues.credential_provider) &&
                 isDefined(formValues.credential_id) &&
@@ -418,7 +432,7 @@ function RepositoryStep({
                   clearErrors('repository')
                 }
               }}
-              {...controllerProps}
+              value={value}
               isReadOnly={
                 isSourceProviderFieldReadOnly && isDefined(application)
               }
@@ -470,10 +484,9 @@ function RepositoryStep({
       <Input
         type="text"
         key="name"
-        name="name"
         placeholder="my-awesome-application"
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
         readOnly={isDefined(application)}

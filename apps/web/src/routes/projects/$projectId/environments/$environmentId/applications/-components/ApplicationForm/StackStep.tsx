@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Button, RadioSelectCards, FormText } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form-v7'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useStaticApplications } from '@hooks/static'
 import { isDefined } from 'src/utils/type-guards'
 import styled from 'styled-components'
@@ -196,7 +196,7 @@ function StackStep({ application }: StackStepPageProps) {
   const [isStackSelectionEditable, setIsStackSelectionEditable] =
     useState(!isEdit)
   const { stack_selection: stackSelectionSelected } =
-    useFormValues<StackStepFormData>()
+    useFormValuesV7<StackStepFormData>()
   const { formState, register, setValue, clearErrors } =
     useFormContext<StackStepFormData>()
   const isStackSelectionReadOnly = isEdit && !isStackSelectionEditable

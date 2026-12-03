@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import {
   Container,
@@ -7,8 +7,8 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm, useWatch } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm, useWatch } from 'react-hook-form-v7'
 import { useNotifications } from 'src/hooks/notification'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
@@ -187,6 +187,22 @@ function ApplicationForm({
       useFormMethods.setError('credential_id', {
         type: 'manual',
         message: 'Select a credential.',
+      })
+      return
+    }
+
+    if (!isDefined(formData.repository)) {
+      useFormMethods.setError('repository', {
+        type: 'manual',
+        message: 'Select a repository.',
+      })
+      return
+    }
+
+    if (!isDefined(formData.engine_version)) {
+      useFormMethods.setError('engine_version', {
+        type: 'manual',
+        message: 'Select an engine version.',
       })
       return
     }

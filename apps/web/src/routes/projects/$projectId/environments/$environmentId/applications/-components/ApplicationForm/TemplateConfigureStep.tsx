@@ -1,4 +1,3 @@
-import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
@@ -9,10 +8,10 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { MAX_RESOURCES_PER_PAGE } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { Redirect } from 'src/utils/router-redirect'
 
@@ -79,7 +78,7 @@ function TemplateConfigureStep({
   organizationSlug,
 }: TemplateConfigureStepProps) {
   const { formState } = useFormContext<TemplateConfigureFormData>()
-  const formValues = useFormValues<TemplateConfigureFormData>()
+  const formValues = useFormValuesV7<TemplateConfigureFormData>()
 
   const templateInputs = getTemplateInputs(template.manifest)
   const sourceCredentialInput = getTemplateSourceCredentialInput(
@@ -231,12 +230,11 @@ function TemplateInputField({
 
   return (
     <Input
-      name={fieldName}
       type={isPasswordField ? 'password' : isIntegerField ? 'number' : 'text'}
       autoComplete={isPasswordField ? 'new-password' : 'off'}
       defaultValue={defaultValue ?? ''}
       error={error}
-      ref={register({
+      {...register(fieldName, {
         required,
       })}
     />
@@ -262,11 +260,10 @@ function TemplateTextAreaField({
 
   return (
     <TextArea
-      name={fieldName}
       autoComplete={isPasswordField ? 'new-password' : 'off'}
       defaultValue={defaultValue ?? ''}
       error={error}
-      inputRef={register({
+      {...register(fieldName, {
         required,
       })}
     />
@@ -358,20 +355,30 @@ function TemplateResourceSelectField({
       />
       <Controller
         control={control}
-        render={({ ref, onChange, ...controllerProps }) => (
-          <Select<number | string>
-            inputRef={ref}
-            options={options}
-            error={error}
-            isLoading={isLoading}
-            placeholder="Select..."
-            onChange={(event) => {
-              clearErrors(`template_inputs.${input.name}` as const)
-              onChange(event)
-            }}
-            {...controllerProps}
-          />
-        )}
+        render={({ field: { name, onBlur, onChange, value }, fieldState }) => {
+          const selectedValue = options.find((option) => {
+            if (isRecord(value) && 'value' in value) {
+              return option.value === value.value
+            }
+            return option.value === value
+          })
+
+          return (
+            <Select<number | string>
+              options={options}
+              error={fieldState.error ?? error}
+              isLoading={isLoading}
+              placeholder="Select..."
+              name={name}
+              onBlur={onBlur}
+              onChange={(event) => {
+                clearErrors(`template_inputs.${input.name}` as const)
+                onChange(event)
+              }}
+              value={selectedValue}
+            />
+          )
+        }}
         name={`template_inputs.${input.name}` as const}
         rules={{
           required: Boolean(input.required),

@@ -9,17 +9,16 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useStaticApplications } from '@hooks/static'
-import type { NestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { isDefined } from 'src/utils/type-guards'
 
 import { parseStackSelectionValue } from './stackSelection'
 import type { StackStepFormData } from './StackStep'
 
 type BuildAndDeployFormData = {
-  engine_version: NestedValue<OptionProps<string>>
+  engine_version: OptionProps<string> | null
   build_command?: string
   install_dependencies_command?: string
   root_directory?: string
@@ -46,10 +45,10 @@ function ControlledAutocomplete({
 
   return (
     <Controller
-      render={({ onChange, value, ...renderProps }) => (
+      render={({ field: { name, onBlur, onChange, value } }) => (
         <Autocomplete
           autocompleteProps={{
-            ...renderProps,
+            onBlur,
             value: value ?? '',
             options,
             onChange: (_, data) => onChange(data),
@@ -72,7 +71,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
   const { formState, control, register, setValue } =
     useFormContext<BuildAndDeployFormData>()
 
-  const currentValues = useFormValues<
+  const currentValues = useFormValuesV7<
     BuildAndDeployFormData & Pick<StackStepFormData, 'stack_selection'>
   >()
   const { data: staticApplications } = useStaticApplications()
@@ -134,7 +133,10 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
       !isDefined(currentValues.engine_version) &&
       engineVersionOptions.length > 0
     ) {
-      setValue('engine_version', engineVersionOptions.at(0))
+      const defaultEngineVersion = engineVersionOptions[0]
+      if (defaultEngineVersion) {
+        setValue('engine_version', defaultEngineVersion)
+      }
     }
 
     return () => {}
@@ -203,13 +205,12 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field, fieldState }) => (
           <Select
-            inputRef={ref}
             options={engineVersionOptions}
-            error={formState.errors?.engine_version}
+            error={fieldState.error ?? formState.errors?.engine_version}
             isDisabled={!selectedLanguage}
-            {...controllerProps}
+            {...field}
           />
         )}
         key="engine_version"
@@ -217,7 +218,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         rules={{
           required: true,
         }}
-        defaultValue={engineVersionOptions.at(0) ?? null}
+        defaultValue={engineVersionOptions[0] ?? null}
       />
       <Label
         key="root_directory_label"
@@ -233,10 +234,9 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
       <Input
         type="text"
         key="root_directory"
-        name="root_directory"
         error={formState.errors?.root_directory}
         defaultValue={application?.root_directory}
-        ref={register({
+        {...register('root_directory', {
           required: false,
         })}
         style={{ height: '30px' }}

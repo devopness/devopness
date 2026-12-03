@@ -1,12 +1,12 @@
-import React, { useEffect, useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Button, Label, Select, type OptionProps } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
@@ -59,7 +59,7 @@ function SourceCredentialSelect({
   const { pathname } = useLocation()
   const { control, formState, clearErrors, setValue } =
     useFormContext<SourceCredentialFieldFormData>()
-  const formValues = useFormValues<SourceCredentialFieldFormData>()
+  const formValues = useFormValuesV7<SourceCredentialFieldFormData>()
 
   const { data: credentials, isValidating } = useCredentialEnvironmentLink({
     environmentId,
@@ -164,27 +164,27 @@ function SourceCredentialSelect({
         <Controller
           control={control}
           render={({
-            ref,
-            onChange: controllerOnChange,
-            ...controllerProps
+            field: { name, onBlur, onChange: controllerOnChange, value },
+            fieldState,
           }) => (
             <Select<
               NonNullable<
                 SourceCredentialFieldFormData['credential_id']
               >['value']
             >
-              inputRef={ref}
               options={credentialOptions}
-              error={formState.errors?.credential_id}
+              error={fieldState.error ?? formState.errors?.credential_id}
               isReadOnly={shouldDisableCredentialSelector}
               isLoading={isValidating}
               isClearable={!isReadOnly && isDefined(providerCode)}
+              name={name}
+              onBlur={onBlur}
               onChange={(event) => {
                 controllerOnChange(event)
                 clearErrors('credential_id')
                 onChange?.()
               }}
-              {...controllerProps}
+              value={value}
             />
           )}
           key="credential_id"

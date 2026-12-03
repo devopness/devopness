@@ -4,9 +4,9 @@ import {
   FormText,
   type OptionProps,
 } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form-v7'
 import { useStaticApplications } from '@hooks/static'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { RepositoryStepFormData } from './RepositoryStep'
@@ -19,6 +19,10 @@ type SourceStepFormData = {
   setup_mode: ApplicationSetupMode
   template_id?: string
   stack_selection?: string
+  credential_provider?: OptionProps<string> | null
+  credential_id?: OptionProps<number | 'add-credential'> | null
+  repository?: OptionProps<string> | null
+  name?: string
   template_inputs?: Record<
     string,
     string | number | OptionProps<number | string> | null
@@ -77,7 +81,7 @@ function SourceStep({
     // Missing form defaults should still render the template-first copy.
     setup_mode: setupMode = 'template',
     template_id: templateId,
-  } = useFormValues<SourceStepFormData>()
+  } = useFormValuesV7<SourceStepFormData>()
 
   const templateCards = useMemo<TemplateCard[]>(
     () =>
@@ -121,7 +125,7 @@ function SourceStep({
     if (templateCards.length !== 1) return
     if (isDefined(templateId)) return
 
-    setValue('template_id', templateCards[0].value)
+    setValue('template_id', String(templateCards[0].value))
     clearErrors('template_id')
   }, [clearErrors, setupMode, setValue, templateCards, templateId, templates])
 
@@ -167,9 +171,10 @@ function SourceStep({
   const handleTemplateSelectionChange = (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
-    const selectedTemplate = findTemplateById(templates, event.target.value)
+    const templateId = String(event.target.value)
+    const selectedTemplate = findTemplateById(templates, templateId)
 
-    setValue('template_id', event.target.value)
+    setValue('template_id', templateId)
     setValue(
       'template_inputs',
       buildDefaultTemplateInputs(selectedTemplate?.manifest)
