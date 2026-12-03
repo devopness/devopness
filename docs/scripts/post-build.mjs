@@ -35,8 +35,13 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
-const buildOutputDir = join(dirname(fileURLToPath(import.meta.url)), "..", "out");
+import { getDocsCanonicalPrefix } from "./load-site-env.mjs";
+
+const docsDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+const buildOutputDir = join(docsDir, "out");
 const buildOutputDocsDir = join(buildOutputDir, "docs");
+
+const docsUrlPrefix = getDocsCanonicalPrefix();
 
 const notFoundHtmlPath = join(buildOutputDir, "404.html");
 if (!existsSync(notFoundHtmlPath)) {
@@ -64,6 +69,16 @@ for (const entry of readdirSync(buildOutputDir)) {
   cpSync(join(buildOutputDir, entry), join(buildOutputDocsDir, entry), {
     recursive: true,
   });
+}
+
+const sitemapPath = join(buildOutputDir, "sitemap.xml");
+if (!existsSync(sitemapPath)) {
+  throw new Error("post-build: expected sitemap.xml in build output");
+}
+
+const sitemap = readFileSync(sitemapPath, "utf8");
+if (!sitemap.includes(docsUrlPrefix)) {
+  throw new Error(`post-build: sitemap.xml must use ${docsUrlPrefix} URLs`);
 }
 
 // eslint-disable-next-line no-console
