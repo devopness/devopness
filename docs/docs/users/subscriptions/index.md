@@ -69,19 +69,19 @@ These limits are subject to change every time our plans are updated. For details
 
 Below you have a table with the current applied limits, per plan, followed by an explanation on the impact of each limit:
 
-|                                                              | Free     | Pro     | Growth    | Enterprise |
-| :----------------------------------------------------------- | :------- | :------ | :-------- | :--------- |
-| **Max parallel actions, per server**                         | TBC      | TBC     | TBC       | TBC        |
-| **Max parallel actions, per pipeline**                       | TBC      | TBC     | TBC       | TBC        |
-| **Max amount of time an action step log remains accessible** | 24 hours | 7 days  | 30 days   | Custom     |
-| **Max execution time, per action step**                      | TBC      | TBC     | TBC       | TBC        |
-| **Max API requests, per minute**                             | TBC      | TBC     | TBC       | TBC        |
+|  | Free | Pro | Growth | Enterprise |
+| :--- | :--- | :--- | :--- | :--- |
+| **Max parallel actions, per server** | 1 | 5 | 10 | 50 |
+| **Max parallel actions, per pipeline** | 1 | 5 | 10 | 50 |
+| **Max amount of time an action step log remains accessible** | 24 hours | 7 days | 30 days | Custom |
+| **Max execution time, per action step** | 10 minutes | 15 minutes | 15 minutes | Custom |
+| **Max API requests, per minute** | 30 | 60 | 120 | Custom |
 
-- **Max parallel actions, per server**: Users can control how many actions can run simultaneously on each server, so the server resources are used the way that is most suitable for each user environment
+- **Max parallel actions, per server**: Users can control how many actions can run simultaneously on each server, within the per-plan caps in the table above, so server resources are used in a way that suits each environment.
 
-- **Max parallel actions, per pipeline**: User pipelines may run custom action steps that could lead to race conditions if executed concurrently. Devopness allows user to define which pipelines can have multiple actions executing it at the same time and how many parallel actions are allowed to be started running that pipeline.
+- **Max parallel actions, per pipeline**: Pipelines may run custom action steps that could race if executed concurrently. Devopness lets you define which pipelines may run multiple actions at once and how many parallel actions may start, up to the per-plan limits in the table above.
 
-- **Max execution time, per action step**: Each pipeline step executed by an action can run for up to the maximum execution time allowed for your plan. If an action step reaches this limit, the step is moved to the “failed” status and the action fails to complete.
+- **Max execution time, per action step**: Each pipeline step can run for up to the maximum execution time set for your plan in the table above. If a step reaches that limit, it moves to the “failed” status and the action does not complete.
 
 ## Usage policy
 
