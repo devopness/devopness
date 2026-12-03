@@ -65,14 +65,23 @@ You can see the amount of credits included in your account's billing settings at
 ## Usage limits
 
 There are some limits when using Devopness actions, depending on the subscription plan.
-Plan limits (projects, environments, servers, log retention, support, and more) change when plans are updated. For the full, up-to-date comparison table, see our [pricing page](https://devopness.com/pricing/).
+These limits are subject to change every time our plans are updated. For details, see our [pricing page](https://devopness.com/pricing/).
 
-Selected limits that appear on the public pricing page:
+Below you have a table with the current applied limits, per plan, followed by an explanation on the impact of each limit:
 
-|                              | Free     | Pro    | Growth    | Enterprise |
-| :--------------------------- | :------- | :----- | :-------- | :--------- |
-| **Log retention**            | 24 hours | 7 days | 30 days   | Custom     |
-| **Team members per project** | 3        | 5      | Unlimited | Unlimited  |
+|                                                              | Free     | Pro     | Growth    | Enterprise |
+| :----------------------------------------------------------- | :------- | :------ | :-------- | :--------- |
+| **Max parallel actions, per server**                         | TBC      | TBC     | TBC       | TBC        |
+| **Max parallel actions, per pipeline**                       | TBC      | TBC     | TBC       | TBC        |
+| **Max amount of time an action step log remains accessible** | 24 hours | 7 days  | 30 days   | Custom     |
+| **Max execution time, per action step**                      | TBC      | TBC     | TBC       | TBC        |
+| **Max API requests, per minute**                             | TBC      | TBC     | TBC       | TBC        |
+
+- **Max parallel actions, per server**: Users can control how many actions can run simultaneously on each server, so the server resources are used the way that is most suitable for each user environment
+
+- **Max parallel actions, per pipeline**: User pipelines may run custom action steps that could lead to race conditions if executed concurrently. Devopness allows user to define which pipelines can have multiple actions executing it at the same time and how many parallel actions are allowed to be started running that pipeline.
+
+- **Max execution time, per action step**: Each pipeline step executed by an action can run for up to the maximum execution time allowed for your plan. If an action step reaches this limit, the step is moved to the “failed” status and the action fails to complete.
 
 ## Usage policy
 
