@@ -35,7 +35,7 @@ def parse_query_string(in_params: dict[str, QueryStringParam]) -> str:
 
             continue
 
-        out_params[key] = value
+        out_params[key] = _to_query_value(value)
 
     return urlencode(out_params)
 
@@ -59,18 +59,35 @@ def _parse_filter_query_string(
             continue
 
         filter_key = f"filter[{key}]"
-        filter_value = str(value)
+        filter_value = _to_query_value(value)
 
         out_params[filter_key] = filter_value
 
     return out_params
 
 
+def _to_query_value(value: QueryStringParam) -> str:
+    """
+    Returns the string form of a query parameter value.
+
+    Booleans are lowercased to match the API contract and the JavaScript SDK.
+
+    Args:
+        value (QueryStringParam): The query parameter value.
+
+    Returns:
+        str: The serialized value.
+    """
+    if isinstance(value, bool):
+        return "true" if value else "false"
+
+    return str(value)
+
+
 def _is_empty(value: QueryStringParam) -> bool:
     """Return whether a query parameter value should be omitted."""
     return (
         value is None
-        or value is False
         or value == ""  # ruff: ignore[compare-to-empty-string]
         or value == []
         or value == {}
