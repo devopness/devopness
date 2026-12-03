@@ -35,19 +35,13 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
+import { getDocsCanonicalPrefix } from "./load-site-env.mjs";
+
 const docsDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const buildOutputDir = join(docsDir, "out");
 const buildOutputDocsDir = join(buildOutputDir, "docs");
 
-const envPath = join(docsDir, ".env");
-if (!existsSync(envPath)) {
-  throw new Error(`post-build: expected ${envPath} with DEVOPNESS_URL_SITE`);
-}
-const siteUrlMatch = readFileSync(envPath, "utf8").match(/^DEVOPNESS_URL_SITE="([^"]+)"/m);
-if (!siteUrlMatch) {
-  throw new Error("post-build: DEVOPNESS_URL_SITE is missing from docs/.env");
-}
-const docsUrlPrefix = `${siteUrlMatch[1].replace(/\/$/, "")}/docs/`;
+const docsUrlPrefix = getDocsCanonicalPrefix();
 
 const notFoundHtmlPath = join(buildOutputDir, "404.html");
 if (!existsSync(notFoundHtmlPath)) {

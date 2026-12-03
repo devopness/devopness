@@ -8,24 +8,17 @@
  */
 
 import { createServer } from "node:http";
-import { existsSync, readFileSync } from "node:fs";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
+
+import { getDocsCanonicalPrefix } from "./load-site-env.mjs";
 
 const buildRoot = path.resolve(process.cwd(), process.env.DOCS_SMOKE_BUILD_DIR ?? "out");
 const publicRoot = path.join(buildRoot, process.env.DOCS_SMOKE_PUBLIC_ROOT ?? "docs");
 const basePath = process.env.DOCS_SMOKE_BASE_PATH ?? "/docs";
 const seed = process.env.DOCS_SMOKE_SEED ?? process.env.GITHUB_SHA ?? "docs-smoke-v1";
 
-const envPath = path.join(process.cwd(), ".env");
-if (!existsSync(envPath)) {
-  throw new Error(`smoke-test: expected ${envPath} with DEVOPNESS_URL_SITE`);
-}
-const siteUrlMatch = readFileSync(envPath, "utf8").match(/^DEVOPNESS_URL_SITE="([^"]+)"/m);
-if (!siteUrlMatch) {
-  throw new Error("smoke-test: DEVOPNESS_URL_SITE is missing from docs/.env");
-}
-const docsCanonicalPrefix = `${siteUrlMatch[1].replace(/\/$/, "")}/docs/`;
+const docsCanonicalPrefix = getDocsCanonicalPrefix();
 
 const canaries = new Map([
   [
