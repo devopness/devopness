@@ -75,7 +75,7 @@ Below you have a table with the current applied limits, per plan, followed by an
 | **Max parallel actions, per pipeline**                       | 1          | 10         | 10         | 50         |
 | **Max amount of time an action step log remains accessible** | 24 hours   | 7 days     | 30 days    | Custom     |
 | **Max execution time, per action step**                      | 10 minutes | 15 minutes | 15 minutes | Custom     |
-| **Max API requests, per minute**                             | 30         | 60         | 120        | Custom     |
+| **Max API requests, per minute**                             | 30         | 120        | 120        | Custom     |
 
 - **Max parallel actions, per server**: Users can control how many actions can run simultaneously on each server, so the server resources are used the way that is most suitable for each user environment
 
