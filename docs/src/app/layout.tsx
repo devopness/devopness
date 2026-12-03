@@ -13,12 +13,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Resolves relative canonical and OG URLs under `/docs/` (see next.config.mjs `basePath`).
   metadataBase: new URL(siteConfig.docsUrl),
   title: {
     default: siteConfig.title,
     template: `%s | ${siteConfig.title}`,
   },
   description: siteConfig.tagline,
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: siteConfig.assets.favicon,
   },

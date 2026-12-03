@@ -8,13 +8,18 @@
  */
 
 import { createServer } from "node:http";
+import { existsSync } from "node:fs";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
+
+import { getDocsCanonicalPrefix } from "./load-site-env.mjs";
 
 const buildRoot = path.resolve(process.cwd(), process.env.DOCS_SMOKE_BUILD_DIR ?? "out");
 const publicRoot = path.join(buildRoot, process.env.DOCS_SMOKE_PUBLIC_ROOT ?? "docs");
 const basePath = process.env.DOCS_SMOKE_BASE_PATH ?? "/docs";
 const seed = process.env.DOCS_SMOKE_SEED ?? process.env.GITHUB_SHA ?? "docs-smoke-v1";
+
+const docsCanonicalPrefix = getDocsCanonicalPrefix();
 
 const canaries = new Map([
   [
@@ -22,6 +27,10 @@ const canaries = new Map([
     ["Get started with Devopness", "Deploy applications and provision cloud infrastructure"],
   ],
   [`${basePath}/api/`, ["Devopness API Reference", "REST API endpoints"]],
+  [
+    `${basePath}/users/subscriptions/`,
+    ["Billing and Plans", "Pro", "Growth", "from $20/month", "from $145/month"],
+  ],
 ]);
 
 // Ordered by specificity: the last entry is the catch-all for manual pages.
@@ -63,6 +72,8 @@ async function main() {
   console.log(
     `smoke-test: checking ${new Set(routesToCheck).size} routes (${perSection} per section, seed ${seed})`,
   );
+
+  await assertSeoArtifacts(publicRoot);
 
   const server = createStaticServer(buildRoot);
   const port = await listen(server);
@@ -184,6 +195,9 @@ async function checkRoute(baseUrl, route) {
       throw new Error(`${route} is missing expected content: ${snippet}`);
   }
 
+  assertCanonicalTag(route, html);
+  await assertOgImageTag(baseUrl, route, html);
+
   await checkAssets(baseUrl, route, html);
   console.log(`smoke-test: ok ${route}`);
 }
@@ -200,6 +214,87 @@ async function checkAssets(baseUrl, route, html) {
     if (response.status !== 200) {
       throw new Error(`${route} asset ${asset} returned HTTP ${response.status}`);
     }
+  }
+}
+
+function extractMetaContent(html, property) {
+  const patterns = [
+    new RegExp(`(?:property|name)="${property}"[^>]+content="([^"]+)"`, "i"),
+    new RegExp(`content="([^"]+)"[^>]+(?:property|name)="${property}"`, "i"),
+  ];
+  for (const pattern of patterns) {
+    const match = html.match(pattern);
+    if (match) return match[1];
+  }
+  return undefined;
+}
+
+function expectedOgImageUrl(route) {
+  if (route.startsWith(`${basePath}/api/`)) {
+    return `${docsCanonicalPrefix}og/docs/image.png`;
+  }
+  const routePath = route.slice(basePath.length).replace(/^\/+|\/+$/g, "");
+  const relative = routePath ? `og/docs/${routePath}/image.png` : "og/docs/image.png";
+  return `${docsCanonicalPrefix}${relative}`;
+}
+
+async function assertOgImageTag(baseUrl, route, html) {
+  const ogImage = extractMetaContent(html, "og:image");
+  if (!ogImage) {
+    throw new Error(`${route} is missing og:image`);
+  }
+
+  const expected = expectedOgImageUrl(route);
+  if (ogImage !== expected) {
+    throw new Error(`${route} og:image must be ${expected}; found ${ogImage}`);
+  }
+
+  const relative = ogImage.slice(docsCanonicalPrefix.length);
+  const disk = path.join(publicRoot, relative);
+  if (!existsSync(disk)) {
+    throw new Error(`${route} og:image file missing at ${disk}`);
+  }
+
+  const pathname = new URL(ogImage).pathname;
+  const response = await fetch(`${baseUrl}${pathname}`, {
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (response.status !== 200) {
+    throw new Error(`${route} og:image ${pathname} returned HTTP ${response.status}`);
+  }
+}
+
+function assertCanonicalTag(route, html) {
+  const canonicalMatch =
+    html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i) ??
+    html.match(/<link[^>]+href="([^"]+)"[^>]+rel="canonical"/i);
+
+  if (!canonicalMatch) {
+    throw new Error(`${route} is missing a canonical link tag`);
+  }
+
+  const canonical = canonicalMatch[1];
+  const routePath = route.slice(basePath.length).replace(/^\/+|\/+$/g, "");
+  const expected = routePath ? `${docsCanonicalPrefix}${routePath}/` : docsCanonicalPrefix;
+  if (canonical !== expected) {
+    throw new Error(`${route} canonical must be ${expected}; found ${canonical}`);
+  }
+}
+
+async function assertSeoArtifacts(publicRoot) {
+  const sitemapPath = path.join(publicRoot, "sitemap.xml");
+
+  try {
+    const sitemap = await readFile(sitemapPath, "utf8");
+
+    if (!sitemap.includes(docsCanonicalPrefix)) {
+      throw new Error(`sitemap.xml must list absolute URLs on ${docsCanonicalPrefix}`);
+    }
+  } catch (error) {
+    if (error && typeof error === "object" && error.code === "ENOENT") {
+      throw new Error("expected sitemap.xml in the built docs output");
+    }
+    throw error;
   }
 }
 
