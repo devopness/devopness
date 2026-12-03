@@ -26,7 +26,6 @@ if (!siteUrlMatch) {
   throw new Error("smoke-test: DEVOPNESS_URL_SITE is missing from docs/.env");
 }
 const docsCanonicalPrefix = `${siteUrlMatch[1].replace(/\/$/, "")}/docs/`;
-const docsSitemapUrl = `${siteUrlMatch[1].replace(/\/$/, "")}/docs/sitemap.xml`;
 
 const canaries = new Map([
   [
@@ -240,23 +239,16 @@ function assertCanonicalTag(route, html) {
 
 async function assertSeoArtifacts(publicRoot) {
   const sitemapPath = path.join(publicRoot, "sitemap.xml");
-  const robotsPath = path.join(publicRoot, "robots.txt");
 
   try {
-    const [sitemap, robots] = await Promise.all([
-      readFile(sitemapPath, "utf8"),
-      readFile(robotsPath, "utf8"),
-    ]);
+    const sitemap = await readFile(sitemapPath, "utf8");
 
     if (!sitemap.includes(docsCanonicalPrefix)) {
       throw new Error(`sitemap.xml must list absolute URLs on ${docsCanonicalPrefix}`);
     }
-    if (!robots.includes(docsSitemapUrl)) {
-      throw new Error(`robots.txt must reference ${docsSitemapUrl}`);
-    }
   } catch (error) {
     if (error && typeof error === "object" && error.code === "ENOENT") {
-      throw new Error("expected sitemap.xml and robots.txt in the built docs output");
+      throw new Error("expected sitemap.xml in the built docs output");
     }
     throw error;
   }

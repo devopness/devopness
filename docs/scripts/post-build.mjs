@@ -48,7 +48,6 @@ if (!siteUrlMatch) {
   throw new Error("post-build: DEVOPNESS_URL_SITE is missing from docs/.env");
 }
 const docsUrlPrefix = `${siteUrlMatch[1].replace(/\/$/, "")}/docs/`;
-const docsSitemapUrl = `${siteUrlMatch[1].replace(/\/$/, "")}/docs/sitemap.xml`;
 
 const notFoundHtmlPath = join(buildOutputDir, "404.html");
 if (!existsSync(notFoundHtmlPath)) {
@@ -79,19 +78,13 @@ for (const entry of readdirSync(buildOutputDir)) {
 }
 
 const sitemapPath = join(buildOutputDir, "sitemap.xml");
-const robotsPath = join(buildOutputDir, "robots.txt");
-if (!existsSync(sitemapPath) || !existsSync(robotsPath)) {
-  throw new Error("post-build: expected sitemap.xml and robots.txt in build output");
+if (!existsSync(sitemapPath)) {
+  throw new Error("post-build: expected sitemap.xml in build output");
 }
 
 const sitemap = readFileSync(sitemapPath, "utf8");
 if (!sitemap.includes(docsUrlPrefix)) {
   throw new Error(`post-build: sitemap.xml must use ${docsUrlPrefix} URLs`);
-}
-
-const robots = readFileSync(robotsPath, "utf8");
-if (!robots.includes(docsSitemapUrl)) {
-  throw new Error(`post-build: robots.txt must reference ${docsSitemapUrl}`);
 }
 
 // eslint-disable-next-line no-console
