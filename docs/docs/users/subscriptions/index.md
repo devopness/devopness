@@ -69,13 +69,13 @@ These limits are subject to change every time our plans are updated. For details
 
 Below you have a table with the current applied limits, per plan, followed by an explanation on the impact of each limit:
 
-|  | Free | Pro | Growth | Enterprise |
-| :--- | :--- | :--- | :--- | :--- |
-| **Max parallel actions, per server** | 1 | 5 | 10 | 50 |
-| **Max parallel actions, per pipeline** | 1 | 5 | 10 | 50 |
-| **Max amount of time an action step log remains accessible** | 24 hours | 7 days | 30 days | Custom |
-| **Max execution time, per action step** | 10 minutes | 15 minutes | 15 minutes | Custom |
-| **Max API requests, per minute** | 30 | 60 | 120 | Custom |
+|                                                              | Free       | Pro        | Growth     | Enterprise |
+| :----------------------------------------------------------- | :--------- | :--------- | :--------- | :--------- |
+| **Max parallel actions, per server**                         | 1          | 5          | 10         | 50         |
+| **Max parallel actions, per pipeline**                       | 1          | 5          | 10         | 50         |
+| **Max amount of time an action step log remains accessible** | 24 hours   | 7 days     | 30 days    | Custom     |
+| **Max execution time, per action step**                      | 10 minutes | 15 minutes | 15 minutes | Custom     |
+| **Max API requests, per minute**                             | 30         | 60         | 120        | Custom     |
 
 - **Max parallel actions, per server**: Users can control how many actions can run simultaneously on each server, within the per-plan caps in the table above, so server resources are used in a way that suits each environment.
 
