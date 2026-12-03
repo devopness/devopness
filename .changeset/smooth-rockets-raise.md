@@ -14,4 +14,4 @@ more of the trigger logic in the webhook layer instead of deferring it to applic
 With this update, webhook conditions can now cover cases such as:
 - matching a field exactly,
 - checking whether an array field contains a value,
-- rejecting events when a value is already present.
+- rejecting events when a value is already present
