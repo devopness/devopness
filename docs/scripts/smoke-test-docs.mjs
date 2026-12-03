@@ -232,8 +232,10 @@ function assertCanonicalTag(route, html) {
   }
 
   const canonical = canonicalMatch[1];
-  if (!canonical.startsWith(docsCanonicalPrefix)) {
-    throw new Error(`${route} canonical must use ${docsCanonicalPrefix}; found ${canonical}`);
+  const routePath = route.slice(basePath.length).replace(/^\/+|\/+$/g, "");
+  const expected = routePath ? `${docsCanonicalPrefix}${routePath}/` : docsCanonicalPrefix;
+  if (canonical !== expected) {
+    throw new Error(`${route} canonical must be ${expected}; found ${canonical}`);
   }
 }
 
