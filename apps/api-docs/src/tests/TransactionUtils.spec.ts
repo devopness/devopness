@@ -1,0 +1,114 @@
+import FixtureStore from '../FixtureStore';
+import Logger from '../Logger';
+import TransactionUtils from '../TransactionUtils';
+import { Transaction } from 'hooks';
+
+const makeTransaction = (uri: string): Transaction =>
+    ({
+        id: `POST (201) ${uri}`,
+        name: 'addVariable201',
+        slug: 'addVariable201',
+        origin: {
+            filename: 'api-docs-output.apib',
+            apiName: 'Devopness API',
+            resourceGroupName: 'Servers',
+            resourceName: 'Servers',
+            actionName: 'Add variable',
+            exampleName: 'addVariable201',
+        },
+        host: 'api.devopness.dev',
+        port: 443,
+        protocol: 'https:',
+        fullPath: uri,
+        request: {
+            method: 'POST',
+            uri,
+        },
+        expected: {
+            statusCode: 201,
+            headers: {},
+            body: '',
+            bodySchema: {},
+        },
+        real: {
+            statusCode: '',
+            headers: {},
+            body: '',
+            bodyEncoding: 'utf8',
+        },
+        skip: false,
+        fail: false,
+        test: {
+            start: new Date(),
+            end: new Date(),
+            duration: 0,
+            startedAt: 0,
+            title: 'addVariable201',
+            request: {
+                method: 'POST',
+                uri,
+            },
+            actual: null,
+            expected: null,
+            status: 0,
+            message: '',
+            results: null,
+            valid: false,
+            origin: {
+                filename: 'api-docs-output.apib',
+                apiName: 'Devopness API',
+                resourceGroupName: 'Servers',
+                resourceName: 'Servers',
+                actionName: 'Add variable',
+                exampleName: 'addVariable201',
+            },
+        },
+        bodyInputDependencies: [],
+        pathInputs: [],
+        pathInputDependencies: {},
+        output: null,
+        requiresAuth: false,
+        method: 'post',
+    } as unknown as Transaction);
+
+test('rewriteTransactionRequestUriResourceId() marks the transaction as failed and keeps the request URI unchanged when the fixture is missing', () => {
+    const fixtureStore = new FixtureStore();
+    const transactionUtils = new TransactionUtils(fixtureStore, new Logger(() => {}));
+    const hook = transactionUtils.rewriteTransactionRequestUriResourceId(['server']);
+    const transaction = makeTransaction('/variables/server/4');
+
+    hook(transaction);
+
+    expect(transaction.fail).toBe(true);
+    expect(transaction.fullPath).toBe('/variables/server/4');
+    expect(transaction.id).toBe('POST (201) /variables/server/4');
+});
+
+test('rewriteTransactionRequestUriResourceId() still rewrites the request URI when the transaction has already failed for an unrelated reason', () => {
+    const fixtureStore = new FixtureStore();
+    fixtureStore.put('server', { id: '42' });
+    const transactionUtils = new TransactionUtils(fixtureStore, new Logger(() => {}));
+    const hook = transactionUtils.rewriteTransactionRequestUriResourceId(['server']);
+    const transaction = makeTransaction('/variables/server/4');
+    transaction.fail = true;
+
+    hook(transaction);
+
+    expect(transaction.fail).toBe(true);
+    expect(transaction.fullPath).toBe('/variables/server/42');
+    expect(transaction.id).toBe('POST (201) /variables/server/42');
+});
+
+test('rewriteTransactionRequestUriResourceId() rewrites the resource id with the fixture id when the fixture exists', () => {
+    const fixtureStore = new FixtureStore();
+    fixtureStore.put('server', { id: '42' });
+    const transactionUtils = new TransactionUtils(fixtureStore, new Logger(() => {}));
+    const hook = transactionUtils.rewriteTransactionRequestUriResourceId(['server']);
+    const transaction = makeTransaction('/variables/server/4');
+
+    hook(transaction);
+
+    expect(transaction.fail).toBe(false);
+    expect(transaction.fullPath).toBe('/variables/server/42');
+    expect(transaction.id).toBe('POST (201) /variables/server/42');
+});
