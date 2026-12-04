@@ -1,3 +1,18 @@
+// why: envLoader calls process.exit(1) at import time when API credentials are
+// missing, which would kill the test process on CI runs without repository
+// secrets. Mock it before importing TransactionUtils so the real check never runs.
+jest.mock('../envLoader', () => ({
+    __esModule: true,
+    default: {
+        CREDENTIAL_AWS_ACCESS_KEY_ID: '',
+        CREDENTIAL_AWS_SECRET_ACCESS_KEY: '',
+        CREDENTIAL_GITHUB_ACCESS_TOKEN: '',
+        DEVOPNESS_USER_ID: '',
+        DEVOPNESS_USER_URL_SLUG: '',
+        DEVOPNESS_PERSONAL_ACCESS_TOKEN: '',
+    },
+}));
+
 import FixtureStore from '../FixtureStore';
 import Logger from '../Logger';
 import TransactionUtils from '../TransactionUtils';
