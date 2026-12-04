@@ -158,8 +158,11 @@ function validateQaSection(qaSection) {
     return;
   }
 
+  // The markdown reader strips the "- " list marker from list items[].raw
+  // (see pr-validate-description-test-fixture.json), so compare against the
+  // title WITHOUT the marker, otherwise this check can never match.
   const SUCCESS_CRITERIA_TITLE =
-    "- Once the changes in this PR are merged and deployed, success criteria is:";
+    "Once the changes in this PR are merged and deployed, success criteria is:";
 
   const qaCheckList = qaSection.bodies
     .filter((item) => item.type === "list")
