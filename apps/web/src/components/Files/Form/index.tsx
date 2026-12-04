@@ -3,8 +3,8 @@ import { Container } from '@devopness/ui-react'
 import { SdkModels } from '@devopness/sdk-js'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import {
   FormLoading,
   MultiStepForm,

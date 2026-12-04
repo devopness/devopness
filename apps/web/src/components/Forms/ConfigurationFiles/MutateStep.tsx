@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import {
   getColor,
   Input,
@@ -9,7 +9,7 @@ import {
   FormText,
   TextArea,
 } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -87,10 +87,9 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
       <Input
         type="text"
         key="key"
-        name="key"
         placeholder={isSymlink ? 'path/to/my-custom-file' : '.env'}
         error={formState.errors?.key}
-        ref={register({
+        {...register('key', {
           required: true,
         })}
         defaultValue={file?.key}
@@ -103,15 +102,16 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
           a file or folder.
         `}
       />
+
       <Controller
         control={control}
-        render={({ name, value, onChange }) => (
+        render={({ field: { name, value, onChange }, fieldState }) => (
           <Radio.Root
             label=""
             name={name}
             value={value ?? defaultEntryKind}
             onChange={onChange}
-            error={formState.errors?.entry_kind?.message as string | undefined}
+            error={fieldState.error?.message}
           >
             <Radio.Item
               label="File"
@@ -168,7 +168,9 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
                 const isFileContentVisible = !oldIsFileContentVisible
                 setValue(
                   'value',
-                  isFileContentVisible ? file?.value : WARNING_SHOW_FILE_CONTENT
+                  isFileContentVisible
+                    ? (file?.value ?? '')
+                    : WARNING_SHOW_FILE_CONTENT
                 )
                 return isFileContentVisible
               })
@@ -185,9 +187,8 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
         <Input
           type="text"
           key="value"
-          name="value"
           error={formState.errors?.value}
-          ref={register({
+          {...register('value', {
             required: true,
           })}
           placeholder={`${'${APP_SHARED_DIR}'}/path/to/my-shared-folder`}
@@ -196,9 +197,8 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
       ) : (
         <TextArea
           key="value"
-          name="value"
           error={formState.errors?.value}
-          inputRef={register({
+          {...register('value', {
             required: true,
           })}
           placeholder={`var_1: "example1"
@@ -223,11 +223,10 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
       />
       <TextArea
         key="description"
-        name="description"
         placeholder={`Add a description to this ${label.file}`}
         error={formState.errors?.description}
         defaultValue={file?.description ?? undefined}
-        inputRef={register()}
+        {...register('description')}
       />
     </>
   )
