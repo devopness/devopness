@@ -20,6 +20,10 @@ from devopness.base import (
 )
 from devopness.base.base_service import parse_payload
 from devopness.core import DevopnessSdkError
+from devopness.models import (
+    ProviderCallbackConfig,
+    SourceProviderAuthMethodSettings,
+)
 
 
 class DummyModel(DevopnessBaseModel):
@@ -595,6 +599,85 @@ class TestParsePayload(unittest.TestCase):
         payload = DummyModel(name="dummy")
 
         self.assertEqual(parse_payload(payload), {"name": "dummy"})
+
+    def test_parse_payload_emits_alias_names(self) -> None:
+        payload = ProviderCallbackConfig.model_validate(
+            {
+                "field": "callback_code",
+                "query_string": "code",
+                "required": True,
+                "type": "string",
+            }
+        )
+
+        self.assertEqual(
+            parse_payload(payload),
+            {
+                "field": "callback_code",
+                "query_string": "code",
+                "required": True,
+                "type": "string",
+            },
+        )
+        self.assertNotIn("var_field", parse_payload(payload))
+
+    def test_parse_payload_emits_alias_names_for_nested_models(self) -> None:
+        payload = SourceProviderAuthMethodSettings.model_validate(
+            {
+                "auth_type": "oauth",
+                "input_settings": [],
+                "provider_config": [
+                    {
+                        "field": "installation_id",
+                        "query_string": "installation_id",
+                        "required": True,
+                        "type": "string",
+                    }
+                ],
+            }
+        )
+
+        self.assertEqual(
+            parse_payload(payload),
+            {
+                "auth_type": "oauth",
+                "input_settings": [],
+                "provider_config": [
+                    {
+                        "field": "installation_id",
+                        "query_string": "installation_id",
+                        "required": True,
+                        "type": "string",
+                    }
+                ],
+            },
+        )
+
+    def test_parse_payload_keeps_omitting_fields_that_were_not_set(self) -> None:
+        payload = SourceProviderAuthMethodSettings.model_validate(
+            {
+                "auth_type": "oauth",
+                "input_settings": [],
+                "provider_config": [
+                    {
+                        "field": "installation_id",
+                        "query_string": "installation_id",
+                        "required": True,
+                        "type": "string",
+                    }
+                ],
+            }
+        )
+
+        result = parse_payload(payload)
+
+        self.assertIsNotNone(result)
+        self.assertNotIn("connect_url", result)
+        self.assertNotIn("hint", result)
+        self.assertEqual(
+            set(result.keys()),  # type: ignore[union-attr]
+            {"auth_type", "input_settings", "provider_config"},
+        )
 
     def test_parse_payload_raises_sdk_error_for_unsupported_payload(self) -> None:
         for payload in ([1, 2, 3], "dummy", 42):

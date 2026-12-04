@@ -433,7 +433,7 @@ def parse_payload(
         return None
 
     if isinstance(data, DevopnessBaseModel):
-        return data.model_dump(exclude_unset=True)
+        return data.model_dump(exclude_unset=True, by_alias=True)
 
     if isinstance(data, dict):
         return data
