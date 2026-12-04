@@ -1,5 +1,13 @@
 # @devopness/sdk-python
 
+## 2.8.10
+
+### Patch Changes
+
+- [#3917](https://github.com/devopness/devopness/pull/3917) [`de76b8f`](https://github.com/devopness/devopness/commit/de76b8f50110d848032e3c6b893f17d49b5257f9) Thanks [@pratik340](https://github.com/pratik340)! - Fix the Python SDK to handle malformed primitive (`int`/`float`) and invalid UTF-8 response bodies gracefully, instead of raising a bare `ValueError`.
+
+- [#3916](https://github.com/devopness/devopness/pull/3916) [`6b839dc`](https://github.com/devopness/devopness/commit/6b839dcb0a9cc8f9947a0ad20f4edff7bfdbbcc4) Thanks [@pratik340](https://github.com/pratik340)! - Fix SDK model serialization to use API contract field names (aliases), so generated fields like `var_field` are emitted as `field` in `to_dict()`, `to_json()` and request payloads.
+
 ## 2.8.9
 
 ### Patch Changes
