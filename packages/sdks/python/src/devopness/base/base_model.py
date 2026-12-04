@@ -48,9 +48,10 @@ class DevopnessBaseModel(BaseModel):
         Convert the model to a dictionary.
 
         Returns:
-            dict (dict[str, Any]): A dictionary representing the model.
+            dict (dict[str, Any]): A dictionary representing the model, with
+                keys matching the API contract field names.
         """
-        return self.model_dump()
+        return self.model_dump(by_alias=True)
 
     @classmethod
     def from_json(cls, data: str) -> Self:
@@ -71,6 +72,7 @@ class DevopnessBaseModel(BaseModel):
         Convert the model to a JSON string.
 
         Returns:
-            str: A JSON string representing the model.
+            str: A JSON string representing the model, with keys matching the
+                API contract field names.
         """
-        return self.model_dump_json()
+        return self.model_dump_json(by_alias=True)
