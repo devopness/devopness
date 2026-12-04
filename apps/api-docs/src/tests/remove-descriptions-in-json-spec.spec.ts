@@ -5,6 +5,15 @@ import * as path from "path";
 
 const scriptPath = path.join(__dirname, "..", "utils", "remove-descriptions-in-json-spec.js");
 
+const createdTempDirs: string[] = [];
+
+afterEach(() => {
+  for (const dirPath of createdTempDirs) {
+    fs.rmSync(dirPath, { recursive: true, force: true });
+  }
+  createdTempDirs.length = 0;
+});
+
 function runScript(targetPath: string): { status: number | null; stderr: string; stdout: string } {
   const result = spawnSync(process.execPath, [scriptPath, targetPath], { encoding: "utf8" });
   return { status: result.status, stderr: result.stderr, stdout: result.stdout };
@@ -12,6 +21,7 @@ function runScript(targetPath: string): { status: number | null; stderr: string;
 
 function createTempSpecFile(content: string): string {
   const dirPath = fs.mkdtempSync(path.join(os.tmpdir(), "remove-descriptions-"));
+  createdTempDirs.push(dirPath);
   const filePath = path.join(dirPath, "spec.json");
   fs.writeFileSync(filePath, content, "utf8");
   return filePath;

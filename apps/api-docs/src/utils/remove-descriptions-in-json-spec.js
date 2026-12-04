@@ -1,13 +1,4 @@
-// Build the OpenAPI JSON file for the Dredd test runner.
-//
-// The shared API Spec stores description fields as file refs so the source
-// tree stays maintainable. Dredd requires `description` to be a string, so the
-// reference objects are removed before the spec is consumed.
-//
-// The removal is done with a JSON-aware traversal instead of a regex, so only
-// exact description references are dropped and real descriptions (plain
-// strings, typed schemas or `$ref` objects with sibling keys) are preserved,
-// no matter where they appear in the document.
+// Remove file-backed description objects because SDK generation expects description text.
 
 const fs = require("fs");
 const path = require("path");
@@ -45,12 +36,6 @@ function isDescriptionRef(value) {
   );
 }
 
-/**
- * Recursively drop description references from one JSON node.
- *
- * Objects and arrays are traversed depth first; primitives are returned
- * unchanged. Keys other than `description` are always kept.
- */
 function removeDescriptionRefs(node) {
   if (Array.isArray(node)) {
     return node.map(removeDescriptionRefs);
