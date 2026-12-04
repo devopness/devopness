@@ -610,8 +610,10 @@ class TestParsePayload(unittest.TestCase):
             }
         )
 
+        result = parse_payload(payload)
+
         self.assertEqual(
-            parse_payload(payload),
+            result,
             {
                 "field": "callback_code",
                 "query_string": "code",
@@ -619,7 +621,8 @@ class TestParsePayload(unittest.TestCase):
                 "type": "string",
             },
         )
-        self.assertNotIn("var_field", parse_payload(payload))
+        assert result is not None
+        self.assertNotIn("var_field", result)
 
     def test_parse_payload_emits_alias_names_for_nested_models(self) -> None:
         payload = SourceProviderAuthMethodSettings.model_validate(
@@ -672,10 +675,11 @@ class TestParsePayload(unittest.TestCase):
         result = parse_payload(payload)
 
         self.assertIsNotNone(result)
+        assert result is not None
         self.assertNotIn("connect_url", result)
         self.assertNotIn("hint", result)
         self.assertEqual(
-            set(result.keys()),  # type: ignore[union-attr]
+            set(result.keys()),
             {"auth_type", "input_settings", "provider_config"},
         )
 
