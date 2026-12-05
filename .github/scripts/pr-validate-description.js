@@ -1,57 +1,187 @@
 /**
- * PR Description Validator
+ * Validates pull request descriptions against `.github/PULL_REQUEST_TEMPLATE.md`.
  *
- * This script is used by the GitHub Actions workflow `.github/workflows/lint-pr.yml` to validate
- * Pull Request descriptions. It ensures that PRs follow the required template format and contain
- * all necessary information.
- *
- * Workflow Integration:
- * 1. Called by the 'PR - Lint' workflow on pull_request_target events
- * 2. Receives PR description data from the kkurno/action-markdown-reader action
- * 3. Validates three main sections:
- *    - Description of changes
- *    - GitHub issues resolved
- *    - Quality Assurance checklist
- *
- * Usage in workflow:
- * ```yaml
- * - name: Validate PR Description Fields
- *   run: |-
- *     node .github/scripts/pr-validate-description.js
- * ```
- *
- * Local testing:
- * node pr-validate-description.js  # reads from tmp-pr-description-data.json
- */
-
-/**
- * @typedef {Object} MarkdownItem
- * @property {string} type - Type of markdown content (e.g., 'list', 'text')
- * @property {string} raw - Original unprocessed markdown content
- * @property {Array<{checked: boolean, raw: string}>} [items] - For type='list', array of items with checkbox state
- */
-
-/**
- * @typedef {Object} PRTemplateSection
- * @property {Array<MarkdownItem>} bodies - Array of processed markdown content sections
- * @see {@link https://github.com/kkurno/action-markdown-reader#example-usage markdown-reader action output format}
+ * Reads `pull_request.body` from the GitHub event payload at `GITHUB_EVENT_PATH`.
+ * For local runs, pass `PR_BODY` or write the body to `tmp-pr-description-body.txt` next to this script.
  */
 
 const fs = require("fs");
 const path = require("path");
 
-const inputFilePath = path.join(__dirname, "tmp-pr-description-data.json");
+const TEMPLATE_PLACEHOLDER_ISSUE_NUM = 123;
+const REQUIRED_SECTIONS = ["Problem", "Changes", "Verification"];
+const OPTIONAL_SECTIONS = ["Evidence", "Impact", "Risks"];
 
-let prDescription = JSON.parse(fs.readFileSync(inputFilePath, "utf8"));
-
-validateDescriptionOfChanges(prDescription.Description_of_changes);
-validateResolvedIssuesSection(prDescription.GitHub_issues_resolved_by_this_PR);
-validateQaSection(prDescription.Quality_Assurance);
+const ISSUE_URL_PATTERN =
+  /https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/issues\/\d+/i;
+const ISSUE_REF_PATTERN = /#(\d+)/g;
 
 /**
- * Logs a validation failure message and sets exit code to 1
- * @param {string} fieldName - Name of the field that failed validation
- * @param {string} message - Error message to display
+ * @param {string | null | undefined} body
+ * @returns {{ ok: true } | { ok: false, field: string, message: string }}
+ */
+function validatePrDescription(body) {
+  if (body == null || String(body).trim() === "") {
+    return {
+      ok: false,
+      field: "PR description",
+      message:
+        "Pull request description is missing or empty. Fill in the template in `.github/PULL_REQUEST_TEMPLATE.md`.",
+    };
+  }
+
+  const visible = stripHtmlComments(String(body));
+  const sections = parseSections(visible);
+
+  const issueResult = validateIssueLink(visible);
+  if (!issueResult.ok) return issueResult;
+
+  for (const name of REQUIRED_SECTIONS) {
+    const sectionResult = validateRequiredSection(sections, name);
+    if (!sectionResult.ok) return sectionResult;
+  }
+
+  for (const name of OPTIONAL_SECTIONS) {
+    const optionalResult = validateOptionalSection(sections, name);
+    if (!optionalResult.ok) return optionalResult;
+  }
+
+  return { ok: true };
+}
+
+/**
+ * Removes HTML comments from markdown text.
+ * @param {string} text
+ * @returns {string}
+ */
+function stripHtmlComments(text) {
+  return text.replace(/<!--[\s\S]*?-->/g, "");
+}
+
+/**
+ * Splits markdown into `## Heading` sections (level-2 only). Text before the first
+ * `##` heading is stored under the empty-string key.
+ * @param {string} text
+ * @returns {Map<string, string>}
+ */
+function parseSections(text) {
+  const sections = new Map();
+  const lines = text.split(/\r?\n/);
+  let currentHeading = "";
+  const buffer = [];
+
+  const flush = () => {
+    sections.set(currentHeading, buffer.join("\n").trim());
+    buffer.length = 0;
+  };
+
+  for (const line of lines) {
+    const match = /^##\s+(.+?)\s*$/.exec(line);
+    if (match) {
+      flush();
+      currentHeading = match[1].trim();
+    } else {
+      buffer.push(line);
+    }
+  }
+  flush();
+  return sections;
+}
+
+/**
+ * @param {string} visibleBody
+ * @returns {{ ok: true } | { ok: false, field: string, message: string }}
+ */
+function validateIssueLink(visibleBody) {
+  const preamble = visibleBody.split(/^##\s+/m)[0] ?? "";
+  const searchText = preamble.trim();
+
+  if (/\bN\/A\b/i.test(searchText)) {
+    return { ok: true };
+  }
+
+  if (ISSUE_URL_PATTERN.test(searchText)) {
+    return { ok: true };
+  }
+
+  const refs = [...searchText.matchAll(ISSUE_REF_PATTERN)].map((m) =>
+    Number(m[1]),
+  );
+  const realRefs = refs.filter((n) => n !== TEMPLATE_PLACEHOLDER_ISSUE_NUM);
+
+  if (realRefs.length > 0) {
+    return { ok: true };
+  }
+
+  if (refs.length > 0) {
+    return {
+      ok: false,
+      field: "Issue link",
+      message:
+        'Replace the template placeholder `Closes #123` with a real issue (`Closes #<number>`), a full GitHub issue URL, or `N/A`.',
+    };
+  }
+
+  return {
+    ok: false,
+    field: "Issue link",
+    message:
+      'Add `Closes #<number>`, a full `https://github.com/<owner>/<repo>/issues/<n>` URL, or `N/A` before the first section heading (outside HTML comments).',
+  };
+}
+
+/**
+ * @param {Map<string, string>} sections
+ * @param {string} name
+ * @returns {{ ok: true } | { ok: false, field: string, message: string }}
+ */
+function validateRequiredSection(sections, name) {
+  if (!sections.has(name)) {
+    return {
+      ok: false,
+      field: `## ${name}`,
+      message: `Missing required section \`## ${name}\`.`,
+    };
+  }
+
+  const content = (sections.get(name) ?? "").trim();
+  if (content === "") {
+    return {
+      ok: false,
+      field: `## ${name}`,
+      message: `\`## ${name}\` must describe this pull request; template comments alone are not enough.`,
+    };
+  }
+
+  return { ok: true };
+}
+
+/**
+ * @param {Map<string, string>} sections
+ * @param {string} name
+ * @returns {{ ok: true } | { ok: false, field: string, message: string }}
+ */
+function validateOptionalSection(sections, name) {
+  if (!sections.has(name)) {
+    return { ok: true };
+  }
+
+  const content = (sections.get(name) ?? "").trim();
+  if (content === "") {
+    return {
+      ok: false,
+      field: `## ${name}`,
+      message: `\`## ${name}\` is present but empty. Add content or \`None\`.`,
+    };
+  }
+
+  return { ok: true };
+}
+
+/**
+ * Logs a validation failure and sets `process.exitCode` to 1.
+ * @param {string} fieldName
+ * @param {string} message
  */
 function fail(fieldName, message) {
   console.log(`❌ ${fieldName}:
@@ -60,9 +190,9 @@ function fail(fieldName, message) {
 }
 
 /**
- * Logs a validation success message
- * @param {string} fieldName - Name of the field that passed validation
- * @param {string} message - Success message to display
+ * Logs a validation success message.
+ * @param {string} fieldName
+ * @param {string} message
  */
 function pass(fieldName, message) {
   console.log(`✅ ${fieldName}:
@@ -70,133 +200,47 @@ function pass(fieldName, message) {
 }
 
 /**
- * Validates the "Description of Changes" section of the PR template
- * @param {PRTemplateSection} descriptionOfChanges - Processed markdown content from "Description of changes" section, generated by kkurno/action-markdown-reader action
+ * @returns {string | null | undefined}
  */
-function validateDescriptionOfChanges(descriptionOfChanges) {
-  if (!descriptionOfChanges?.bodies) {
-    fail(
-      "Description of Changes",
-      "Invalid PR template format. The 'Description of changes' section is missing or malformed.",
-    );
-    return;
+function loadPrBody() {
+  if (process.env.PR_BODY !== undefined) {
+    return process.env.PR_BODY;
   }
 
-  const descriptionText = descriptionOfChanges.bodies
-    .filter((item) => item.type === "list")
-    .map((item) => item.raw.trim())
-    .join(" ");
-
-  // Matches checkbox items that only contain placeholder text: "- [ ] <...>"
-  const PLACEHOLDER_ONLY_PATTERN = /^-\s*\[\s*\]\s*<[^>]+>$/;
-  const isPlaceholderOnly = PLACEHOLDER_ONLY_PATTERN.test(descriptionText);
-
-  if (!descriptionText || descriptionText.length === 0 || isPlaceholderOnly) {
-    fail(
-      "Description of Changes",
-      "Pull requests must include a short description of changes in the 'Description of changes' field. This field cannot be empty.",
-    );
-    return;
+  const localBodyPath = path.join(__dirname, "tmp-pr-description-body.txt");
+  if (fs.existsSync(localBodyPath)) {
+    return fs.readFileSync(localBodyPath, "utf8");
   }
-  pass("Description of Changes", descriptionText);
+
+  const eventPath = process.env.GITHUB_EVENT_PATH;
+  if (!eventPath || !fs.existsSync(eventPath)) {
+    throw new Error(
+      "PR body not found: set PR_BODY, write tmp-pr-description-body.txt, or run in GitHub Actions with GITHUB_EVENT_PATH.",
+    );
+  }
+
+  const event = JSON.parse(fs.readFileSync(eventPath, "utf8"));
+  return event.pull_request?.body;
 }
 
-/**
- * Validates GitHub issues section, checking for issue references (#123) or marked as N/A
- * @param {PRTemplateSection} resolvedIssues - Processed markdown content from "GitHub issues resolved by this PR" section, generated by kkurno/action-markdown-reader action
- */
-function validateResolvedIssuesSection(resolvedIssues) {
-  if (!resolvedIssues?.bodies) {
-    fail(
-      "GitHub Issues",
-      "Invalid PR template format. The 'GitHub issues resolved by this PR' section is missing or malformed.",
-    );
+function main() {
+  const body = loadPrBody();
+  const result = validatePrDescription(body);
+
+  if (!result.ok) {
+    fail(result.field, result.message);
     return;
   }
 
-  const issuesCheckList = resolvedIssues.bodies
-    .filter((item) => item.type === "list")
-    .at(0);
-
-  if (!issuesCheckList?.raw) {
-    fail(
-      "GitHub Issues",
-      "The 'GitHub issues resolved by this PR' section must contain a list of resolved issues.",
-    );
-    return;
-  }
-
-  const GITHUB_ISSUE_FORMAT = /#\d+/g;
-  const issueList = issuesCheckList.raw.match(GITHUB_ISSUE_FORMAT) ?? [];
-
-  if (
-    issueList.length === 0 &&
-    !issuesCheckList.raw.toLowerCase().includes("n/a")
-  ) {
-    fail(
-      "Missing Resolved Issues",
-      `Pull requests must specify at least one resolved GitHub issue (e.g., #123) or explicitly state "N/A" if no issue applies, in field "${issuesCheckList.raw}"`,
-    );
-    return;
-  }
-  pass(
-    "Issues resolved by this pull request",
-    issueList.length > 0 ? issueList : "N/A",
-  );
+  pass("PR description", "All required sections and issue link are present.");
 }
 
-/**
- * Validates if QA section has success criteria properly defined
- * @param {PRTemplateSection} qaSection - Processed markdown content from "Quality Assurance" section, generated by kkurno/action-markdown-reader action
- */
-function validateQaSection(qaSection) {
-  if (!qaSection?.bodies) {
-    fail(
-      "Quality Assurance",
-      "Invalid PR template format. The 'Quality Assurance' section is missing or malformed.",
-    );
-    return;
-  }
-
-  const SUCCESS_CRITERIA_TITLE =
-    "- Once the changes in this PR are merged and deployed, success criteria is:";
-
-  const qaCheckList = qaSection.bodies
-    .filter((item) => item.type === "list")
-    .at(0);
-
-  if (!qaCheckList) {
-    fail(
-      "Quality Assurance",
-      "The 'Quality Assurance' section must contain a list with success criteria.",
-    );
-    return;
-  }
-
-  if (!qaCheckList.items?.length) {
-    fail(
-      "Quality Assurance",
-      "The success criteria list in the 'Quality Assurance' section cannot be empty.",
-    );
-    return;
-  }
-
-  const successCriteria = qaCheckList.items[0];
-
-  if (!successCriteria?.raw) {
-    fail(
-      "Quality Assurance",
-      "Invalid success criteria format in the 'Quality Assurance' section.",
-    );
-    return;
-  }
-
-  if (successCriteria.raw.trim() === SUCCESS_CRITERIA_TITLE) {
-    fail(
-      "Success criteria",
-      `Pull requests must have a short description of success criteria, in field "${successCriteria.raw}"`,
-    );
-    return;
-  }
-  pass("Success criteria", successCriteria.raw);
+if (require.main === module) {
+  main();
 }
+
+module.exports = {
+  validatePrDescription,
+  stripHtmlComments,
+  parseSections,
+};

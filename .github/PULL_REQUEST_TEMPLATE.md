@@ -1,31 +1,30 @@
-## Description of changes
-<!-- 
-Short description of how this PR's makes the world a better place for Devopness users or team members:
-* Example: Click on element <X> on page/route <Y> will <some new behavior> [instead of <some old behavior>]
+<!--
+Stands on its own: a reader who opens no files knows why this PR exists and what it does.
+Length tracks the change; a section you have nothing for gets "None". One problem per PR.
 
-If the PR is still in draft state, please add a **Why draft?** section clarifying what's the help or feedback you need, or mention what needs to be done before the PR is ready to be reviewed.
-
-- Keep PRs single-purpose and minimal; avoid unrelated cleanup.
--->
-- [ ] <add one check list item here for each meaningful change on this PR>
-
-## GitHub issues resolved by this PR
-<!-- 
-Check list box of GitHub issues completed by this PR.
-Use `N/A` if this PR is not fixing any existing issue.
+Title: conventional commit naming the outcome for the person affected, not the implementation.
+Good: fix(sdk-js): keep each client's token when several clients are used
+Bad:  fix(sdk-js): move credentials out of ApiBaseService statics
 -->
 
-- [ ] closes #ISSUE-NUMBER
+Closes #123 <!-- or a full GitHub issue URL, or N/A -->
 
-## Quality Assurance
+## Problem
+<!-- First line: what is different for a person, and who they are. A fix says what breaks; a feature says what someone can now do; a chore says who is blocked. -->
 
-<!-- Please complete this checklist before requesting a review of your pull request. -->
+## Evidence
+<!-- Error output, screenshot, link, and where/when it was seen. "None" for features or chores. -->
 
-- Once the changes in this PR are merged and deployed, success criteria is: 
+## Impact
+<!-- Who is affected and how much. Name any required action or breaking change.
+After release: how anyone can confirm it works (a URL, a command, a version). Optional for refactors and chores. -->
 
-<!-- Use a concrete, verifiable, success criteria. Keep it short -->
+## Changes
+<!-- Each change a person can notice: what they now see or do differently. Mark the rest as mechanical. Screenshots for UI.
+Why this approach: one line on the decision the diff can't show. -->
 
-## More info
-<!-- 
-More info to help repository maintainers when reviewing your PR: links, images, videos, ... 
--->
+## Verification
+<!-- What you ran or checked and what you observed. "Tests pass" alone is not enough; a planned check is not a result. Link evidence instead of reciting CI counts, and say what you did not check. Agents: list only what you actually ran; never claim manual testing. -->
+
+## Risks
+<!-- What could break, and what reviewers should check. "None" if trivial. -->
