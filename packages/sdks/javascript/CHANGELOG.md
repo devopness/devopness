@@ -1,5 +1,11 @@
 # @devopness/sdk-js
 
+## 3.6.9
+
+### Patch Changes
+
+- [#3907](https://github.com/devopness/devopness/pull/3907) [`723be87`](https://github.com/devopness/devopness/commit/723be8770091db75253d4c52a46d494273eec61b) Thanks [@pratik340](https://github.com/pratik340)! - Isolate authentication state per DevopnessApiClient so one client's tokens cannot serve another client's requests while preserving legacy static API compatibility.
+
 ## 3.6.8
 
 ### Patch Changes
