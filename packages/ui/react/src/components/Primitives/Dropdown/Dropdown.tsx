@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 
 import type { PopoverOrigin, PopoverProps } from '@mui/material/Popover'
 import Popover from '@mui/material/Popover'
@@ -276,6 +276,42 @@ const Dropdown = ({
 }: DropdownProps) => {
   const anchorOrigin = props.anchorOrigin ?? DEFAULT_ANCHOR_ORIGIN
   const transformOrigin = props.transformOrigin ?? DEFAULT_TRANSFORM_ORIGIN
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  const handleMenuKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (
+      (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey
+    ) {
+      return
+    }
+
+    const enabledOptions = Array.from(
+      menuRef.current?.querySelectorAll<HTMLElement>(
+        '[data-dropdown-option]:not([aria-disabled="true"])'
+      ) ?? []
+    )
+
+    if (enabledOptions.length === 0) return
+
+    event.preventDefault()
+
+    const currentIndex = enabledOptions.indexOf(
+      event.currentTarget.ownerDocument.activeElement as HTMLElement
+    )
+    const direction = event.key === 'ArrowDown' ? 1 : -1
+    const nextIndex =
+      currentIndex === -1
+        ? direction === 1
+          ? 0
+          : enabledOptions.length - 1
+        : (currentIndex + direction + enabledOptions.length) %
+          enabledOptions.length
+
+    enabledOptions[nextIndex].focus()
+  }
 
   const handleDropdownOptionClick = async (
     option: DropdownOption,
@@ -342,9 +378,17 @@ const Dropdown = ({
               transformOrigin={transformOrigin}
               {...bindPopover(popupState)}
               {...props.popoverProps}
+              onKeyDown={(event) => {
+                props.popoverProps?.onKeyDown?.(event)
+                if (!event.defaultPrevented) handleMenuKeyDown(event)
+              }}
             >
               {props.options && (
-                <MenuContainer id={props.id}>
+                <MenuContainer
+                  ref={menuRef}
+                  id={props.id}
+                  role="menu"
+                >
                   {props.options.map((option, index) => (
                     <Tooltip
                       title={option.tooltip ?? ''}
@@ -355,11 +399,33 @@ const Dropdown = ({
                           to={option.url}
                           hideUnderline
                           {...option.linkProps}
+                          data-dropdown-option
+                          role="menuitem"
+                          aria-disabled={option.isDisabled || undefined}
+                          tabIndex={
+                            option.isDisabled ? -1 : option.linkProps?.tabIndex
+                          }
                           hideExternalUrlIcon
                           style={{
                             display: 'block',
                             marginRight: 'auto',
                             ...option.linkProps?.style,
+                          }}
+                          onClick={(event) => {
+                            if (option.isDisabled) {
+                              event.preventDefault()
+                              event.stopPropagation()
+                              return
+                            }
+                            const hasHandler = !!option.onClick || !!onSelect
+                            if (hasHandler) {
+                              void handleDropdownOptionClick(
+                                option,
+                                onSelect,
+                                popupState
+                              )
+                            }
+                            option.linkProps?.onClick?.(event)
                           }}
                         >
                           <MenuOption
@@ -374,25 +440,6 @@ const Dropdown = ({
                             $hasExternalIcon={
                               !option.linkProps?.hideExternalUrlIcon
                             }
-                            onClick={(event) => {
-                              if (option.isDisabled) {
-                                event.preventDefault()
-                                event.stopPropagation()
-                                return
-                              }
-                              const hasHandler = !!option.onClick || !!onSelect
-                              if (hasHandler && !option.url) {
-                                event.preventDefault()
-                                event.stopPropagation()
-                              }
-                              if (hasHandler) {
-                                void handleDropdownOptionClick(
-                                  option,
-                                  onSelect,
-                                  popupState
-                                )
-                              }
-                            }}
                           >
                             {option.badge && (
                               <ContentBadge
@@ -432,6 +479,10 @@ const Dropdown = ({
                       ) : (
                         <MenuOption
                           id={`option_${index.toString()}`}
+                          data-dropdown-option
+                          role="menuitem"
+                          aria-disabled={option.isDisabled || undefined}
+                          tabIndex={option.isDisabled ? -1 : 0}
                           disabled={option.isDisabled}
                           key={`option${index.toString()}`}
                           $isActive={option.isActive}
@@ -444,6 +495,13 @@ const Dropdown = ({
                               popupState
                             )
                           }
+                          onKeyDown={(event) => {
+                            if (event.key !== 'Enter' && event.key !== ' ') {
+                              return
+                            }
+                            event.preventDefault()
+                            event.currentTarget.click()
+                          }}
                         >
                           {option.badge && (
                             <ContentBadge
