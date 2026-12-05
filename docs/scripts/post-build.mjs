@@ -31,12 +31,36 @@
  * symlinks. A real copy works everywhere.
  */
 
-import { cpSync, mkdirSync, readdirSync } from "fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
-const buildOutputDir = join(dirname(fileURLToPath(import.meta.url)), "..", "out");
+import { getDocsCanonicalPrefix } from "./load-site-env.mjs";
+
+const docsDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+const buildOutputDir = join(docsDir, "out");
 const buildOutputDocsDir = join(buildOutputDir, "docs");
+
+const docsUrlPrefix = getDocsCanonicalPrefix();
+
+const notFoundHtmlPath = join(buildOutputDir, "404.html");
+if (!existsSync(notFoundHtmlPath)) {
+  throw new Error(`post-build: expected 404 page at ${notFoundHtmlPath}`);
+}
+
+const notFoundHtml = readFileSync(notFoundHtmlPath, "utf8");
+const notFoundCta = notFoundHtml.match(
+  /<a\b[^>]*href="([^"]+)"[^>]*>[^<]*Go to Documentation[^<]*<\/a>/,
+);
+
+if (!notFoundCta) {
+  throw new Error("post-build: could not find the 'Go to Documentation' CTA in 404.html");
+}
+
+const notFoundCtaHref = notFoundCta[1];
+if (notFoundCtaHref !== "/docs/") {
+  throw new Error(`post-build: expected 404 CTA to link to "/docs/", found "${notFoundCtaHref}"`);
+}
 
 mkdirSync(buildOutputDocsDir, { recursive: true });
 
@@ -45,6 +69,30 @@ for (const entry of readdirSync(buildOutputDir)) {
   cpSync(join(buildOutputDir, entry), join(buildOutputDocsDir, entry), {
     recursive: true,
   });
+}
+
+const sitemapPath = join(buildOutputDir, "sitemap.xml");
+if (!existsSync(sitemapPath)) {
+  throw new Error("post-build: expected sitemap.xml in build output");
+}
+
+const sitemap = readFileSync(sitemapPath, "utf8");
+if (!sitemap.includes(docsUrlPrefix)) {
+  throw new Error(`post-build: sitemap.xml must use ${docsUrlPrefix} URLs`);
+}
+
+const searchIndexPath = join(buildOutputDir, "search.json");
+if (!existsSync(searchIndexPath)) {
+  throw new Error("post-build: expected search.json in build output");
+}
+
+const searchIndex = JSON.parse(readFileSync(searchIndexPath, "utf8"));
+if (
+  typeof searchIndex !== "object" ||
+  searchIndex === null ||
+  Object.keys(searchIndex).length === 0
+) {
+  throw new Error("post-build: expected search.json to contain a non-empty JSON object");
 }
 
 // eslint-disable-next-line no-console

@@ -305,6 +305,10 @@ HookRequestResponseBody:
   $ref: ./auto-generated/models/hook-request-response-body.yaml
 HookRequestResponseHeaders:
   $ref: ./auto-generated/models/hook-request-response-headers.yaml
+HookSecretAlgorithm:
+  $ref: ./auto-generated/models/hook-secret-algorithm.yaml
+HookTriggerPayload:
+  $ref: ./auto-generated/models/hook-trigger-payload.yaml
 HookTriggerResponse:
   $ref: ./auto-generated/models/hook-trigger-response.yaml
 HookTriggerWhen:
@@ -881,6 +885,8 @@ VirtualHostType:
   $ref: ./auto-generated/models/virtual-host-type.yaml
 VirtualHostUpdate:
   $ref: ./auto-generated/models/virtual-host-update.yaml
+WebhookConditionOperator:
+  $ref: ./auto-generated/models/webhook-condition-operator.yaml
 ListActionsFilterParameter:
   $ref: ./auto-generated/models/list-actions-filter-parameter.yaml
 ListEnvironmentActionsFilterParameter:

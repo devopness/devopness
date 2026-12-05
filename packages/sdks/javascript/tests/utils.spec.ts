@@ -8,7 +8,6 @@ test("parseQueryString keeps scalar values and omits empty ones", () => {
     integer: 123,
     float: 123.456,
     boolean: true,
-    falseValue: false,
     nullValue: null,
     undefinedValue: undefined,
     emptyString: "",
@@ -22,6 +21,25 @@ test("parseQueryString keeps scalar values and omits empty ones", () => {
   expectedQueryString += "&boolean=true";
 
   expect(queryString).toBe(expectedQueryString);
+});
+
+test("parseQueryString preserves false boolean values", () => {
+  const queryString = parseQueryString({
+    include_virtual_variables: false,
+  });
+
+  expect(queryString).toBe("include_virtual_variables=false");
+});
+
+test("parseQueryString preserves false values inside filters", () => {
+  const queryString = parseQueryString({
+    filter: {
+      enabled: false,
+      disabled: true,
+    },
+  });
+
+  expect(queryString).toBe("filter%5Benabled%5D=false&filter%5Bdisabled%5D=true");
 });
 
 test("parseQueryString preserves zero values", () => {

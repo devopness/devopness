@@ -43,6 +43,11 @@ class DevopnessNetworkError(DevopnessSdkError):
 
         super().__init__()
 
+    def __reduce__(
+        self,
+    ) -> tuple[object, tuple[type["DevopnessNetworkError"]], dict[str, object]]:
+        return (self.__class__.__new__, (self.__class__,), dict(self.__dict__))
+
     def __str__(self) -> str:
         return (
             "\nDevopness SDK Error: Network Request Failed\n"
@@ -51,7 +56,7 @@ class DevopnessNetworkError(DevopnessSdkError):
         )
 
 
-def handle_network_errors(func: Callable):  # type: ignore[no-untyped-def, type-arg]  # ruff:ignore[missing-return-type-undocumented-public-function]
+def handle_network_errors(func: Callable):  # type: ignore[no-untyped-def, type-arg]  # ruff:ignore[missing-return-type-public-function]
     """
     Async decorator to catch and re-raise network-related exceptions
     as `DevopnessNetworkError`.
@@ -79,7 +84,7 @@ def handle_network_errors(func: Callable):  # type: ignore[no-untyped-def, type-
     return wrapper
 
 
-def handle_network_errors_sync(func: Callable):  # type: ignore[no-untyped-def, type-arg]  # ruff:ignore[missing-return-type-undocumented-public-function]
+def handle_network_errors_sync(func: Callable):  # type: ignore[no-untyped-def, type-arg]  # ruff:ignore[missing-return-type-public-function]
     """
     Decorator to catch and re-raise network-related exceptions
     as `DevopnessNetworkError`.

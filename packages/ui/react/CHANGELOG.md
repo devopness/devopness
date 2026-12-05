@@ -1,5 +1,42 @@
 # @devopness/ui-react
 
+## 2.213.4
+
+### Patch Changes
+
+- [#3873](https://github.com/devopness/devopness/pull/3873) [`08089c0`](https://github.com/devopness/devopness/commit/08089c07f5baebbc70232ff77b7e1e17a17514ac) Thanks [@pratik340](https://github.com/pratik340)! - Fix Boolean field labels not rendering in DynamicField.
+
+## 2.213.3
+
+### Patch Changes
+
+- [#3855](https://github.com/devopness/devopness/pull/3855) [`ccafe55`](https://github.com/devopness/devopness/commit/ccafe558571081a83d5d0db51f213bf91d21d7dc) Thanks [@therealrinku](https://github.com/therealrinku)! - Update `MultiStepForm` so it only validates the fields that are currently mounted and prevents issues of blocking user to progress in the form when such fields aren't yet mounted on the dom.
+
+- [#3843](https://github.com/devopness/devopness/pull/3843) [`e496245`](https://github.com/devopness/devopness/commit/e4962456f84dfe3475b2da44d5da73c19886f4d0) Thanks [@therealrinku](https://github.com/therealrinku)! - Correctly show elipsis when `BreadCrumbs` component crumb text is overflown
+
+- [#3832](https://github.com/devopness/devopness/pull/3832) [`0c8c2c5`](https://github.com/devopness/devopness/commit/0c8c2c57c8e1d606d10cf3bd788a67c2b7ad61c1) Thanks [@therealrinku](https://github.com/therealrinku)! - Handle line clamp properly and show tooltip when elipsis is shown on resource card
+
+- [#3854](https://github.com/devopness/devopness/pull/3854) [`a5b5a3a`](https://github.com/devopness/devopness/commit/a5b5a3a0f409f963a261b26ed7d0783b8bbb9270) Thanks [@therealrinku](https://github.com/therealrinku)! - Update hover state background color of `Select` component options to be more clear and distinguishable from selected state
+
+## 2.213.2
+
+### Patch Changes
+
+- [#3796](https://github.com/devopness/devopness/pull/3796) [`11f6453`](https://github.com/devopness/devopness/commit/11f64537dab1f8b42ab55278e07452e9485e516f) Thanks [@pratik340](https://github.com/pratik340)! - Fix `getOpacity` returning invalid hex alpha values for low opacity inputs such as `0` and `0.05` by flooring and zero-padding the alpha channel.
+
+## 2.213.1
+
+### Patch Changes
+
+- [#3784](https://github.com/devopness/devopness/pull/3784) [`b3315ef`](https://github.com/devopness/devopness/commit/b3315ef319c49186485e37c10730da57e5fe190a) Thanks [@therealrinku](https://github.com/therealrinku)! - Remove auto expand collapse on row click on `Table` component
+
+## 2.213.0
+
+### Minor Changes
+
+- [#3781](https://github.com/devopness/devopness/pull/3781) [`3201c29`](https://github.com/devopness/devopness/commit/3201c290b9801dd85b405b759638d7afa889e0a9) Thanks [@therealrinku](https://github.com/therealrinku)! - - Externalize `@tanstack/react-table` library to prevent runtime error of `require` function not being available in consumer app
+  - Pass props `disabled` and `readOnly` to native input in `Input` component to prevent readOnly fields being editable
+
 ## 2.212.1
 
 ### Patch Changes

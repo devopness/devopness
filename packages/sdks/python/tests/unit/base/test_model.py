@@ -1,7 +1,14 @@
 import json
 import unittest
 
-from devopness.models import HookTypeParam
+from pydantic import Field, StrictStr
+
+from devopness.base import DevopnessBaseModel
+from devopness.models import (
+    ApiErrorErrorsFieldNameInner,
+    HookTypeParam,
+    ProviderCallbackConfig,
+)
 
 
 class TestHookTypeParamEnum(unittest.TestCase):
@@ -47,3 +54,65 @@ class TestHookTypeParamEnum(unittest.TestCase):
         expected = ["incoming", "outgoing"]
         actual = [e.value for e in HookTypeParam]
         self.assertListEqual(actual, expected)
+
+
+class UnaliasedSampleModel(DevopnessBaseModel):
+    name: StrictStr = Field(description="Name without an alias.")
+
+
+class TestModelSerializationUsesApiAliases(unittest.TestCase):
+    def test_provider_callback_config_to_dict_uses_alias(self) -> None:
+        model = ProviderCallbackConfig.model_validate(
+            {
+                "field": "callback_code",
+                "query_string": "code",
+                "required": True,
+                "type": "string",
+            }
+        )
+
+        self.assertEqual(
+            model.to_dict(),
+            {
+                "field": "callback_code",
+                "query_string": "code",
+                "required": True,
+                "type": "string",
+            },
+        )
+        self.assertNotIn("var_field", model.to_dict())
+
+    def test_provider_callback_config_to_json_uses_alias(self) -> None:
+        model = ProviderCallbackConfig.model_validate(
+            {
+                "field": "callback_code",
+                "query_string": "code",
+                "required": True,
+                "type": "string",
+            }
+        )
+
+        data = json.loads(model.to_json())
+
+        self.assertEqual(data["field"], "callback_code")
+        self.assertNotIn("var_field", data)
+
+    def test_api_error_errors_field_name_inner_to_dict_uses_alias(self) -> None:
+        model = ApiErrorErrorsFieldNameInner.model_validate(
+            {"field": "installation_id"}
+        )
+
+        self.assertEqual(model.to_dict(), {"field": "installation_id"})
+
+    def test_api_error_errors_field_name_inner_to_json_uses_alias(self) -> None:
+        model = ApiErrorErrorsFieldNameInner.model_validate(
+            {"field": "installation_id"}
+        )
+
+        self.assertEqual(json.loads(model.to_json()), {"field": "installation_id"})
+
+    def test_models_without_aliases_keep_python_field_names(self) -> None:
+        model = UnaliasedSampleModel.model_validate({"name": "dummy"})
+
+        self.assertEqual(model.to_dict(), {"name": "dummy"})
+        self.assertEqual(json.loads(model.to_json()), {"name": "dummy"})
