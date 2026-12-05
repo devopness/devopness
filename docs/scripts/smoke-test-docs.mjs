@@ -7,7 +7,6 @@
  * routes, checking for 404/error shells that a successful build can hide.
  */
 
-import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync } from "node:fs";
 import { readFile, readdir, stat } from "node:fs/promises";
@@ -21,19 +20,6 @@ const basePath = process.env.DOCS_SMOKE_BASE_PATH ?? "/docs";
 const seed = process.env.DOCS_SMOKE_SEED ?? process.env.GITHUB_SHA ?? "docs-smoke-v1";
 
 const docsCanonicalPrefix = getDocsCanonicalPrefix();
-
-/** Match sitemap-lastmod.ts: shallow clones cannot provide trustworthy per-file dates. */
-function hasFullGitHistory() {
-  try {
-    return (
-      execFileSync("git", ["rev-parse", "--is-shallow-repository"], {
-        encoding: "utf8",
-      }).trim() !== "true"
-    );
-  } catch {
-    return false;
-  }
-}
 
 const canaries = new Map([
   [
@@ -306,8 +292,8 @@ async function assertSeoArtifacts(publicRoot) {
       throw new Error(`sitemap.xml must list absolute URLs on ${docsCanonicalPrefix}`);
     }
 
-    // Manual markdown pages get <lastmod> from git history when CI fetched full history.
-    if (hasFullGitHistory() && !sitemap.includes("<lastmod>")) {
+    // Manual markdown pages get <lastmod> from git history; generated OpenAPI routes omit it.
+    if (!sitemap.includes("<lastmod>")) {
       throw new Error(
         "sitemap.xml must include <lastmod> for markdown-backed pages when full git history is available",
       );
