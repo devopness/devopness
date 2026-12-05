@@ -25,13 +25,52 @@ export class Configuration implements ConfigurationOptions {
   }
 }
 
+/**
+ * Per-client configuration and authentication state (API token, access token
+ * and token-expiration callback). One `ClientState` is created per
+ * `DevopnessApiClient` and shared with every service that client owns, so
+ * independent client instances never share credentials.
+ */
+export class ClientState {
+  public configuration: Configuration | undefined;
+  public apiToken?: string;
+  public accessToken!: string;
+  public onTokenExpired!: (accessToken: string) => void;
+
+  constructor(configuration?: Configuration) {
+    this.configuration = configuration;
+    this.apiToken = configuration?.apiToken;
+  }
+}
+
+/**
+ * Shared legacy state backing direct no-argument service construction and the
+ * static `ApiBaseService` accessors. Direct-constructed services keep the
+ * pre-isolation semantics: they all share one state slot that is re-seeded
+ * from the static `configuration` on every no-argument construction.
+ * Client-owned services never touch this state.
+ */
+let legacyClientState: ClientState | undefined;
+
+const getLegacyClientState = (): ClientState => {
+  if (legacyClientState == undefined) {
+    legacyClientState = new ClientState();
+  }
+
+  return legacyClientState;
+};
+
 export class ApiBaseService {
   private api: AxiosInstance;
-  private static _accessToken: string;
-  private static _apiToken: string | undefined;
-  private static _onTokenExpired: (accessToken: string) => void;
+
+  // Legacy compatibility surface: a shared state backing direct no-argument
+  // service construction and the static accessors below. Direct-constructed
+  // services behave exactly as at base 05ccab09 (shared credentials seeded
+  // from the static `configuration`); client-owned services are unaffected.
 
   public static configuration: Configuration;
+
+  private readonly clientState: ClientState;
 
   private static SDK_VERSION = "0.0.0-development";
 
@@ -45,15 +84,29 @@ export class ApiBaseService {
     withCredentials: false,
   };
 
-  constructor() {
-    if (ApiBaseService.configuration == undefined) {
-      throw new ArgumentNullException("configuration");
+  constructor(clientState?: ClientState) {
+    const settings = this.defaultAxiosSettings;
+
+    if (clientState == undefined) {
+      // legacy no-argument construction: replay the base 05ccab09 constructor
+      // exactly — guard on the static configuration, seed the shared legacy
+      // state from it (apiToken copied verbatim, including undefined), and
+      // snapshot its baseURL
+      if (ApiBaseService.configuration == undefined) {
+        throw new ArgumentNullException("configuration");
+      }
+
+      const legacy = getLegacyClientState();
+      legacy.configuration = ApiBaseService.configuration;
+      legacy.apiToken = ApiBaseService.configuration.apiToken;
+
+      clientState = legacy;
+      settings.baseURL = ApiBaseService.configuration.baseURL;
+    } else {
+      settings.baseURL = clientState.configuration?.baseURL;
     }
 
-    const settings = this.defaultAxiosSettings;
-    settings.baseURL = ApiBaseService.configuration.baseURL;
-
-    ApiBaseService._apiToken = ApiBaseService.configuration.apiToken;
+    this.clientState = clientState;
 
     this.api = axios.create(settings);
     this.setupAxios();
@@ -89,10 +142,10 @@ export class ApiBaseService {
           config.headers = <AxiosRequestHeaders>{};
         }
 
-        if (ApiBaseService._apiToken) {
-          config.headers.Authorization = `Bearer ${ApiBaseService._apiToken}`;
-        } else if (ApiBaseService._accessToken) {
-          config.headers.Authorization = `Bearer ${ApiBaseService._accessToken}`;
+        if (this.clientState.apiToken) {
+          config.headers.Authorization = `Bearer ${this.clientState.apiToken}`;
+        } else if (this.clientState.accessToken) {
+          config.headers.Authorization = `Bearer ${this.clientState.accessToken}`;
         } else {
           delete config.headers.Authorization;
         }
@@ -113,7 +166,7 @@ export class ApiBaseService {
       (error: AxiosError) => {
         if (this.isTokenExpired(error.response)) {
           // access_token is expired
-          ApiBaseService._onTokenExpired(ApiBaseService._accessToken);
+          this.clientState.onTokenExpired(this.clientState.accessToken);
           return error.response;
         }
         if (error.response) {
@@ -131,34 +184,54 @@ export class ApiBaseService {
   }
 
   public static get apiToken(): string | undefined {
-    return ApiBaseService._apiToken;
+    return getLegacyClientState().apiToken;
   }
 
   public static set apiToken(value: string | undefined) {
-    ApiBaseService._apiToken = value;
+    getLegacyClientState().apiToken = value;
   }
 
   public static get accessToken(): string {
-    return ApiBaseService._accessToken;
+    return getLegacyClientState().accessToken;
   }
 
   public static set accessToken(value: string) {
-    ApiBaseService._accessToken = value;
+    getLegacyClientState().accessToken = value;
   }
 
   public static set onTokenExpired(callback: (accessToken: string) => void) {
-    ApiBaseService._onTokenExpired = callback;
+    getLegacyClientState().onTokenExpired = callback;
+  }
+
+  public get apiToken(): string | undefined {
+    return this.clientState.apiToken;
+  }
+
+  public set apiToken(value: string | undefined) {
+    this.clientState.apiToken = value;
+  }
+
+  public get accessToken(): string {
+    return this.clientState.accessToken;
+  }
+
+  public set accessToken(value: string) {
+    this.clientState.accessToken = value;
+  }
+
+  public set onTokenExpired(callback: (accessToken: string) => void) {
+    this.clientState.onTokenExpired = callback;
   }
 
   protected isTokenExpired(response: AxiosResponse | undefined): boolean {
-    if (!ApiBaseService.accessToken) {
+    if (!this.accessToken) {
       return false;
     }
 
     let decodedToken: Record<string, unknown>;
 
     try {
-      decodedToken = JSON.parse(ApiBaseService.decodeJwtPayload(ApiBaseService.accessToken));
+      decodedToken = JSON.parse(ApiBaseService.decodeJwtPayload(this.accessToken));
     } catch {
       return false;
     }
