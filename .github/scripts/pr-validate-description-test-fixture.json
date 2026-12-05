@@ -1,34 +1,27 @@
 {
-  "Description_of_changes": {
-    "bodies": [
-      {
-        "type": "list",
-        "raw": "- [x] Add `basePath: '/docs'` to config",
-        "items": [{ "checked": true, "raw": "Add `basePath: '/docs'` to config" }]
-      }
-    ]
-  },
-  "GitHub_issues_resolved_by_this_PR": {
-    "bodies": [
-      {
-        "type": "list",
-        "raw": "- [x] N/A",
-        "items": [{ "checked": true, "raw": "N/A" }]
-      }
-    ]
-  },
-  "Quality_Assurance": {
-    "bodies": [
-      {
-        "type": "list",
-        "raw": "- Once the changes in this PR are merged and deployed, success criteria is: `/docs` works, `/` returns 404 (search via `/docs/api/search`).",
-        "items": [
-          {
-            "checked": false,
-            "raw": "Once the changes in this PR are merged and deployed, success criteria is: `/docs` works, `/` returns 404 (search via `/docs/api/search`)."
-          }
-        ]
-      }
-    ]
-  }
+  "validFull": "## Issues resolved by this PR\nCloses #456\n\n## Problem\nContributors could not tell from the PR template what reviewers need.\n\n## Evidence\nScreenshot of a merged PR with an empty QA section.\n\n## Impact\nAll repository contributors; no breaking change.\n\n## Changes\nReplaced the PR template and validator script.\n\n## Success criteria\nNew pull requests without required sections fail the PR - Lint description check.\n\n## Verification\nRan `node .github/scripts/pr-validate-description-test.js` — all cases passed.\n\n## Risks\nNone",
+  "validNA": "## Issues resolved by this PR\nN/A\n\n## Problem\nThe linter rejected valid titles after a dependency bump.\n\n## Changes\nPinned the semantic PR title action to a commit SHA.\n\n## Success criteria\nMerged PRs with non-conventional titles still fail the title lint job.\n\n## Verification\nChecked the workflow file against actionlint rules locally.",
+  "validIssueUrl": "## Issues resolved by this PR\nhttps://github.com/devopness/devopness/issues/99\n\n## Problem\nFork PRs could execute untrusted markdown tooling in CI.\n\n## Changes\nRead the PR body from the event payload instead of interpolating it into a shell heredoc.\n\n## Success criteria\nThe Validate PR Description job passes on fork PRs without running head-ref code.\n\n## Verification\nConfirmed `pr-lint.yml` no longer references `${{ github.event.pull_request.body }}` inside `run:` steps.",
+  "missingIssue": "## Problem\nSomething broke.\n\n## Changes\nFixed it.\n\n## Success criteria\nObservable behavior is fixed in production.\n\n## Verification\nTests pass.",
+  "emptyIssue": "## Issues resolved by this PR\n\n## Problem\nSomething broke.\n\n## Changes\nFixed it.\n\n## Success criteria\nFixed in production.\n\n## Verification\nTests pass.",
+  "issueOnlyInComment": "## Issues resolved by this PR\n<!-- Closes #456 -->\n\n## Problem\nSomething broke.\n\n## Changes\nFixed it.\n\n## Success criteria\nFixed in production.\n\n## Verification\nTests pass.",
+  "emptyProblem": "## Issues resolved by this PR\nN/A\n\n## Problem\n\n## Changes\nUpdated config.\n\n## Success criteria\nDeploy shows the new config value.\n\n## Verification\nRan unit tests.",
+  "emptyChanges": "## Issues resolved by this PR\nN/A\n\n## Problem\nUsers saw errors.\n\n## Changes\n\n## Success criteria\nDeploy shows the new config value.\n\n## Verification\nRan unit tests.",
+  "emptyVerification": "## Issues resolved by this PR\nN/A\n\n## Problem\nUsers saw errors.\n\n## Changes\nUpdated handler.\n\n## Success criteria\nDeploy shows the new config value.\n\n## Verification\n",
+  "missingSuccessCriteria": "## Issues resolved by this PR\nN/A\n\n## Problem\nUsers saw errors.\n\n## Changes\nUpdated handler.\n\n## Verification\nRan unit tests.",
+  "emptySuccessCriteria": "## Issues resolved by this PR\nN/A\n\n## Problem\nUsers saw errors.\n\n## Changes\nUpdated handler.\n\n## Success criteria\n\n## Verification\nRan unit tests.",
+  "successCriteriaNone": "## Issues resolved by this PR\nN/A\n\n## Problem\nRenamed an internal script.\n\n## Changes\nFile rename only.\n\n## Success criteria\nNone\n\n## Verification\nGrep confirmed imports.",
+  "successCriteriaNA": "## Issues resolved by this PR\nN/A\n\n## Problem\nRenamed an internal script.\n\n## Changes\nFile rename only.\n\n## Success criteria\nN/A\n\n## Verification\nGrep confirmed imports.",
+  "untouchedTemplate": "## Issues resolved by this PR\nCloses #123\n\n## Problem\n\n## Evidence\n\n## Impact\n\n## Changes\n\n## Success criteria\n\n## Verification\n\n## Risks\n",
+  "optionalNone": "## Issues resolved by this PR\nN/A\n\n## Problem\nMaintenance on CI wiring.\n\n## Evidence\nNone\n\n## Impact\nNone\n\n## Changes\nHardened workflow permissions.\n\n## Success criteria\nPR - Lint rejects descriptions that omit required sections.\n\n## Verification\nRan validator unit tests.\n\n## Risks\nNone",
+  "fencedHeadingsInVerification": "## Issues resolved by this PR\nN/A\n\n## Problem\nFixed fenced heading parsing.\n\n## Changes\nIgnore `##` lines inside code fences.\n\n## Success criteria\nSample markdown in Verification does not split sections.\n\n## Verification\nPasted sample body in a fence:\n````\n## Problem\nNot a real section\n````\n\n## Risks\nNone",
+  "placeholder123WithRealIssue": "## Issues resolved by this PR\nCloses #123\nCloses #456\n\n## Problem\nLeft template issue number in place.\n\n## Changes\nNone.\n\n## Success criteria\nValidator rejects placeholder issue.\n\n## Verification\nUnit test.",
+  "fencedMarkdownInfoString": "## Issues resolved by this PR\nN/A\n\n## Problem\nFence info strings without leading space.\n\n## Changes\nCommonMark opening fences.\n\n## Success criteria\nSample fenced headings under Verification must not split sections.\n\n## Verification\n```markdown\n## Problem\nNot a section\n```\n\n## Risks\nNone",
+  "fencedTildeInfoString": "## Issues resolved by this PR\nN/A\n\n## Problem\nTilde fences with info strings.\n\n## Changes\nCommonMark opening fences.\n\n## Success criteria\nSample fenced headings under Verification must not split sections.\n\n## Verification\n~~~text\n## Problem\nNot a section\n~~~\n\n## Risks\nNone",
+  "placeholder123WithIssueUrl": "## Issues resolved by this PR\nCloses #123\nhttps://github.com/devopness/devopness/issues/456\n\n## Problem\nx\n\n## Changes\nx\n\n## Success criteria\nx\n\n## Verification\nx",
+  "placeholder123WithNA": "## Issues resolved by this PR\nCloses #123\nN/A\n\n## Problem\nx\n\n## Changes\nx\n\n## Success criteria\nx\n\n## Verification\nx",
+  "successCriteriaWrappedNone": "## Issues resolved by this PR\nN/A\n\n## Problem\nx\n\n## Changes\nx\n\n## Success criteria\n- **N/A**\n\n## Verification\nx",
+  "successCriteriaLowercaseNone": "## Issues resolved by this PR\nN/A\n\n## Problem\nx\n\n## Changes\nx\n\n## Success criteria\nn/a.\n\n## Verification\nx",
+  "nullBody": null,
+  "emptyBody": ""
 }

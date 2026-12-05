@@ -7,14 +7,18 @@ on:
       - edited
       - synchronize
 
+permissions: {}
+
 jobs:
   validate_pr_title:
     name: Validate PR title
     runs-on: ubuntu-latest
     if: ${{ !contains('dependabot[bot],devopness-automations,github-actions[bot]', github.event.pull_request.user.login) }}
+    permissions:
+      pull-requests: read
     steps:
       - name: Validate PR title
-        uses: amannn/action-semantic-pull-request@v4
+        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -22,22 +26,13 @@ jobs:
     name: Validate PR Description
     runs-on: ubuntu-latest
     if: ${{ !contains('dependabot[bot],devopness-automations,github-actions[bot]', github.event.pull_request.user.login) }}
+    permissions:
+      contents: read
     steps:
-      - name: Convert PR Description Markdown to JSON
-        uses: kkurno/action-markdown-reader@v0.1.0
-        id: markdown
+      - name: Checkout default branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          markdown: ${{ github.event.pull_request.body }}
-
-      - name: Checkout Repo
-        uses: actions/checkout@v6
-
-      - name: Write JSON to Disk
-        run: |
-          cat > .github/scripts/tmp-pr-description-data.json <<'PR_JSON_EOF'
-          ${{ steps.markdown.outputs.data }}
-          PR_JSON_EOF
+          persist-credentials: false
 
       - name: Validate PR Description Fields
-        run: |-
-          node .github/scripts/pr-validate-description.js
+        run: node .github/scripts/pr-validate-description.js
