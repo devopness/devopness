@@ -95,6 +95,7 @@ async function main() {
     for (const route of new Set(routesToCheck)) {
       await checkRoute(`http://127.0.0.1:${port}`, route);
     }
+    await checkSearchIndex(`http://127.0.0.1:${port}`);
     console.log("smoke-test: all sampled routes passed");
   } finally {
     await close(server);
@@ -316,6 +317,18 @@ async function assertSeoArtifacts(publicRoot) {
       throw new Error("expected sitemap.xml in the built docs output");
     }
     throw error;
+  }
+}
+
+async function checkSearchIndex(origin) {
+  const searchUrl = `${origin}${basePath}/search.json`;
+  const response = await fetch(searchUrl, { signal: AbortSignal.timeout(10_000) });
+  if (response.status !== 200) {
+    throw new Error(`${basePath}/search.json returned HTTP ${response.status}`);
+  }
+  const index = await response.json();
+  if (typeof index !== "object" || index === null || Object.keys(index).length === 0) {
+    throw new Error(`${basePath}/search.json must be a non-empty JSON object`);
   }
 }
 
