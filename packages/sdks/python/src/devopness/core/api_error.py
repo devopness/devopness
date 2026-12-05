@@ -68,6 +68,11 @@ class DevopnessApiError(DevopnessSdkError):
 
         super().__init__()
 
+    def __reduce__(
+        self,
+    ) -> tuple[object, tuple[type["DevopnessApiError"]], dict[str, object]]:
+        return (self.__class__.__new__, (self.__class__,), dict(self.__dict__))
+
     def __str__(self) -> str:
         lines = [
             "\nDevopness SDK Error: API Request Failed\n",

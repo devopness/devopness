@@ -78,7 +78,6 @@ function isEmpty(value: QueryStringParam): boolean {
   return (
     value === undefined ||
     value === null ||
-    value === false ||
     value === "" ||
     (Array.isArray(value) && value.length === 0) ||
     (typeof value === "object" &&

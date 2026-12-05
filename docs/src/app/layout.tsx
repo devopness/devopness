@@ -13,12 +13,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Resolves relative canonical and OG URLs under `/docs/` (see next.config.mjs `basePath`).
   metadataBase: new URL(siteConfig.docsUrl),
   title: {
     default: siteConfig.title,
     template: `%s | ${siteConfig.title}`,
   },
   description: siteConfig.tagline,
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: siteConfig.assets.favicon,
   },
@@ -28,8 +32,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.className} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
-        {/* '/docs/search' must stay in sync with basePath in next.config.mjs */}
-        <RootProvider search={{ options: { type: "static", api: "/docs/search" } }}>
+        {/* '/docs/search.json' must stay in sync with basePath in next.config.mjs */}
+        <RootProvider search={{ options: { type: "static", api: "/docs/search.json" } }}>
           {children}
           <SiteFooter />
         </RootProvider>

@@ -23,6 +23,10 @@ from .trigger_when_condition_type import (
     TriggerWhenConditionType,
     TriggerWhenConditionTypePlain,
 )
+from .webhook_condition_operator import (
+    WebhookConditionOperator,
+    WebhookConditionOperatorPlain,
+)
 
 
 class TriggerWhenCondition(DevopnessBaseModel):
@@ -32,7 +36,8 @@ class TriggerWhenCondition(DevopnessBaseModel):
     Attributes:
         name (str, optional): Name of the condition
         type (TriggerWhenConditionType):
-        path (str): A dot-notation path of the request body attribute to be used as the value to evaluate this condition.
+        path (str): A dot-notation path of the request body attribute to be used as the value to evaluate this condition. Wildcards such as &#x60;labels.*.name&#x60; are allowed for array payloads.
+        operator (WebhookConditionOperator, optional):
         accepted_values (List[TriggerWhenConditionAcceptedValuesInner]): List of accepted values for this condition.
     """
 
@@ -43,9 +48,10 @@ class TriggerWhenCondition(DevopnessBaseModel):
     )
     type: TriggerWhenConditionType
     path: StrictStr = Field(
-        description="A dot-notation path of the request body attribute to be used as the value to evaluate this condition.",
+        description="A dot-notation path of the request body attribute to be used as the value to evaluate this condition. Wildcards such as `labels.*.name` are allowed for array payloads.",
         json_schema_extra={"examples": ["pullrequest.author.nickname"]},
     )
+    operator: WebhookConditionOperator | None = None
     accepted_values: list[TriggerWhenConditionAcceptedValuesInner] = Field(
         description="List of accepted values for this condition.",
         json_schema_extra={"examples": [["myuser123", "bu_nick456"]]},
@@ -65,6 +71,7 @@ class TriggerWhenConditionPlain(TypedDict, total=False):
         ]
     ]
     path: Required[str]
+    operator: Union[WebhookConditionOperator, WebhookConditionOperatorPlain] | None
     accepted_values: Required[
         list[
             Union[

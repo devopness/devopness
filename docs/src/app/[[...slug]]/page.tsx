@@ -74,11 +74,17 @@ export async function generateMetadata(props: {
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
+  const canonicalPath = page.url.endsWith("/") ? page.url : `${page.url}/`;
+
   return {
     title: page.data.title,
     description: page.data.description,
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       images: getPageImage(page).url,
+      url: canonicalPath,
     },
   };
 }

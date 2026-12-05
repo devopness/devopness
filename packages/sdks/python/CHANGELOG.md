@@ -1,5 +1,32 @@
 # @devopness/sdk-python
 
+## 2.8.10
+
+### Patch Changes
+
+- [#3917](https://github.com/devopness/devopness/pull/3917) [`de76b8f`](https://github.com/devopness/devopness/commit/de76b8f50110d848032e3c6b893f17d49b5257f9) Thanks [@pratik340](https://github.com/pratik340)! - Fix the Python SDK to handle malformed primitive (`int`/`float`) and invalid UTF-8 response bodies gracefully, instead of raising a bare `ValueError`.
+
+- [#3916](https://github.com/devopness/devopness/pull/3916) [`6b839dc`](https://github.com/devopness/devopness/commit/6b839dcb0a9cc8f9947a0ad20f4edff7bfdbbcc4) Thanks [@pratik340](https://github.com/pratik340)! - Fix SDK model serialization to use API contract field names (aliases), so generated fields like `var_field` are emitted as `field` in `to_dict()`, `to_json()` and request payloads.
+
+## 2.8.9
+
+### Patch Changes
+
+- [#3910](https://github.com/devopness/devopness/pull/3910) [`e55e38d`](https://github.com/devopness/devopness/commit/e55e38d1b4dbf953bf53437698db2f2e8f26d457) Thanks [@pratik340](https://github.com/pratik340)! - Fix query string serialization to preserve explicitly supplied `false` boolean values (e.g. `include_virtual_variables=false`), which were previously omitted from API requests.
+
+- [#3908](https://github.com/devopness/devopness/pull/3908) [`efacaf3`](https://github.com/devopness/devopness/commit/efacaf3a4746176bee9b397b14f00ef6d3fa44e6) Thanks [@devopness-automations](https://github.com/devopness-automations)! - Added support for webhook trigger condition operators.
+
+  Incoming webhook trigger conditions can now express comparison modes beyond exact equality,
+  including `equals`, `contains`, and `not_contains`.
+
+  This unlocks richer webhook filtering for array-like payloads and makes it possible to keep
+  more of the trigger logic in the webhook layer instead of deferring it to application code.
+
+  With this update, webhook conditions can now cover cases such as:
+  - matching a field exactly,
+  - checking whether an array field contains a value,
+  - rejecting events when a value is already present
+
 ## 2.8.8
 
 ### Patch Changes

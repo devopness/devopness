@@ -272,8 +272,20 @@ class DevopnessResponse(Generic[T]):
             )
             warn(msg, stacklevel=3)
 
+        except ValueError as e:
+            # Catches malformed primitive conversions (int()/float()) and
+            # undecodable response bodies. Must stay after the
+            # json.JSONDecodeError handler, which subclasses ValueError.
+            model_name = self._model_name(model_cls)
+            msg = (
+                f"Failed to deserialize response body into {model_name}. "
+                "Returning raw response data instead.\n\n"
+                f"Error: {e}"
+            )
+            warn(msg, stacklevel=3)
+
         # Fallback to raw string data
-        return raw_data.decode("utf-8")
+        return raw_data.decode("utf-8", errors="replace")
 
     @staticmethod
     def _model_name(model_cls: type[DevopnessBaseModel] | type | None) -> str:

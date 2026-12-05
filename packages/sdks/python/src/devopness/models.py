@@ -735,6 +735,8 @@ from .generated.models import (
     VirtualHostTypePlain,
     VirtualHostUpdate,
     VirtualHostUpdatePlain,
+    WebhookConditionOperator,
+    WebhookConditionOperatorPlain,
 )
 
 __all__ = [
@@ -1470,4 +1472,6 @@ __all__ = [
     "VirtualHostTypePlain",
     "VirtualHostUpdate",
     "VirtualHostUpdatePlain",
+    "WebhookConditionOperator",
+    "WebhookConditionOperatorPlain",
 ]

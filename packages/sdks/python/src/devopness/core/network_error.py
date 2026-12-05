@@ -43,6 +43,11 @@ class DevopnessNetworkError(DevopnessSdkError):
 
         super().__init__()
 
+    def __reduce__(
+        self,
+    ) -> tuple[object, tuple[type["DevopnessNetworkError"]], dict[str, object]]:
+        return (self.__class__.__new__, (self.__class__,), dict(self.__dict__))
+
     def __str__(self) -> str:
         return (
             "\nDevopness SDK Error: Network Request Failed\n"
