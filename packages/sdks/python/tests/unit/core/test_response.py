@@ -131,6 +131,74 @@ class TestDevopnessResponse(unittest.TestCase):
         assert isinstance(response.data, float)
         assert math.isclose(response.data, expected_value)
 
+    def test_devopness_response_with_invalid_int_body(self) -> None:
+        with warnings.catch_warnings(record=True) as recorded_warnings:
+            warnings.simplefilter("always")
+            response: DevopnessResponse[int] = DevopnessResponse(
+                build_response(b"not-a-number", state=self.strict_state),
+                int,
+            )
+
+        data = cast(Any, response.data)
+
+        assert isinstance(data, str)
+        assert data == "not-a-number"
+
+        warning_message = str(recorded_warnings[0].message)
+        assert "Failed to deserialize response body into int" in warning_message
+        assert "Returning raw response data instead" in warning_message
+
+    def test_devopness_response_with_invalid_float_body(self) -> None:
+        with warnings.catch_warnings(record=True) as recorded_warnings:
+            warnings.simplefilter("always")
+            response: DevopnessResponse[float] = DevopnessResponse(
+                build_response(b"not-a-float", state=self.strict_state),
+                float,
+            )
+
+        data = cast(Any, response.data)
+
+        assert isinstance(data, str)
+        assert data == "not-a-float"
+
+        warning_message = str(recorded_warnings[0].message)
+        assert "Failed to deserialize response body into float" in warning_message
+        assert "Returning raw response data instead" in warning_message
+
+    def test_devopness_response_with_invalid_utf8_body(self) -> None:
+        with warnings.catch_warnings(record=True) as recorded_warnings:
+            warnings.simplefilter("always")
+            response: DevopnessResponse[str] = DevopnessResponse(
+                build_response(b"\xff\xfe\xfd", state=self.strict_state),
+                str,
+            )
+
+        data = cast(Any, response.data)
+
+        assert isinstance(data, str)
+        assert data == "\ufffd\ufffd\ufffd"
+
+        warning_message = str(recorded_warnings[0].message)
+        assert "Failed to deserialize response body into str" in warning_message
+        assert "Returning raw response data instead" in warning_message
+
+    def test_devopness_response_with_invalid_utf8_int_body(self) -> None:
+        with warnings.catch_warnings(record=True) as recorded_warnings:
+            warnings.simplefilter("always")
+            response: DevopnessResponse[int] = DevopnessResponse(
+                build_response(b"\xff\xfe\xfd", state=self.strict_state),
+                int,
+            )
+
+        data = cast(Any, response.data)
+
+        assert isinstance(data, str)
+        assert data == "\ufffd\ufffd\ufffd"
+
+        warning_message = str(recorded_warnings[0].message)
+        assert "Failed to deserialize response body into int" in warning_message
+        assert "Returning raw response data instead" in warning_message
+
     def test_devopness_response_with_empty_body(self) -> None:
         response: DevopnessResponse[None] = DevopnessResponse(
             build_response(b"", state=self.strict_state),
@@ -302,6 +370,57 @@ class TestDevopnessResponseAsync(unittest.IsolatedAsyncioTestCase):
         assert data.id == "not-an-int"
         assert data.name == "Sample user"
         assert data["name"] == "Sample user"
+
+    async def test_devopness_response_async_with_invalid_int_body(self) -> None:
+        with warnings.catch_warnings(record=True) as recorded_warnings:
+            warnings.simplefilter("always")
+            response: DevopnessResponse[int] = await DevopnessResponse.from_async(
+                build_async_response(b"not-a-number", state=self.strict_state),
+                int,
+            )
+
+        data = cast(Any, response.data)
+
+        assert isinstance(data, str)
+        assert data == "not-a-number"
+
+        warning_message = str(recorded_warnings[0].message)
+        assert "Failed to deserialize response body into int" in warning_message
+        assert "Returning raw response data instead" in warning_message
+
+    async def test_devopness_response_async_with_invalid_float_body(self) -> None:
+        with warnings.catch_warnings(record=True) as recorded_warnings:
+            warnings.simplefilter("always")
+            response: DevopnessResponse[float] = await DevopnessResponse.from_async(
+                build_async_response(b"not-a-float", state=self.strict_state),
+                float,
+            )
+
+        data = cast(Any, response.data)
+
+        assert isinstance(data, str)
+        assert data == "not-a-float"
+
+        warning_message = str(recorded_warnings[0].message)
+        assert "Failed to deserialize response body into float" in warning_message
+        assert "Returning raw response data instead" in warning_message
+
+    async def test_devopness_response_async_with_invalid_utf8_body(self) -> None:
+        with warnings.catch_warnings(record=True) as recorded_warnings:
+            warnings.simplefilter("always")
+            response: DevopnessResponse[str] = await DevopnessResponse.from_async(
+                build_async_response(b"\xff\xfe\xfd", state=self.strict_state),
+                str,
+            )
+
+        data = cast(Any, response.data)
+
+        assert isinstance(data, str)
+        assert data == "\ufffd\ufffd\ufffd"
+
+        warning_message = str(recorded_warnings[0].message)
+        assert "Failed to deserialize response body into str" in warning_message
+        assert "Returning raw response data instead" in warning_message
 
     async def test_devopness_response_async_without_originating_request(
         self,

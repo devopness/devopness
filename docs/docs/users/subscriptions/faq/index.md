@@ -22,7 +22,7 @@ When your projects grow you may need more deployment options, security controls 
 See also:
 
 - [What Devopness users pay for?](#what-devopness-users-pay-for)
-- [Pricing](https://www.devopness.com/pricing/)
+- [Pricing](https://devopness.com/pricing/)
 
 ## What Devopness users pay for?
 
@@ -36,7 +36,7 @@ See also:
 
 - [What are actions and action steps?](#what-are-actions-and-action-steps)
 - [What are credits?](#what-are-credits)
-- [Pricing](https://www.devopness.com/pricing/)
+- [Pricing](https://devopness.com/pricing/)
 
 ## How do I pay?
 

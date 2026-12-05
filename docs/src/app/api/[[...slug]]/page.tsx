@@ -109,9 +109,21 @@ export async function generateMetadata(props: {
     notFound();
   }
 
+  const canonicalPath = page.url.endsWith("/") ? page.url : `${page.url}/`;
+  const openGraphImage = "/og/docs/image.png";
+
   return {
     title: page.data.title,
     description: page.data.description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: page.data.title,
+      description: page.data.description,
+      url: canonicalPath,
+      images: openGraphImage,
+    },
   };
 }
 

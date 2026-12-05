@@ -267,6 +267,7 @@ from .hook_pipeline_create_settings import (
 from .hook_relation import HookRelation, HookRelationPlain
 from .hook_request import HookRequest, HookRequestPlain
 from .hook_request_relation import HookRequestRelation, HookRequestRelationPlain
+from .hook_secret_algorithm import HookSecretAlgorithm, HookSecretAlgorithmPlain
 from .hook_settings import HookSettings, HookSettingsPlain
 from .hook_trigger_response import HookTriggerResponse, HookTriggerResponsePlain
 from .hook_trigger_when import HookTriggerWhen, HookTriggerWhenPlain
@@ -701,6 +702,10 @@ from .virtual_host_options import VirtualHostOptions, VirtualHostOptionsPlain
 from .virtual_host_relation import VirtualHostRelation, VirtualHostRelationPlain
 from .virtual_host_type import VirtualHostType, VirtualHostTypePlain
 from .virtual_host_update import VirtualHostUpdate, VirtualHostUpdatePlain
+from .webhook_condition_operator import (
+    WebhookConditionOperator,
+    WebhookConditionOperatorPlain,
+)
 
 __all__ = [
     "Action",
@@ -961,6 +966,8 @@ __all__ = [
     "HookRequestPlain",
     "HookRequestRelation",
     "HookRequestRelationPlain",
+    "HookSecretAlgorithm",
+    "HookSecretAlgorithmPlain",
     "HookSettings",
     "HookSettingsPlain",
     "HookTriggerResponse",
@@ -1433,4 +1440,6 @@ __all__ = [
     "VirtualHostTypePlain",
     "VirtualHostUpdate",
     "VirtualHostUpdatePlain",
+    "WebhookConditionOperator",
+    "WebhookConditionOperatorPlain",
 ]

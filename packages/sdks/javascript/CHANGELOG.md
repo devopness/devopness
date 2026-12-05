@@ -1,5 +1,41 @@
 # @devopness/sdk-js
 
+## 3.6.8
+
+### Patch Changes
+
+- [#3910](https://github.com/devopness/devopness/pull/3910) [`e55e38d`](https://github.com/devopness/devopness/commit/e55e38d1b4dbf953bf53437698db2f2e8f26d457) Thanks [@pratik340](https://github.com/pratik340)! - Fix query string serialization to preserve explicitly supplied `false` boolean values (e.g. `include_virtual_variables=false`), which were previously omitted from API requests.
+
+- [#3908](https://github.com/devopness/devopness/pull/3908) [`efacaf3`](https://github.com/devopness/devopness/commit/efacaf3a4746176bee9b397b14f00ef6d3fa44e6) Thanks [@devopness-automations](https://github.com/devopness-automations)! - Added support for webhook trigger condition operators.
+
+  Incoming webhook trigger conditions can now express comparison modes beyond exact equality,
+  including `equals`, `contains`, and `not_contains`.
+
+  This unlocks richer webhook filtering for array-like payloads and makes it possible to keep
+  more of the trigger logic in the webhook layer instead of deferring it to application code.
+
+  With this update, webhook conditions can now cover cases such as:
+  - matching a field exactly,
+  - checking whether an array field contains a value,
+  - rejecting events when a value is already present
+
+## 3.6.7
+
+### Patch Changes
+
+- [#3898](https://github.com/devopness/devopness/pull/3898) [`8762052`](https://github.com/devopness/devopness/commit/876205203336a445a18711b9c13c8b3cad73c9ff) Thanks [@devopness-automations](https://github.com/devopness-automations)! - ### Create hooks with a custom secret
+
+  - Incoming hook creation can now accept `secret` instead of always letting Devopness generate one.
+  - Example: create a hook with `secret: "my-signing-secret"` when you already manage the secret outside Devopness.
+
+  ### Control signature prefix handling
+  - Incoming hooks can now define whether the signature header includes the algorithm prefix through `secret_signature_has_algorithm_prefix`.
+  - Example: set it to `true` when the provider sends signatures like `sha256=<hex>`, or `false` when the header contains only the raw hex value.
+
+  ### Update hook secrets without recreating the hook
+  - Existing incoming hooks can now replace their signing secret through `secret`.
+  - Existing incoming hooks can also update `secret_signature_has_algorithm_prefix` without creating a new hook.
+
 ## 3.6.6
 
 ### Patch Changes
