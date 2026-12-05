@@ -131,6 +131,29 @@ test('Success criteria set to "N/A" fails', () => {
   assert.strictEqual(result.field, "## Success criteria");
 });
 
+test("headings inside fenced code under Verification do not split sections", () => {
+  const result = validatePrDescription(fixture.fencedHeadingsInVerification);
+  assert.strictEqual(result.ok, true);
+});
+
+test("template issue #123 fails when a real issue is also listed", () => {
+  const result = validatePrDescription(fixture.placeholder123WithRealIssue);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Issues resolved by this PR");
+});
+
+test("Success criteria markdown-wrapped N/A fails", () => {
+  const result = validatePrDescription(fixture.successCriteriaWrappedNone);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Success criteria");
+});
+
+test("Success criteria lowercase n/a with punctuation fails", () => {
+  const result = validatePrDescription(fixture.successCriteriaLowercaseNone);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Success criteria");
+});
+
 test("null body fails", () => {
   const result = validatePrDescription(fixture.nullBody);
   assert.strictEqual(result.ok, false);

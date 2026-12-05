@@ -61,18 +61,11 @@ function validatePrDescription(body) {
   return { ok: true };
 }
 
-/**
- * Removes HTML comments from markdown text.
- * @param {string} text
- * @returns {string}
- */
 function stripHtmlComments(text) {
   return text.replace(/<!--[\s\S]*?-->/g, "");
 }
 
 /**
- * Splits markdown into `## Heading` sections (level-2 only). Text before the first
- * `##` heading is stored under the empty-string key.
  * @param {string} text
  * @returns {Map<string, string>}
  */
@@ -81,13 +74,50 @@ function parseSections(text) {
   const lines = text.split(/\r?\n/);
   let currentHeading = "";
   const buffer = [];
+  /** @type {{ char: string, len: number } | null} */
+  let fence = null;
 
   const flush = () => {
     sections.set(currentHeading, buffer.join("\n").trim());
     buffer.length = 0;
   };
 
+  /**
+   * @param {string} line
+   * @returns {{ char: string, len: number } | null}
+   */
+  const openFence = (line) => {
+    const match = /^(`{3,}|~{3,})(?:\s+.*)?$/.exec(line);
+    if (!match) return null;
+    const marker = match[1];
+    return { char: marker[0], len: marker.length };
+  };
+
+  /**
+   * @param {string} line
+   * @param {{ char: string, len: number }} open
+   */
+  const closesFence = (line, open) => {
+    const ch = open.char === "`" ? "`" : "~";
+    return new RegExp(`^${ch}{${open.len},}\\s*$`).test(line);
+  };
+
   for (const line of lines) {
+    if (fence) {
+      buffer.push(line);
+      if (closesFence(line, fence)) {
+        fence = null;
+      }
+      continue;
+    }
+
+    const opened = openFence(line);
+    if (opened) {
+      buffer.push(line);
+      fence = opened;
+      continue;
+    }
+
     const match = /^##\s+(.+?)\s*$/.exec(line);
     if (match) {
       flush();
@@ -120,19 +150,18 @@ function validateIssuesResolvedSection(sections) {
   const refs = [...searchText.matchAll(ISSUE_REF_PATTERN)].map((m) =>
     Number(m[1]),
   );
-  const realRefs = refs.filter((n) => n !== TEMPLATE_PLACEHOLDER_ISSUE_NUM);
 
-  if (realRefs.length > 0) {
-    return { ok: true };
-  }
-
-  if (refs.length > 0) {
+  if (refs.includes(TEMPLATE_PLACEHOLDER_ISSUE_NUM)) {
     return {
       ok: false,
       field: `## ${ISSUES_RESOLVED_SECTION}`,
       message:
         'Replace the template placeholder `Closes #123` with a real issue (`Closes #<number>`), a full GitHub issue URL, or `N/A`.',
     };
+  }
+
+  if (refs.length > 0) {
+    return { ok: true };
   }
 
   return {
@@ -173,10 +202,29 @@ function validateRequiredSection(sections, name) {
  * @param {Map<string, string>} sections
  * @returns {{ ok: true } | { ok: false, field: string, message: string }}
  */
+function normalizePlaceholderAnswer(text) {
+  let s = String(text).trim();
+  s = s.replace(/^[-*+]\s+/, "");
+  s = s.replace(/^\d+\.\s+/, "");
+  for (let i = 0; i < 3; i++) {
+    const wrapped = /^([*_`])(.+)\1$/.exec(s);
+    if (!wrapped) break;
+    s = wrapped[2].trim();
+  }
+  s = s.replace(/`/g, "").replace(/[*_]/g, "");
+  s = s.replace(/[.,;:!?]+$/, "").trim();
+  return s.toLowerCase();
+}
+
+function isDisallowedPlaceholderAnswer(text) {
+  const normalized = normalizePlaceholderAnswer(text);
+  return normalized === "none" || normalized === "n/a";
+}
+
 function validateSuccessCriteriaSection(sections) {
   const content = (sections.get("Success criteria") ?? "").trim();
 
-  if (content === "None" || /^N\/A$/i.test(content)) {
+  if (isDisallowedPlaceholderAnswer(content)) {
     return {
       ok: false,
       field: "## Success criteria",
@@ -210,22 +258,12 @@ function validateOptionalSection(sections, name) {
   return { ok: true };
 }
 
-/**
- * Logs a validation failure and sets `process.exitCode` to 1.
- * @param {string} fieldName
- * @param {string} message
- */
 function fail(fieldName, message) {
   console.log(`❌ ${fieldName}:
   > ${message}`);
   process.exitCode = 1;
 }
 
-/**
- * Logs a validation success message.
- * @param {string} fieldName
- * @param {string} message
- */
 function pass(fieldName, message) {
   console.log(`✅ ${fieldName}:
   > ${message}`);
