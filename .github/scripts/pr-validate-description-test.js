@@ -55,16 +55,22 @@ test("full GitHub issue URL passes", () => {
   assert.strictEqual(result.ok, true);
 });
 
-test("missing issue link fails", () => {
+test("missing Issue section fails", () => {
   const result = validatePrDescription(fixture.missingIssue);
   assert.strictEqual(result.ok, false);
-  assert.strictEqual(result.field, "Issue link");
+  assert.strictEqual(result.field, "## Issue");
 });
 
-test("issue link only inside HTML comment fails", () => {
+test("empty Issue section fails", () => {
+  const result = validatePrDescription(fixture.emptyIssue);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Issue");
+});
+
+test("issue reference only inside HTML comment fails", () => {
   const result = validatePrDescription(fixture.issueOnlyInComment);
   assert.strictEqual(result.ok, false);
-  assert.strictEqual(result.field, "Issue link");
+  assert.strictEqual(result.field, "## Issue");
 });
 
 test("empty Problem section fails", () => {
@@ -90,8 +96,8 @@ test("untouched template text fails", () => {
   assert.strictEqual(result.ok, false);
   if (result.ok) return;
   assert.ok(
-    result.field === "Issue link" || result.field === "## Problem",
-    `Expected Issue link or ## Problem failure, got ${result.field}`,
+    result.field === "## Issue" || result.field === "## Problem",
+    `Expected ## Issue or ## Problem failure, got ${result.field}`,
   );
 });
 

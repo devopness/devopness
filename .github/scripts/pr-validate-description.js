@@ -10,6 +10,7 @@ const path = require("path");
 
 const TEMPLATE_PLACEHOLDER_ISSUE_NUM = 123;
 const REQUIRED_SECTIONS = [
+  "Issue",
   "Problem",
   "Changes",
   "Success criteria",
@@ -38,12 +39,13 @@ function validatePrDescription(body) {
   const visible = stripHtmlComments(String(body));
   const sections = parseSections(visible);
 
-  const issueResult = validateIssueLink(visible);
-  if (!issueResult.ok) return issueResult;
-
   for (const name of REQUIRED_SECTIONS) {
     const sectionResult = validateRequiredSection(sections, name);
     if (!sectionResult.ok) return sectionResult;
+    if (name === "Issue") {
+      const issueResult = validateIssueSection(sections);
+      if (!issueResult.ok) return issueResult;
+    }
     if (name === "Success criteria") {
       const successCriteriaResult = validateSuccessCriteriaSection(sections);
       if (!successCriteriaResult.ok) return successCriteriaResult;
@@ -98,12 +100,11 @@ function parseSections(text) {
 }
 
 /**
- * @param {string} visibleBody
+ * @param {Map<string, string>} sections
  * @returns {{ ok: true } | { ok: false, field: string, message: string }}
  */
-function validateIssueLink(visibleBody) {
-  const preamble = visibleBody.split(/^##\s+/m)[0] ?? "";
-  const searchText = preamble.trim();
+function validateIssueSection(sections) {
+  const searchText = stripHtmlComments(sections.get("Issue") ?? "").trim();
 
   if (/\bN\/A\b/i.test(searchText)) {
     return { ok: true };
@@ -125,7 +126,7 @@ function validateIssueLink(visibleBody) {
   if (refs.length > 0) {
     return {
       ok: false,
-      field: "Issue link",
+      field: "## Issue",
       message:
         'Replace the template placeholder `Closes #123` with a real issue (`Closes #<number>`), a full GitHub issue URL, or `N/A`.',
     };
@@ -133,9 +134,9 @@ function validateIssueLink(visibleBody) {
 
   return {
     ok: false,
-    field: "Issue link",
+    field: "## Issue",
     message:
-      'Add `Closes #<number>`, a full `https://github.com/<owner>/<repo>/issues/<n>` URL, or `N/A` before the first section heading (outside HTML comments).',
+      'In `## Issue`, add `Closes #<number>`, a full `https://github.com/<owner>/<repo>/issues/<n>` URL, or `N/A` (outside HTML comments).',
   };
 }
 

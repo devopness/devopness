@@ -7,13 +7,14 @@ Good: fix(sdk-js): keep each client's token when several clients are used
 Bad:  fix(sdk-js): move credentials out of ApiBaseService statics
 -->
 
-Closes #123 <!-- or a full GitHub issue URL, or N/A -->
+## Issue
+Closes #123 <!-- or a full GitHub issue URL, or N/A if there is none -->
 
 ## Problem
 <!-- First line: what is different for a person, and who they are. A fix says what breaks; a feature says what someone can now do; a chore says who is blocked. -->
 
 ## Evidence
-<!-- Error output, screenshot, link, and where/when it was seen. "None" for features or chores. -->
+<!-- For fixes and chores: error output, a link to an issue/PR/discussion/log, or a screenshot. "None" only for a brand-new feature with nothing to point at yet. -->
 
 ## Impact
 <!-- Who is affected and how much. Name any required action or breaking change. Optional for refactors and chores. -->
