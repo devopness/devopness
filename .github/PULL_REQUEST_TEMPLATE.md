@@ -1,4 +1,5 @@
 <!--
+Write in plain, simple English that anyone can follow, including non-native speakers: short sentences, no jargon, no corporate lingo.
 Stands on its own: a reader who opens no files knows why this PR exists and what it does.
 Length tracks the change; optional sections you have nothing for get "None". One problem per PR.
 
@@ -11,7 +12,7 @@ Bad:  fix(sdk-js): move credentials out of ApiBaseService statics
 Closes #123 <!-- or a full GitHub issue URL, or N/A if there is none -->
 
 ## Problem
-<!-- First line: what is different for a person, and who they are. A fix says what breaks; a feature says what someone can now do; a chore says who is blocked. -->
+<!-- First line: what goes wrong or what someone can't do today, and who they are. A fix says what breaks; a feature says what someone can't do yet; a chore says who is blocked. -->
 
 ## Evidence
 <!-- For fixes and chores: error output, a link to an issue/PR/discussion/log, or a screenshot. "None" only for a brand-new feature with nothing to point at yet. -->
