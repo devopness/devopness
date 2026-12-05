@@ -7,7 +7,7 @@ Good: fix(sdk-js): keep each client's token when several clients are used
 Bad:  fix(sdk-js): move credentials out of ApiBaseService statics
 -->
 
-## Issue
+## Issues resolved by this PR
 Closes #123 <!-- or a full GitHub issue URL, or N/A if there is none -->
 
 ## Problem

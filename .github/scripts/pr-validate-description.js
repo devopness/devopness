@@ -9,8 +9,9 @@ const fs = require("fs");
 const path = require("path");
 
 const TEMPLATE_PLACEHOLDER_ISSUE_NUM = 123;
+const ISSUES_RESOLVED_SECTION = "Issues resolved by this PR";
 const REQUIRED_SECTIONS = [
-  "Issue",
+  ISSUES_RESOLVED_SECTION,
   "Problem",
   "Changes",
   "Success criteria",
@@ -42,8 +43,8 @@ function validatePrDescription(body) {
   for (const name of REQUIRED_SECTIONS) {
     const sectionResult = validateRequiredSection(sections, name);
     if (!sectionResult.ok) return sectionResult;
-    if (name === "Issue") {
-      const issueResult = validateIssueSection(sections);
+    if (name === ISSUES_RESOLVED_SECTION) {
+      const issueResult = validateIssuesResolvedSection(sections);
       if (!issueResult.ok) return issueResult;
     }
     if (name === "Success criteria") {
@@ -103,8 +104,10 @@ function parseSections(text) {
  * @param {Map<string, string>} sections
  * @returns {{ ok: true } | { ok: false, field: string, message: string }}
  */
-function validateIssueSection(sections) {
-  const searchText = stripHtmlComments(sections.get("Issue") ?? "").trim();
+function validateIssuesResolvedSection(sections) {
+  const searchText = stripHtmlComments(
+    sections.get(ISSUES_RESOLVED_SECTION) ?? "",
+  ).trim();
 
   if (/\bN\/A\b/i.test(searchText)) {
     return { ok: true };
@@ -126,7 +129,7 @@ function validateIssueSection(sections) {
   if (refs.length > 0) {
     return {
       ok: false,
-      field: "## Issue",
+      field: `## ${ISSUES_RESOLVED_SECTION}`,
       message:
         'Replace the template placeholder `Closes #123` with a real issue (`Closes #<number>`), a full GitHub issue URL, or `N/A`.',
     };
@@ -134,9 +137,9 @@ function validateIssueSection(sections) {
 
   return {
     ok: false,
-    field: "## Issue",
+    field: `## ${ISSUES_RESOLVED_SECTION}`,
     message:
-      'In `## Issue`, add `Closes #<number>`, a full `https://github.com/<owner>/<repo>/issues/<n>` URL, or `N/A` (outside HTML comments).',
+      `In \`## ${ISSUES_RESOLVED_SECTION}\`, add \`Closes #<number>\`, a full \`https://github.com/<owner>/<repo>/issues/<n>\` URL, or \`N/A\` (outside HTML comments).`,
   };
 }
 
