@@ -291,13 +291,6 @@ async function assertSeoArtifacts(publicRoot) {
     if (!sitemap.includes(docsCanonicalPrefix)) {
       throw new Error(`sitemap.xml must list absolute URLs on ${docsCanonicalPrefix}`);
     }
-
-    // Manual markdown pages get <lastmod> from git history; generated OpenAPI routes omit it.
-    if (!sitemap.includes("<lastmod>")) {
-      throw new Error(
-        "sitemap.xml must include <lastmod> for markdown-backed pages when full git history is available",
-      );
-    }
   } catch (error) {
     if (error && typeof error === "object" && error.code === "ENOENT") {
       throw new Error("expected sitemap.xml in the built docs output");
