@@ -10,6 +10,7 @@ const path = require("path");
 
 const TEMPLATE_PLACEHOLDER_ISSUE_NUM = 123;
 const REQUIRED_SECTIONS = ["Problem", "Changes", "Verification"];
+const REQUIRED_SECTIONS_ALLOW_NONE = ["Success criteria"];
 const OPTIONAL_SECTIONS = ["Evidence", "Impact", "Risks"];
 
 const ISSUE_URL_PATTERN =
@@ -38,6 +39,13 @@ function validatePrDescription(body) {
 
   for (const name of REQUIRED_SECTIONS) {
     const sectionResult = validateRequiredSection(sections, name);
+    if (!sectionResult.ok) return sectionResult;
+  }
+
+  for (const name of REQUIRED_SECTIONS_ALLOW_NONE) {
+    const sectionResult = validateRequiredSection(sections, name, {
+      allowNone: true,
+    });
     if (!sectionResult.ok) return sectionResult;
   }
 
@@ -133,9 +141,10 @@ function validateIssueLink(visibleBody) {
 /**
  * @param {Map<string, string>} sections
  * @param {string} name
+ * @param {{ allowNone?: boolean }} [options]
  * @returns {{ ok: true } | { ok: false, field: string, message: string }}
  */
-function validateRequiredSection(sections, name) {
+function validateRequiredSection(sections, name, options = {}) {
   if (!sections.has(name)) {
     return {
       ok: false,
@@ -146,11 +155,16 @@ function validateRequiredSection(sections, name) {
 
   const content = (sections.get(name) ?? "").trim();
   if (content === "") {
+    const hint = options.allowNone ? " Add content or `None`." : "";
     return {
       ok: false,
       field: `## ${name}`,
-      message: `\`## ${name}\` must describe this pull request; template comments alone are not enough.`,
+      message: `\`## ${name}\` must describe this pull request; template comments alone are not enough.${hint}`,
     };
+  }
+
+  if (options.allowNone && content === "None") {
+    return { ok: true };
   }
 
   return { ok: true };

@@ -100,6 +100,23 @@ test('optional sections set to "None" pass', () => {
   assert.strictEqual(result.ok, true);
 });
 
+test("missing Success criteria section fails", () => {
+  const result = validatePrDescription(fixture.missingSuccessCriteria);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Success criteria");
+});
+
+test("empty Success criteria section fails", () => {
+  const result = validatePrDescription(fixture.emptySuccessCriteria);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Success criteria");
+});
+
+test('Success criteria set to "None" passes', () => {
+  const result = validatePrDescription(fixture.successCriteriaNone);
+  assert.strictEqual(result.ok, true);
+});
+
 test("null body fails", () => {
   const result = validatePrDescription(fixture.nullBody);
   assert.strictEqual(result.ok, false);
