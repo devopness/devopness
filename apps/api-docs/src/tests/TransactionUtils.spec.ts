@@ -1,3 +1,14 @@
+// why: DevopnessAPI imports sync-request, whose sync-rpc client spawns a detached
+// child process at module-load time. In Jest's default worker mode the child keeps
+// the worker's stdio pipe open after the run, so Jest never exits (the CI hang on
+// PR #3921). The tests here never call the API, so replace the module with an
+// empty class factory — a factory-less automock would still evaluate the real
+// module and spawn the child.
+jest.mock('../DevopnessAPI', () => ({
+    __esModule: true,
+    default: class DevopnessAPI {},
+}));
+
 // why: envLoader calls process.exit(1) at import time when API credentials are
 // missing, which would kill the test process on CI runs without repository
 // secrets. Mock it before importing TransactionUtils so the real check never runs.
