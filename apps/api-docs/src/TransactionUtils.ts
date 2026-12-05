@@ -218,18 +218,32 @@ export default class TransactionUtils {
                 return;
             }
 
+            const tag = `[rewriteTransactionRequestUriResourceId]`;
             let path = transaction.request.uri;
+            let missingFixture = false;
 
             for (const resourceType of resourceTypes) {
-                const resourceId = this.fixtureStore.get<Identifiable>(resourceType)?.id as string;
+                const fixture = this.fixtureStore.get<Identifiable>(resourceType);
+                if (!fixture?.id) {
+                    this.logger.log(
+                        transaction.slug,
+                        `${tag} transaction '${transaction.id}' path '${path}': requires fixture '${resourceType}'.`
+                    );
+                    transaction.fail = true;
+                    missingFixture = true;
+                    continue;
+                }
+
                 path = path.replace(
                     new RegExp(`${resourceType}\/[0-9]+`),
-                    `${resourceType}/${resourceId}`,
+                    `${resourceType}/${fixture.id}`,
                 );
             }
 
-            transaction.fullPath = path;
-            transaction.id = `${transaction.request.method} (${transaction.expected.statusCode}) ${path}`;
+            if (!missingFixture) {
+                transaction.fullPath = path;
+                transaction.id = `${transaction.request.method} (${transaction.expected.statusCode}) ${path}`;
+            }
         }
     }
 

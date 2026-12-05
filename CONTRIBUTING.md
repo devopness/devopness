@@ -52,7 +52,7 @@ Please make sure to read and observe our [Contributor Code of Conduct](./CODE_OF
    - Make sure you have properly [configured git](https://docs.github.com/en/get-started/git-basics/configuring-git-to-handle-line-endings) or your IDE (see IDE Configuration below) to automatically add final newlines
      - 💡 Tip: IDE configuration is easier than git configuration 🥭 🍒
 1. **Ask for review:**
-   - Ask for review in our [Discord channel #open-source-contributions](https://discord.com/channels/1354644459031232655/1366431403931336714)
+   - Ask for review in our [Discord channel #contributing](https://discord.com/channels/1354644459031232655/1578690299679744010)
    - Your pull request will be reviewed
    - Note: you might need to make changes on your pull request based on reviewers' feedback
 1. **Merge:** Once approved, maintainers will merge your pull request into the main repository branch

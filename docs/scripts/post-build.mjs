@@ -81,5 +81,19 @@ if (!sitemap.includes(docsUrlPrefix)) {
   throw new Error(`post-build: sitemap.xml must use ${docsUrlPrefix} URLs`);
 }
 
+const searchIndexPath = join(buildOutputDir, "search.json");
+if (!existsSync(searchIndexPath)) {
+  throw new Error("post-build: expected search.json in build output");
+}
+
+const searchIndex = JSON.parse(readFileSync(searchIndexPath, "utf8"));
+if (
+  typeof searchIndex !== "object" ||
+  searchIndex === null ||
+  Object.keys(searchIndex).length === 0
+) {
+  throw new Error("post-build: expected search.json to contain a non-empty JSON object");
+}
+
 // eslint-disable-next-line no-console
 console.log("post-build: copied out/ contents into out/docs/");
