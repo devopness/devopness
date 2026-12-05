@@ -112,9 +112,16 @@ test("empty Success criteria section fails", () => {
   assert.strictEqual(result.field, "## Success criteria");
 });
 
-test('Success criteria set to "None" passes', () => {
+test('Success criteria set to "None" fails', () => {
   const result = validatePrDescription(fixture.successCriteriaNone);
-  assert.strictEqual(result.ok, true);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Success criteria");
+});
+
+test('Success criteria set to "N/A" fails', () => {
+  const result = validatePrDescription(fixture.successCriteriaNA);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Success criteria");
 });
 
 test("null body fails", () => {

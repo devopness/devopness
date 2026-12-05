@@ -9,8 +9,12 @@ const fs = require("fs");
 const path = require("path");
 
 const TEMPLATE_PLACEHOLDER_ISSUE_NUM = 123;
-const REQUIRED_SECTIONS = ["Problem", "Changes", "Verification"];
-const REQUIRED_SECTIONS_ALLOW_NONE = ["Success criteria"];
+const REQUIRED_SECTIONS = [
+  "Problem",
+  "Changes",
+  "Success criteria",
+  "Verification",
+];
 const OPTIONAL_SECTIONS = ["Evidence", "Impact", "Risks"];
 
 const ISSUE_URL_PATTERN =
@@ -40,13 +44,10 @@ function validatePrDescription(body) {
   for (const name of REQUIRED_SECTIONS) {
     const sectionResult = validateRequiredSection(sections, name);
     if (!sectionResult.ok) return sectionResult;
-  }
-
-  for (const name of REQUIRED_SECTIONS_ALLOW_NONE) {
-    const sectionResult = validateRequiredSection(sections, name, {
-      allowNone: true,
-    });
-    if (!sectionResult.ok) return sectionResult;
+    if (name === "Success criteria") {
+      const successCriteriaResult = validateSuccessCriteriaSection(sections);
+      if (!successCriteriaResult.ok) return successCriteriaResult;
+    }
   }
 
   for (const name of OPTIONAL_SECTIONS) {
@@ -141,10 +142,9 @@ function validateIssueLink(visibleBody) {
 /**
  * @param {Map<string, string>} sections
  * @param {string} name
- * @param {{ allowNone?: boolean }} [options]
  * @returns {{ ok: true } | { ok: false, field: string, message: string }}
  */
-function validateRequiredSection(sections, name, options = {}) {
+function validateRequiredSection(sections, name) {
   if (!sections.has(name)) {
     return {
       ok: false,
@@ -155,16 +155,30 @@ function validateRequiredSection(sections, name, options = {}) {
 
   const content = (sections.get(name) ?? "").trim();
   if (content === "") {
-    const hint = options.allowNone ? " Add content or `None`." : "";
     return {
       ok: false,
       field: `## ${name}`,
-      message: `\`## ${name}\` must describe this pull request; template comments alone are not enough.${hint}`,
+      message: `\`## ${name}\` must describe this pull request; template comments alone are not enough.`,
     };
   }
 
-  if (options.allowNone && content === "None") {
-    return { ok: true };
+  return { ok: true };
+}
+
+/**
+ * @param {Map<string, string>} sections
+ * @returns {{ ok: true } | { ok: false, field: string, message: string }}
+ */
+function validateSuccessCriteriaSection(sections) {
+  const content = (sections.get("Success criteria") ?? "").trim();
+
+  if (content === "None" || /^N\/A$/i.test(content)) {
+    return {
+      ok: false,
+      field: "## Success criteria",
+      message:
+        "`## Success criteria` must state how to confirm this works after release; `None` and `N/A` are not accepted.",
+    };
   }
 
   return { ok: true };
