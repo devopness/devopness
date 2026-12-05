@@ -89,6 +89,65 @@ test(
   }
 );
 
+// Regression: the unfilled QA success-criteria placeholder must be REJECTED.
+// The markdown reader strips the "- " list marker from items[].raw, so the
+// placeholder comparison previously never matched and the empty placeholder
+// passed validation.
+test(
+  "Unfilled QA success-criteria placeholder is rejected",
+  () => {
+    const payload = {
+      Description_of_changes: {
+        bodies: [
+          {
+            type: "list",
+            raw: "- [x] Fix the QA success criteria validation",
+            items: [
+              { checked: true, raw: "Fix the QA success criteria validation" }
+            ]
+          }
+        ]
+      },
+      GitHub_issues_resolved_by_this_PR: {
+        bodies: [
+          {
+            type: "list",
+            raw: "- [x] N/A",
+            items: [{ checked: true, raw: "N/A" }]
+          }
+        ]
+      },
+      Quality_Assurance: {
+        bodies: [
+          {
+            type: "list",
+            raw: "- Once the changes in this PR are merged and deployed, success criteria is: ",
+            items: [
+              {
+                checked: false,
+                raw: "Once the changes in this PR are merged and deployed, success criteria is: "
+              }
+            ]
+          }
+        ]
+      }
+    };
+    fs.writeFileSync(TMP_JSON, JSON.stringify(payload, null, 2), "utf8");
+
+    const { exitCode, output } = runScript();
+    assert.strictEqual(
+      exitCode,
+      1,
+      `Expected exit code 1 (placeholder rejected) but got ${exitCode}.\nOutput:\n${output}`
+    );
+    assert.match(
+      output,
+      /❌ Success criteria/,
+      `Expected a 'Success criteria' failure in the output.\nOutput:\n${output}`
+    );
+  }
+);
+
 console.log("");
 console.log(`${passed + failed} test(s): ${passed} passed, ${failed} failed`);
 console.log("");
