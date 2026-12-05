@@ -136,8 +136,30 @@ test("headings inside fenced code under Verification do not split sections", () 
   assert.strictEqual(result.ok, true);
 });
 
+test("```markdown fence with ## inside does not split sections", () => {
+  const result = validatePrDescription(fixture.fencedMarkdownInfoString);
+  assert.strictEqual(result.ok, true);
+});
+
+test("~~~text fence with ## inside does not split sections", () => {
+  const result = validatePrDescription(fixture.fencedTildeInfoString);
+  assert.strictEqual(result.ok, true);
+});
+
 test("template issue #123 fails when a real issue is also listed", () => {
   const result = validatePrDescription(fixture.placeholder123WithRealIssue);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Issues resolved by this PR");
+});
+
+test("template issue #123 fails when a GitHub issue URL is also present", () => {
+  const result = validatePrDescription(fixture.placeholder123WithIssueUrl);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Issues resolved by this PR");
+});
+
+test("template issue #123 fails when N/A is also present", () => {
+  const result = validatePrDescription(fixture.placeholder123WithNA);
   assert.strictEqual(result.ok, false);
   assert.strictEqual(result.field, "## Issues resolved by this PR");
 });

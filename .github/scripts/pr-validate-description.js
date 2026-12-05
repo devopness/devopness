@@ -87,10 +87,17 @@ function parseSections(text) {
    * @returns {{ char: string, len: number } | null}
    */
   const openFence = (line) => {
-    const match = /^(`{3,}|~{3,})(?:\s+.*)?$/.exec(line);
-    if (!match) return null;
-    const marker = match[1];
-    return { char: marker[0], len: marker.length };
+    const indent = /^( {0,3})/.exec(line);
+    const rest = line.slice(indent[1].length);
+    const backtickOpen = /^(`{3,})([^`]*)$/.exec(rest);
+    if (backtickOpen) {
+      return { char: "`", len: backtickOpen[1].length };
+    }
+    const tildeOpen = /^(~{3,})(.*)$/.exec(rest);
+    if (tildeOpen) {
+      return { char: "~", len: tildeOpen[1].length };
+    }
+    return null;
   };
 
   /**
@@ -98,8 +105,10 @@ function parseSections(text) {
    * @param {{ char: string, len: number }} open
    */
   const closesFence = (line, open) => {
+    const indent = /^( {0,3})/.exec(line);
+    const rest = line.slice(indent[1].length);
     const ch = open.char === "`" ? "`" : "~";
-    return new RegExp(`^${ch}{${open.len},}\\s*$`).test(line);
+    return new RegExp(`^${ch}{${open.len},}\\s*$`).test(rest);
   };
 
   for (const line of lines) {
@@ -139,14 +148,6 @@ function validateIssuesResolvedSection(sections) {
     sections.get(ISSUES_RESOLVED_SECTION) ?? "",
   ).trim();
 
-  if (/\bN\/A\b/i.test(searchText)) {
-    return { ok: true };
-  }
-
-  if (ISSUE_URL_PATTERN.test(searchText)) {
-    return { ok: true };
-  }
-
   const refs = [...searchText.matchAll(ISSUE_REF_PATTERN)].map((m) =>
     Number(m[1]),
   );
@@ -158,6 +159,14 @@ function validateIssuesResolvedSection(sections) {
       message:
         'Replace the template placeholder `Closes #123` with a real issue (`Closes #<number>`), a full GitHub issue URL, or `N/A`.',
     };
+  }
+
+  if (/\bN\/A\b/i.test(searchText)) {
+    return { ok: true };
+  }
+
+  if (ISSUE_URL_PATTERN.test(searchText)) {
+    return { ok: true };
   }
 
   if (refs.length > 0) {
