@@ -17,7 +17,11 @@ const REQUIRED_SECTIONS = [
   "Success criteria",
   "Verification",
 ];
-const OPTIONAL_SECTIONS = ["Evidence", "Impact", "Risks"];
+const OPTIONAL_SECTIONS = [
+  "Why this approach",
+  "Risks",
+  "Follow-ups",
+];
 
 const ISSUE_URL_PATTERN =
   /https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/issues\/\d+/i;
@@ -41,7 +45,10 @@ function validatePrDescription(body) {
   const sections = parseSections(visible);
 
   for (const name of REQUIRED_SECTIONS) {
-    const sectionResult = validateRequiredSection(sections, name);
+    const sectionResult =
+      name === "Problem"
+        ? validateProblemSection(sections)
+        : validateRequiredSection(sections, name);
     if (!sectionResult.ok) return sectionResult;
     if (name === ISSUES_RESOLVED_SECTION) {
       const issueResult = validateIssuesResolvedSection(sections);
@@ -186,6 +193,41 @@ function validateIssuesResolvedSection(sections) {
  * @param {string} name
  * @returns {{ ok: true } | { ok: false, field: string, message: string }}
  */
+function problemSectionHasSubstance(content) {
+  let visible = stripHtmlComments(content).trim();
+  if (visible === "") {
+    return false;
+  }
+  visible = visible.replace(/^###\s+.+$/gm, "").trim();
+  return visible !== "";
+}
+
+/**
+ * @param {Map<string, string>} sections
+ * @returns {{ ok: true } | { ok: false, field: string, message: string }}
+ */
+function validateProblemSection(sections) {
+  if (!sections.has("Problem")) {
+    return {
+      ok: false,
+      field: "## Problem",
+      message: "Missing required section `## Problem`.",
+    };
+  }
+
+  const raw = sections.get("Problem") ?? "";
+  if (!problemSectionHasSubstance(raw)) {
+    return {
+      ok: false,
+      field: "## Problem",
+      message:
+        "`## Problem` must describe this pull request; template comments alone are not enough.",
+    };
+  }
+
+  return { ok: true };
+}
+
 function validateRequiredSection(sections, name) {
   if (!sections.has(name)) {
     return {
@@ -322,4 +364,5 @@ module.exports = {
   validatePrDescription,
   stripHtmlComments,
   parseSections,
+  problemSectionHasSubstance,
 };

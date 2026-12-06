@@ -13,7 +13,14 @@ const path = require("path");
 
 const {
   validatePrDescription,
+  stripHtmlComments,
 } = require("./pr-validate-description.js");
+
+const TEMPLATE_PATH = path.join(
+  __dirname,
+  "..",
+  "PULL_REQUEST_TEMPLATE.md",
+);
 
 const FIXTURE = path.join(
   __dirname,
@@ -105,6 +112,36 @@ test("untouched template text fails", () => {
 test('optional sections set to "None" pass', () => {
   const result = validatePrDescription(fixture.optionalNone);
   assert.strictEqual(result.ok, true);
+});
+
+test("optional Why this approach, Risks, and Follow-ups may be omitted", () => {
+  const result = validatePrDescription(fixture.optionalOmitted);
+  assert.strictEqual(result.ok, true);
+});
+
+test("new template style filled body passes", () => {
+  const result = validatePrDescription(fixture.validNewTemplateStyle);
+  assert.strictEqual(result.ok, true);
+});
+
+test("Problem with only empty Evidence subsection fails", () => {
+  const result = validatePrDescription(fixture.problemOnlyEmptyEvidence);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Problem");
+});
+
+test("Problem with only Evidence subsection that is HTML comments fails", () => {
+  const result = validatePrDescription(fixture.problemOnlyEmptyEvidenceWithComment);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Problem");
+});
+
+test("unfilled PULL_REQUEST_TEMPLATE.md fails validation", () => {
+  const templateBody = fs.readFileSync(TEMPLATE_PATH, "utf8");
+  const visible = stripHtmlComments(templateBody).trim();
+  assert.notStrictEqual(visible, "", "template should have visible headings");
+  const result = validatePrDescription(templateBody);
+  assert.strictEqual(result.ok, false);
 });
 
 test("missing Success criteria section fails", () => {
