@@ -1,34 +1,37 @@
 <!--
-Write in plain, simple English that anyone can follow, including non-native speakers: short sentences, no jargon, no corporate lingo.
-Stands on its own: a reader who opens no files knows why this PR exists and what it does.
-Length tracks the change; optional sections you have nothing for get "None". One problem per PR.
+Write in plain English that anyone can follow, including non-native speakers: short sentences, no jargon, no corporate lingo.
+A reader who opens no files should know why this PR exists and what it does.
+One problem per PR. Keep it short for small changes. Every section needs real content.
 
-Title: conventional commit naming the outcome for the person affected, not the implementation.
-Good: fix(sdk-js): keep each client's token when several clients are used
-Bad:  fix(sdk-js): move credentials out of ApiBaseService statics
+Title: a conventional commit that says what users get, not how the code changed.
+Good (what users get):     fix(sdk-js): keep each client's own API token when an app uses several clients
+Bad (how the code changed): fix(sdk-js): move token from a static to an instance field in ApiBaseService
 -->
 
 ## Issues resolved by this PR
 Closes #123 <!-- or a full GitHub issue URL, or N/A if there is none -->
 
-## Problem
-<!-- First line: what goes wrong or what someone can't do today, and who they are. A fix says what breaks; a feature says what someone can't do yet; a chore says who is blocked. -->
+## Problem and impact
+<!-- Start with what goes wrong or what cannot be done today, then say who is affected (Devopness users, contributors, or API and SDK clients). Example: "Users were unable to ...", "Client apps could not ...". -->
 
 ## Evidence
-<!-- For fixes and chores: error output, a link to an issue/PR/discussion/log, or a screenshot. "None" only for a brand-new feature with nothing to point at yet. -->
-
-## Impact
-<!-- Who is affected and how much. Name any required action or breaking change. Optional for refactors and chores. -->
+<!-- Proof of the problem: error output or logs in a code block (e.g. ```shell), or a link to the issue, request or discussion. For visual changes, add a BEFORE screenshot. For a new feature, show what's missing today. -->
 
 ## Changes
-<!-- Each change a person can notice: what they now see or do differently. Mark the rest as mechanical. Screenshots for UI.
-Why this approach: one line on the decision the diff can't show. -->
+<!-- Describe what this PR changes, as users or contributors see it. Example: "The new feature adds page count and total results to the Projects pagination controls." Mark small mechanical edits, like renames, as mechanical. For visual changes, add an AFTER screenshot. -->
 
 ## Success criteria
-<!-- How anyone can confirm this works after release: a URL, a command, a package version, an observable behavior. Every change has one; even a refactor's is "no behavior change: public API identical and existing tests pass unchanged". -->
+<!-- Describe the observable result anyone can confirm this works after release. Start with one sentence about what success looks like, then add the proof: a URL, a command, a package version, or an observable behavior. Example: "Users can see Page 1 of 3 and the total number of projects on the Projects page." For a refactor, say what gets better and how to check it. -->
+
+## Why this approach
+<!-- Anything you had to choose that the issue didn't already answer, and why you chose it. List only your final choices, not every step you tried. -->
+
 
 ## Verification
 <!-- What you ran or checked and what you observed. "Tests pass" alone is not enough; a planned check is not a result. Link evidence instead of reciting CI counts, and say what you did not check. Agents: list only what you actually ran; never claim manual testing. -->
 
 ## Risks
-<!-- What could break, and what reviewers should check. "None" if trivial. -->
+<!-- What could break, when, and what reviewers should check. Name any breaking change and what users must do. -->
+
+## Follow-ups
+<!-- Anything you left for later on purpose, and why. -->
