@@ -1,7 +1,7 @@
 <!--
 Write in plain English that anyone can follow, including non-native speakers: short sentences, no jargon, no corporate lingo.
 A reader who opens no files should know why this PR exists and what it does.
-One problem per PR. Keep it short for small changes. Write "None" in any section that doesn't apply.
+One problem per PR. Keep it short for small changes. Every section needs real content.
 
 Title: a conventional commit that says what users get, not how the code changed.
 Good (what users get):     fix(sdk-js): keep each client's own API token when an app uses several clients
@@ -11,20 +11,21 @@ Bad (how the code changed): fix(sdk-js): move token from a static to an instance
 ## Issues resolved by this PR
 Closes #123 <!-- or a full GitHub issue URL, or N/A if there is none -->
 
-## Problem
-<!-- What goes wrong, or what can't be done today, and who is affected: Devopness users, contributors, or API and SDK clients. -->
+## Problem and impact
+<!-- Start with what goes wrong or what cannot be done today, then say who is affected (Devopness users, contributors, or API and SDK clients). Example: "Users were unable to ...", "Client apps could not ...". -->
 
-### Evidence
-<!-- Proof of the problem: error output or logs in a code block (e.g. ```shell), or a link to an issue or discussion. For visual changes, add a BEFORE screenshot. -->
+## Evidence
+<!-- Proof of the problem: error output or logs in a code block (e.g. ```shell), or a link to the issue, request or discussion. For visual changes, add a BEFORE screenshot. For a new feature, show what's missing today. -->
 
 ## Changes
-<!-- What is different after this PR, as users or contributors see it. Mark small mechanical edits, like renames, as mechanical. For visual changes, add an AFTER screenshot. -->
+<!-- Describe what this PR changes, as users or contributors see it. Example: "The new feature adds a page count and total results to the Projects pagination controls." Mark small mechanical edits, like renames, as mechanical. For visual changes, add an AFTER screenshot. -->
+
+## Success criteria
+<!-- Describe the observable result that proves the change worked. Start with one sentence about what success looks like, then add the proof: a URL, a command, a package version, or an observable behavior. Example: "Users can see Page 1 of 3 and the total number of projects on the Projects page." For a refactor, say what gets better and how to check it. -->
 
 ## Why this approach
 <!-- Anything you had to choose that the issue didn't already answer, and why you chose it. List only your final choices, not every step you tried. -->
 
-## Success criteria
-<!-- How anyone can check this works after release: a URL, a command, a package version, or a behavior. For a refactor, say what gets better and how to check it. -->
 
 ## Verification
 <!-- The commands you ran and their output, in a code block. List only what you actually ran. Say what you did not check, and why. -->
