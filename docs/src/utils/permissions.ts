@@ -9,16 +9,21 @@ import staticPermissions from "../_data/static_permissions.json";
 export const formatPermissionHumanReadable = (unformattedPermission: string) => {
   const trimmedPermission = unformattedPermission.trim();
   const [resource_type, permission] = trimmedPermission.split(":");
-  const defaultValue = {
-    resource_type: resource_type
-      .split("-")
+
+  const titleCaseWords = (value: string, separator: string) =>
+    value
+      .split(separator)
+      .filter((word) => word.length > 0)
       .map((word) => word[0].toUpperCase() + word.substring(1))
-      .join(" "),
-    permission: permission
-      .split("_")
-      .map((word) => word[0].toUpperCase() + word.substring(1))
-      .join(" "),
-  };
+      .join(" ");
+
+  // Computed lazily so malformed permissions (missing or empty segments)
+  // return a best-effort fallback instead of crashing before the format
+  // check below runs.
+  const getDefaultValue = () => ({
+    resource_type: resource_type ? titleCaseWords(resource_type, "-") : "",
+    permission: permission ? titleCaseWords(permission, "_") : "",
+  });
 
   const validPermissionFormat = /^([a-z-]+:[a-z_]+)$/;
   // NOTE: a valid permission should follow the rules below:
@@ -28,7 +33,9 @@ export const formatPermissionHumanReadable = (unformattedPermission: string) => 
   // - permission_type should be separated by '_'
 
   const isPermissionFormatValid = trimmedPermission.match(validPermissionFormat);
-  if (!isPermissionFormatValid) return defaultValue;
+  if (!isPermissionFormatValid) return getDefaultValue();
+
+  const defaultValue = getDefaultValue();
 
   const staticResource = staticPermissions.find(
     ({ resource_type: static_resource_type }) => static_resource_type == resource_type,
