@@ -1,5 +1,11 @@
 # @devopness/sdk-python
 
+## 2.8.11
+
+### Patch Changes
+
+- [#3899](https://github.com/devopness/devopness/pull/3899) [`12a07c6`](https://github.com/devopness/devopness/commit/12a07c60f0e8dad8ad98dd1ab39b4118ff30837d) Thanks [@pratik340](https://github.com/pratik340)! - Fix pickle and copy serialization for DevopnessApiError and DevopnessNetworkError.
+
 ## 2.8.10
 
 ### Patch Changes

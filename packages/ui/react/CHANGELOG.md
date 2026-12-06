@@ -1,5 +1,15 @@
 # @devopness/ui-react
 
+## 2.213.5
+
+### Patch Changes
+
+- [#3895](https://github.com/devopness/devopness/pull/3895) [`23a5a98`](https://github.com/devopness/devopness/commit/23a5a98da1f29142e511d3014e0093ba48842b3c) Thanks [@pratik340](https://github.com/pratik340)! - Restore Dropdown keyboard navigation: ArrowUp and ArrowDown move focus between options, Enter and Space activate the focused option, and Tab order plus disabled option behavior are preserved.
+
+- [#3895](https://github.com/devopness/devopness/pull/3895) [`23a5a98`](https://github.com/devopness/devopness/commit/23a5a98da1f29142e511d3014e0093ba48842b3c) Thanks [@pratik340](https://github.com/pratik340)! - Fix Boolean field labels not rendering in DynamicField.
+
+- [#3871](https://github.com/devopness/devopness/pull/3871) [`aa58bcd`](https://github.com/devopness/devopness/commit/aa58bcd21370a33dd77fd50ea72c53d9684ac8ed) Thanks [@pratik340](https://github.com/pratik340)! - Enable keyboard activation with Enter and Space for the `Input` password visibility toggle, updating visibility and ARIA state while preserving mouse behavior.
+
 ## 2.213.4
 
 ### Patch Changes
