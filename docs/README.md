@@ -8,6 +8,13 @@ The Devopness documentation website is built using [Fumadocs](https://fumadocs.d
 npm ci
 ```
 
+## Set variables in .env file
+
+
+```bash
+cp .env.example .env
+```
+
 ## Local Development
 
 ```bash
