@@ -10,7 +10,6 @@ npm ci
 
 ## Set variables in .env file
 
-
 ```bash
 cp .env.example .env
 ```
