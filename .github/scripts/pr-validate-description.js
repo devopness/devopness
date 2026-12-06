@@ -189,9 +189,9 @@ function validateIssuesResolvedSection(sections) {
 }
 
 /**
- * @param {Map<string, string>} sections
- * @param {string} name
- * @returns {{ ok: true } | { ok: false, field: string, message: string }}
+ * True when Problem has visible text beyond empty `###` subsection headings and HTML comments.
+ * @param {string} content
+ * @returns {boolean}
  */
 function problemSectionHasSubstance(content) {
   let visible = stripHtmlComments(content).trim();
@@ -228,6 +228,11 @@ function validateProblemSection(sections) {
   return { ok: true };
 }
 
+/**
+ * @param {Map<string, string>} sections
+ * @param {string} name
+ * @returns {{ ok: true } | { ok: false, field: string, message: string }}
+ */
 function validateRequiredSection(sections, name) {
   if (!sections.has(name)) {
     return {
@@ -364,5 +369,4 @@ module.exports = {
   validatePrDescription,
   stripHtmlComments,
   parseSections,
-  problemSectionHasSubstance,
 };
