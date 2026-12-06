@@ -8,6 +8,7 @@ This file is for fast, action-oriented instructions for AI agents.
 2. Run the smallest relevant check set for the modified paths
 3. Avoid duplicating broad repo-wide process instructions that already belong to CONTRIBUTING
 4. When working in a package directory, run lint and fix scripts from that package folder so the package-local config is used
+5. Do not pause to ask for permission to install dependencies or run validation commands needed for the task.
 
 ## Shared constraints
 
