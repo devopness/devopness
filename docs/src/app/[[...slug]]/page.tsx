@@ -7,7 +7,7 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import { LLMCopyButton, ViewOptions } from "@/components/ai/page-actions";
 import { RelatedLinks } from "@/components/related-links";
 import { RequiredPermissions } from "@/components/required-permissions";
-import { getGithubDocsEditUrl, getGithubDocsRawUrl } from "@/lib/constants";
+import { getGithubDocsEditUrl, getGithubDocsRawUrl, mainDocsCollectionDir } from "@/lib/constants";
 import { isRedundantDocsHref, normalizeInternalDocUrl } from "@/lib/internal-doc-links";
 import { getLLMText, getPageImage, source } from "@/lib/source";
 import { getMDXComponents } from "@/mdx-components";
@@ -44,8 +44,8 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
       <div className="flex flex-row gap-2 items-center border-b pb-6">
         <LLMCopyButton markdown={markdown} />
         <ViewOptions
-          markdownUrl={getGithubDocsRawUrl(page.path)}
-          githubUrl={getGithubDocsEditUrl(page.path)}
+          markdownUrl={getGithubDocsRawUrl(mainDocsCollectionDir, page.path)}
+          githubUrl={getGithubDocsEditUrl(mainDocsCollectionDir, page.path)}
         />
       </div>
       <DocsBody>
@@ -62,7 +62,7 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
           <RelatedLinks links={page.data.links.related} />
         )}
       </DocsBody>
-      <EditOnGitHub href={getGithubDocsEditUrl(page.path)} />
+      <EditOnGitHub href={getGithubDocsEditUrl(mainDocsCollectionDir, page.path)} />
     </DocsPage>
   );
 }

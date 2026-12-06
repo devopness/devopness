@@ -21,6 +21,32 @@ const seed = process.env.DOCS_SMOKE_SEED ?? process.env.GITHUB_SHA ?? "docs-smok
 
 const docsCanonicalPrefix = getDocsCanonicalPrefix();
 
+// GitHub source-link targets the rendered pages must point at. Fumadocs page
+// paths are relative to their collection's dir, so API reference pages must
+// address their sources under `docs/docs/api/`, while main docs pages address
+// `docs/docs/` directly.
+const githubEditUrlPrefix = "https://github.com/devopness/devopness/blob/main";
+const githubRawUrlPrefix = "https://raw.githubusercontent.com/devopness/devopness/main";
+
+const githubLinkTargets = new Map([
+  [
+    `${basePath}/api/`,
+    {
+      mustInclude: [
+        `${githubEditUrlPrefix}/docs/docs/api/index.md`,
+        `${githubRawUrlPrefix}/docs/docs/api/index.md`,
+      ],
+      mustNotInclude: [`${githubEditUrlPrefix}/docs/docs/index.md`],
+    },
+  ],
+  [
+    `${basePath}/`,
+    {
+      mustInclude: [`${githubEditUrlPrefix}/docs/docs/index.md`],
+    },
+  ],
+]);
+
 const canaries = new Map([
   [
     `${basePath}/`,
@@ -194,6 +220,23 @@ async function checkRoute(baseUrl, route) {
   for (const snippet of canaries.get(route) ?? []) {
     if (!text.includes(snippet))
       throw new Error(`${route} is missing expected content: ${snippet}`);
+  }
+
+  const linkTargets = githubLinkTargets.get(route);
+  for (const target of linkTargets?.mustInclude ?? []) {
+    if (!html.includes(target)) throw new Error(`${route} must link to ${target}`);
+  }
+  for (const target of linkTargets?.mustNotInclude ?? []) {
+    if (html.includes(target)) throw new Error(`${route} must not link to ${target}`);
+  }
+
+  // Generated OpenAPI pages render no GitHub source links; keep it that way.
+  if (route.startsWith(`${basePath}/api/`) && !githubLinkTargets.has(route)) {
+    for (const prefix of [githubEditUrlPrefix, githubRawUrlPrefix]) {
+      if (html.includes(`${prefix}/docs/docs/`)) {
+        throw new Error(`${route} is a generated OpenAPI page but links to docs/docs/ source`);
+      }
+    }
   }
 
   assertCanonicalTag(route, html);
