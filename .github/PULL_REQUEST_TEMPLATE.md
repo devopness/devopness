@@ -21,14 +21,14 @@ Closes #123 <!-- or a full GitHub issue URL, or N/A if there is none -->
 <!-- Describe what this PR changes, as users or contributors see it. Example: "The new feature adds page count and total results to the Projects pagination controls." Mark small mechanical edits, like renames, as mechanical. For visual changes, add an AFTER screenshot. -->
 
 ## Success criteria
-<!-- Describe the observable result that proves the change worked. Start with one sentence about what success looks like, then add the proof: a URL, a command, a package version, or an observable behavior. Example: "Users can see Page 1 of 3 and the total number of projects on the Projects page." For a refactor, say what gets better and how to check it. -->
+<!-- Describe the observable result anyone can confirm this works after release. Start with one sentence about what success looks like, then add the proof: a URL, a command, a package version, or an observable behavior. Example: "Users can see Page 1 of 3 and the total number of projects on the Projects page." For a refactor, say what gets better and how to check it. -->
 
 ## Why this approach
 <!-- Anything you had to choose that the issue didn't already answer, and why you chose it. List only your final choices, not every step you tried. -->
 
 
 ## Verification
-<!-- The commands you ran and their output, in a code block. List only what you actually ran. Say what you did not check, and why. -->
+<!-- What you ran or checked and what you observed. "Tests pass" alone is not enough; a planned check is not a result. Link evidence instead of reciting CI counts, and say what you did not check. Agents: list only what you actually ran; never claim manual testing. -->
 
 ## Risks
 <!-- What could break, when, and what reviewers should check. Name any breaking change and what users must do. -->
