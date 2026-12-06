@@ -39,13 +39,23 @@ export default class DevopnessAPI {
     }
 
     /**
+     * Reads a response body as UTF-8 text, safe for HTTP error responses.
+     * why: sync-request's Response.getBody() throws for any status >= 300, so the
+     * error-handling branches must read the raw Buffer on Response.body instead.
+     * @param res The response whose body should be read
+     */
+    getBodyText(res: Response): string {
+        return res.body.toString('utf8');
+    }
+
+    /**
      * Gets all application IDs belonging to an environment.
      * @param environmentId ID of the environment to be queried
      */
     listEnvironmentApplications(environmentId: string): string[] {
         const tag = '[listEnvironmentApplications]';
         const res = this.apiRequest('GET', `/environments/${environmentId}/applications`, tag);
-        const body = res.getBody('utf8');
+        const body = this.getBodyText(res);
         if (res.statusCode == 200) {
             return JSON.parse(body).map((p: Identifiable) => p.id);
         }
@@ -63,7 +73,7 @@ export default class DevopnessAPI {
         if (res.statusCode == 204) {
             return true;
         }
-        const body = res.getBody('utf8');
+        const body = this.getBodyText(res);
         this.log(`${tag} ${body}`);
         return false;
     }
@@ -79,7 +89,7 @@ export default class DevopnessAPI {
         if (res.statusCode == 204) {
             return true;
         }
-        const body = res.getBody('utf8');
+        const body = this.getBodyText(res);
         this.log(`${tag} ${body}`);
         return false;
     }
