@@ -18,7 +18,7 @@ Closes #123 <!-- or a full GitHub issue URL, or N/A if there is none -->
 <!-- Proof of the problem: error output or logs in a code block (e.g. ```shell), or a link to the issue, request or discussion. For visual changes, add a BEFORE screenshot. For a new feature, show what's missing today. -->
 
 ## Changes
-<!-- Describe what this PR changes, as users or contributors see it. Example: "The new feature adds a page count and total results to the Projects pagination controls." Mark small mechanical edits, like renames, as mechanical. For visual changes, add an AFTER screenshot. -->
+<!-- Describe what this PR changes, as users or contributors see it. Example: "The new feature adds page count and total results to the Projects pagination controls." Mark small mechanical edits, like renames, as mechanical. For visual changes, add an AFTER screenshot. -->
 
 ## Success criteria
 <!-- Describe the observable result that proves the change worked. Start with one sentence about what success looks like, then add the proof: a URL, a command, a package version, or an observable behavior. Example: "Users can see Page 1 of 3 and the total number of projects on the Projects page." For a refactor, say what gets better and how to check it. -->

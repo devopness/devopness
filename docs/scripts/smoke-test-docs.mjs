@@ -335,7 +335,16 @@ async function discoverRoutes(root) {
   const routes = [];
   for (const file of await findHtmlFiles(root)) {
     const relative = path.relative(root, file).split(path.sep).join("/");
-    if (relative === "404.html" || relative.startsWith("404/")) continue;
+    if (
+      relative === "404.html" ||
+      relative.startsWith("404/") ||
+      // Skip Next.js's internal not-found shell so the smoke sampler only
+      // checks real docs routes and does not flag the app's fallback page.
+      relative.includes("/_not-found/") ||
+      relative.endsWith("/_not-found.html")
+    ) {
+      continue;
+    }
 
     const route =
       relative === "index.html"
