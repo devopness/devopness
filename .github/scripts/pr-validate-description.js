@@ -209,6 +209,27 @@ function validateRequiredSection(sections, sectionName) {
   return { ok: true };
 }
 
+function normalizePlaceholderAnswer(text) {
+  let normalized = String(text).trim();
+  normalized = normalized.replace(/^[-*+]\s+/, "");
+  normalized = normalized.replace(/^\d+\.\s+/, "");
+
+  for (let iteration = 0; iteration < 3; iteration += 1) {
+    const wrapped = /^([*_`])(.+)$/.exec(normalized);
+    if (!wrapped) break;
+    normalized = wrapped[2].trim();
+  }
+
+  normalized = normalized.replace(/`/g, "").replace(/[\*_]/g, "");
+  normalized = normalized.replace(/[.,;:!?]+$/, "").trim();
+  return normalized.toLowerCase();
+}
+
+function isDisallowedPlaceholderAnswer(text) {
+  const normalized = normalizePlaceholderAnswer(text);
+  return normalized === "none" || normalized === "n/a";
+}
+
 function validateSuccessCriteriaSection(sections) {
   const section = sections.get("Success criteria") ?? "";
   const content = stripHtmlComments(section).trim();
@@ -220,7 +241,7 @@ function validateSuccessCriteriaSection(sections) {
         "In `## Success criteria`, write one sentence about what success looks like, then add a URL, command, package version, or observable behavior.",
     };
   }
-  if (/^n\/a\.?$/i.test(content) || /^none\.?$/i.test(content)) {
+  if (isDisallowedPlaceholderAnswer(content)) {
     return {
       ok: false,
       field: "## Success criteria",

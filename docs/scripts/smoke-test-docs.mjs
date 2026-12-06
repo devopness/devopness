@@ -340,6 +340,8 @@ async function discoverRoutes(root) {
       relative.startsWith("404/") ||
       // Skip Next.js's internal not-found shell so the smoke sampler only
       // checks real docs routes and does not flag the app's fallback page.
+      relative.startsWith("_not-found/") ||
+      relative === "_not-found.html" ||
       relative.includes("/_not-found/") ||
       relative.endsWith("/_not-found.html")
     ) {

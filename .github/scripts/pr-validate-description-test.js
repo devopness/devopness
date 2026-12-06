@@ -203,7 +203,8 @@ test("template issue #123 fails when N/A is also present", () => {
 
 test("Success criteria markdown-wrapped N/A fails", () => {
   const result = validatePrDescription(fixture.successCriteriaWrappedNone);
-  assert.strictEqual(result.ok, true);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Success criteria");
 });
 
 test("Success criteria lowercase n/a with punctuation fails", () => {
