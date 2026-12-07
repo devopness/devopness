@@ -22,7 +22,7 @@ jobs:
         with:
           github-token: '${{ secrets.GITHUB_TOKEN }}'
 
-      - name: Approve the PR
+      - name: Approve and enable auto-merge
         if: >-
           ${{
             (
@@ -39,7 +39,6 @@ jobs:
             && (
               (
                 steps.metadata.outputs.dependency-group != 'security'
-                && !contains(toJSON(github.event.pull_request.labels), '"name":"security"')
                 && steps.metadata.outputs.ghsa-id == ''
               )
               || steps.metadata.outputs.directory == '/'
@@ -47,37 +46,9 @@ jobs:
               || steps.metadata.outputs.directory == '/packages/sdks/python'
             )
           }}
-        run: gh pr review --approve "$PR_URL"
-        env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Enable Auto Merge for Patch or Minor Update
-        if: >-
-          ${{
-            (
-              steps.metadata.outputs.update-type == 'version-update:semver-patch'
-              || steps.metadata.outputs.update-type == 'version-update:semver-minor'
-              || (
-                !contains(steps.metadata.outputs.updated-dependencies-json, 'version-update:semver-major')
-                && (
-                  contains(steps.metadata.outputs.updated-dependencies-json, 'version-update:semver-patch')
-                  || contains(steps.metadata.outputs.updated-dependencies-json, 'version-update:semver-minor')
-                )
-              )
-            )
-            && (
-              (
-                steps.metadata.outputs.dependency-group != 'security'
-                && !contains(toJSON(github.event.pull_request.labels), '"name":"security"')
-                && steps.metadata.outputs.ghsa-id == ''
-              )
-              || steps.metadata.outputs.directory == '/'
-              || steps.metadata.outputs.directory == '/packages/sdks/javascript'
-              || steps.metadata.outputs.directory == '/packages/sdks/python'
-            )
-          }}
-        run: gh pr merge --auto --squash "$PR_URL"
+        run: |
+          gh pr review --approve "$PR_URL"
+          gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
