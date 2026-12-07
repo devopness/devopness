@@ -50,11 +50,16 @@ jobs:
           fi
           echo "eligible=${eligible}" >> "${GITHUB_OUTPUT}"
 
-      - name: Approve and enable auto-merge
+      - name: Approve the PR
         if: steps.eligibility.outputs.eligible == 'true'
-        run: |
-          gh pr review --approve "$PR_URL"
-          gh pr merge --auto --squash "$PR_URL"
+        run: gh pr review --approve "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable Auto Merge for Patch or Minor Update
+        if: steps.eligibility.outputs.eligible == 'true'
+        run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
