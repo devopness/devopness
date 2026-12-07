@@ -10,9 +10,9 @@
 
 <p align="center"><strong>One platform · Any cloud · Any stack</strong></p>
 
-# Devopness: server management and cloud deployment for teams of humans and AI agents
+# Devopness
 
-Devopness is a server management and cloud deployment platform. It provisions servers and cloud infrastructure in your own AWS, Azure, Google Cloud, DigitalOcean or Hetzner account and deploys your apps, from a web app, an API, or any AI agent through one MCP server.
+Devopness is a server management and cloud deployment platform for teams of humans and AI agents. It provisions servers and cloud infrastructure in your own AWS, Azure, Google Cloud, DigitalOcean or Hetzner account and deploys your apps, from a web app, an API, or any AI agent through one MCP server.
 
 Deploy apps and **provision cloud infrastructure from scratch** on AWS, Azure, Google Cloud (GCP), DigitalOcean, and Hetzner: in accounts you control.
 
