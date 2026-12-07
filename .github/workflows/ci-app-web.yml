@@ -1,0 +1,92 @@
+name: CI - Web App
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+
+permissions:
+  contents: read
+
+concurrency: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+
+jobs:
+  detect-changes:
+    name: Detect changes in Web App
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      changes: ${{ steps.filter.outputs.changes }}
+    steps:
+      - uses: dorny/paths-filter@v3.0.2 # Pinned to a release tag so the trigger logic stays stable.
+        id: filter
+        with:
+          filters: |
+            changes:
+              - 'apps/web/**'
+              - '.github/workflows/ci-app-web.yml'
+          base: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
+
+  build:
+    name: Build Web App
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.changes == 'true' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v6 # Pinned for a consistent checkout implementation on fork PRs.
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.head_ref }}
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Set up `.env`
+        run: cp .env.example .env
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2 # Pinned to keep the Bun installer deterministic.
+        with:
+          bun-version: 1.2.13
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run lint
+        run: bun run lint
+
+      - name: Build app
+        run: bun run build
+
+      - name: Run tests
+        run: bun run test
+
+  verify:
+    name: Verify Web App CI
+    needs: [detect-changes, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check workflow result
+        run: |
+          if [ "${{ needs.detect-changes.result }}" != "success" ]; then
+            echo "❌ Change detection failed or was cancelled"
+            exit 1
+          fi
+
+          if [ "${{ needs.detect-changes.outputs.changes }}" != "true" ]; then
+            echo "✅ No web app changes detected"
+            exit 0
+          fi
+
+          if [ "${{ needs.build.result }}" = "failure" ] || [ "${{ needs.build.result }}" = "cancelled" ]; then
+            echo "❌ build failed or was cancelled"
+            exit 1
+          fi
+
+          echo "✅ Web app CI passed"
