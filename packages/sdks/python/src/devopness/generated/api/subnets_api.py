@@ -8,7 +8,7 @@ Note:
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import Subnet, SubnetRelation
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class SubnetsApiService(DevopnessBaseService):
@@ -32,7 +32,7 @@ class SubnetsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/subnets/{subnet_id}",
+            f"/subnets/{encode_path_parameter(subnet_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -56,7 +56,7 @@ class SubnetsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/subnets/{subnet_id}",
+            f"/subnets/{encode_path_parameter(subnet_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -91,7 +91,7 @@ class SubnetsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/subnets",
+            f"/environments/{encode_path_parameter(environment_id)}/subnets",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -122,7 +122,7 @@ class SubnetsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/subnets/{subnet_id}",
+            f"/subnets/{encode_path_parameter(subnet_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -146,7 +146,7 @@ class SubnetsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/subnets/{subnet_id}",
+            f"/subnets/{encode_path_parameter(subnet_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -181,7 +181,7 @@ class SubnetsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/subnets",
+            f"/environments/{encode_path_parameter(environment_id)}/subnets",
             f"?{query_string}" if query_string else "",
         ]
 

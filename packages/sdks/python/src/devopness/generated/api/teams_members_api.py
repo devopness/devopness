@@ -8,7 +8,7 @@ Note:
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import Member, MemberRelation
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class TeamsMembersApiService(DevopnessBaseService):
@@ -34,7 +34,7 @@ class TeamsMembersApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/teams/{team_id}/members/{user_id}",
+            f"/teams/{encode_path_parameter(team_id)}/members/{encode_path_parameter(user_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -60,7 +60,7 @@ class TeamsMembersApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/teams/{team_id}/members/{user_id}",
+            f"/teams/{encode_path_parameter(team_id)}/members/{encode_path_parameter(user_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -95,7 +95,7 @@ class TeamsMembersApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/teams/{team_id}/members",
+            f"/teams/{encode_path_parameter(team_id)}/members",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -128,7 +128,7 @@ class TeamsMembersApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/teams/{team_id}/members/{user_id}",
+            f"/teams/{encode_path_parameter(team_id)}/members/{encode_path_parameter(user_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -154,7 +154,7 @@ class TeamsMembersApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/teams/{team_id}/members/{user_id}",
+            f"/teams/{encode_path_parameter(team_id)}/members/{encode_path_parameter(user_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -189,7 +189,7 @@ class TeamsMembersApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/teams/{team_id}/members",
+            f"/teams/{encode_path_parameter(team_id)}/members",
             f"?{query_string}" if query_string else "",
         ]
 

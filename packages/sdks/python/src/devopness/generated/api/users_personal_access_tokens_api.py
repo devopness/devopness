@@ -18,7 +18,7 @@ from ..models import (
     PersonalAccessTokenUserRotate,
     PersonalAccessTokenUserRotatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class UsersPersonalAccessTokensApiService(DevopnessBaseService):
@@ -69,7 +69,7 @@ class UsersPersonalAccessTokensApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/users/personal-access-tokens/{personal_access_token_id}",
+            f"/users/personal-access-tokens/{encode_path_parameter(personal_access_token_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -127,7 +127,7 @@ class UsersPersonalAccessTokensApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/users/personal-access-tokens/{personal_access_token_id}/revoke",
+            f"/users/personal-access-tokens/{encode_path_parameter(personal_access_token_id)}/revoke",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -156,7 +156,7 @@ class UsersPersonalAccessTokensApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/users/personal-access-tokens/{personal_access_token_id}/rotate",
+            f"/users/personal-access-tokens/{encode_path_parameter(personal_access_token_id)}/rotate",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -213,7 +213,7 @@ class UsersPersonalAccessTokensApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/users/personal-access-tokens/{personal_access_token_id}",
+            f"/users/personal-access-tokens/{encode_path_parameter(personal_access_token_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -273,7 +273,7 @@ class UsersPersonalAccessTokensApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/users/personal-access-tokens/{personal_access_token_id}/revoke",
+            f"/users/personal-access-tokens/{encode_path_parameter(personal_access_token_id)}/revoke",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -302,7 +302,7 @@ class UsersPersonalAccessTokensApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/users/personal-access-tokens/{personal_access_token_id}/rotate",
+            f"/users/personal-access-tokens/{encode_path_parameter(personal_access_token_id)}/rotate",
         ]
 
         endpoint: str = "".join(endpoint_parts)

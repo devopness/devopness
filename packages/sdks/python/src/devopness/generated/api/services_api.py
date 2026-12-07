@@ -29,7 +29,7 @@ from ..models import (
     ServiceUpdate,
     ServiceUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class ServicesApiService(DevopnessBaseService):
@@ -58,7 +58,7 @@ class ServicesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/services",
+            f"/environments/{encode_path_parameter(environment_id)}/services",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -82,7 +82,7 @@ class ServicesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}",
+            f"/services/{encode_path_parameter(service_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -111,7 +111,7 @@ class ServicesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/deploy",
+            f"/services/{encode_path_parameter(service_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -135,7 +135,7 @@ class ServicesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}",
+            f"/services/{encode_path_parameter(service_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -164,7 +164,7 @@ class ServicesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/get-status",
+            f"/services/{encode_path_parameter(service_id)}/get-status",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -199,7 +199,7 @@ class ServicesApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/services",
+            f"/environments/{encode_path_parameter(environment_id)}/services",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -229,7 +229,7 @@ class ServicesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/reload",
+            f"/services/{encode_path_parameter(service_id)}/reload",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -258,7 +258,7 @@ class ServicesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/restart",
+            f"/services/{encode_path_parameter(service_id)}/restart",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -287,7 +287,7 @@ class ServicesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/start",
+            f"/services/{encode_path_parameter(service_id)}/start",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -316,7 +316,7 @@ class ServicesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/stop",
+            f"/services/{encode_path_parameter(service_id)}/stop",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -345,7 +345,7 @@ class ServicesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}",
+            f"/services/{encode_path_parameter(service_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -380,7 +380,7 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/services",
+            f"/environments/{encode_path_parameter(environment_id)}/services",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -404,7 +404,7 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}",
+            f"/services/{encode_path_parameter(service_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -433,7 +433,7 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/deploy",
+            f"/services/{encode_path_parameter(service_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -457,7 +457,7 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}",
+            f"/services/{encode_path_parameter(service_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -486,7 +486,7 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/get-status",
+            f"/services/{encode_path_parameter(service_id)}/get-status",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -521,7 +521,7 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/services",
+            f"/environments/{encode_path_parameter(environment_id)}/services",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -551,7 +551,7 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/reload",
+            f"/services/{encode_path_parameter(service_id)}/reload",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -580,7 +580,7 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/restart",
+            f"/services/{encode_path_parameter(service_id)}/restart",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -609,7 +609,7 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/start",
+            f"/services/{encode_path_parameter(service_id)}/start",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -638,7 +638,7 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}/stop",
+            f"/services/{encode_path_parameter(service_id)}/stop",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -667,7 +667,7 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/services/{service_id}",
+            f"/services/{encode_path_parameter(service_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

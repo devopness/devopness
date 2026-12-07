@@ -18,7 +18,7 @@ from ..models import (
     ApiTokenRelation,
     ApiTokenRotateResponse,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class ProjectsAPITokensApiService(DevopnessBaseService):
@@ -47,7 +47,7 @@ class ProjectsAPITokensApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/tokens",
+            f"/projects/{encode_path_parameter(project_id)}/tokens",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -73,7 +73,7 @@ class ProjectsAPITokensApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/tokens/{token_id}",
+            f"/projects/{encode_path_parameter(project_id)}/tokens/{encode_path_parameter(token_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -108,7 +108,7 @@ class ProjectsAPITokensApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/projects/{project_id}/tokens",
+            f"/projects/{encode_path_parameter(project_id)}/tokens",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -135,7 +135,7 @@ class ProjectsAPITokensApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/tokens/{token_id}/revoke",
+            f"/projects/{encode_path_parameter(project_id)}/tokens/{encode_path_parameter(token_id)}/revoke",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -166,7 +166,7 @@ class ProjectsAPITokensApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/tokens/{token_id}/rotate",
+            f"/projects/{encode_path_parameter(project_id)}/tokens/{encode_path_parameter(token_id)}/rotate",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -201,7 +201,7 @@ class ProjectsAPITokensApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/tokens",
+            f"/projects/{encode_path_parameter(project_id)}/tokens",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -227,7 +227,7 @@ class ProjectsAPITokensApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/tokens/{token_id}",
+            f"/projects/{encode_path_parameter(project_id)}/tokens/{encode_path_parameter(token_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -262,7 +262,7 @@ class ProjectsAPITokensApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/projects/{project_id}/tokens",
+            f"/projects/{encode_path_parameter(project_id)}/tokens",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -289,7 +289,7 @@ class ProjectsAPITokensApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/tokens/{token_id}/revoke",
+            f"/projects/{encode_path_parameter(project_id)}/tokens/{encode_path_parameter(token_id)}/revoke",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -320,7 +320,7 @@ class ProjectsAPITokensApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/tokens/{token_id}/rotate",
+            f"/projects/{encode_path_parameter(project_id)}/tokens/{encode_path_parameter(token_id)}/rotate",
         ]
 
         endpoint: str = "".join(endpoint_parts)

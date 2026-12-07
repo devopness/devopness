@@ -17,7 +17,7 @@ from ..models import (
     OrganizationUpdate,
     OrganizationUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class OrganizationsApiService(DevopnessBaseService):
@@ -68,7 +68,7 @@ class OrganizationsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}",
+            f"/organizations/{encode_path_parameter(organization_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -92,7 +92,7 @@ class OrganizationsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}",
+            f"/organizations/{encode_path_parameter(organization_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -155,7 +155,7 @@ class OrganizationsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}",
+            f"/organizations/{encode_path_parameter(organization_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -212,7 +212,7 @@ class OrganizationsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}",
+            f"/organizations/{encode_path_parameter(organization_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -236,7 +236,7 @@ class OrganizationsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}",
+            f"/organizations/{encode_path_parameter(organization_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -299,7 +299,7 @@ class OrganizationsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}",
+            f"/organizations/{encode_path_parameter(organization_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

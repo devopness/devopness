@@ -23,7 +23,7 @@ from ..models import (
     UserProfileOptions,
     VirtualHostOptions,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class StaticDataApiService(DevopnessBaseService):
@@ -69,7 +69,7 @@ class StaticDataApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/static/cloud-provider-service-options/{cloud_provider_service_code}",
+            f"/static/cloud-provider-service-options/{encode_path_parameter(cloud_provider_service_code)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -316,7 +316,7 @@ class StaticDataApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/static/cloud-provider-service-options/{cloud_provider_service_code}/regions/{region_code}/instances",
+            f"/static/cloud-provider-service-options/{encode_path_parameter(cloud_provider_service_code)}/regions/{encode_path_parameter(region_code)}/instances",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -437,7 +437,7 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/static/cloud-provider-service-options/{cloud_provider_service_code}",
+            f"/static/cloud-provider-service-options/{encode_path_parameter(cloud_provider_service_code)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -686,7 +686,7 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/static/cloud-provider-service-options/{cloud_provider_service_code}/regions/{region_code}/instances",
+            f"/static/cloud-provider-service-options/{encode_path_parameter(cloud_provider_service_code)}/regions/{encode_path_parameter(region_code)}/instances",
             f"?{query_string}" if query_string else "",
         ]
 

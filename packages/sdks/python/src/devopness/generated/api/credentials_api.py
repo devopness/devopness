@@ -18,7 +18,7 @@ from ..models import (
     CredentialUpdate,
     CredentialUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class CredentialsApiService(DevopnessBaseService):
@@ -47,7 +47,7 @@ class CredentialsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/credentials",
+            f"/organizations/{encode_path_parameter(organization_id)}/credentials",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -71,7 +71,7 @@ class CredentialsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/credentials/{credential_id}",
+            f"/credentials/{encode_path_parameter(credential_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -95,7 +95,7 @@ class CredentialsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/credentials/{credential_id}",
+            f"/credentials/{encode_path_parameter(credential_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -129,7 +129,7 @@ class CredentialsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/credentials/{provider_code}/settings",
+            f"/environments/{encode_path_parameter(environment_id)}/credentials/{encode_path_parameter(provider_code)}/settings",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -164,7 +164,7 @@ class CredentialsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/credentials/{provider_code}/settings",
+            f"/organizations/{encode_path_parameter(organization_id)}/credentials/{encode_path_parameter(provider_code)}/settings",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -189,7 +189,7 @@ class CredentialsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/credentials/{credential_id}/get-status",
+            f"/credentials/{encode_path_parameter(credential_id)}/get-status",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -215,7 +215,7 @@ class CredentialsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/credentials/{credential_id}/link",
+            f"/environments/{encode_path_parameter(environment_id)}/credentials/{encode_path_parameter(credential_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -256,7 +256,7 @@ class CredentialsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/credentials",
+            f"/environments/{encode_path_parameter(environment_id)}/credentials",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -298,7 +298,7 @@ class CredentialsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/credentials",
+            f"/organizations/{encode_path_parameter(organization_id)}/credentials",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -325,7 +325,7 @@ class CredentialsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/credentials/{credential_id}/unlink",
+            f"/environments/{encode_path_parameter(environment_id)}/credentials/{encode_path_parameter(credential_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -354,7 +354,7 @@ class CredentialsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/credentials/{credential_id}",
+            f"/credentials/{encode_path_parameter(credential_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -389,7 +389,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/credentials",
+            f"/organizations/{encode_path_parameter(organization_id)}/credentials",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -413,7 +413,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/credentials/{credential_id}",
+            f"/credentials/{encode_path_parameter(credential_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -437,7 +437,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/credentials/{credential_id}",
+            f"/credentials/{encode_path_parameter(credential_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -471,7 +471,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/credentials/{provider_code}/settings",
+            f"/environments/{encode_path_parameter(environment_id)}/credentials/{encode_path_parameter(provider_code)}/settings",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -506,7 +506,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/credentials/{provider_code}/settings",
+            f"/organizations/{encode_path_parameter(organization_id)}/credentials/{encode_path_parameter(provider_code)}/settings",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -531,7 +531,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/credentials/{credential_id}/get-status",
+            f"/credentials/{encode_path_parameter(credential_id)}/get-status",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -557,7 +557,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/credentials/{credential_id}/link",
+            f"/environments/{encode_path_parameter(environment_id)}/credentials/{encode_path_parameter(credential_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -598,7 +598,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/credentials",
+            f"/environments/{encode_path_parameter(environment_id)}/credentials",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -640,7 +640,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/credentials",
+            f"/organizations/{encode_path_parameter(organization_id)}/credentials",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -667,7 +667,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/credentials/{credential_id}/unlink",
+            f"/environments/{encode_path_parameter(environment_id)}/credentials/{encode_path_parameter(credential_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -696,7 +696,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/credentials/{credential_id}",
+            f"/credentials/{encode_path_parameter(credential_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

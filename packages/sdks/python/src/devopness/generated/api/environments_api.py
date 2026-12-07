@@ -10,6 +10,7 @@ from typing import Union
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import Environment, EnvironmentUpdate, EnvironmentUpdatePlain
+from ..utils import encode_path_parameter
 
 
 class EnvironmentsApiService(DevopnessBaseService):
@@ -33,7 +34,7 @@ class EnvironmentsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/archive",
+            f"/environments/{encode_path_parameter(environment_id)}/archive",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -57,7 +58,7 @@ class EnvironmentsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}",
+            f"/environments/{encode_path_parameter(environment_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -81,7 +82,7 @@ class EnvironmentsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}",
+            f"/environments/{encode_path_parameter(environment_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -105,7 +106,7 @@ class EnvironmentsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/unarchive",
+            f"/environments/{encode_path_parameter(environment_id)}/unarchive",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -134,7 +135,7 @@ class EnvironmentsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}",
+            f"/environments/{encode_path_parameter(environment_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -164,7 +165,7 @@ class EnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/archive",
+            f"/environments/{encode_path_parameter(environment_id)}/archive",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -188,7 +189,7 @@ class EnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}",
+            f"/environments/{encode_path_parameter(environment_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -212,7 +213,7 @@ class EnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}",
+            f"/environments/{encode_path_parameter(environment_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -236,7 +237,7 @@ class EnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/unarchive",
+            f"/environments/{encode_path_parameter(environment_id)}/unarchive",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -265,7 +266,7 @@ class EnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}",
+            f"/environments/{encode_path_parameter(environment_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

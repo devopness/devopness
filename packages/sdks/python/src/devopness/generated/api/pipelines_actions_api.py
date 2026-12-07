@@ -15,7 +15,7 @@ from ..models import (
     ActionPipelineCreatePlain,
     ActionRelation,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class PipelinesActionsApiService(DevopnessBaseService):
@@ -44,7 +44,7 @@ class PipelinesActionsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/actions",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/actions",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -79,7 +79,7 @@ class PipelinesActionsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/actions",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/actions",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -115,7 +115,7 @@ class PipelinesActionsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/actions",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/actions",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -150,7 +150,7 @@ class PipelinesActionsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/actions",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/actions",
             f"?{query_string}" if query_string else "",
         ]
 

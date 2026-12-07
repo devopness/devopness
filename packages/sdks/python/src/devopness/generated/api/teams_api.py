@@ -25,7 +25,7 @@ from ..models import (
     TeamUpdate,
     TeamUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class TeamsApiService(DevopnessBaseService):
@@ -54,7 +54,7 @@ class TeamsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/teams",
+            f"/organizations/{encode_path_parameter(organization_id)}/teams",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -78,7 +78,7 @@ class TeamsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/teams/{team_id}",
+            f"/teams/{encode_path_parameter(team_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -102,7 +102,7 @@ class TeamsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/teams/{team_id}",
+            f"/teams/{encode_path_parameter(team_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -133,7 +133,7 @@ class TeamsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/teams/{team_id}/link",
+            f"/environments/{encode_path_parameter(environment_id)}/teams/{encode_path_parameter(team_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -164,7 +164,7 @@ class TeamsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/teams/{team_id}/link",
+            f"/organizations/{encode_path_parameter(organization_id)}/teams/{encode_path_parameter(team_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -195,7 +195,7 @@ class TeamsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/teams/{team_id}/link",
+            f"/projects/{encode_path_parameter(project_id)}/teams/{encode_path_parameter(team_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -230,7 +230,7 @@ class TeamsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/team-memberships",
+            f"/environments/{encode_path_parameter(environment_id)}/team-memberships",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -266,7 +266,7 @@ class TeamsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/team-memberships",
+            f"/organizations/{encode_path_parameter(organization_id)}/team-memberships",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -302,7 +302,7 @@ class TeamsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/teams",
+            f"/organizations/{encode_path_parameter(organization_id)}/teams",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -338,7 +338,7 @@ class TeamsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/projects/{project_id}/team-memberships",
+            f"/projects/{encode_path_parameter(project_id)}/team-memberships",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -377,7 +377,7 @@ class TeamsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/teams/{team_id}/memberships",
+            f"/teams/{encode_path_parameter(team_id)}/memberships",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -404,7 +404,7 @@ class TeamsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/teams/{team_id}/unlink",
+            f"/environments/{encode_path_parameter(environment_id)}/teams/{encode_path_parameter(team_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -430,7 +430,7 @@ class TeamsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/teams/{team_id}/unlink",
+            f"/organizations/{encode_path_parameter(organization_id)}/teams/{encode_path_parameter(team_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -456,7 +456,7 @@ class TeamsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/teams/{team_id}/unlink",
+            f"/projects/{encode_path_parameter(project_id)}/teams/{encode_path_parameter(team_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -485,7 +485,7 @@ class TeamsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/teams/{team_id}",
+            f"/teams/{encode_path_parameter(team_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -520,7 +520,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/teams",
+            f"/organizations/{encode_path_parameter(organization_id)}/teams",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -544,7 +544,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/teams/{team_id}",
+            f"/teams/{encode_path_parameter(team_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -568,7 +568,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/teams/{team_id}",
+            f"/teams/{encode_path_parameter(team_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -599,7 +599,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/teams/{team_id}/link",
+            f"/environments/{encode_path_parameter(environment_id)}/teams/{encode_path_parameter(team_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -630,7 +630,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/teams/{team_id}/link",
+            f"/organizations/{encode_path_parameter(organization_id)}/teams/{encode_path_parameter(team_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -661,7 +661,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/teams/{team_id}/link",
+            f"/projects/{encode_path_parameter(project_id)}/teams/{encode_path_parameter(team_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -696,7 +696,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/team-memberships",
+            f"/environments/{encode_path_parameter(environment_id)}/team-memberships",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -734,7 +734,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/team-memberships",
+            f"/organizations/{encode_path_parameter(organization_id)}/team-memberships",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -772,7 +772,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/teams",
+            f"/organizations/{encode_path_parameter(organization_id)}/teams",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -808,7 +808,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/projects/{project_id}/team-memberships",
+            f"/projects/{encode_path_parameter(project_id)}/team-memberships",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -849,7 +849,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/teams/{team_id}/memberships",
+            f"/teams/{encode_path_parameter(team_id)}/memberships",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -876,7 +876,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/teams/{team_id}/unlink",
+            f"/environments/{encode_path_parameter(environment_id)}/teams/{encode_path_parameter(team_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -902,7 +902,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/teams/{team_id}/unlink",
+            f"/organizations/{encode_path_parameter(organization_id)}/teams/{encode_path_parameter(team_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -928,7 +928,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}/teams/{team_id}/unlink",
+            f"/projects/{encode_path_parameter(project_id)}/teams/{encode_path_parameter(team_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -957,7 +957,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/teams/{team_id}",
+            f"/teams/{encode_path_parameter(team_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

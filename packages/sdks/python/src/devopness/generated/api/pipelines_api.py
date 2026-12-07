@@ -17,7 +17,7 @@ from ..models import (
     PipelineUpdate,
     PipelineUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class PipelinesApiService(DevopnessBaseService):
@@ -48,7 +48,7 @@ class PipelinesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/pipelines/{resource_type}/{resource_id}",
+            f"/pipelines/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -72,7 +72,7 @@ class PipelinesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -96,7 +96,7 @@ class PipelinesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -133,7 +133,7 @@ class PipelinesApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/pipelines/{resource_type}/{resource_id}",
+            f"/pipelines/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -163,7 +163,7 @@ class PipelinesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -200,7 +200,7 @@ class PipelinesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/pipelines/{resource_type}/{resource_id}",
+            f"/pipelines/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -224,7 +224,7 @@ class PipelinesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -248,7 +248,7 @@ class PipelinesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -285,7 +285,7 @@ class PipelinesApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/pipelines/{resource_type}/{resource_id}",
+            f"/pipelines/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -315,7 +315,7 @@ class PipelinesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

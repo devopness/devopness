@@ -24,7 +24,7 @@ from ..models import (
     ListEnvironmentApplicationsFilterParameter,
     ListEnvironmentApplicationsFilterParameterPlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class ApplicationsApiService(DevopnessBaseService):
@@ -53,7 +53,7 @@ class ApplicationsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/applications/{application_id}/deployments",
+            f"/applications/{encode_path_parameter(application_id)}/deployments",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -82,7 +82,7 @@ class ApplicationsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/applications",
+            f"/environments/{encode_path_parameter(environment_id)}/applications",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -111,7 +111,7 @@ class ApplicationsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/applications/apply-template",
+            f"/environments/{encode_path_parameter(environment_id)}/applications/apply-template",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -135,7 +135,7 @@ class ApplicationsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/applications/{application_id}",
+            f"/applications/{encode_path_parameter(application_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -159,7 +159,7 @@ class ApplicationsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/applications/{application_id}",
+            f"/applications/{encode_path_parameter(application_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -201,7 +201,7 @@ class ApplicationsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/applications",
+            f"/environments/{encode_path_parameter(environment_id)}/applications",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -231,7 +231,7 @@ class ApplicationsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/applications/{application_id}",
+            f"/applications/{encode_path_parameter(application_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -266,7 +266,7 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/applications/{application_id}/deployments",
+            f"/applications/{encode_path_parameter(application_id)}/deployments",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -295,7 +295,7 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/applications",
+            f"/environments/{encode_path_parameter(environment_id)}/applications",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -324,7 +324,7 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/applications/apply-template",
+            f"/environments/{encode_path_parameter(environment_id)}/applications/apply-template",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -350,7 +350,7 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/applications/{application_id}",
+            f"/applications/{encode_path_parameter(application_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -374,7 +374,7 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/applications/{application_id}",
+            f"/applications/{encode_path_parameter(application_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -416,7 +416,7 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/applications",
+            f"/environments/{encode_path_parameter(environment_id)}/applications",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -446,7 +446,7 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/applications/{application_id}",
+            f"/applications/{encode_path_parameter(application_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

@@ -17,7 +17,7 @@ from ..models import (
     VariableUpdate,
     VariableUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class VariablesApiService(DevopnessBaseService):
@@ -48,7 +48,7 @@ class VariablesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/variables/{resource_type}/{resource_id}",
+            f"/variables/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -72,7 +72,7 @@ class VariablesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/variables/{variable_id}",
+            f"/variables/{encode_path_parameter(variable_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -96,7 +96,7 @@ class VariablesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/variables/{variable_id}",
+            f"/variables/{encode_path_parameter(variable_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -139,7 +139,7 @@ class VariablesApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/variables/{resource_type}/{resource_id}",
+            f"/variables/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -169,7 +169,7 @@ class VariablesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/variables/{variable_id}",
+            f"/variables/{encode_path_parameter(variable_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -206,7 +206,7 @@ class VariablesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/variables/{resource_type}/{resource_id}",
+            f"/variables/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -230,7 +230,7 @@ class VariablesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/variables/{variable_id}",
+            f"/variables/{encode_path_parameter(variable_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -254,7 +254,7 @@ class VariablesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/variables/{variable_id}",
+            f"/variables/{encode_path_parameter(variable_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -297,7 +297,7 @@ class VariablesApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/variables/{resource_type}/{resource_id}",
+            f"/variables/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -327,7 +327,7 @@ class VariablesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/variables/{variable_id}",
+            f"/variables/{encode_path_parameter(variable_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

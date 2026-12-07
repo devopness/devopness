@@ -19,7 +19,7 @@ from ..models import (
     NetworkRuleUpdate,
     NetworkRuleUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class NetworkRulesApiService(DevopnessBaseService):
@@ -48,7 +48,7 @@ class NetworkRulesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/network-rules",
+            f"/environments/{encode_path_parameter(environment_id)}/network-rules",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -72,7 +72,7 @@ class NetworkRulesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/network-rules/{network_rule_id}",
+            f"/network-rules/{encode_path_parameter(network_rule_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -101,7 +101,7 @@ class NetworkRulesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/network-rules/{network_rule_id}/deploy",
+            f"/network-rules/{encode_path_parameter(network_rule_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -125,7 +125,7 @@ class NetworkRulesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/network-rules/{network_rule_id}",
+            f"/network-rules/{encode_path_parameter(network_rule_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -160,7 +160,7 @@ class NetworkRulesApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/network-rules",
+            f"/environments/{encode_path_parameter(environment_id)}/network-rules",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -190,7 +190,7 @@ class NetworkRulesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/network-rules/{network_rule_id}",
+            f"/network-rules/{encode_path_parameter(network_rule_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -225,7 +225,7 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/network-rules",
+            f"/environments/{encode_path_parameter(environment_id)}/network-rules",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -249,7 +249,7 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/network-rules/{network_rule_id}",
+            f"/network-rules/{encode_path_parameter(network_rule_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -278,7 +278,7 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/network-rules/{network_rule_id}/deploy",
+            f"/network-rules/{encode_path_parameter(network_rule_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -302,7 +302,7 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/network-rules/{network_rule_id}",
+            f"/network-rules/{encode_path_parameter(network_rule_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -337,7 +337,7 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/network-rules",
+            f"/environments/{encode_path_parameter(environment_id)}/network-rules",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -367,7 +367,7 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/network-rules/{network_rule_id}",
+            f"/network-rules/{encode_path_parameter(network_rule_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

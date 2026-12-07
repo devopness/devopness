@@ -8,7 +8,7 @@ Note:
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import Repository, RepositoryRelation
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class CredentialsRepositoriesApiService(DevopnessBaseService):
@@ -36,7 +36,7 @@ class CredentialsRepositoriesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/credentials/{credential_id}/repositories/{repository_owner}/{repository_name}",
+            f"/credentials/{encode_path_parameter(credential_id)}/repositories/{encode_path_parameter(repository_owner)}/{encode_path_parameter(repository_name)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -71,7 +71,7 @@ class CredentialsRepositoriesApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/credentials/{credential_id}/repositories",
+            f"/credentials/{encode_path_parameter(credential_id)}/repositories",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -106,7 +106,7 @@ class CredentialsRepositoriesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/credentials/{credential_id}/repositories/{repository_owner}/{repository_name}",
+            f"/credentials/{encode_path_parameter(credential_id)}/repositories/{encode_path_parameter(repository_owner)}/{encode_path_parameter(repository_name)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -141,7 +141,7 @@ class CredentialsRepositoriesApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/credentials/{credential_id}/repositories",
+            f"/credentials/{encode_path_parameter(credential_id)}/repositories",
             f"?{query_string}" if query_string else "",
         ]
 

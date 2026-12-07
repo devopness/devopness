@@ -8,7 +8,7 @@ Note:
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import ResourceEvent, ResourceEventRelation
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class ResourceEventsApiService(DevopnessBaseService):
@@ -34,7 +34,7 @@ class ResourceEventsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/events/{resource_type}/{resource_id}",
+            f"/events/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -71,7 +71,7 @@ class ResourceEventsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/events/{resource_type}/{resource_id}",
+            f"/events/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -104,7 +104,7 @@ class ResourceEventsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/events/{resource_type}/{resource_id}",
+            f"/events/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -141,7 +141,7 @@ class ResourceEventsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/events/{resource_type}/{resource_id}",
+            f"/events/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 

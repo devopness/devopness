@@ -17,7 +17,7 @@ from ..models import (
     SslCertificateEnvironmentCreatePlain,
     SslCertificateRelation,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class SSLCertificatesApiService(DevopnessBaseService):
@@ -46,7 +46,7 @@ class SSLCertificatesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/ssl-certificates",
+            f"/environments/{encode_path_parameter(environment_id)}/ssl-certificates",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -70,7 +70,7 @@ class SSLCertificatesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/ssl-certificates/{ssl_certificate_id}",
+            f"/ssl-certificates/{encode_path_parameter(ssl_certificate_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -99,7 +99,7 @@ class SSLCertificatesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/ssl-certificates/{ssl_certificate_id}/deploy",
+            f"/ssl-certificates/{encode_path_parameter(ssl_certificate_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -123,7 +123,7 @@ class SSLCertificatesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/ssl-certificates/{ssl_certificate_id}",
+            f"/ssl-certificates/{encode_path_parameter(ssl_certificate_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -158,7 +158,7 @@ class SSLCertificatesApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/ssl-certificates",
+            f"/environments/{encode_path_parameter(environment_id)}/ssl-certificates",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -194,7 +194,7 @@ class SSLCertificatesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/ssl-certificates",
+            f"/environments/{encode_path_parameter(environment_id)}/ssl-certificates",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -218,7 +218,7 @@ class SSLCertificatesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/ssl-certificates/{ssl_certificate_id}",
+            f"/ssl-certificates/{encode_path_parameter(ssl_certificate_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -247,7 +247,7 @@ class SSLCertificatesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/ssl-certificates/{ssl_certificate_id}/deploy",
+            f"/ssl-certificates/{encode_path_parameter(ssl_certificate_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -271,7 +271,7 @@ class SSLCertificatesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/ssl-certificates/{ssl_certificate_id}",
+            f"/ssl-certificates/{encode_path_parameter(ssl_certificate_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -306,7 +306,7 @@ class SSLCertificatesApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/ssl-certificates",
+            f"/environments/{encode_path_parameter(environment_id)}/ssl-certificates",
             f"?{query_string}" if query_string else "",
         ]
 

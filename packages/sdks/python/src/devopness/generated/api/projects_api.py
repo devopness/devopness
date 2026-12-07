@@ -18,7 +18,7 @@ from ..models import (
     ProjectUpdate,
     ProjectUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class ProjectsApiService(DevopnessBaseService):
@@ -47,7 +47,7 @@ class ProjectsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/projects",
+            f"/organizations/{encode_path_parameter(organization_id)}/projects",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -101,7 +101,7 @@ class ProjectsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}",
+            f"/projects/{encode_path_parameter(project_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -125,7 +125,7 @@ class ProjectsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}",
+            f"/projects/{encode_path_parameter(project_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -191,7 +191,7 @@ class ProjectsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}",
+            f"/projects/{encode_path_parameter(project_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -226,7 +226,7 @@ class ProjectsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/projects",
+            f"/organizations/{encode_path_parameter(organization_id)}/projects",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -280,7 +280,7 @@ class ProjectsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}",
+            f"/projects/{encode_path_parameter(project_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -304,7 +304,7 @@ class ProjectsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}",
+            f"/projects/{encode_path_parameter(project_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -370,7 +370,7 @@ class ProjectsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/projects/{project_id}",
+            f"/projects/{encode_path_parameter(project_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

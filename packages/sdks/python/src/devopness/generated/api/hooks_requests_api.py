@@ -10,7 +10,7 @@ from typing import Union
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import HookTypeParam, HookTypeParamPlain, RequestRelation
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class HooksRequestsApiService(DevopnessBaseService):
@@ -50,7 +50,7 @@ class HooksRequestsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/hooks/{hook_type}/{hook_id}/requests",
+            f"/hooks/{encode_path_parameter(hook_type)}/{encode_path_parameter(hook_id)}/requests",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -97,7 +97,7 @@ class HooksRequestsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/hooks/{hook_type}/{hook_id}/requests",
+            f"/hooks/{encode_path_parameter(hook_type)}/{encode_path_parameter(hook_id)}/requests",
             f"?{query_string}" if query_string else "",
         ]
 

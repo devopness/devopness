@@ -16,7 +16,7 @@ from ..models import (
     ListActionsFilterParameter,
     ListActionsFilterParameterPlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class ActionsApiService(DevopnessBaseService):
@@ -40,7 +40,7 @@ class ActionsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/actions/{action_id}",
+            f"/actions/{encode_path_parameter(action_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -115,7 +115,7 @@ class ActionsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/actions/{resource_type}/{resource_id}",
+            f"/actions/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -153,7 +153,7 @@ class ActionsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/actions/targets/{target_resource_type}/{target_resource_id}",
+            f"/actions/targets/{encode_path_parameter(target_resource_type)}/{encode_path_parameter(target_resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -178,7 +178,7 @@ class ActionsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/actions/{action_id}/retry",
+            f"/actions/{encode_path_parameter(action_id)}/retry",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -208,7 +208,7 @@ class ActionsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/actions/{action_id}",
+            f"/actions/{encode_path_parameter(action_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -283,7 +283,7 @@ class ActionsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/actions/{resource_type}/{resource_id}",
+            f"/actions/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -321,7 +321,7 @@ class ActionsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/actions/targets/{target_resource_type}/{target_resource_id}",
+            f"/actions/targets/{encode_path_parameter(target_resource_type)}/{encode_path_parameter(target_resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -346,7 +346,7 @@ class ActionsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/actions/{action_id}/retry",
+            f"/actions/{encode_path_parameter(action_id)}/retry",
         ]
 
         endpoint: str = "".join(endpoint_parts)

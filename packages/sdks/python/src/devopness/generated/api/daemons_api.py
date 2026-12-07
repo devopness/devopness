@@ -27,7 +27,7 @@ from ..models import (
     DaemonUpdate,
     DaemonUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class DaemonsApiService(DevopnessBaseService):
@@ -56,7 +56,7 @@ class DaemonsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/daemons",
+            f"/environments/{encode_path_parameter(environment_id)}/daemons",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -80,7 +80,7 @@ class DaemonsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}",
+            f"/daemons/{encode_path_parameter(daemon_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -109,7 +109,7 @@ class DaemonsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}/deploy",
+            f"/daemons/{encode_path_parameter(daemon_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -133,7 +133,7 @@ class DaemonsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}",
+            f"/daemons/{encode_path_parameter(daemon_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -162,7 +162,7 @@ class DaemonsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}/get-status",
+            f"/daemons/{encode_path_parameter(daemon_id)}/get-status",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -197,7 +197,7 @@ class DaemonsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/daemons",
+            f"/environments/{encode_path_parameter(environment_id)}/daemons",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -227,7 +227,7 @@ class DaemonsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}/restart",
+            f"/daemons/{encode_path_parameter(daemon_id)}/restart",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -256,7 +256,7 @@ class DaemonsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}/start",
+            f"/daemons/{encode_path_parameter(daemon_id)}/start",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -285,7 +285,7 @@ class DaemonsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}/stop",
+            f"/daemons/{encode_path_parameter(daemon_id)}/stop",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -314,7 +314,7 @@ class DaemonsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}",
+            f"/daemons/{encode_path_parameter(daemon_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -349,7 +349,7 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/daemons",
+            f"/environments/{encode_path_parameter(environment_id)}/daemons",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -373,7 +373,7 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}",
+            f"/daemons/{encode_path_parameter(daemon_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -402,7 +402,7 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}/deploy",
+            f"/daemons/{encode_path_parameter(daemon_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -426,7 +426,7 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}",
+            f"/daemons/{encode_path_parameter(daemon_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -455,7 +455,7 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}/get-status",
+            f"/daemons/{encode_path_parameter(daemon_id)}/get-status",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -490,7 +490,7 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/daemons",
+            f"/environments/{encode_path_parameter(environment_id)}/daemons",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -520,7 +520,7 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}/restart",
+            f"/daemons/{encode_path_parameter(daemon_id)}/restart",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -549,7 +549,7 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}/start",
+            f"/daemons/{encode_path_parameter(daemon_id)}/start",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -578,7 +578,7 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}/stop",
+            f"/daemons/{encode_path_parameter(daemon_id)}/stop",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -607,7 +607,7 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/daemons/{daemon_id}",
+            f"/daemons/{encode_path_parameter(daemon_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
