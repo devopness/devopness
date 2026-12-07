@@ -7,7 +7,7 @@
     "dev": "next dev",
     "lint": "vp check",
     "lint:fix": "vp check --fix",
-    "test": "vitest run",
+    "test": "vitest run src/lib",
     "postinstall": "fumadocs-mdx",
     "start": "next start",
     "smoke:docs": "node scripts/smoke-test-docs.mjs"
@@ -35,6 +35,7 @@
     "postcss": "^8.5.34",
     "tailwindcss": "^4.2.4",
     "typescript": "^7.0.2",
-    "vite-plus": "1.8.0"
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1"
   }
 }

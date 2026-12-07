@@ -76,10 +76,9 @@ export function getGithubDocsRawUrl(collectionDir: string, pagePath: string) {
  * Join a collection-relative page path with its collection dir.
  *
  * Fumadocs page paths use forward slashes, so a plain string join keeps the
- * module free of node builtins and usable in any environment.
+ * module free of node builtins and usable in any environment. Every caller
+ * passes a collection dir.
  */
 function joinDocsPath(collectionDir: string, pagePath: string) {
-  if (!collectionDir) return pagePath;
-
   return `${collectionDir}/${pagePath}`;
 }

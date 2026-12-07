@@ -71,7 +71,10 @@ jobs:
         run: npm run lint
 
       - name: test
-        run: npm test
+        # Unit tests cover the GitHub URL builders in src/lib/constants.ts and
+        # keep the Fumadocs collection dirs in source.config.ts in sync with
+        # the constants those builders use.
+        run: npm run test
 
       - name: build
         run: npm run build

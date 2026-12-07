@@ -16,6 +16,7 @@ import { getDocsCanonicalPrefix } from "./load-site-env.mjs";
 
 const buildRoot = path.resolve(process.cwd(), process.env.DOCS_SMOKE_BUILD_DIR ?? "out");
 const publicRoot = path.join(buildRoot, process.env.DOCS_SMOKE_PUBLIC_ROOT ?? "docs");
+const contentRoot = path.resolve(process.cwd(), process.env.DOCS_SMOKE_CONTENT_DIR ?? "docs");
 const basePath = process.env.DOCS_SMOKE_BASE_PATH ?? "/docs";
 const seed = process.env.DOCS_SMOKE_SEED ?? process.env.GITHUB_SHA ?? "docs-smoke-v1";
 
@@ -53,6 +54,7 @@ const canaries = new Map([
     ["Get started with Devopness", "Deploy applications and provision cloud infrastructure"],
   ],
   [`${basePath}/api/`, ["Devopness API Reference", "REST API endpoints"]],
+  [`${basePath}/api-tokens/`, []],
   [
     `${basePath}/users/subscriptions/`,
     ["Billing and Plans", "Pro", "Growth", "from $20/month", "from $145/month"],
@@ -230,6 +232,13 @@ async function checkRoute(baseUrl, route) {
     if (html.includes(target)) throw new Error(`${route} must not link to ${target}`);
   }
 
+  // Every manual docs page must link its own source file on GitHub, and that
+  // file must exist in the repository. Covers nested pages and .md/.mdx
+  // extensions, not just the index pages.
+  if (!route.startsWith(`${basePath}/api/`)) {
+    await assertGithubSourceLink(route, html);
+  }
+
   // Generated OpenAPI pages render no GitHub source links; keep it that way.
   if (route.startsWith(`${basePath}/api/`) && !githubLinkTargets.has(route)) {
     for (const prefix of [githubEditUrlPrefix, githubRawUrlPrefix]) {
@@ -244,6 +253,42 @@ async function checkRoute(baseUrl, route) {
 
   await checkAssets(baseUrl, route, html);
   console.log(`smoke-test: ok ${route}`);
+}
+
+/**
+ * Assert a page's "Edit on GitHub" link targets its own source file under
+ * `docs/docs/<route>.md`, `.mdx` or `<route>/index.md`, that the raw
+ * Markdown link points at the same file, and that the file exists in the repo.
+ */
+function assertGithubSourceLink(route, html) {
+  const match = html.match(
+    new RegExp(`${escapeRegExp(githubEditUrlPrefix)}/(docs/docs/[^"\\s<>?#]+)`),
+  );
+  if (!match) throw new Error(`${route} has no edit link into docs/docs/`);
+
+  const sourcePath = match[1];
+  const routePath = route.slice(basePath.length).replace(/^\/+|\/+$/g, "");
+  const candidates = routePath
+    ? [`${routePath}.md`, `${routePath}.mdx`, `${routePath}/index.md`]
+    : ["index.md"];
+  if (!candidates.map((file) => `docs/docs/${file}`).includes(sourcePath)) {
+    throw new Error(
+      `${route} edit link must target ${candidates.map((file) => `docs/docs/${file}`).join(" or ")}; found ${sourcePath}`,
+    );
+  }
+
+  const disk = path.join(contentRoot, sourcePath.slice("docs/docs/".length));
+  if (!existsSync(disk)) {
+    throw new Error(`${route} edit link target ${sourcePath} does not exist in the repo`);
+  }
+
+  if (!html.includes(`${githubRawUrlPrefix}/${sourcePath}`)) {
+    throw new Error(`${route} must link raw source ${sourcePath}`);
+  }
+}
+
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 /** Verify that a sample of the page's static assets is actually served. */
@@ -344,7 +389,9 @@ async function assertSeoArtifacts(publicRoot) {
 
 async function checkSearchIndex(origin) {
   const searchUrl = `${origin}${basePath}/search.json`;
-  const response = await fetch(searchUrl, { signal: AbortSignal.timeout(10_000) });
+  const response = await fetch(searchUrl, {
+    signal: AbortSignal.timeout(10_000),
+  });
   if (response.status !== 200) {
     throw new Error(`${basePath}/search.json returned HTTP ${response.status}`);
   }
