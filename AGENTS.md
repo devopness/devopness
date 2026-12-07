@@ -26,6 +26,7 @@ This file is for fast, action-oriented instructions for AI agents.
 ## Monorepo structure
 
 - `README.md` contains the package and project map
+- A folder's `AGENTS.md` holds only guidance specific to that folder; repo-wide rules belong in this file.
 
 ## Git Workflow
 
