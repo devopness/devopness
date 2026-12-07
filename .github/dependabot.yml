@@ -46,6 +46,25 @@ updates:
           - "storybook"
           - "@storybook/*"
           - "eslint-plugin-storybook"
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  # JS SDK keeps its own lockfile (used by ci-sdk-javascript.yml and Makefile npm-ci); "/" only updates the root lockfile.
+  - package-ecosystem: npm
+    directory: "/packages/sdks/javascript"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+      timezone: UTC
+    open-pull-requests-limit: 10
+    groups:
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: pip
     directories:
@@ -56,6 +75,11 @@ updates:
       time: "04:00"
       timezone: UTC
     open-pull-requests-limit: 10
+    groups:
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: npm
     directory: "/docs"

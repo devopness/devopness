@@ -18,19 +18,53 @@ jobs:
     steps:
       - name: Fetch Dependabot Metadata
         id: metadata
-        uses: dependabot/fetch-metadata@v2
+        # Pinned to a commit SHA instead of a tag to prevent a moved or hijacked tag from
+        # running unreviewed code in a job that can approve and merge pull requests.
+        uses: dependabot/fetch-metadata@21025c705c08248db411dc16f3619e6b5f9ea21a # v2.5.0
         with:
           github-token: '${{ secrets.GITHUB_TOKEN }}'
 
+      # Auto-merge only when every updated dependency is a semver patch or minor bump.
+      # Security updates also need their manifest in /, /packages/sdks/javascript or
+      # /packages/sdks/python; elsewhere they wait for a human. Majors, missing or
+      # unknown update types always wait for a human. Merge still waits for required checks.
+      - name: Evaluate auto-merge eligibility
+        id: eligibility
+        env:
+          DEPENDENCIES_JSON: ${{ steps.metadata.outputs.updated-dependencies-json }}
+          DEPENDENCY_GROUP: ${{ steps.metadata.outputs.dependency-group }}
+          GHSA_ID: ${{ steps.metadata.outputs.ghsa-id }}
+          DIRECTORY: ${{ steps.metadata.outputs.directory }}
+        run: |
+          set -euo pipefail
+          eligible=false
+          if [ -n "${DEPENDENCIES_JSON}" ] && [ "${DEPENDENCIES_JSON}" != "[]" ]; then
+            if jq -e '
+              all(.[];
+                .updateType == "version-update:semver-patch"
+                or .updateType == "version-update:semver-minor"
+              )
+            ' <<< "${DEPENDENCIES_JSON}" >/dev/null 2>&1; then
+              if [ "${DEPENDENCY_GROUP}" = "security" ] || [ -n "${GHSA_ID}" ]; then
+                case "${DIRECTORY}" in
+                  /|/packages/sdks/javascript|/packages/sdks/python) eligible=true ;;
+                esac
+              else
+                eligible=true
+              fi
+            fi
+          fi
+          echo "eligible=${eligible}" >> "${GITHUB_OUTPUT}"
+
       - name: Approve the PR
-        if: steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        if: steps.eligibility.outputs.eligible == 'true'
         run: gh pr review --approve "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Enable Auto Merge for Patch or Minor Update
-        if: steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        if: steps.eligibility.outputs.eligible == 'true'
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
