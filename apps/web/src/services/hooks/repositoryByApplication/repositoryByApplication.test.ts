@@ -4,7 +4,7 @@ import { useRepositoryByApplication } from '.'
 
 // TODO: remove mock to use MSW
 // reference: ../../../../tests/README.md#msw
-// code example: ../staticNetworkRules/index.test.ts
+// code example: ../static/networkRules/index.test.ts
 jest.mock('swr')
 
 const useSWRMock = useSWR as jest.MockedFunction<typeof useSWR>

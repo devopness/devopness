@@ -124,6 +124,10 @@ node_modules
 # Misc
 .DS_Store
 
+# Claude Code - personal settings only (shared settings are not committed)
+.claude/settings.local.json
+.claude/*.local.json
+
 # Antigravity - personal settings only
 .agents/*
 _pull-requests/*
