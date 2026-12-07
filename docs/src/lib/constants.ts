@@ -1,9 +1,24 @@
 const githubDocsRepo = "https://github.com/devopness/devopness";
 const githubDocsRawHost = "https://raw.githubusercontent.com/devopness/devopness";
 const githubDocsBranch = "main";
-const githubDocsContentPath = "docs/docs";
-const githubDocsEditPathPrefix = `${githubDocsRepo}/blob/${githubDocsBranch}/${githubDocsContentPath}`;
-const githubDocsRawPathPrefix = `${githubDocsRawHost}/${githubDocsBranch}/${githubDocsContentPath}`;
+// Repo-relative root of the docs content directory; collection dirs (below)
+// are joined onto this prefix by the URL builders.
+const githubDocsContentRoot = "docs";
+const githubDocsEditPathPrefix = `${githubDocsRepo}/blob/${githubDocsBranch}/${githubDocsContentRoot}`;
+const githubDocsRawPathPrefix = `${githubDocsRawHost}/${githubDocsBranch}/${githubDocsContentRoot}`;
+
+/**
+ * Collection directories are relative to the docs app; URL builders add its
+ * repository directory.
+ *
+ * Fumadocs page paths are relative to their collection's `dir`, not the repo
+ * root, so URL builders must join the collection dir back in front of a page
+ * path to address the file under `docs/docs`. Keep in sync with the `dir`
+ * values in `source.config.ts` (which cannot import this module because it is
+ * bundled separately for the fumadocs-mdx pipeline).
+ */
+export const mainDocsCollectionDir = "docs";
+export const apiDocsCollectionDir = "docs/api";
 
 export const siteConfig = {
   title: "Devopness Docs",
@@ -35,10 +50,35 @@ export const siteConfig = {
   githubDocsRawPathPrefix,
 };
 
-export function getGithubDocsEditUrl(pagePath: string) {
-  return `${siteConfig.githubDocsEditPathPrefix}/${pagePath}`;
+/**
+ * Build the GitHub edit URL for a docs page.
+ *
+ * `pagePath` is the fumadocs page path, relative to the page's collection
+ * root (`dir` in `source.config.ts`). Pass the collection dir so the page
+ * resolves to its real file under `docs/docs`.
+ */
+export function getGithubDocsEditUrl(collectionDir: string, pagePath: string) {
+  return `${siteConfig.githubDocsEditPathPrefix}/${joinDocsPath(collectionDir, pagePath)}`;
 }
 
-export function getGithubDocsRawUrl(pagePath: string) {
-  return `${siteConfig.githubDocsRawPathPrefix}/${pagePath}`;
+/**
+ * Build the raw markdown URL for a docs page.
+ *
+ * `pagePath` is the fumadocs page path, relative to the page's collection
+ * root (`dir` in `source.config.ts`). Pass the collection dir so the page
+ * resolves to its real file under `docs/docs`.
+ */
+export function getGithubDocsRawUrl(collectionDir: string, pagePath: string) {
+  return `${siteConfig.githubDocsRawPathPrefix}/${joinDocsPath(collectionDir, pagePath)}`;
+}
+
+/**
+ * Join a collection-relative page path with its collection dir.
+ *
+ * Fumadocs page paths use forward slashes, so a plain string join keeps the
+ * module free of node builtins and usable in any environment. Every caller
+ * passes a collection dir.
+ */
+function joinDocsPath(collectionDir: string, pagePath: string) {
+  return `${collectionDir}/${pagePath}`;
 }
