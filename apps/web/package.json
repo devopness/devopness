@@ -5,7 +5,7 @@
   "private": true,
   "description": "Devopness - Painless essential DevOps to everyone",
   "homepage": "https://devopness.com",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/devopness/devopness.git",
