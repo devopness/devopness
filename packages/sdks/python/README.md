@@ -110,7 +110,7 @@ warning with details about the validation error; otherwise, it continues quietly
 
 #### Authentication with Personal Access Token
 
-Ensure you have a Personal Access Token from Devopness. If you don't have one, see [Add a Personal Access Token](https://www.devopness.com/docs/api-tokens/personal-access-tokens/add-personal-access-token).
+Ensure you have a Personal Access Token from Devopness. If you don't have one, see [Add a Personal Access Token](https://devopness.com/docs/api-tokens/personal-access-tokens/add-personal-access-token).
 
 ##### Asynchronous usage
 
@@ -167,7 +167,7 @@ if __name__ == "__main__":
 
 #### Authentication with Project API Token
 
-Ensure you have a Project API Token from Devopness. If you don't have one, see [Add a Project API Token](https://www.devopness.com/docs/api-tokens/project-api-tokens/add-project-api-token).
+Ensure you have a Project API Token from Devopness. If you don't have one, see [Add a Project API Token](https://devopness.com/docs/api-tokens/project-api-tokens/add-project-api-token).
 
 ##### Asynchronous usage
 

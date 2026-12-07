@@ -1,6 +1,6 @@
 # Devopness Web
 
-The [Devopness](https://www.devopness.com/) web application ([app.devopness.com](https://app.devopness.com/)).
+The [Devopness](https://devopness.com/) web application ([app.devopness.com](https://app.devopness.com/)).
 
 Static React app built with Vite and TanStack Router. Server state uses SWR against the Devopness API.
 

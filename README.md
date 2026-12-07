@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.devopness.com/">
+  <a href="https://devopness.com/">
     <img src="https://assets.devopness.com/images/logo-devopness-primary.svg" alt="Devopness" width="220">
   </a>
 </p>
@@ -26,7 +26,7 @@ Manage apps, Linux servers, and cloud infrastructure from anywhere: web, mobile,
 [![Discord](https://img.shields.io/discord/1354644459031232655?label=discord&color=5865F2&logo=discord&logoColor=white)](https://discord.gg/WxKbZ3g37Q)
 [![GitHub stars](https://img.shields.io/github/stars/devopness/devopness?style=social)](https://github.com/devopness/devopness/stargazers)
 
-**[Devopness app](https://app.devopness.com/)** · [Docs](https://www.devopness.com/docs/) · [Discord](https://discord.gg/WxKbZ3g37Q)
+**[Devopness app](https://app.devopness.com/)** · [Docs](https://devopness.com/docs/) · [Discord](https://discord.gg/WxKbZ3g37Q)
 
 </div>
 
@@ -48,7 +48,7 @@ Example prompt:
 
 Starting the MCP server prompts you to log in with your Devopness account.
 
-**MCP-compatible clients:** Cursor, VS Code, Claude Code, Codex CLI, Gemini CLI, Windsurf, Zed, Warp, JetBrains AI, and more. See step-by-step guides in [MCP docs](https://www.devopness.com/docs/mcp/).
+**MCP-compatible clients:** Cursor, VS Code, Claude Code, Codex CLI, Gemini CLI, Windsurf, Zed, Warp, JetBrains AI, and more. See step-by-step guides in [MCP docs](https://devopness.com/docs/mcp/).
 
 ## What Devopness replaces
 
@@ -83,20 +83,20 @@ Instead of separate panels per stack, use one platform for all stacks. Devopness
 ## Quick start
 
 1. **[Open the Devopness app](https://app.devopness.com/)**: the hosted web UI
-2. **[Follow Getting Started](https://www.devopness.com/docs/)**: organization -> project -> environment -> first deploy
-3. **[Connect MCP](https://www.devopness.com/docs/mcp/)**: optional; one-click in Cursor or VS Code above
+2. **[Follow Getting Started](https://devopness.com/docs/)**: organization -> project -> environment -> first deploy
+3. **[Connect MCP](https://devopness.com/docs/mcp/)**: optional; one-click in Cursor or VS Code above
 
 For developers, team leads, founders, and agencies shipping on cloud infrastructure they control.
 
 <p align="center">
-  <a href="https://www.devopness.com/">
+  <a href="https://devopness.com/">
     <img src="https://assets.devopness.com/images/site-case-deploy.png" alt="Devopness deploy flow" width="640">
   </a>
 </p>
 
 ## This repository
 
-Open source packages and documentation for [Devopness](https://www.devopness.com/):
+Open source packages and documentation for [Devopness](https://devopness.com/):
 
 | Path                                                   | Package               | Description                                                 |
 | :----------------------------------------------------- | :-------------------- | :---------------------------------------------------------- |

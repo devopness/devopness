@@ -9,7 +9,7 @@ description = "Devopness API Python SDK - Painless essential DevOps to everyone"
 license = "Apache-2.0"
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [{ name = "Devopness (https://www.devopness.com)" }]
+authors = [{ name = "Devopness (https://devopness.com)" }]
 keywords = [
   "API Client",
   "Cloud Engineering",
@@ -57,7 +57,7 @@ dependencies = [
 ]
 
 [project.urls]
-homepage = "https://www.devopness.com"
+homepage = "https://devopness.com"
 repository = "https://github.com/devopness/devopness"
 
 [tool.poetry]
