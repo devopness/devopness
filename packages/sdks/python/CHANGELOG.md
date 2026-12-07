@@ -1,5 +1,11 @@
 # @devopness/sdk-python
 
+## 2.8.12
+
+### Patch Changes
+
+- [#3957](https://github.com/devopness/devopness/pull/3957) [`6ce34a8`](https://github.com/devopness/devopness/commit/6ce34a899a2b550be94a09cce8c4b7b5a37581d4) Thanks [@pratik340](https://github.com/pratik340)! - Fix URL path parameter encoding in the Python SDK: caller-supplied path parameter values are now percent-encoded (including `.`, `..`, `/`, `?`, and `#`), so reserved characters can no longer alter path segments, query strings, fragments, or endpoint routing.
+
 ## 2.8.11
 
 ### Patch Changes
