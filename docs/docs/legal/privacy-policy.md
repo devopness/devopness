@@ -11,7 +11,7 @@ links:
   featured:
 ---
 
-Last updated January 26, 2023
+Last updated December 7, 2026
 
 ## 1. Introduction
 

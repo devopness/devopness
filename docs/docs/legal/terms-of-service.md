@@ -108,4 +108,4 @@ In particular, we will not be liable for loss of profits, sales, business, or re
   However if you are a consumer you may also benefit from any mandatory provisions of the law of the country in which you are resident. Nothing in these Terms affects your rights as a consumer to rely on such mandatory provisions of local law.
 - **Changes to these Terms.** As our service grows and improves, we might have to make changes to these Terms. We will do this by uploading the latest version with a date confirming when they went live.
 
-Effective 01 February 2023
+Effective 07 December 2026
