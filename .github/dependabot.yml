@@ -46,6 +46,13 @@ updates:
           - "storybook"
           - "@storybook/*"
           - "eslint-plugin-storybook"
+      # Catch-all so remaining minor and patch bumps arrive in one PR instead of one each.
+      catch-all-minor-patch:
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - "*"
       security:
         applies-to: security-updates
         patterns:
@@ -61,6 +68,13 @@ updates:
       timezone: UTC
     open-pull-requests-limit: 10
     groups:
+      # Catch-all so remaining minor and patch bumps arrive in one PR instead of one each.
+      catch-all-minor-patch:
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - "*"
       security:
         applies-to: security-updates
         patterns:
@@ -76,6 +90,13 @@ updates:
       timezone: UTC
     open-pull-requests-limit: 10
     groups:
+      # Catch-all so remaining minor and patch bumps arrive in one PR instead of one each.
+      catch-all-minor-patch:
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - "*"
       security:
         applies-to: security-updates
         patterns:
@@ -110,3 +131,10 @@ updates:
         patterns:
           - "tailwindcss"
           - "@tailwindcss/*"
+      # Catch-all so remaining minor and patch bumps arrive in one PR instead of one each.
+      catch-all-minor-patch:
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - "*"
