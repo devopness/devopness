@@ -139,12 +139,7 @@ updates:
         patterns:
           - "*"
 
-  # Web app keeps its own bun.lock (not in root npm workspaces); "/" only updates the root lockfile.
-  # Bun is a supported Dependabot ecosystem (https://docs.github.com/en/code-security/dependabot/dependabot-supported-ecosystems-and-repositories#bun).
-  # The old apps/web dependabot.yml set enable-beta-ecosystems when package.json and bun.lock could fall out of sync
-  # (https://github.com/dependabot/dependabot-core/issues/11602,
-  # https://github.com/dependabot/dependabot-core/issues/6528#issuecomment-2718062536).
-  # GitHub’s options reference lists enable-beta-ecosystems as unused; we omit the flag and use the GA bun entry unless lockfile sync regresses.
+  # The web app keeps its own bun.lock outside the root npm workspaces, so it needs its own entry.
   - package-ecosystem: bun
     directory: "/apps/web"
     schedule:

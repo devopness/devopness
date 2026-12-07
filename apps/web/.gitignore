@@ -124,7 +124,7 @@ node_modules
 # Misc
 .DS_Store
 
-# Claude Code - personal settings only (shared settings are not committed)
+# Claude Code - ignore local personal settings
 .claude/settings.local.json
 .claude/*.local.json
 

@@ -1,6 +1,7 @@
 # AGENTS
 
-Action-oriented guidance for AI agents and contributors working in `apps/web`. For repository-wide process, read [CONTRIBUTING.md](../../CONTRIBUTING.md) and the root [AGENTS.md](../../AGENTS.md).
+Action-oriented guidance for AI agents and contributors working in `apps/web`. For repository-wide process, read [CONTRIBUTING.md](../../CONTRIBUTING.md).
+For repository-wide rules (including how to write comments), see the root [AGENTS.md](../../AGENTS.md).
 
 ## Commands
 
@@ -22,7 +23,7 @@ Set `DEVOPNESS_URL_API` in `.env` (and `CLERK_PUBLISHABLE_KEY` when needed). Res
 
 Vite (static export), React, TypeScript, TanStack Router, SWR, Clerk, Material UI + `@devopness/ui-react`, Styled Components, React Hook Form, Jest + Testing Library + MSW.
 
-Do not add Redux/Zustand for server state. Do not call `@devopness/sdk-js` directly in route/UI components—use SWR hooks under `src/services/hooks/`.
+Server state is managed with SWR (`swr` in `package.json`); hooks live under `src/services/hooks/`. Do not add another server-state or data-fetching library alongside it. Do not call `@devopness/sdk-js` directly in route or UI components—use those SWR hooks instead.
 
 ## Layout
 
