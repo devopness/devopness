@@ -12,13 +12,20 @@ This file is for fast, action-oriented instructions for AI agents.
 
 ## Shared constraints
 
-- Do not hand-edit `packages/sdks/common/spec.json`
-- Prefer source inputs over editing generated output
+- Never edit generated files by hand, including generated API specs such as `packages/sdks/common/spec.json` and `docs/openapi.json`, and generated SDK sources under `packages/sdks/javascript/src/api/generated` and `packages/sdks/python/src/devopness/generated`, because their generator overwrites manual changes; change the hand-maintained source the generator reads instead.
 - Avoid workaround flags or bypasses such as `--legacy-peer-deps`, `--force`, or similar installer shortcuts unless the user explicitly asks for a temporary unblock and you explain the tradeoff.
+
+## Comments and written artifacts
+
+- Comment why (a tradeoff or constraint), not what the next line does.
+- Write comments as plain sentences that state the purpose, such as "to prevent X" or "because Y".
+- Comments, docs, commit messages, and PR text must make sense without the chat, review, or earlier version that produced them. Avoid "option A", "as discussed", "per review", "the old config", and similar references.
+- Do not name teammates or other people in comments, commits, PR text, or other artifacts.
 
 ## Monorepo structure
 
 - `README.md` contains the package and project map
+- A folder's `AGENTS.md` holds only guidance specific to that folder; repo-wide rules belong in this file.
 
 ## Git Workflow
 

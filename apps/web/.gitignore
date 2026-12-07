@@ -124,8 +124,7 @@ node_modules
 # Misc
 .DS_Store
 
-# AI settings
-# Claude Code - personal settings only
+# Claude Code - ignore local personal settings
 .claude/settings.local.json
 .claude/*.local.json
 
