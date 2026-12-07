@@ -4,8 +4,8 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCredential } from '@hooks/static'
 import { useNavigate, useLocation } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
@@ -43,6 +43,7 @@ interface ServerFormProps {
 function ServerForm({ projectId, environmentId }: ServerFormProps) {
   const [formError, setFormError] =
     useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [isCredentialUnavailable, setIsCredentialUnavailable] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -60,6 +61,30 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
   })
 
   const onSubmit: SubmitHandler<FormData> = (formData) => {
+    if (!formData.credential_provider) {
+      useFormMethods.setError('credential_provider', {
+        type: 'required',
+        message: 'Select a cloud provider.',
+      })
+      return
+    }
+
+    if (!formData.cloud_service) {
+      useFormMethods.setError('cloud_service', {
+        type: 'required',
+        message: 'Select a cloud service.',
+      })
+      return
+    }
+
+    if (!formData.os_version_code) {
+      useFormMethods.setError('os_version_code', {
+        type: 'required',
+        message: 'Select an operating system version.',
+      })
+      return
+    }
+
     const selfHostedServerCreateData = {
       hostname: convertToHostname(formData.name ?? ''),
       ip_address: formData.ip_address,
@@ -170,7 +195,10 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
     {
       label: label.credential,
       component: (
-        <CredentialStep organizationSlug={project?.organization?.url_slug} />
+        <CredentialStep
+          organizationSlug={project?.organization?.url_slug}
+          onCredentialUnavailableChange={setIsCredentialUnavailable}
+        />
       ),
       validateFields: ['credential_provider', 'credential_id'],
     },
@@ -218,6 +246,7 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
+          disabledNext={isCredentialUnavailable}
           submitting={isSubmitting}
           error={formError}
         />

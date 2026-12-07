@@ -8,14 +8,13 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import type { MultiValue } from 'react-select'
 import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { convertMegabytesToGB } from 'src/helpers/format'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import { useNetworks } from 'src/services/hooks/network/networkList'
 import { useStaticCloudProviderServiceInstances } from 'src/services/hooks/static/cloudProviderServicesInstances'
@@ -27,18 +26,16 @@ import { isDefined } from 'src/utils/type-guards'
 import type { FormData } from '../index'
 
 type ProvisionSettingsStepFormData = {
-  region: NestedValue<OptionProps<string>>
-  network: NestedValue<
-    OptionProps<SdkModels.NetworkRelation | (typeof ADD_NEW_NETWORK)['value']>
-  >
-  subnet: NestedValue<
-    OptionProps<
-      SdkModels.SubnetRelation | (typeof ADD_NEW_SUBNET)['value'] | null
-    >
-  >
-  instance: OptionProps
-  storage_size: number
-  cloud_service: NestedValue<OptionProps<`${SdkModels.ServerCloudServiceCode}`>>
+  region: OptionProps<string> | null
+  network: OptionProps<
+    SdkModels.NetworkRelation | (typeof ADD_NEW_NETWORK)['value']
+  > | null
+  subnet: OptionProps<
+    SdkModels.SubnetRelation | (typeof ADD_NEW_SUBNET)['value'] | null
+  > | null
+  instance: OptionProps | null
+  storage_size: number | null
+  cloud_service: OptionProps<`${SdkModels.ServerCloudServiceCode}`> | null
 }
 
 const ADD_NEW_NETWORK = buildAddNewResourceTypeOption({
@@ -57,8 +54,8 @@ const DEFAULT_SUBNET = {
 const DEFAULT_MIN_STORAGE_SIZE = 0
 
 function ProviderProvisionSettingsForm() {
-  const { formState, register, control, setValue, errors, clearErrors } =
-    useFormContext()
+  const { formState, register, control, setValue, clearErrors } =
+    useFormContext<FormData>()
 
   const {
     credential_provider: credentialProvider,
@@ -67,7 +64,7 @@ function ProviderProvisionSettingsForm() {
     instance,
     network,
     subnet,
-  } = useFormValues<FormData>()
+  } = useFormValuesV7<FormData>()
   const providerName = credentialProvider?.value
   const { projectId, environmentId } = useParams({ strict: false })
 
@@ -256,21 +253,22 @@ function ProviderProvisionSettingsForm() {
       />
       <Controller
         control={control}
-        render={({ ref, onChange, ...controllerProps }) => (
+        render={({ field: { name, onBlur, onChange, value }, fieldState }) => (
           <Select
-            inputRef={ref}
             options={regionOptions}
-            error={formState.errors?.region}
+            error={fieldState.error ?? formState.errors?.region}
+            name={name}
+            onBlur={onBlur}
             onChange={(...props) => {
-              setValue('network', undefined)
+              setValue('network', null)
               clearErrors('network')
 
-              setValue('subnet', undefined)
+              setValue('subnet', null)
               clearErrors('subnet')
 
               onChange(...props)
             }}
-            {...controllerProps}
+            value={value}
           />
         )}
         key="region"
@@ -289,19 +287,16 @@ function ProviderProvisionSettingsForm() {
           />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
+            render={({ field, fieldState }) => (
               <Select<
-                UnpackNestedValue<
-                  ProvisionSettingsStepFormData['network']
-                >['value']
+                NonNullable<ProvisionSettingsStepFormData['network']>['value']
               >
-                inputRef={ref}
                 options={[...networkAsFormOptions, ADD_NEW_NETWORK]}
-                error={formState.errors?.network}
+                error={fieldState.error ?? formState.errors?.network}
                 isLoading={isLoadingNetwork}
                 isDisabled={!isDefined(region?.value)}
                 shouldAutoSelectSingleOption={!isLoadingNetwork}
-                {...controllerProps}
+                {...field}
               />
             )}
             key="network"
@@ -320,23 +315,20 @@ function ProviderProvisionSettingsForm() {
           />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
+            render={({ field, fieldState }) => (
               <Select<
-                UnpackNestedValue<
-                  ProvisionSettingsStepFormData['subnet']
-                >['value']
+                NonNullable<ProvisionSettingsStepFormData['subnet']>['value']
               >
-                inputRef={ref}
                 options={
                   isNetworkDefault
                     ? [DEFAULT_SUBNET]
                     : [...subnetOptionsAsFormOptions, ADD_NEW_SUBNET]
                 }
-                error={formState.errors?.subnet}
+                error={fieldState.error ?? formState.errors?.subnet}
                 isLoading={isLoadingSubnet}
                 isDisabled={!isDefined(network?.value)}
                 shouldAutoSelectSingleOption={!isLoadingSubnet}
-                {...controllerProps}
+                {...field}
               />
             )}
             key="subnet"
@@ -360,12 +352,13 @@ function ProviderProvisionSettingsForm() {
       />
       <Controller
         control={control}
-        render={({ ref, onChange, ...controllerProps }) => (
+        render={({ field: { name, onBlur, onChange, value }, fieldState }) => (
           <Select
-            inputRef={ref}
             options={instanceOptions}
             isDisabled={!isDefined(region?.value)}
-            error={formState.errors?.instance}
+            error={fieldState.error ?? formState.errors?.instance}
+            name={name}
+            onBlur={onBlur}
             onChange={async (
               e: OptionProps | MultiValue<OptionProps> | null
             ) => {
@@ -384,7 +377,7 @@ function ProviderProvisionSettingsForm() {
                   ?.default_disk_size ?? DEFAULT_MIN_STORAGE_SIZE
               setValue('storage_size', storageSize)
             }}
-            {...controllerProps}
+            value={value}
           />
         )}
         key="instance"
@@ -407,13 +400,12 @@ function ProviderProvisionSettingsForm() {
       />
       <Input
         type="number"
-        name="storage_size"
         defaultValue={minStorageSize}
         // Using `readOnly`, instead of `disabled`, as disabled would prevent the value from being
         // added to the payload when a form is submitted.
         readOnly={!showDiskSizeInput || !minStorageSize}
-        error={errors?.storage_size}
-        ref={register({
+        error={formState.errors?.storage_size}
+        {...register('storage_size', {
           required: true,
           min: {
             value: minStorageSize,

@@ -2,8 +2,9 @@ import { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Input, Label, FormText } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
-import { useFormContext } from 'react-hook-form'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormContext } from 'react-hook-form-v7'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { validateIpAddress } from 'src/helpers/validateIpAddress'
 import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
@@ -24,10 +25,11 @@ type SelfHostedStepFormData = {
 const DEFAULT_SSH_PORT = 22
 
 function SelfHostedForm() {
-  const { formState, register, setValue } = useFormContext()
+  const { formState, register, setValue } =
+    useFormContext<SelfHostedStepFormData>()
 
   const { cloud_service: cloudService } =
-    useFormValues<SelfHostedStepFormData>()
+    useFormValuesV7<SelfHostedStepFormData>()
   const { environmentId } = useParams({ strict: false })
   const { credentialCloudService } = useEnvironmentCredentialSettings({
     environmentId: int(environmentId),
@@ -66,10 +68,10 @@ function SelfHostedForm() {
       <Label value="Public IP Address" />
       <Input
         type="text"
-        name="ip_address"
         error={formState.errors?.ip_address}
-        ref={register({
+        {...register('ip_address', {
           required: true,
+          validate: validateIpAddress,
         })}
       />
 
@@ -82,10 +84,9 @@ function SelfHostedForm() {
       <Input
         type="number"
         removeArrows
-        name="ssh_port"
         defaultValue={DEFAULT_SSH_PORT}
         error={formState.errors?.ssh_port}
-        ref={register({
+        {...register('ssh_port', {
           required: true,
         })}
       />

@@ -12,12 +12,11 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
-import type { NestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getRandomCharacters } from 'src/helpers/random'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
@@ -29,9 +28,9 @@ import { isDefined } from 'src/utils/type-guards'
 import type { FormData } from '..'
 
 type ServerOsStepFormData = {
-  server_os: NestedValue<OptionProps<string>>
+  server_os: OptionProps<string> | null
   name: string
-  os_version_code: NestedValue<OptionProps<SdkModels.CloudOsVersionCode>>
+  os_version_code: OptionProps<SdkModels.CloudOsVersionCode> | null
 }
 
 const SERVER_NAME_RANDOM_SUFFIX = getRandomCharacters('charactersAndNumbers')
@@ -39,13 +38,13 @@ const SERVER_NAME_RANDOM_SUFFIX = getRandomCharacters('charactersAndNumbers')
 function ProviderServerOS() {
   const { projectId, environmentId } = useParams({ strict: false })
 
-  const { formState, register, control, setValue } = useFormContext()
+  const { formState, register, control, setValue } = useFormContext<FormData>()
   const {
     cloud_service: cloudService,
     credential_provider: credentialProvider,
     name: serverName,
     server_os: serverOs,
-  } = useFormValues<FormData>()
+  } = useFormValuesV7<FormData>()
 
   const { credentialCloudService } = useEnvironmentCredentialSettings({
     environmentId: int(environmentId),
@@ -73,9 +72,12 @@ function ProviderServerOS() {
 
   useEffect(() => {
     if (supportedOsVersions.length > 0) {
+      const defaultOsVersion = supportedOsVersions[0]
+      if (!isDefined(defaultOsVersion.os_version_code)) return
+
       setValue('os_version_code', {
-        label: supportedOsVersions[0].name,
-        value: supportedOsVersions[0].os_version_code,
+        label: defaultOsVersion.name,
+        value: defaultOsVersion.os_version_code,
       })
     }
   }, [supportedOsVersions, setValue])
@@ -129,9 +131,8 @@ function ProviderServerOS() {
           />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
-              <Select
-                inputRef={ref}
+            render={({ field, fieldState }) => (
+              <Select<string>
                 options={operatingSystemList.map(
                   ({ code, name }: SdkModels.OperatingSystem) => ({
                     label: name,
@@ -139,8 +140,8 @@ function ProviderServerOS() {
                     icon: code,
                   })
                 )}
-                error={formState.errors?.serverOs}
-                {...controllerProps}
+                error={fieldState.error ?? formState.errors?.server_os}
+                {...field}
               />
             )}
             key="server_os"
@@ -148,7 +149,7 @@ function ProviderServerOS() {
             rules={{
               required: true,
             }}
-            defaultValue=""
+            defaultValue={null}
           />
         </FieldWrapper>
         <FieldWrapper size={60}>
@@ -158,20 +159,22 @@ function ProviderServerOS() {
           />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
-              <Select
-                inputRef={ref}
-                options={supportedOsVersions.map(
-                  ({
-                    os_version_code,
-                    name,
-                  }: SdkModels.OperatingSystemVersion) => ({
+            render={({ field, fieldState }) => (
+              <Select<SdkModels.CloudOsVersionCode>
+                options={supportedOsVersions
+                  .filter(
+                    (
+                      version
+                    ): version is SdkModels.OperatingSystemVersion & {
+                      os_version_code: SdkModels.CloudOsVersionCode
+                    } => isDefined(version.os_version_code)
+                  )
+                  .map(({ os_version_code, name }) => ({
                     label: name,
                     value: os_version_code,
-                  })
-                )}
-                error={formState.errors?.os_version_code}
-                {...controllerProps}
+                  }))}
+                error={fieldState.error ?? formState.errors?.os_version_code}
+                {...field}
               />
             )}
             key="os_version_code"
@@ -179,7 +182,7 @@ function ProviderServerOS() {
             rules={{
               required: true,
             }}
-            defaultValue=""
+            defaultValue={null}
           />
         </FieldWrapper>
       </MultipleFieldWrapper>
@@ -195,9 +198,8 @@ function ProviderServerOS() {
       />
       <Input
         type="text"
-        name="name"
-        error={formState.errors?.name ?? formState.errors?.hostname}
-        ref={register({
+        error={formState.errors?.name}
+        {...register('name', {
           required: true,
         })}
         defaultValue={defaultServerName}

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import NoLinkedCredentialInfoBanner from '@components/Credentials/NoLinkedCredentialInfoBanner'
 import { SdkModels } from '@devopness/sdk-js'
 import {
@@ -7,12 +7,12 @@ import {
   FormText,
   Illustration,
   type OptionProps,
+  type RadioSelectCardsItem,
   Select,
 } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation, useParams } from '@tanstack/react-router'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import {
   resourceTypeHumanReadable as label,
   SELF_HOSTED_SERVER_ICON_COLOR,
@@ -20,7 +20,7 @@ import {
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { getColor } from 'src/helpers/theme'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import {
   useCredential,
   useCredentialEnvironmentLink,
@@ -34,21 +34,29 @@ import { Img } from './styled'
 
 const addServerImage = getImageAssetURLFor('add-server-image.png')
 
+type CredentialProviderOption = {
+  label: string
+  value: string
+  icon?: RadioSelectCardsItem['icon']
+}
+
 type CredentialStepFormData = {
-  credential_provider: NestedValue<OptionProps<string>>
-  credential_id?: NestedValue<
-    OptionProps<
-      | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
-      | ReturnType<typeof buildAddNewResourceTypeOption>['value']
-    >
-  >
+  credential_provider: CredentialProviderOption | null
+  credential_id?: OptionProps<
+    | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
+    | ReturnType<typeof buildAddNewResourceTypeOption>['value']
+  > | null
 } & ProvisionSettingsStepFormData
 
 type CredentialStepProps = {
   organizationSlug?: string
+  onCredentialUnavailableChange: (isUnavailable: boolean) => void
 }
 
-function CredentialStep({ organizationSlug }: CredentialStepProps) {
+function CredentialStep({
+  organizationSlug,
+  onCredentialUnavailableChange,
+}: CredentialStepProps) {
   const urlSearchParams = new URL(location.href).searchParams
   const credentialId = int(urlSearchParams.get('credential-id'))
   const { projectId, environmentId } = useParams({ strict: false })
@@ -68,15 +76,21 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
 
   const credentialProvider = watch('credential_provider')
 
+  const previousCredentialProvider = useRef(credentialProvider?.value)
+
   // Clear the error on credential field if the current selected provider is SelfHosted,
   // because self-hosted provider does not require a credential to create a new server
   useEffect(() => {
+    if (previousCredentialProvider.current === credentialProvider?.value) return
+
+    previousCredentialProvider.current = credentialProvider?.value
+
     if (
       credentialProvider?.value === SdkModels.StaticCloudProviderCode.SelfHosted
     ) {
       setValue('credential_id', null)
       clearErrors('credential_id')
-    } else if (formState.errors?.credential_id) {
+    } else if (formState.errors.credential_id) {
       trigger('credential_id')
     }
   }, [
@@ -107,7 +121,7 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
     },
   })
   const { credential_id, credential_provider } =
-    useFormValues<CredentialStepFormData>()
+    useFormValuesV7<CredentialStepFormData>()
 
   const {
     data: staticCredentialData,
@@ -182,18 +196,6 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
 
   const { pathname } = useLocation()
 
-  if (credential_id?.value === 'add-credential') {
-    return (
-      <Redirect
-        to={`/projects/${projectId}/environments/${environmentId}/credentials/add`}
-        search={{
-          returnTo: pathname,
-          provider: credential_provider?.value,
-        }}
-      />
-    )
-  }
-
   const shouldEnableCredentialInput =
     !isDefined(credential) &&
     isDefined(credential_provider) &&
@@ -206,6 +208,22 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
     credentials.length === 0
   const shouldDisableCredentialSelector =
     !shouldEnableCredentialInput || shouldShowNoLinkedCredentialBanner
+
+  useEffect(() => {
+    onCredentialUnavailableChange(shouldShowNoLinkedCredentialBanner)
+  }, [onCredentialUnavailableChange, shouldShowNoLinkedCredentialBanner])
+
+  if (credential_id?.value === 'add-credential') {
+    return (
+      <Redirect
+        to={`/projects/${projectId}/environments/${environmentId}/credentials/add`}
+        search={{
+          returnTo: pathname,
+          provider: credential_provider?.value,
+        }}
+      />
+    )
+  }
 
   return (
     <>
@@ -262,25 +280,19 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
       <Label value="Credential" />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select<
-            NonNullable<
-              UnpackNestedValue<CredentialStepFormData['credential_id']>
-            >['value']
-          >
-            inputRef={ref}
+        render={({ field, fieldState }) => (
+          <Select<NonNullable<CredentialStepFormData['credential_id']>['value']>
             options={credentialOptions}
-            error={formState.errors?.credential_id}
+            error={fieldState.error ?? formState.errors?.credential_id}
             isClearable
             isReadOnly={isDefined(credential)}
             isDisabled={shouldDisableCredentialSelector}
             shouldAutoSelectSingleOption={shouldEnableCredentialInput}
-            {...controllerProps}
+            {...field}
           />
         )}
         key="credential_id"
         name="credential_id"
-        placeholder="Select..."
         defaultValue={null}
         rules={{
           required:
@@ -303,4 +315,4 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
 }
 
 export { CredentialStep }
-export type { CredentialStepFormData }
+export type { CredentialProviderOption, CredentialStepFormData }

@@ -9,11 +9,11 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useLocation, useParams } from '@tanstack/react-router'
-import type { NestedValue, UnpackNestedValue, Validate } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import type { Validate } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import type useServer from 'src/services/hooks/server'
 import int from 'src/utils/int'
@@ -46,7 +46,9 @@ const MAX_PARALLEL_ACTIONS = 65535
  */
 const DEFAULT_SERVER_MAX_PARALLEL_ACTIONS = 2
 
-const validateMaxParallelActions: Validate = (value) => {
+const validateMaxParallelActions: Validate<number, EditStepFormData> = (
+  value
+) => {
   const parsedValue = Number(value || 0)
   const notInteger = !Number.isInteger(parsedValue)
 
@@ -71,13 +73,11 @@ interface EditStepFormData {
   ip_address: string
   ssh_port: number
   max_parallel_actions: number
-  credential_provider: NestedValue<OptionProps<string>>
-  credential_id?: NestedValue<
-    OptionProps<
-      | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
-      | (typeof ADD_NEW_CREDENTIAL)['value']
-    >
-  >
+  credential_provider: OptionProps<string> | null
+  credential_id?: OptionProps<
+    | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
+    | (typeof ADD_NEW_CREDENTIAL)['value']
+  > | null
 }
 
 type EditStepProps = {
@@ -85,10 +85,10 @@ type EditStepProps = {
 }
 
 function EditStep({ server }: EditStepProps) {
-  const { control, formState, register, errors, setValue } =
+  const { control, formState, register, setValue } =
     useFormContext<EditStepFormData>()
   const { projectId, environmentId } = useParams({ strict: false })
-  const { credential_id } = useFormValues<EditStepFormData>()
+  const { credential_id } = useFormValuesV7<EditStepFormData>()
 
   const credentialProvider = isDefined(server)
     ? {
@@ -118,7 +118,7 @@ function EditStep({ server }: EditStepProps) {
   const isServerSelfHosted =
     credentialProvider?.value === SdkModels.StaticCloudProviderCode.SelfHosted
 
-  const formValues = useFormValues<EditStepFormData>()
+  const formValues = useFormValuesV7<EditStepFormData>()
   const credentialProviderOptions = [credentialProvider]
     .filter(isDefined)
     .map((provider) => ({ ...provider, checked: true }))
@@ -181,24 +181,18 @@ function EditStep({ server }: EditStepProps) {
       <Label value="Credential" />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select<
-            NonNullable<
-              UnpackNestedValue<EditStepFormData['credential_id']>
-            >['value']
-          >
-            inputRef={ref}
+        render={({ field, fieldState }) => (
+          <Select<NonNullable<EditStepFormData['credential_id']>['value']>
             options={credentialOptions}
-            error={formState.errors?.credential_id}
+            error={fieldState.error ?? formState.errors?.credential_id}
             isClearable={!isServerSelfHosted}
             isDisabled={isServerSelfHosted}
             isLoading={!isServerSelfHosted && isLoadingCredentials}
-            {...controllerProps}
+            {...field}
           />
         )}
         key="credential_id"
         name="credential_id"
-        placeholder="Select..."
         rules={{
           required: !isServerSelfHosted,
         }}
@@ -219,10 +213,9 @@ function EditStep({ server }: EditStepProps) {
         `}
       />
       <Input
-        name="hostname"
         type="text"
-        error={errors?.hostname}
-        ref={register({
+        error={formState.errors?.hostname}
+        {...register('hostname', {
           required: true,
         })}
         defaultValue={server?.hostname}
@@ -234,10 +227,9 @@ function EditStep({ server }: EditStepProps) {
         helpValue={`The ${label.server}'s public IP address`}
       />
       <Input
-        name="ip_address"
         type="text"
-        error={errors?.ip_address}
-        ref={register({
+        error={formState.errors?.ip_address}
+        {...register('ip_address', {
           required: true,
         })}
         defaultValue={server?.ip_address}
@@ -252,11 +244,10 @@ function EditStep({ server }: EditStepProps) {
         `}
       />
       <Input
-        name="ssh_port"
         type="number"
         removeArrows
-        error={errors?.ssh_port}
-        ref={register({
+        error={formState.errors?.ssh_port}
+        {...register('ssh_port', {
           required: true,
         })}
         readOnly={
@@ -278,15 +269,14 @@ function EditStep({ server }: EditStepProps) {
       />
       <Input
         type="number"
-        name="max_parallel_actions"
         min={MIN_PARALLEL_ACTIONS}
         max={MAX_PARALLEL_ACTIONS}
         defaultValue={
           server?.max_parallel_actions ?? DEFAULT_SERVER_MAX_PARALLEL_ACTIONS
         }
         placeholder="0 (Unlimited), 1 (an action at a time) ... "
-        error={errors?.max_parallel_actions}
-        ref={register({
+        error={formState.errors?.max_parallel_actions}
+        {...register('max_parallel_actions', {
           validate: validateMaxParallelActions,
         })}
       />
