@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://devopness.com/">
-    <img src="https://assets.devopness.com/images/logo-devopness-primary.svg" alt="Devopness" width="220">
+    <img src="https://assets.devopness.com/images/logo-devopness-primary.svg" alt="Devopness logo" width="220">
   </a>
 </p>
 
@@ -12,18 +12,21 @@
 
 # Devopness
 
-Deploy apps and **provision cloud infrastructure from scratch** on AWS, Azure, GCP, DigitalOcean, and Hetzner: in accounts you control.
+Devopness is a server management, CI/CD and application deployment platform built for teams of AI agents and humans. It provisions servers and cloud infrastructure in your own AWS, Azure, Google Cloud, DigitalOcean or Hetzner account and deploys your apps, from a web app, an API, or any AI agent through one MCP server.
 
-One platform to replace many tools: Terraform + Ansible + Jenkins + PaaS (Vercel, Heroku, etc), and stack-specific server panels.
+Deploy apps and **provision cloud infrastructure from scratch** on AWS, Azure, Google Cloud (GCP), DigitalOcean, and Hetzner: in accounts you control.
+
+One platform to replace many tools: Terraform, Ansible, Jenkins, hosted PaaS like Vercel or Heroku, and stack-specific server panels.
 
 Manage apps, Linux servers, and cloud infrastructure from anywhere: web, mobile, API, or natural language in your AI agent through MCP. No SSH or cloud console for routine work.
 
 <div align="center">
 
-[![npm](https://img.shields.io/npm/v/@devopness/sdk-js?label=npm)](https://www.npmjs.com/package/@devopness/sdk-js)
-[![PyPI](https://img.shields.io/pypi/v/devopness?label=pypi)](https://pypi.org/project/devopness/)
+[![npm version](https://img.shields.io/npm/v/%40devopness%2Fsdk-js?label=npm&cacheSeconds=86400)](https://www.npmjs.com/package/@devopness/sdk-js)
+[![PyPI version](https://img.shields.io/pypi/v/devopness?label=pypi)](https://pypi.org/project/devopness/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Discord](https://img.shields.io/discord/1354644459031232655?label=discord&color=5865F2&logo=discord&logoColor=white)](https://discord.gg/WxKbZ3g37Q)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/WxKbZ3g37Q)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/devopness/devopness)
 [![GitHub stars](https://img.shields.io/github/stars/devopness/devopness?style=social)](https://github.com/devopness/devopness/stargazers)
 
 **[Devopness app](https://app.devopness.com/)** · [Docs](https://devopness.com/docs/) · [Discord](https://discord.gg/WxKbZ3g37Q)
@@ -48,7 +51,7 @@ Example prompt:
 
 Starting the MCP server prompts you to log in with your Devopness account.
 
-**MCP-compatible clients:** Cursor, VS Code, Claude Code, Codex CLI, Gemini CLI, Windsurf, Zed, Warp, JetBrains AI, and more. See step-by-step guides in [MCP docs](https://devopness.com/docs/mcp/).
+**MCP-compatible clients:** Cursor, VS Code, Claude Code, Codex CLI, Gemini CLI, Windsurf, Zed, Warp, JetBrains AI, and more. See the [Devopness MCP server setup guides](https://devopness.com/docs/mcp/).
 
 ## What Devopness replaces
 
@@ -90,7 +93,7 @@ For developers, team leads, founders, and agencies shipping on cloud infrastruct
 
 <p align="center">
   <a href="https://devopness.com/">
-    <img src="https://assets.devopness.com/images/site-case-deploy.png" alt="Devopness deploy flow" width="640">
+    <img src="https://assets.devopness.com/images/site-case-deploy.png" alt="Devopness web app showing network provisioning, server setup and an application deploy to production, each with step-by-step status and logs" width="640">
   </a>
 </p>
 
@@ -100,7 +103,7 @@ Open source packages and documentation for [Devopness](https://devopness.com/):
 
 | Path                                                   | Package               | Description                                                 |
 | :----------------------------------------------------- | :-------------------- | :---------------------------------------------------------- |
-| [/apps/web](apps/web/)                                 | `devopness-web`       | Devopness web application                                   |
+| [/apps/web](apps/web/)                                 | `devopness-web`       | Devopness web app (the dashboard at app.devopness.com)    |
 | [/apps/api-docs](apps/api-docs/)                       | API docs site         | OpenAPI documentation generator                             |
 | [/docs](docs/)                                         | Documentation         | Product docs                                                |
 | [/packages/sdks/javascript](packages/sdks/javascript/) | `@devopness/sdk-js`   | JavaScript/TypeScript API SDK                               |
