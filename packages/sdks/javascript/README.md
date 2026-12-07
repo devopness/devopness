@@ -40,7 +40,7 @@ the URL to endpoint `POST /users/login` in the documentation is: `/#operation/lo
 
 #### Authentication with Personal Access Token
 
-Ensure you have a Personal Access Token from Devopness. If you don't have one, see [Add a Personal Access Token](https://www.devopness.com/docs/api-tokens/personal-access-tokens/add-personal-access-token).
+Ensure you have a Personal Access Token from Devopness. If you don't have one, see [Add a Personal Access Token](https://devopness.com/docs/api-tokens/personal-access-tokens/add-personal-access-token).
 
 **Option 1: Pass token during initialization**
 
@@ -67,7 +67,7 @@ const currentUser = await devopnessApi.users.getUserMe();
 
 #### Authentication with Project API Token
 
-Ensure you have a Project API Token from Devopness. If you don't have one, see [Add a Project API Token](https://www.devopness.com/docs/api-tokens/project-api-tokens/add-project-api-token).
+Ensure you have a Project API Token from Devopness. If you don't have one, see [Add a Project API Token](https://devopness.com/docs/api-tokens/project-api-tokens/add-project-api-token).
 
 ```javascript
 import { DevopnessApiClient } from '@devopness/sdk-js'

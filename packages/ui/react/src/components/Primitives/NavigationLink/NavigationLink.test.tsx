@@ -7,7 +7,7 @@ import { NavigationLink } from '.'
 import { getColor } from 'src/colors'
 
 const LINK_PROPS = {
-  url: 'https://www.devopness.com',
+  url: 'https://devopness.com',
 }
 
 describe('NavigationLink', () => {
@@ -21,7 +21,7 @@ describe('NavigationLink', () => {
   it('render correctly without props.children', () => {
     render(<NavigationLink to={LINK_PROPS.url} />)
 
-    const expectedText = screen.getByText('https://www.devopness.com')
+    const expectedText = screen.getByText('https://devopness.com')
     expect(expectedText).toBeInTheDocument()
   })
 
@@ -33,7 +33,7 @@ describe('NavigationLink', () => {
       />
     )
 
-    const expectedText = screen.getByText('https://www.devopness.com')
+    const expectedText = screen.getByText('https://devopness.com')
     expect(expectedText).toBeInTheDocument()
     expect(expectedText.getAttribute('color')).toEqual(getColor('purple.800'))
   })
@@ -51,7 +51,7 @@ describe('NavigationLink', () => {
       />
     )
 
-    const expectedText = screen.getByText('https://www.devopness.com')
+    const expectedText = screen.getByText('https://devopness.com')
     expect(expectedText).toBeInTheDocument()
     expect(expectedText).toHaveStyle('color: #ff0000;')
     expect(expectedText).toHaveStyle('background-color: #00ff00;')

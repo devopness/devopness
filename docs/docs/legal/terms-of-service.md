@@ -13,7 +13,7 @@ links:
 
 ## PLEASE READ THESE TERMS AND CONDITIONS (“Terms”) CAREFULLY BEFORE USING THIS PLATFORM
 
-We are **Devopness Tecnologia LTDA** trading as **Devopness**.
+We are **DEVOPNESS LIMITED**, a company incorporated in Ireland, trading as **Devopness**.
 
 By using our Platform you accept these Terms. If you do not agree to these Terms, you must not use our Platform.
 
@@ -104,8 +104,8 @@ In particular, we will not be liable for loss of profits, sales, business, or re
 
 ## GOVERNING LAW
 
-- **What laws apply to these Terms?** These terms are governed by English law and you can bring legal proceedings in the English courts.
+- **What laws apply to these Terms?** These terms are governed by Irish law and you can bring legal proceedings in the Irish courts.
   However if you are a consumer you may also benefit from any mandatory provisions of the law of the country in which you are resident. Nothing in these Terms affects your rights as a consumer to rely on such mandatory provisions of local law.
 - **Changes to these Terms.** As our service grows and improves, we might have to make changes to these Terms. We will do this by uploading the latest version with a date confirming when they went live.
 
-Effective 01 February 2023
+Effective 07 December 2026

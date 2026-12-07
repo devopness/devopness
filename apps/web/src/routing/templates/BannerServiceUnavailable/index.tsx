@@ -42,7 +42,7 @@ function formatLastUpdated(date: Date, now = new Date()) {
 
 const DOCS_URL = import.meta.env.VITE_DEVOPNESS_URL_DOCS
 const MCP_URL =
-  import.meta.env.VITE_DEVOPNESS_URL_MCP ?? 'https://www.devopness.com/mcp/'
+  import.meta.env.VITE_DEVOPNESS_URL_MCP ?? 'https://devopness.com/mcp/'
 const DISCORD_URL = import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD
 const GITHUB_URL = import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_SUPPORT
 
