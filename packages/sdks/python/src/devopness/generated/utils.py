@@ -3,14 +3,35 @@ Devopness API Python SDK - Painless essential DevOps to everyone
 """
 
 from typing import Any
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 __all__ = [
+    "encode_path_parameter",
     "parse_query_string",
 ]
 
 
 QueryStringParam = Any
+
+
+def encode_path_parameter(value: QueryStringParam) -> str:
+    """
+    Returns the percent-encoded form of a path parameter value.
+
+    Encodes reserved URL characters (?, #, /, %, etc.) so that a
+    caller-provided value cannot split the URL path or inject a query
+    string or fragment. Dots are also encoded, so values like ".." cannot
+    form dot-segments that servers or proxies might normalize into
+    parent-directory traversal and retarget the authenticated request to
+    a different endpoint.
+
+    Args:
+        value (QueryStringParam): The path parameter value.
+
+    Returns:
+        str: The encoded value, safe to interpolate into a URL path.
+    """
+    return quote(str(value), safe="").replace(".", "%2E")
 
 
 def parse_query_string(in_params: dict[str, QueryStringParam]) -> str:

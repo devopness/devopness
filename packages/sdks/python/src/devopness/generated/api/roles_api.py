@@ -17,7 +17,7 @@ from ..models import (
     RoleUpdate,
     RoleUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class RolesApiService(DevopnessBaseService):
@@ -46,7 +46,7 @@ class RolesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/roles",
+            f"/organizations/{encode_path_parameter(organization_id)}/roles",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -70,7 +70,7 @@ class RolesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/roles/{role_id}",
+            f"/roles/{encode_path_parameter(role_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -94,7 +94,7 @@ class RolesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/roles/{role_id}",
+            f"/roles/{encode_path_parameter(role_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -129,7 +129,7 @@ class RolesApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/roles",
+            f"/organizations/{encode_path_parameter(organization_id)}/roles",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -159,7 +159,7 @@ class RolesApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/roles/{role_id}",
+            f"/roles/{encode_path_parameter(role_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -194,7 +194,7 @@ class RolesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/roles",
+            f"/organizations/{encode_path_parameter(organization_id)}/roles",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -218,7 +218,7 @@ class RolesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/roles/{role_id}",
+            f"/roles/{encode_path_parameter(role_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -242,7 +242,7 @@ class RolesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/roles/{role_id}",
+            f"/roles/{encode_path_parameter(role_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -277,7 +277,7 @@ class RolesApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/organizations/{organization_id}/roles",
+            f"/organizations/{encode_path_parameter(organization_id)}/roles",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -307,7 +307,7 @@ class RolesApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/roles/{role_id}",
+            f"/roles/{encode_path_parameter(role_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

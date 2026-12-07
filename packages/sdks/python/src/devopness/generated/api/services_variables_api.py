@@ -16,7 +16,7 @@ from ..models import (
     VariableServiceCreate,
     VariableServiceCreatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class ServicesVariablesApiService(DevopnessBaseService):
@@ -53,7 +53,7 @@ class ServicesVariablesApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/services/{service_id}/variables",
+            f"/services/{encode_path_parameter(service_id)}/variables",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -96,7 +96,7 @@ class ServicesVariablesApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/services/{service_id}/variables",
+            f"/services/{encode_path_parameter(service_id)}/variables",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -140,7 +140,7 @@ class ServicesVariablesApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/services/{service_id}/variables",
+            f"/services/{encode_path_parameter(service_id)}/variables",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -183,7 +183,7 @@ class ServicesVariablesApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/services/{service_id}/variables",
+            f"/services/{encode_path_parameter(service_id)}/variables",
             f"?{query_string}" if query_string else "",
         ]
 

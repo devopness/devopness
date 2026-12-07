@@ -8,7 +8,7 @@ Note:
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import ResourceLinkRelation
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class ResourceLinksApiService(DevopnessBaseService):
@@ -38,7 +38,7 @@ class ResourceLinksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/resource-links/{resource_type}/{resource_id}/{child_type}/{child_id}/link",
+            f"/resource-links/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}/{encode_path_parameter(child_type)}/{encode_path_parameter(child_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -75,7 +75,7 @@ class ResourceLinksApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/resource-links/{resource_type}/{resource_id}",
+            f"/resource-links/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -118,7 +118,7 @@ class ResourceLinksApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/resource-links/{resource_type}/{resource_id}/{link_type}",
+            f"/resource-links/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}/{encode_path_parameter(link_type)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -149,7 +149,7 @@ class ResourceLinksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/resource-links/{resource_type}/{resource_id}/{child_type}/{child_id}/unlink",
+            f"/resource-links/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}/{encode_path_parameter(child_type)}/{encode_path_parameter(child_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -185,7 +185,7 @@ class ResourceLinksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/resource-links/{resource_type}/{resource_id}/{child_type}/{child_id}/link",
+            f"/resource-links/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}/{encode_path_parameter(child_type)}/{encode_path_parameter(child_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -222,7 +222,7 @@ class ResourceLinksApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/resource-links/{resource_type}/{resource_id}",
+            f"/resource-links/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -265,7 +265,7 @@ class ResourceLinksApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/resource-links/{resource_type}/{resource_id}/{link_type}",
+            f"/resource-links/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}/{encode_path_parameter(link_type)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -296,7 +296,7 @@ class ResourceLinksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/resource-links/{resource_type}/{resource_id}/{child_type}/{child_id}/unlink",
+            f"/resource-links/{encode_path_parameter(resource_type)}/{encode_path_parameter(resource_id)}/{encode_path_parameter(child_type)}/{encode_path_parameter(child_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)

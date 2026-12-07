@@ -8,6 +8,7 @@ Note:
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import HookRequest
+from ..utils import encode_path_parameter
 
 
 class HookRequestsApiService(DevopnessBaseService):
@@ -31,7 +32,7 @@ class HookRequestsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/hook-requests/{hook_request_id}",
+            f"/hook-requests/{encode_path_parameter(hook_request_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -61,7 +62,7 @@ class HookRequestsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/hook-requests/{hook_request_id}",
+            f"/hook-requests/{encode_path_parameter(hook_request_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

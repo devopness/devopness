@@ -16,6 +16,7 @@ from ..models import (
     StepPipelineUpdate,
     StepPipelineUpdatePlain,
 )
+from ..utils import encode_path_parameter
 
 
 class PipelinesStepsApiService(DevopnessBaseService):
@@ -44,7 +45,7 @@ class PipelinesStepsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/steps",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/steps",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -70,7 +71,7 @@ class PipelinesStepsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/steps/{step_id}/link",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/steps/{encode_path_parameter(step_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -96,7 +97,7 @@ class PipelinesStepsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/steps/{step_id}/unlink",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/steps/{encode_path_parameter(step_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -127,7 +128,7 @@ class PipelinesStepsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/steps/{step_id}",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/steps/{encode_path_parameter(step_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -162,7 +163,7 @@ class PipelinesStepsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/steps",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/steps",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -188,7 +189,7 @@ class PipelinesStepsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/steps/{step_id}/link",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/steps/{encode_path_parameter(step_id)}/link",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -214,7 +215,7 @@ class PipelinesStepsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/steps/{step_id}/unlink",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/steps/{encode_path_parameter(step_id)}/unlink",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -245,7 +246,7 @@ class PipelinesStepsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/steps/{step_id}",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/steps/{encode_path_parameter(step_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

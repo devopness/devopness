@@ -8,7 +8,7 @@ Note:
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import HookRelation
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class ApplicationsHooksApiService(DevopnessBaseService):
@@ -43,7 +43,7 @@ class ApplicationsHooksApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/applications/{application_id}/hooks",
+            f"/applications/{encode_path_parameter(application_id)}/hooks",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -85,7 +85,7 @@ class ApplicationsHooksApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/applications/{application_id}/hooks",
+            f"/applications/{encode_path_parameter(application_id)}/hooks",
             f"?{query_string}" if query_string else "",
         ]
 

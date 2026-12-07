@@ -16,7 +16,7 @@ from ..models import (
     SocialAccountRelation,
     SocialAccountStatus,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class SocialAccountsApiService(DevopnessBaseService):
@@ -67,7 +67,7 @@ class SocialAccountsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/social-accounts/{social_account_id}",
+            f"/social-accounts/{encode_path_parameter(social_account_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -91,7 +91,7 @@ class SocialAccountsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/social-accounts/{social_account_provider}",
+            f"/social-accounts/{encode_path_parameter(social_account_provider)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -115,7 +115,7 @@ class SocialAccountsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/social-accounts/{social_account_provider}/status",
+            f"/social-accounts/{encode_path_parameter(social_account_provider)}/status",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -206,7 +206,7 @@ class SocialAccountsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/social-accounts/{social_account_id}",
+            f"/social-accounts/{encode_path_parameter(social_account_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -230,7 +230,7 @@ class SocialAccountsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/social-accounts/{social_account_provider}",
+            f"/social-accounts/{encode_path_parameter(social_account_provider)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -254,7 +254,7 @@ class SocialAccountsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/social-accounts/{social_account_provider}/status",
+            f"/social-accounts/{encode_path_parameter(social_account_provider)}/status",
         ]
 
         endpoint: str = "".join(endpoint_parts)

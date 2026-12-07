@@ -4,7 +4,12 @@
         {{/hasQueryParams}}
 
         endpoint_parts = [
-            {{#hasPathParams}}f{{/hasPathParams}}"{{{path}}}",
+            {{#hasPathParams}}"{{{path}}}".format(
+                **{
+                {{#pathParams}}"{{baseName}}": encode_path_parameter({{paramName}}),
+                {{/pathParams}}}
+            ),
+            {{/hasPathParams}}{{^hasPathParams}}"{{{path}}}",{{/hasPathParams}}
             {{#hasQueryParams}}f"?{query_string}" if query_string else "",{{/hasQueryParams}}
         ]
 
