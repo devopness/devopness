@@ -1,7 +1,6 @@
 # AGENTS
 
-Action-oriented guidance for AI agents and contributors working in `apps/web`. For repository-wide process, read [CONTRIBUTING.md](../../CONTRIBUTING.md).
-For repository-wide rules, see the root [AGENTS.md](../../AGENTS.md).
+Action-oriented guidance for AI agents and contributors working in `apps/web`. For repository-wide rules, see the root [AGENTS.md](../../AGENTS.md).
 
 ## Commands
 
@@ -16,6 +15,8 @@ bun run test
 bun run lint:fix       # preferred auto-fix pass
 bun run tan:generate-routes   # after adding/removing route files
 ```
+
+Before opening a PR for app changes, run `bun run lint` and `bun run build` from this directory.
 
 Set `DEVOPNESS_URL_API` in `.env` (and `CLERK_PUBLISHABLE_KEY` when needed). Restart the dev server after `.env` changes.
 
@@ -74,10 +75,3 @@ describe('MyComponent', () => {
 ```
 
 MSW: `tests/msw/paths/[resource]/handlers.ts` and response mocks.
-
-## Git and pull requests
-
-- Default branch: **`main`**.
-- Commits and PR titles: [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, …).
-- PR descriptions must follow [../../.github/PULL_REQUEST_TEMPLATE.md](../../.github/PULL_REQUEST_TEMPLATE.md) (validated in CI). Link GitHub issues with `Closes #123`, a full issue URL, or `N/A`.
-- Run `bun run lint` and `bun run build` in `apps/web` before opening a PR when you touch app code or config.
