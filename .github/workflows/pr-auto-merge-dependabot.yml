@@ -22,6 +22,10 @@ jobs:
         with:
           github-token: '${{ secrets.GITHUB_TOKEN }}'
 
+      # Auto-merge only when every updated dependency is a semver patch or minor bump.
+      # Security updates also need their manifest in /, /packages/sdks/javascript or
+      # /packages/sdks/python; elsewhere they wait for a human. Majors, missing or
+      # unknown update types always wait for a human. Merge still waits for required checks.
       - name: Evaluate auto-merge eligibility
         id: eligibility
         env:
