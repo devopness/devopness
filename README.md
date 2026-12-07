@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://devopness.com/">
-    <img src="https://assets.devopness.com/images/logo-devopness-primary.svg" alt="Devopness" width="220">
+    <img src="https://assets.devopness.com/images/logo-devopness-primary.svg" alt="Devopness logo" width="220">
   </a>
 </p>
 
@@ -10,11 +10,13 @@
 
 <p align="center"><strong>One platform · Any cloud · Any stack</strong></p>
 
-# Devopness
+# Devopness: server management and cloud deployment for teams of humans and AI agents
 
-Deploy apps and **provision cloud infrastructure from scratch** on AWS, Azure, GCP, DigitalOcean, and Hetzner: in accounts you control.
+Devopness is a server management and cloud deployment platform. It provisions servers and cloud infrastructure in your own AWS, Azure, Google Cloud, DigitalOcean or Hetzner account and deploys your apps, from a web app, an API, or any AI agent through one MCP server.
 
-One platform to replace many tools: Terraform + Ansible + Jenkins + PaaS (Vercel, Heroku, etc), and stack-specific server panels.
+Deploy apps and **provision cloud infrastructure from scratch** on AWS, Azure, Google Cloud (GCP), DigitalOcean, and Hetzner: in accounts you control.
+
+One platform to replace many tools: Terraform, Ansible, Jenkins, hosted PaaS like Vercel or Heroku, and stack-specific server panels.
 
 Manage apps, Linux servers, and cloud infrastructure from anywhere: web, mobile, API, or natural language in your AI agent through MCP. No SSH or cloud console for routine work.
 
@@ -49,7 +51,7 @@ Example prompt:
 
 Starting the MCP server prompts you to log in with your Devopness account.
 
-**MCP-compatible clients:** Cursor, VS Code, Claude Code, Codex CLI, Gemini CLI, Windsurf, Zed, Warp, JetBrains AI, and more. See step-by-step guides in [MCP docs](https://devopness.com/docs/mcp/).
+**MCP-compatible clients:** Cursor, VS Code, Claude Code, Codex CLI, Gemini CLI, Windsurf, Zed, Warp, JetBrains AI, and more. See the [Devopness MCP server setup guides](https://devopness.com/docs/mcp/).
 
 ## What Devopness replaces
 
@@ -91,7 +93,7 @@ For developers, team leads, founders, and agencies shipping on cloud infrastruct
 
 <p align="center">
   <a href="https://devopness.com/">
-    <img src="https://assets.devopness.com/images/site-case-deploy.png" alt="Devopness deploy flow" width="640">
+    <img src="https://assets.devopness.com/images/site-case-deploy.png" alt="Devopness web app showing network provisioning, server setup and an application deploy to production, each with step-by-step status and logs" width="640">
   </a>
 </p>
 
@@ -101,13 +103,24 @@ Open source packages and documentation for [Devopness](https://devopness.com/):
 
 | Path                                                   | Package               | Description                                                 |
 | :----------------------------------------------------- | :-------------------- | :---------------------------------------------------------- |
-| [/apps/web](apps/web/)                                 | `devopness-web`       | Devopness web application                                   |
+| [/apps/web](apps/web/)                                 | `devopness-web`       | Devopness web app (the dashboard at app.devopness.com)    |
 | [/apps/api-docs](apps/api-docs/)                       | API docs site         | OpenAPI documentation generator                             |
 | [/docs](docs/)                                         | Documentation         | Product docs                                                |
 | [/packages/sdks/javascript](packages/sdks/javascript/) | `@devopness/sdk-js`   | JavaScript/TypeScript API SDK                               |
 | [/packages/sdks/python](packages/sdks/python/)         | `devopness`           | Python API SDK                                              |
 | [/packages/ui/react](packages/ui/react/)               | `@devopness/ui-react` | React design system                                         |
 | [/examples/applications](examples/applications/)       | Examples              | Sample app integrations (Rails, Express, Laravel, and more) |
+
+## FAQ
+
+**Is Devopness open source?**
+The web app, SDKs, React design system and documentation in this repository are open source under the Apache License 2.0. The Devopness API that powers them is a hosted service.
+
+**Does Devopness run in my cloud account?**
+Yes. Devopness provisions servers and infrastructure in your own cloud accounts (AWS, Azure, Google Cloud, DigitalOcean, Hetzner), so you keep control of your resources and bills.
+
+**Can AI agents use Devopness?**
+Yes. One MCP server lets AI agents such as Claude Code, Cursor, Codex CLI and Gemini CLI provision servers, deploy apps and manage infrastructure across every supported cloud.
 
 ## Community
 
