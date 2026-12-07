@@ -22,7 +22,7 @@ tags:
       > reach out to the `devopness` API team on [our GitHub open source repository](https://github.com/devopness/devopness/issues/new/choose).
 
       ## Introduction
-      devopness's API exposes all `devopness` features via a standardized programmatic interface. Through devopness API a registered Devopness user can perform every operation you can do on https://devopness.com web interfaces and mobile apps.
+      devopness's API exposes all `devopness` features via a standardized programmatic interface. Through devopness API a registered Devopness user can perform every operation you can do on https://www.devopness.com web interfaces and mobile apps.
 
       ## Getting started
       To start using the `devopness` API you will need an **API Token**. Go to the [API Tokens](#tag/API-Tokens) section to learn about the different types of tokens and how to generate them.
