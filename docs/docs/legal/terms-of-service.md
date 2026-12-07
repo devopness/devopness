@@ -13,7 +13,7 @@ links:
 
 ## PLEASE READ THESE TERMS AND CONDITIONS (“Terms”) CAREFULLY BEFORE USING THIS PLATFORM
 
-We are **Devopness Tecnologia LTDA** trading as **Devopness**.
+We are **DEVOPNESS LIMITED**, a company incorporated in Ireland, trading as **Devopness**.
 
 By using our Platform you accept these Terms. If you do not agree to these Terms, you must not use our Platform.
 
