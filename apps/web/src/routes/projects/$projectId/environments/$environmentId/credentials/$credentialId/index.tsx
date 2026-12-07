@@ -1,0 +1,45 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { FormLoading } from '@devopness/ui-react'
+import { parseParams } from 'src/constants/params'
+import { useAuth } from 'src/services/clerk/auth'
+import useProject from 'src/services/hooks/project'
+import { Redirect } from 'src/utils/routerRedirect'
+
+const headMetadata = {
+  meta: [
+    {
+      title: 'Credential Details - Devopness',
+      name: 'description',
+      content: 'View credential details.',
+    },
+  ],
+}
+
+export const Route = createFileRoute(
+  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/'
+)({
+  component: RouteComponent,
+  head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
+})
+
+function RouteComponent() {
+  const { isLoaded } = useAuth()
+  const { projectId, credentialId } = Route.useParams()
+  const { data: project, isLoading: isProjectLoading } = useProject(projectId)
+
+  if (!isLoaded || isProjectLoading) {
+    return <FormLoading />
+  }
+
+  const urlSlug = project?.organization?.url_slug ?? ''
+
+  return (
+    <Redirect
+      to={`/@${urlSlug}/credentials/${credentialId}`}
+      replace
+    />
+  )
+}

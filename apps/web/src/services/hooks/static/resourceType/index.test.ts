@@ -1,0 +1,87 @@
+import '@testing-library/jest-dom'
+
+import { renderHook, waitFor } from '@testing-library/react'
+import { faker } from '@faker-js/faker'
+import { http, HttpResponse } from 'msw'
+import { buildMockUrl } from 'tests-utils/msw/buildMockUrl'
+import { resourceTypesOptionsStaticMock } from 'tests-utils/msw/static/resource-types/responseMock'
+import {
+  BASE_ENDPOINT_GET_RESOURCE_TYPES_OPTIONS,
+  resourceTypesOptions,
+} from 'tests-utils/msw/static/resource-types/utils'
+import server from 'tests-utils/server'
+
+import { useStaticResourceType } from '.'
+
+describe('useStaticResourceType', () => {
+  const resourceTypeTestVariations = resourceTypesOptions.map(
+    (resourceType, index) => ({
+      resourceType,
+      expectedData: resourceTypesOptionsStaticMock[index],
+    })
+  )
+  describe.each(resourceTypeTestVariations)(
+    'when "resourceType" is "$resourceType"',
+    ({ expectedData, resourceType }) => {
+      it('should return data correctly', async () => {
+        const someKeyToForceReFetch = faker.word.words()
+        const { result } = renderHook(() =>
+          useStaticResourceType(resourceType, true, someKeyToForceReFetch)
+        )
+
+        await waitFor(() => {
+          expect(result.current.isLoading).toBeFalsy()
+        })
+
+        expect(result.current.data).toStrictEqual(expectedData)
+        expect(result.current.isError).toBeFalsy()
+      })
+
+      it('should return error correctly', async () => {
+        /**
+         * `server.use()` prepends only this error response. The global cleanup
+         * can then restore the initial success handler without replacing
+         * unrelated handlers during this test.
+         */
+        server.use(
+          http.get(
+            buildMockUrl(BASE_ENDPOINT_GET_RESOURCE_TYPES_OPTIONS),
+            () =>
+              new HttpResponse('Internal Server Error', {
+                status: 500,
+              })
+          )
+        )
+
+        // An error-only key prevents cached success data from satisfying this case.
+        const cacheKey = `static/resource-types-error-${resourceType}`
+
+        const { result } = renderHook(() =>
+          useStaticResourceType(resourceType, true, cacheKey)
+        )
+
+        /**
+         * Cached data can make `isLoading` false before this request resolves.
+         * Waiting for the expected error prevents stale success state from
+         * satisfying the assertion.
+         */
+        await waitFor(() => {
+          expect(result.current.isError).toBeTruthy()
+        })
+
+        expect(result.current.data).toBeUndefined()
+      })
+
+      it('should not fetch data when "fetch" is false', async () => {
+        const someKeyToForceReFetch = faker.word.words()
+        const { result } = renderHook(() =>
+          useStaticResourceType(resourceType, false, someKeyToForceReFetch)
+        )
+
+        expect(result.current.data).toBeUndefined()
+        expect(result.current.isLoading).toBeFalsy()
+        expect(result.current.isError).toBeFalsy()
+      })
+    }
+  )
+})

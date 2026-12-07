@@ -1,0 +1,11 @@
+name: Auto Merge Dependabot
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+    branches: [main]
+
+jobs:
+  auto_merge_dependabot:
+    uses: devopness/devopness/.github/workflows/pr-auto-merge-dependabot.yml@main
+    secrets: inherit

@@ -1,0 +1,42 @@
+import { VariableForm } from '@components/Variables/Form'
+import { createFileRoute } from '@tanstack/react-router'
+import { FormLoading } from '@devopness/ui-react'
+import { parseParams } from 'src/constants/params'
+import { useAuth } from 'src/services/clerk/auth'
+
+const headMetadata = {
+  meta: [
+    {
+      title: 'Edit Variable - Devopness',
+      name: 'description',
+      content: 'Edit your variable.',
+    },
+  ],
+}
+
+export const Route = createFileRoute(
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit/'
+)({
+  component: RouteComponent,
+  head: () => headMetadata,
+  params: { parse: parseParams },
+})
+
+function RouteComponent() {
+  const { projectId, environmentId, serverId, variableId } = Route.useParams()
+
+  const { isLoaded } = useAuth()
+
+  if (!isLoaded) return <FormLoading />
+
+  return (
+    <VariableForm
+      mode="edit"
+      resourceId={serverId}
+      resourceType="servers"
+      projectId={projectId}
+      environmentId={environmentId}
+      variableId={variableId}
+    />
+  )
+}

@@ -1,0 +1,1 @@
+export { usePipelinesByResource } from './pipelinesByResource'

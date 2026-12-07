@@ -1,0 +1,28 @@
+name: "PR - Stale PRs & issues handler"
+
+on:
+  workflow_dispatch: # allows workflow to be manually triggered from GitHub UI
+  schedule:
+    - cron: "0 5 * * *" # runs at 5am UTC
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v8
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          # issues, if we ever enable issues in this repo
+          days-before-issue-stale: 30
+          days-before-issue-close: 5
+          stale-issue-label: "no-issue-activity"
+          stale-issue-message: |
+            This issue is stale because it has been open 30 days with no activity.
+            Please comment or this will be automatically closed in 5 days.
+          # pull requests
+          days-before-pr-stale: 5
+          days-before-pr-close: 7
+          stale-pr-label: "no-pr-activity"
+          stale-pr-message: |
+            This pull request is stale because it has been open for 5 days with no activity.
+            Please comment or this pull request will be automatically closed in 7 days.

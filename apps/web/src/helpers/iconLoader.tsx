@@ -1,0 +1,50 @@
+import React from 'react'
+import type { ButtonProps, Icon } from '@devopness/ui-react'
+import { Button, iconLoader } from '@devopness/ui-react'
+
+type IconLoaderProps = {
+  id?: string
+  accessorName?: Icon
+  size?: number
+  color?: string
+  opacity?: number
+  label?: string
+  text?: string
+  children?: React.ReactNode
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
+  buttonType?: ButtonProps['buttonType']
+}
+
+function IconLoader({
+  accessorName,
+  size = 13,
+  color = '',
+  opacity = 1,
+  label = '',
+  text = '',
+  children,
+  onClick,
+  id,
+  buttonType,
+}: IconLoaderProps) {
+  return (
+    <Button
+      id={id}
+      buttonType={buttonType}
+      onClick={onClick}
+      noPadding
+    >
+      <>{iconLoader(accessorName, size, color, opacity, label)}</>
+      {text && <span>{text}</span>}
+      {children}
+    </Button>
+  )
+}
+
+export default iconLoader
+export { IconLoader }
+export type {
+  Icon,
+  /** @deprecated use Icon instead */
+  Icon as IconType,
+}

@@ -1,0 +1,264 @@
+import { useMemo, useState } from 'react'
+import {
+  Button,
+  Input,
+  Label,
+  FormText,
+  Review,
+  type OptionProps,
+  Select,
+} from '@devopness/ui-react'
+import { Controller, useFormContext } from 'react-hook-form-v7'
+import { RootDirectoryPrefix } from 'src/components/Forms/RootDirectoryPrefix'
+import NavigationLink from 'src/components/NavigationLink'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
+import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useApplications } from 'src/services/hooks/applications'
+import type { useDaemon } from 'src/services/hooks/daemon'
+import int from 'src/utils/int'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined } from 'src/utils/typeGuards'
+
+type WorkingDirectoryStepFormData = {
+  application?: OptionProps<number | 'redirect'> | null
+  working_directory?: string | null
+}
+
+type WorkingDirectoryStepProps = {
+  daemon: ReturnType<typeof useDaemon>['data']
+  projectId: number
+  environmentId: number
+}
+
+const ADD_NEW_APPLICATION = {
+  icon: 'add',
+  label: `Create a new ${label.application}`,
+  value: 'redirect',
+  isCreateLink: true,
+} as const satisfies OptionProps<'redirect'>
+
+function WorkingDirectoryStep({
+  daemon,
+  projectId,
+  environmentId,
+}: WorkingDirectoryStepProps) {
+  const applicationId = int(
+    new URL(location.href).searchParams.get('application-id')
+  )
+  const [isApplicationReadOnly, setIsApplicationReadOnly] = useState(false)
+
+  const [isApplicationEditReadOnly, setIsApplicationEditReadOnly] = useState(
+    isDefined(daemon)
+  )
+
+  const [
+    showApplicationEditWarningMessage,
+    setShowApplicationEditWarningMessage,
+  ] = useState(false)
+
+  const { register, formState, control, setValue, clearErrors } =
+    useFormContext<WorkingDirectoryStepFormData>()
+  const { data, isLoading: isLoadingApplications } = useApplications({
+    environmentId,
+    options: {
+      onSuccess: ({ data }) => {
+        const defaultApplication = data.find(({ id }) => id === applicationId)
+
+        if (!isDefined(defaultApplication)) return
+
+        setValue('application', {
+          label: defaultApplication.name,
+          value: defaultApplication.id,
+        })
+        setIsApplicationReadOnly(true)
+      },
+    },
+  })
+
+  const applicationOptions = useMemo(
+    () => [
+      ...data.map(({ id, name }) => ({
+        label: name,
+        value: id,
+      })),
+      ADD_NEW_APPLICATION,
+    ],
+    [data]
+  )
+
+  const formValues = useFormValuesV7<WorkingDirectoryStepFormData>()
+
+  if (formValues.application?.value === 'redirect') {
+    return (
+      <Redirect
+        to={`/projects/${projectId}/environments/${environmentId}/applications/add`}
+      />
+    )
+  }
+
+  const application = formValues.application
+
+  return (
+    <>
+      <FormText
+        title={`Configure ${label.daemon} directory`}
+        subTitle={`
+          Configure the ${label.application} and directory for your ${label.daemon}
+          to customize its functionality according to your needs.
+        `}
+      />
+
+      <ConditionalComponent condition={showApplicationEditWarningMessage}>
+        <div
+          style={{
+            paddingTop: '1rem',
+          }}
+        >
+          <Review
+            icon="cloudWarning"
+            iconColor={getColor('amber.500')}
+            backgroundColor={getColor('amber.150')}
+            hasPrefixMargin={false}
+            prefix="WARNING:"
+            content={`
+              After changing the ${label.application}, remember
+              to redeploy the ${label.daemon}. This
+              ensures that it can keep the reference
+              to the updated ${label.application} directory.
+            `}
+          />
+        </div>
+      </ConditionalComponent>
+
+      <Label
+        key="application_label"
+        value={label.application}
+        isOptional
+        helpValue={`The ${label.application} from the current ${label.environment} associated with this ${label.daemon}.`}
+      />
+      <div
+        style={{
+          display: 'flex',
+          gap: '0.625rem',
+        }}
+      >
+        <Controller
+          control={control}
+          render={({
+            field: { name, onBlur, onChange, value },
+            fieldState,
+          }) => (
+            <Select<number | 'redirect'>
+              isClearable={!isApplicationReadOnly && !isApplicationEditReadOnly}
+              options={applicationOptions}
+              error={fieldState.error}
+              isLoading={isLoadingApplications}
+              isReadOnly={isApplicationReadOnly || isApplicationEditReadOnly}
+              shouldAutoSelectSingleOption={false}
+              onChange={async (e) => {
+                // await onChange is needed to trigger repository
+                // validation with the updated value
+                await onChange(e)
+                clearErrors('working_directory')
+                setValue('working_directory', '')
+              }}
+              name={name}
+              onBlur={onBlur}
+              value={value}
+            />
+          )}
+          key="application"
+          name="application"
+          defaultValue={
+            isDefined(daemon?.application)
+              ? {
+                  label: daemon.application.name,
+                  value: daemon.application.id,
+                }
+              : null
+          }
+        />
+        <ConditionalComponent condition={isDefined(daemon)}>
+          <Button
+            type="button"
+            style={{
+              borderColor: getColor('slate.300'),
+              backgroundColor: getColor('gray.200'),
+            }}
+            buttonType="outlinedAuxiliary"
+            onClick={() => {
+              setIsApplicationEditReadOnly((enabled) => !enabled)
+              setShowApplicationEditWarningMessage((enabled) => !enabled)
+            }}
+          >
+            {iconLoader('edit', 18, getColor('slate.400'))}
+          </Button>
+        </ConditionalComponent>
+      </div>
+
+      <Label
+        value="Working Directory"
+        isOptional={isDefined(application)}
+        helpValue={`
+          The directory from which the command will be executed.
+          If the ${label.daemon} is linked to an ${label.application},
+          the working directory is relative to the ${label.application}
+          directory.
+        `}
+      />
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem',
+        }}
+      >
+        <ConditionalComponent condition={isDefined(application)}>
+          <RootDirectoryPrefix>
+            <ConditionalWrapper
+              condition={application?.value !== 'redirect'}
+              wrapper={(children) => (
+                <NavigationLink
+                  isExternalUrl
+                  to={
+                    isDefined(application) && application.value !== 'redirect'
+                      ? `/projects/${projectId}/environments/${environmentId}/applications/${application.value}`
+                      : undefined
+                  }
+                >
+                  {children}
+                </NavigationLink>
+              )}
+            >
+              {application?.label}
+            </ConditionalWrapper>
+            {' /'}
+          </RootDirectoryPrefix>
+        </ConditionalComponent>
+        <div
+          style={{
+            flex: '1',
+          }}
+        >
+          <Input
+            type="text"
+            key="working_directory"
+            placeholder={isDefined(application) ? 'app' : '/app'}
+            error={formState.errors?.working_directory}
+            {...register('working_directory', {
+              required: !isDefined(application),
+            })}
+            defaultValue={daemon?.working_directory ?? ''}
+          />
+        </div>
+      </div>
+    </>
+  )
+}
+
+export { WorkingDirectoryStep }
+export type { WorkingDirectoryStepFormData }

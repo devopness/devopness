@@ -1,0 +1,112 @@
+import React from 'react'
+import {
+  Input,
+  Label,
+  FormText,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
+import type { useStaticResource } from '@hooks/static'
+import { Controller, useFormContext } from 'react-hook-form-v7'
+import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import type { useVirtualHost } from 'src/services/hooks/virtualHost'
+import { isDefined } from 'src/utils/typeGuards'
+
+type DetailsStepFormData = {
+  type: OptionProps<
+    NonNullable<DetailsStepPageProps['virtualHostTypes']>[number]['name']
+  >
+  name: string
+}
+
+type DetailsStepPageProps = {
+  virtualHost: ReturnType<typeof useVirtualHost>['data']
+  virtualHostTypes:
+    | NonNullable<
+        ReturnType<typeof useStaticResource<'virtual-host'>>['data']
+      >['virtual_host_types']
+    | undefined
+}
+
+function DetailsStep({ virtualHost, virtualHostTypes }: DetailsStepPageProps) {
+  const { register, formState, control } = useFormContext<DetailsStepFormData>()
+
+  const formValues = useFormValuesV7<DetailsStepFormData>()
+
+  const virtualHostTypeOptions = (virtualHostTypes?.map((virtualHostType) => ({
+    label: virtualHostType.name_human_readable,
+    value: virtualHostType.name,
+  })) ?? []) satisfies OptionProps[]
+
+  return (
+    <>
+      <FormText
+        title={`Provide ${formatResourceTypePluralToHumanReadable('virtual-hosts')} details`}
+        subTitle={`
+          A ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()} enables
+          access to servers and applications through public accessible URLs,
+          follow the prompts below to manage your ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}
+          and define its hostname
+        `}
+      />
+
+      <Label
+        key="type_label"
+        value={`${formatResourceTypePluralToHumanReadable('virtual-hosts')} type`}
+        helpValue={`
+          A ${formatResourceTypePluralToHumanReadable('virtual-hosts')} can be: 'IP-based', which means
+          it serves an application when accessed by IP address (e.g.: http://34.237.136.146); or
+          'name-based', which means the virtual host serves an application when accessed by domain
+          name (e.g.: https://subdomain.example.com).
+        `}
+      />
+      <Controller
+        control={control}
+        key="type"
+        name="type"
+        render={({ field, fieldState }) => (
+          <Select
+            options={virtualHostTypeOptions}
+            error={fieldState.error}
+            isReadOnly={isDefined(virtualHost)}
+            {...field}
+          />
+        )}
+        rules={{
+          required: true,
+        }}
+        defaultValue={
+          isDefined(virtualHost)
+            ? virtualHostTypeOptions.find(
+                ({ value }) => virtualHost.type === value
+              )
+            : virtualHostTypeOptions.find(({ value }) => value === 'name-based')
+        }
+      />
+
+      <Label
+        key="hostname_label"
+        value="Hostname"
+        helpValue={`Provide the ${formValues.type?.value === 'ip-based' ? 'IP address' : 'name'} for the ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}.`}
+      />
+      <Input
+        type="text"
+        key="name"
+        placeholder={
+          formValues.type?.value === 'ip-based'
+            ? '32.211.239.97'
+            : 'www.my-awesome-application.com'
+        }
+        error={formState.errors?.name}
+        {...register('name', {
+          required: true,
+        })}
+        defaultValue={virtualHost?.name}
+      />
+    </>
+  )
+}
+
+export type { DetailsStepFormData }
+export { DetailsStep }

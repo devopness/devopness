@@ -1,0 +1,59 @@
+import { Input, Label } from '@devopness/ui-react'
+import { useFormContext } from 'react-hook-form-v7'
+import type useRole from 'src/services/hooks/role'
+import { FormText, TextArea } from '@devopness/ui-react'
+
+type DetailsStepFormData = {
+  name: string
+  description?: string
+}
+
+interface DetailsStepProps {
+  role: ReturnType<typeof useRole>['data']
+  mode: 'add' | 'edit'
+}
+
+function DetailsStep({ role, mode }: DetailsStepProps) {
+  const { register, formState } = useFormContext<DetailsStepFormData>()
+  const isAddMode = mode === 'add'
+
+  return (
+    <>
+      <FormText
+        title={isAddMode ? 'Create a role' : 'Edit role'}
+        subTitle="In Devopness, roles define permissions that control what actions team members can perform. Roles are used to link teams to organizations, projects, or environments with specific access levels."
+      />
+
+      <Label
+        value="Name"
+        helpValue="A name that describes this role's purpose. Examples: 'Project Admin', 'Developer', 'Read-Only Viewer', 'Database Manager', 'DevOps Engineer'."
+      />
+      <Input
+        type="text"
+        key="name"
+        error={formState.errors?.name}
+        {...register('name', {
+          required: true,
+        })}
+        defaultValue={role?.name}
+        placeholder="Project Admin"
+      />
+
+      <Label
+        value="Description"
+        isOptional
+        helpValue="Explain what this role can do. Examples: 'Can deploy applications and manage environments', 'Read-only access for monitoring', 'Full database configuration access'."
+      />
+      <TextArea
+        key="description"
+        error={formState.errors?.description}
+        {...register('description')}
+        defaultValue={role?.description}
+        placeholder="Can deploy applications and manage environment settings"
+      />
+    </>
+  )
+}
+
+export type { DetailsStepFormData }
+export { DetailsStep }

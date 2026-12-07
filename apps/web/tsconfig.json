@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "rootDir": ".",
+    "rootDirs": ["src", "tests"],
+    "outDir": "./dist",
+    "target": "esnext",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "checkJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    // Using 'bundler' resolution for better compatibility with modern bundlers (like Vite).
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "paths": {
+      "@components/*": ["./src/components/*"],
+      "src/*": ["./src/*"],
+      "app": ["./src/app/*"],
+      "assets": ["./src/assets/*"],
+      "@assets/*": ["./src/assets/*"],
+      "tests-utils/custom-render": ["./tests/custom-render.tsx"],
+      "tests-utils/msw/*": ["./tests/msw/paths/*"],
+      "tests-utils/server": ["./tests/msw/server.ts"],
+      "tests/setupTests": ["./tests/setupTests.ts"],
+      "@hooks/static": ["./src/services/hooks/static/index.ts"]
+    },
+    "types": ["vite/client"],
+    "noEmit": true
+  },
+  "exclude": ["node_modules", ".next/", "build/", "out/", "public/"],
+  "include": [
+    "src/**/*",
+    "tests/**/*",
+    "./dist/types/**/*.ts",
+    "./next-env.d.ts",
+    "dist/types/**/*.ts",
+    "dist/dev/types/**/*.ts",
+    "build/types/**/*.ts",
+    "build/dev/types/**/*.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ]
+}
