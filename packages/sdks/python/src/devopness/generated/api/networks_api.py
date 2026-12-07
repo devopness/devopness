@@ -17,7 +17,7 @@ from ..models import (
     NetworkUpdate,
     NetworkUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class NetworksApiService(DevopnessBaseService):
@@ -46,7 +46,7 @@ class NetworksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/networks",
+            f"/environments/{encode_path_parameter(environment_id)}/networks",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -70,7 +70,7 @@ class NetworksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/networks/{network_id}",
+            f"/networks/{encode_path_parameter(network_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -94,7 +94,7 @@ class NetworksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/networks/{network_id}",
+            f"/networks/{encode_path_parameter(network_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -118,7 +118,7 @@ class NetworksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/networks/{network_id}/get-status",
+            f"/networks/{encode_path_parameter(network_id)}/get-status",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -162,7 +162,7 @@ class NetworksApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/networks",
+            f"/environments/{encode_path_parameter(environment_id)}/networks",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -192,7 +192,7 @@ class NetworksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/networks/{network_id}",
+            f"/networks/{encode_path_parameter(network_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -227,7 +227,7 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/networks",
+            f"/environments/{encode_path_parameter(environment_id)}/networks",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -251,7 +251,7 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/networks/{network_id}",
+            f"/networks/{encode_path_parameter(network_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -275,7 +275,7 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/networks/{network_id}",
+            f"/networks/{encode_path_parameter(network_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -299,7 +299,7 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/networks/{network_id}/get-status",
+            f"/networks/{encode_path_parameter(network_id)}/get-status",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -343,7 +343,7 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/networks",
+            f"/environments/{encode_path_parameter(environment_id)}/networks",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -373,7 +373,7 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/networks/{network_id}",
+            f"/networks/{encode_path_parameter(network_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

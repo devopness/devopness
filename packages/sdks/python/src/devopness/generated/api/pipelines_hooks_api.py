@@ -17,7 +17,7 @@ from ..models import (
     HookTypeParam,
     HookTypeParamPlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class PipelinesHooksApiService(DevopnessBaseService):
@@ -51,7 +51,7 @@ class PipelinesHooksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/hooks/{hook_type}",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/hooks/{encode_path_parameter(hook_type)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -86,7 +86,7 @@ class PipelinesHooksApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/hooks",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/hooks",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -127,7 +127,7 @@ class PipelinesHooksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/hooks/{hook_type}",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/hooks/{encode_path_parameter(hook_type)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -162,7 +162,7 @@ class PipelinesHooksApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/pipelines/{pipeline_id}/hooks",
+            f"/pipelines/{encode_path_parameter(pipeline_id)}/hooks",
             f"?{query_string}" if query_string else "",
         ]
 

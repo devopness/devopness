@@ -15,7 +15,7 @@ from ..models import (
     SubnetNetworkCreatePlain,
     SubnetRelation,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class NetworksSubnetsApiService(DevopnessBaseService):
@@ -44,7 +44,7 @@ class NetworksSubnetsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/networks/{network_id}/subnets",
+            f"/networks/{encode_path_parameter(network_id)}/subnets",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -85,7 +85,7 @@ class NetworksSubnetsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/networks/{network_id}/subnets",
+            f"/networks/{encode_path_parameter(network_id)}/subnets",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -121,7 +121,7 @@ class NetworksSubnetsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/networks/{network_id}/subnets",
+            f"/networks/{encode_path_parameter(network_id)}/subnets",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -162,7 +162,7 @@ class NetworksSubnetsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/networks/{network_id}/subnets",
+            f"/networks/{encode_path_parameter(network_id)}/subnets",
             f"?{query_string}" if query_string else "",
         ]
 

@@ -16,7 +16,7 @@ from ..models import (
     ListEnvironmentActionsFilterParameter,
     ListEnvironmentActionsFilterParameterPlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class EnvironmentsActionsApiService(DevopnessBaseService):
@@ -58,7 +58,7 @@ class EnvironmentsActionsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/actions",
+            f"/environments/{encode_path_parameter(environment_id)}/actions",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -103,7 +103,7 @@ class EnvironmentsActionsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/actions/{resource_type}",
+            f"/environments/{encode_path_parameter(environment_id)}/actions/{encode_path_parameter(resource_type)}",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -152,7 +152,7 @@ class EnvironmentsActionsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/actions",
+            f"/environments/{encode_path_parameter(environment_id)}/actions",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -197,7 +197,7 @@ class EnvironmentsActionsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/actions/{resource_type}",
+            f"/environments/{encode_path_parameter(environment_id)}/actions/{encode_path_parameter(resource_type)}",
             f"?{query_string}" if query_string else "",
         ]
 

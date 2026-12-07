@@ -8,7 +8,7 @@ Note:
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import EnvironmentRelation
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class UsersEnvironmentsApiService(DevopnessBaseService):
@@ -46,7 +46,7 @@ class UsersEnvironmentsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/users/{user_id}/environments",
+            f"/users/{encode_path_parameter(user_id)}/environments",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -91,7 +91,7 @@ class UsersEnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/users/{user_id}/environments",
+            f"/users/{encode_path_parameter(user_id)}/environments",
             f"?{query_string}" if query_string else "",
         ]
 

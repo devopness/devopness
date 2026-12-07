@@ -23,6 +23,7 @@ from ..models import (
     UserResendVerificationPlain,
     UserUrl,
 )
+from ..utils import encode_path_parameter
 
 
 class UsersApiService(DevopnessBaseService):
@@ -76,7 +77,7 @@ class UsersApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/users/{user_id}",
+            f"/users/{encode_path_parameter(user_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -100,7 +101,7 @@ class UsersApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/users/{user_id}/activity",
+            f"/users/{encode_path_parameter(user_id)}/activity",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -320,7 +321,7 @@ class UsersApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/users/{user_id}",
+            f"/users/{encode_path_parameter(user_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -410,7 +411,7 @@ class UsersApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/users/{user_id}",
+            f"/users/{encode_path_parameter(user_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -434,7 +435,7 @@ class UsersApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/users/{user_id}/activity",
+            f"/users/{encode_path_parameter(user_id)}/activity",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -654,7 +655,7 @@ class UsersApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/users/{user_id}",
+            f"/users/{encode_path_parameter(user_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

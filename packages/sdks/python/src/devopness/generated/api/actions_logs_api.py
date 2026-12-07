@@ -8,6 +8,7 @@ Note:
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import Log
+from ..utils import encode_path_parameter
 
 
 class ActionsLogsApiService(DevopnessBaseService):
@@ -35,7 +36,7 @@ class ActionsLogsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/actions/{action_id}/targets/{action_target_id}/steps/{action_step_order}/logs",
+            f"/actions/{encode_path_parameter(action_id)}/targets/{encode_path_parameter(action_target_id)}/steps/{encode_path_parameter(action_step_order)}/logs",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -69,7 +70,7 @@ class ActionsLogsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/actions/{action_id}/targets/{action_target_id}/steps/{action_step_order}/logs",
+            f"/actions/{encode_path_parameter(action_id)}/targets/{encode_path_parameter(action_target_id)}/steps/{encode_path_parameter(action_step_order)}/logs",
         ]
 
         endpoint: str = "".join(endpoint_parts)

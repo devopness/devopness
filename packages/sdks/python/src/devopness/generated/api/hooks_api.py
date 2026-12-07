@@ -17,6 +17,7 @@ from ..models import (
     HookUpdate,
     HookUpdatePlain,
 )
+from ..utils import encode_path_parameter
 
 
 class HooksApiService(DevopnessBaseService):
@@ -45,7 +46,7 @@ class HooksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/hooks/{hook_type}/{hook_id}",
+            f"/hooks/{encode_path_parameter(hook_type)}/{encode_path_parameter(hook_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -74,7 +75,7 @@ class HooksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/hooks/{hook_type}/{hook_id}",
+            f"/hooks/{encode_path_parameter(hook_type)}/{encode_path_parameter(hook_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -100,7 +101,7 @@ class HooksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/hooks/{hook_id}/trigger",
+            f"/hooks/{encode_path_parameter(hook_id)}/trigger",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -134,7 +135,7 @@ class HooksApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/hooks/{hook_type}/{hook_id}",
+            f"/hooks/{encode_path_parameter(hook_type)}/{encode_path_parameter(hook_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -169,7 +170,7 @@ class HooksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/hooks/{hook_type}/{hook_id}",
+            f"/hooks/{encode_path_parameter(hook_type)}/{encode_path_parameter(hook_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -198,7 +199,7 @@ class HooksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/hooks/{hook_type}/{hook_id}",
+            f"/hooks/{encode_path_parameter(hook_type)}/{encode_path_parameter(hook_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -224,7 +225,7 @@ class HooksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/hooks/{hook_id}/trigger",
+            f"/hooks/{encode_path_parameter(hook_id)}/trigger",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -258,7 +259,7 @@ class HooksApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/hooks/{hook_type}/{hook_id}",
+            f"/hooks/{encode_path_parameter(hook_type)}/{encode_path_parameter(hook_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

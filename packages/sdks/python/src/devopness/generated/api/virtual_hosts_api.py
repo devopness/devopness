@@ -21,7 +21,7 @@ from ..models import (
     VirtualHostUpdate,
     VirtualHostUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class VirtualHostsApiService(DevopnessBaseService):
@@ -50,7 +50,7 @@ class VirtualHostsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/virtual-hosts",
+            f"/environments/{encode_path_parameter(environment_id)}/virtual-hosts",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -74,7 +74,7 @@ class VirtualHostsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/virtual-hosts/{virtual_host_id}",
+            f"/virtual-hosts/{encode_path_parameter(virtual_host_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -103,7 +103,7 @@ class VirtualHostsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/virtual-hosts/{virtual_host_id}/deploy",
+            f"/virtual-hosts/{encode_path_parameter(virtual_host_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -132,7 +132,7 @@ class VirtualHostsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/virtual-hosts/{virtual_host_id}/get-status",
+            f"/virtual-hosts/{encode_path_parameter(virtual_host_id)}/get-status",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -156,7 +156,7 @@ class VirtualHostsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/virtual-hosts/{virtual_host_id}",
+            f"/virtual-hosts/{encode_path_parameter(virtual_host_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -191,7 +191,7 @@ class VirtualHostsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/virtual-hosts",
+            f"/environments/{encode_path_parameter(environment_id)}/virtual-hosts",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -221,7 +221,7 @@ class VirtualHostsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/virtual-hosts/{virtual_host_id}",
+            f"/virtual-hosts/{encode_path_parameter(virtual_host_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -256,7 +256,7 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/virtual-hosts",
+            f"/environments/{encode_path_parameter(environment_id)}/virtual-hosts",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -280,7 +280,7 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/virtual-hosts/{virtual_host_id}",
+            f"/virtual-hosts/{encode_path_parameter(virtual_host_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -309,7 +309,7 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/virtual-hosts/{virtual_host_id}/deploy",
+            f"/virtual-hosts/{encode_path_parameter(virtual_host_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -338,7 +338,7 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/virtual-hosts/{virtual_host_id}/get-status",
+            f"/virtual-hosts/{encode_path_parameter(virtual_host_id)}/get-status",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -362,7 +362,7 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/virtual-hosts/{virtual_host_id}",
+            f"/virtual-hosts/{encode_path_parameter(virtual_host_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -397,7 +397,7 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/virtual-hosts",
+            f"/environments/{encode_path_parameter(environment_id)}/virtual-hosts",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -427,7 +427,7 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/virtual-hosts/{virtual_host_id}",
+            f"/virtual-hosts/{encode_path_parameter(virtual_host_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

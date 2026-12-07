@@ -7,7 +7,7 @@ Note:
 """
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class TeamInvitationsApiService(DevopnessBaseService):
@@ -39,7 +39,7 @@ class TeamInvitationsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/team-invitations/{team_invitation_id}/accept",
+            f"/team-invitations/{encode_path_parameter(team_invitation_id)}/accept",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -64,7 +64,7 @@ class TeamInvitationsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/team-invitations/{team_invitation_id}",
+            f"/team-invitations/{encode_path_parameter(team_invitation_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -88,7 +88,7 @@ class TeamInvitationsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/team-invitations/{team_invitation_id}/reject",
+            f"/team-invitations/{encode_path_parameter(team_invitation_id)}/reject",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -126,7 +126,7 @@ class TeamInvitationsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/team-invitations/{team_invitation_id}/accept",
+            f"/team-invitations/{encode_path_parameter(team_invitation_id)}/accept",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -151,7 +151,7 @@ class TeamInvitationsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/team-invitations/{team_invitation_id}",
+            f"/team-invitations/{encode_path_parameter(team_invitation_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -175,7 +175,7 @@ class TeamInvitationsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/team-invitations/{team_invitation_id}/reject",
+            f"/team-invitations/{encode_path_parameter(team_invitation_id)}/reject",
         ]
 
         endpoint: str = "".join(endpoint_parts)

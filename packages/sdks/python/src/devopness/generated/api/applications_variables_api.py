@@ -16,7 +16,7 @@ from ..models import (
     VariableApplicationCreatePlain,
     VariableRelation,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class ApplicationsVariablesApiService(DevopnessBaseService):
@@ -53,7 +53,7 @@ class ApplicationsVariablesApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/applications/{application_id}/variables",
+            f"/applications/{encode_path_parameter(application_id)}/variables",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -96,7 +96,7 @@ class ApplicationsVariablesApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/applications/{application_id}/variables",
+            f"/applications/{encode_path_parameter(application_id)}/variables",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -140,7 +140,7 @@ class ApplicationsVariablesApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/applications/{application_id}/variables",
+            f"/applications/{encode_path_parameter(application_id)}/variables",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -183,7 +183,7 @@ class ApplicationsVariablesApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/applications/{application_id}/variables",
+            f"/applications/{encode_path_parameter(application_id)}/variables",
             f"?{query_string}" if query_string else "",
         ]
 

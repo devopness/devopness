@@ -19,7 +19,7 @@ from ..models import (
     CronJobUpdate,
     CronJobUpdatePlain,
 )
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class CronJobsApiService(DevopnessBaseService):
@@ -48,7 +48,7 @@ class CronJobsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/cron-jobs",
+            f"/environments/{encode_path_parameter(environment_id)}/cron-jobs",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -72,7 +72,7 @@ class CronJobsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/cron-jobs/{cron_job_id}",
+            f"/cron-jobs/{encode_path_parameter(cron_job_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -101,7 +101,7 @@ class CronJobsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/cron-jobs/{cron_job_id}/deploy",
+            f"/cron-jobs/{encode_path_parameter(cron_job_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -125,7 +125,7 @@ class CronJobsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/cron-jobs/{cron_job_id}",
+            f"/cron-jobs/{encode_path_parameter(cron_job_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -160,7 +160,7 @@ class CronJobsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/cron-jobs",
+            f"/environments/{encode_path_parameter(environment_id)}/cron-jobs",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -190,7 +190,7 @@ class CronJobsApiService(DevopnessBaseService):
         """
 
         endpoint_parts = [
-            f"/cron-jobs/{cron_job_id}",
+            f"/cron-jobs/{encode_path_parameter(cron_job_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -225,7 +225,7 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/environments/{environment_id}/cron-jobs",
+            f"/environments/{encode_path_parameter(environment_id)}/cron-jobs",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -249,7 +249,7 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/cron-jobs/{cron_job_id}",
+            f"/cron-jobs/{encode_path_parameter(cron_job_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -278,7 +278,7 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/cron-jobs/{cron_job_id}/deploy",
+            f"/cron-jobs/{encode_path_parameter(cron_job_id)}/deploy",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -302,7 +302,7 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/cron-jobs/{cron_job_id}",
+            f"/cron-jobs/{encode_path_parameter(cron_job_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)
@@ -337,7 +337,7 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/environments/{environment_id}/cron-jobs",
+            f"/environments/{encode_path_parameter(environment_id)}/cron-jobs",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -367,7 +367,7 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
         """
 
         endpoint_parts = [
-            f"/cron-jobs/{cron_job_id}",
+            f"/cron-jobs/{encode_path_parameter(cron_job_id)}",
         ]
 
         endpoint: str = "".join(endpoint_parts)

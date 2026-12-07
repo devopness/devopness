@@ -8,7 +8,7 @@ Note:
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import ArchivedEnvironmentRelation
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class ProjectsArchivedEnvironmentsApiService(DevopnessBaseService):
@@ -43,7 +43,7 @@ class ProjectsArchivedEnvironmentsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/projects/{project_id}/environments/archived",
+            f"/projects/{encode_path_parameter(project_id)}/environments/archived",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -85,7 +85,7 @@ class ProjectsArchivedEnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/projects/{project_id}/environments/archived",
+            f"/projects/{encode_path_parameter(project_id)}/environments/archived",
             f"?{query_string}" if query_string else "",
         ]
 

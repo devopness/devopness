@@ -8,7 +8,7 @@ Note:
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import ProjectRelation
-from ..utils import parse_query_string
+from ..utils import encode_path_parameter, parse_query_string
 
 
 class UsersProjectsApiService(DevopnessBaseService):
@@ -46,7 +46,7 @@ class UsersProjectsApiService(DevopnessBaseService):
         )
 
         endpoint_parts = [
-            f"/users/{user_id}/projects",
+            f"/users/{encode_path_parameter(user_id)}/projects",
             f"?{query_string}" if query_string else "",
         ]
 
@@ -91,7 +91,7 @@ class UsersProjectsApiServiceAsync(DevopnessBaseServiceAsync):
         )
 
         endpoint_parts = [
-            f"/users/{user_id}/projects",
+            f"/users/{encode_path_parameter(user_id)}/projects",
             f"?{query_string}" if query_string else "",
         ]
 
