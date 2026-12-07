@@ -8,7 +8,7 @@
 
 <p align="center"><em>DevOps Happiness for AI agents and humans.</em></p>
 
-<p align="center"><strong>One platform · Any cloud · Any stack · Free plan</strong></p>
+<p align="center"><strong>One platform · Any cloud · Any stack</strong></p>
 
 # Devopness
 
@@ -26,7 +26,7 @@ Manage apps, Linux servers, and cloud infrastructure from anywhere: web, mobile,
 [![Discord](https://img.shields.io/discord/1354644459031232655?label=discord&color=5865F2&logo=discord&logoColor=white)](https://discord.gg/WxKbZ3g37Q)
 [![GitHub stars](https://img.shields.io/github/stars/devopness/devopness?style=social)](https://github.com/devopness/devopness/stargazers)
 
-**[Create free account](https://app.devopness.com/)** · [Docs](https://www.devopness.com/docs/) · [Discord](https://discord.gg/WxKbZ3g37Q)
+**[Devopness app](https://app.devopness.com/)** · [Docs](https://www.devopness.com/docs/) · [Discord](https://discord.gg/WxKbZ3g37Q)
 
 </div>
 
@@ -82,7 +82,7 @@ Instead of separate panels per stack, use one platform for all stacks. Devopness
 
 ## Quick start
 
-1. **[Create an account](https://app.devopness.com/)**: free, no credit card required
+1. **[Devopness app](https://app.devopness.com/)** — hosted UI at app.devopness.com
 2. **[Follow Getting Started](https://www.devopness.com/docs/)**: organization -> project -> environment -> first deploy
 3. **[Connect MCP](https://www.devopness.com/docs/mcp/)**: optional; one-click in Cursor or VS Code above
 
