@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Fetch Dependabot Metadata
         id: metadata
+        # Pinned to a commit SHA instead of a tag to prevent a moved or hijacked tag from
+        # running unreviewed code in a job that can approve and merge pull requests.
         uses: dependabot/fetch-metadata@21025c705c08248db411dc16f3619e6b5f9ea21a # v2.5.0
         with:
           github-token: '${{ secrets.GITHUB_TOKEN }}'
