@@ -82,7 +82,7 @@ Instead of separate panels per stack, use one platform for all stacks. Devopness
 
 ## Quick start
 
-1. **[Devopness app](https://app.devopness.com/)** — hosted UI at app.devopness.com
+1. **[Open the Devopness app](https://app.devopness.com/)**: the hosted web UI
 2. **[Follow Getting Started](https://www.devopness.com/docs/)**: organization -> project -> environment -> first deploy
 3. **[Connect MCP](https://www.devopness.com/docs/mcp/)**: optional; one-click in Cursor or VS Code above
 
