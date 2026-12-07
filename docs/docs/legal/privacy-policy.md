@@ -15,9 +15,9 @@ Last updated January 26, 2023
 
 ## 1. Introduction
 
-Welcome to **Devopness Tecnologia LTDA**.
+Welcome to **DEVOPNESS LIMITED**, a company incorporated in Ireland.
 
-**Devopness Tecnologia LTDA** (“us”, “we”, or “our” or just "Devopness") operates www.devopness.com (hereinafter referred to as **“Service”**).
+**DEVOPNESS LIMITED** (“us”, “we”, or “our” or just "Devopness") operates www.devopness.com (hereinafter referred to as **“Service”**).
 
 Our Privacy Policy governs your visit to www.devopness.com, and explains how we collect, safeguard and disclose information that results from your use of our Service.
 
