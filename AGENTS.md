@@ -12,7 +12,7 @@ This file is for fast, action-oriented instructions for AI agents.
 
 ## Shared constraints
 
-- Never edit generated files or API spec files by hand, such as `packages/sdks/common/spec.json`, `docs/openapi.json`, and generated SDK sources under `packages/sdks/javascript/src/api/generated` and `packages/sdks/python/src/devopness/generated`, because their generator overwrites manual changes; change the source the generator reads instead.
+- Never edit generated files by hand, including generated API specs such as `packages/sdks/common/spec.json` and `docs/openapi.json`, and generated SDK sources under `packages/sdks/javascript/src/api/generated` and `packages/sdks/python/src/devopness/generated`, because their generator overwrites manual changes; change the hand-maintained source the generator reads instead.
 - Avoid workaround flags or bypasses such as `--legacy-peer-deps`, `--force`, or similar installer shortcuts unless the user explicitly asks for a temporary unblock and you explain the tradeoff.
 
 ## Comments and written artifacts
