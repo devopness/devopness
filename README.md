@@ -111,17 +111,6 @@ Open source packages and documentation for [Devopness](https://devopness.com/):
 | [/packages/ui/react](packages/ui/react/)               | `@devopness/ui-react` | React design system                                         |
 | [/examples/applications](examples/applications/)       | Examples              | Sample app integrations (Rails, Express, Laravel, and more) |
 
-## FAQ
-
-**Is Devopness open source?**
-The web app, SDKs, React design system and documentation in this repository are open source under the Apache License 2.0. The Devopness API that powers them is a hosted service.
-
-**Does Devopness run in my cloud account?**
-Yes. Devopness provisions servers and infrastructure in your own cloud accounts (AWS, Azure, Google Cloud, DigitalOcean, Hetzner), so you keep control of your resources and bills.
-
-**Can AI agents use Devopness?**
-Yes. One MCP server lets AI agents such as Claude Code, Cursor, Codex CLI and Gemini CLI provision servers, deploy apps and manage infrastructure across every supported cloud.
-
 ## Community
 
 - [Discord](https://discord.gg/WxKbZ3g37Q)
