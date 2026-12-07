@@ -15,7 +15,7 @@ Last updated January 26, 2023
 
 ## 1. Introduction
 
-Welcome to **DEVOPNESS LIMITED**, a company incorporated in Ireland.
+Welcome to **Devopness**.
 
 **DEVOPNESS LIMITED** (“us”, “we”, or “our” or just "Devopness") operates www.devopness.com (hereinafter referred to as **“Service”**).
 
