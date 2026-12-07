@@ -8,7 +8,8 @@
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/devopness/devopness-web-app.git"
+    "url": "git+https://github.com/devopness/devopness.git",
+    "directory": "apps/web"
   },
   "scripts": {
     "analyzer": "bun run build && bunx -y vite-bundle-visualizer",

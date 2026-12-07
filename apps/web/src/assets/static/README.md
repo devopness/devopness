@@ -1,7 +1,7 @@
 # Static assets
 
 Static files and HTML pages to be made publicly accessible via https://assets.devopness.com/static
-Use case: static files to consumed by Devopness services other than the `devopness-web-app`, for example the landing page deployed to user servers when our backend completes `virtual host:deploy`.
+Use case: static files consumed by Devopness services other than the web app (`apps/web`), for example the landing page deployed to user servers when our backend completes `virtual host:deploy`.
 
 ## WARNING - PLEASE DO NOT ADD ANY SENSITIVE CONTENT TO THIS FOLDER
 

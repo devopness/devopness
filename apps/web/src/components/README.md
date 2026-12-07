@@ -59,13 +59,13 @@ New contributions to Devopness Component library should be made to package [@dev
 
 ```bash
 $ bun run lint 2>/dev/null | grep -E "no-restricted-imports" -B 1
-/devopness-web-app/src/components/SubMenu/SubMenu.stories.tsx
+apps/web/src/components/SubMenu/SubMenu.stories.tsx
   4:1  warning  'src/components/Button' import is restricted from being used by a pattern. Please use @devopness/ui-react instead  no-restricted-imports
 --
-/devopness-web-app/src/components/Table/Table.stories.tsx
+apps/web/src/components/Table/Table.stories.tsx
   13:1  warning  'src/components/Button' import is restricted from being used by a pattern. Please use @devopness/ui-react instead  no-restricted-imports
 --
-/devopness-web-app/src/hooks/notification/notification.stories.tsx
+apps/web/src/hooks/notification/notification.stories.tsx
    7:1   warning  'src/components/Button' import is restricted from being used by a pattern. Please use @devopness/ui-react instead  no-restricted-imports
 ```
 

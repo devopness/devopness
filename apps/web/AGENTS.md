@@ -272,7 +272,7 @@ When requested:
 
 ## Pull Requests
 
-**CRITICAL: Follow the PR template at `.github/PULL_REQUEST_TEMPLATE.md` exactly. CI validates section headings and checklist structure.**
+**CRITICAL: Follow the PR template at `../../.github/PULL_REQUEST_TEMPLATE.md` exactly. CI validates section headings and checklist structure.**
 
 ### PR Title
 

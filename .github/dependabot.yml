@@ -138,3 +138,25 @@ updates:
           - patch
         patterns:
           - "*"
+
+  # Web app keeps its own bun.lock (not in root npm workspaces); "/" only updates the root lockfile.
+  - package-ecosystem: bun
+    directory: "/apps/web"
+    schedule:
+      interval: weekly
+      day: thursday
+      time: "04:00"
+      timezone: UTC
+    open-pull-requests-limit: 10
+    groups:
+      # Catch-all so remaining minor and patch bumps arrive in one PR instead of one each.
+      catch-all-minor-patch:
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - "*"
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
