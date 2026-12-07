@@ -7,7 +7,7 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import { LLMCopyButton, ViewOptions } from "@/components/ai/page-actions";
 import { CanonicalApiRoot } from "@/components/canonical-api-root";
 import { OpenAPIPage } from "@/components/openapi-page";
-import { getGithubDocsEditUrl, getGithubDocsRawUrl } from "@/lib/constants";
+import { apiDocsCollectionDir, getGithubDocsEditUrl, getGithubDocsRawUrl } from "@/lib/constants";
 import { isRedundantDocsHref, normalizeInternalDocUrl } from "@/lib/internal-doc-links";
 import { getApiReferenceSource, isOpenAPIPageData } from "@/lib/openapi";
 import { getMDXComponents } from "@/mdx-components";
@@ -65,8 +65,8 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
         <div className="flex flex-row gap-2 items-center border-b pb-6">
           <LLMCopyButton markdown={markdown} />
           <ViewOptions
-            markdownUrl={getGithubDocsRawUrl(page.path)}
-            githubUrl={getGithubDocsEditUrl(page.path)}
+            markdownUrl={getGithubDocsRawUrl(apiDocsCollectionDir, page.path)}
+            githubUrl={getGithubDocsEditUrl(apiDocsCollectionDir, page.path)}
           />
         </div>
         <DocsBody>
