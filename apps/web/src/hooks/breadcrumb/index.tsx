@@ -28,8 +28,8 @@ import type { Operation } from 'src/hooks/useUserPermissions'
 import type { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isResourceType } from 'src/utils/resourceType'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import type { TypeGuardReadonlyArray } from 'src/utils/typeGuards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 import getIconBadge from './utils/getIconBadge'
 

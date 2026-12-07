@@ -8,7 +8,7 @@ import {
 import { useFormContext } from 'react-hook-form'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type useSshKey from 'src/services/hooks/sshKey'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { Img } from './styled'
 

@@ -1,7 +1,7 @@
 import type { ResourceType } from 'src/constants/resourceTypes'
 import type { useStaticResource } from 'src/services/hooks/static'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined } from 'src/utils/type-guards'
+import type { TypeGuardReadonlyArray } from 'src/utils/typeGuards'
+import { isDefined } from 'src/utils/typeGuards'
 
 const UNTYPED_SUPPORTED_RESOURCE_TYPES = [
   'application',

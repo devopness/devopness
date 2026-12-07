@@ -10,7 +10,7 @@ import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import { useService } from 'src/services/hooks/service'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import BuildingStep from './BuildingStep'
 

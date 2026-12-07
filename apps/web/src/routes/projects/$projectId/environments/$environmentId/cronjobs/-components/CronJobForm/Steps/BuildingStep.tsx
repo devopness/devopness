@@ -4,7 +4,7 @@ import { Alert, Input, Label, FormText, Select } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form-v7'
 import { useStaticCronJobs } from 'src/services/hooks/static/cronJobs'
 import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
-import { textDefinitions } from 'src/utils/text-definitions'
+import { textDefinitions } from 'src/utils/textDefinitions'
 
 import CronExpressionEditor from '../../CronExpressionEditor'
 import type { CronJobsFormProps, SelectOption } from '..'

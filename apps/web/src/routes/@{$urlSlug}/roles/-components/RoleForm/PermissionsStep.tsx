@@ -14,7 +14,7 @@ import {
 import { getColor } from 'src/helpers/theme'
 import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type { useStaticPermissions } from 'src/services/hooks/static'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import {
   AccordionWrapper,

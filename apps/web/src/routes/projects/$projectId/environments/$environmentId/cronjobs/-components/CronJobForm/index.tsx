@@ -10,7 +10,7 @@ import { useNotifications } from 'src/hooks/notification'
 import useCronJob from 'src/services/hooks/cronJob'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { BuildingStep } from './Steps/BuildingStep'
 

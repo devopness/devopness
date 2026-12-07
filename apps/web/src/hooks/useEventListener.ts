@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import type { Unwrap } from 'src/utils/type-guards'
-import { isDefined } from 'src/utils/type-guards'
+import type { Unwrap } from 'src/utils/typeGuards'
+import { isDefined } from 'src/utils/typeGuards'
 
 declare global {
   interface DocumentEventMap {

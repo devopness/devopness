@@ -6,8 +6,9 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
+
 import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { DaemonFormData as FormData } from '.'
 

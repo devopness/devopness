@@ -64,8 +64,8 @@ import { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { getResourceName } from 'src/utils/resourceType'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import type { TypeGuardReadonlyArray } from 'src/utils/typeGuards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   teamInvitationsBreadcrumbs,

@@ -1,7 +1,7 @@
 import devopnessApi from 'src/services/devopness/api'
 import { fetcher as fetchRepository } from 'src/services/hooks/repository'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 

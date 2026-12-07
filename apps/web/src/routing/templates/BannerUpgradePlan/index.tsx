@@ -4,7 +4,7 @@ import { useLocation } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 type UpgradePlanBannerContentProps = {
   /** Banner Title */

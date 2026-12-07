@@ -14,7 +14,7 @@ import { useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useSslCertificate } from 'src/services/hooks/sslCertificates/sslCertificate'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 function SslCertificateDetails() {
   const { tabAnchor, setTabAnchor } = useTabAnchor('details')

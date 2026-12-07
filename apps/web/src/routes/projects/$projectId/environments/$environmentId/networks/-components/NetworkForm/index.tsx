@@ -18,7 +18,7 @@ import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials
 import { useNetwork } from 'src/services/hooks/network'
 import { useProject } from 'src/services/hooks/project'
 import int from 'src/utils/int'
-import { isDefined, isValidAction } from 'src/utils/type-guards'
+import { isDefined, isValidAction } from 'src/utils/typeGuards'
 
 import type { CredentialStepFormData } from './CredentialStep'
 import { CredentialStep } from './CredentialStep'

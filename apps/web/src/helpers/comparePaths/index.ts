@@ -1,6 +1,6 @@
 import { zip } from 'lodash'
 import int from 'src/utils/int'
-import { isDefined, isValidAction as isValidId } from 'src/utils/type-guards'
+import { isDefined, isValidAction as isValidId } from 'src/utils/typeGuards'
 
 /**
  * Compares pathnames, matching ValidPathSegments following the rules below:
@@ -12,7 +12,7 @@ import { isDefined, isValidAction as isValidId } from 'src/utils/type-guards'
  *
  * 2. Id terminated Params (/*Id/), must be a valid id
  * @see src/utils/joinPaths.ts:ValidPathSegment
- * @see src/utils/type-guards:isValidAction
+ * @see src/utils/typeGuards:isValidAction
  *
  * > comparePaths(':resourceId', '123') // => true
  * > comparePaths(':resourceId', 'invalidId') // => false

@@ -13,7 +13,7 @@ import { MAX_RESOURCES_PER_PAGE } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useResourceList } from 'src/hooks/useResourceList'
-import { Redirect } from 'src/utils/router-redirect'
+import { Redirect } from 'src/utils/routerRedirect'
 
 import { SourceCredentialSelect } from './SourceCredentialSelect'
 import {

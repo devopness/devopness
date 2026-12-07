@@ -6,7 +6,7 @@ import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useStaticApplications } from '@hooks/static'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 import styled from 'styled-components'
 
 type StackStepFormData = {

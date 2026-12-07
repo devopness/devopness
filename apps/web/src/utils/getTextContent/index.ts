@@ -1,5 +1,5 @@
 import React from 'react'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 /**
  * Extracts text content from a React node or component.

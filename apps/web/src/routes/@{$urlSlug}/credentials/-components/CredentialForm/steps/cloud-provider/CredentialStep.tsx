@@ -14,7 +14,7 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type { useCredential } from 'src/services/hooks/credentials'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 import { DynamicFieldRenderer } from '../../components/DynamicFieldRenderer'
 import type { ProviderStepFormData } from '../ProviderStep'

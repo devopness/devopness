@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useStaticResourceType } from '@hooks/static'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 export function useResourceActions(
   resourceType: string

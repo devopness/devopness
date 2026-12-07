@@ -14,7 +14,7 @@ import { useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useNetworkRule } from 'src/services/hooks/networkRule'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 function NetworkRuleDetails() {
   const { tabAnchor, setTabAnchor } = useTabAnchor('details')

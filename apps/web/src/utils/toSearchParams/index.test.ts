@@ -1,4 +1,4 @@
-import { toSearchParams } from './toSearchParams'
+import { toSearchParams } from '.'
 
 describe('toSearchParams', () => {
   it('includes only fields with a truthy value', () => {

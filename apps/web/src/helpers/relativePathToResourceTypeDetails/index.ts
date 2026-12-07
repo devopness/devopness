@@ -2,7 +2,7 @@ import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 /**
  * Generates a relative path to navigate back to a resource's details page

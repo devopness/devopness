@@ -10,8 +10,8 @@ import { joinPaths } from 'src/utils/joinPaths'
 import {
   ProgressViewerHeader,
   ProgressViewerTable,
-} from 'src/utils/ProgressViewerUtils'
-import { isDefined } from 'src/utils/type-guards'
+} from '@components/ProgressViewerUtils'
+import { isDefined } from 'src/utils/typeGuards'
 
 /** Lists all action status that should stop action data polling */
 const ACTION_FINISHED_STATUSES = [

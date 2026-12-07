@@ -12,7 +12,7 @@ import { EMPTY_CONTENT } from 'src/constants/content'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useRole from 'src/services/hooks/role'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { RoleDetailsPermissions } from './Permissions'
 

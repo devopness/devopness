@@ -31,12 +31,12 @@ import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkTy
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 import { getResourceName } from 'src/utils/resourceType'
-import type { KebabCase, SnakeCase } from 'src/utils/type-guards'
+import type { KebabCase, SnakeCase } from 'src/utils/typeGuards'
 import {
   isDefined,
   isObjectKeyValidator,
   isValidAction,
-} from 'src/utils/type-guards'
+} from 'src/utils/typeGuards'
 
 import { RunStep } from './RunStep'
 import { SourceStep } from './SourceStep'

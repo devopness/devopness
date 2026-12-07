@@ -27,8 +27,8 @@ import {
   getResourceNameUrl,
 } from 'src/utils/resourceType'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined } from 'src/utils/type-guards'
+import type { TypeGuardReadonlyArray } from 'src/utils/typeGuards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { AddResourceButton } from '../AddResourceButton'
 

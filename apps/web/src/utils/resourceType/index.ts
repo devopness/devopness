@@ -5,7 +5,7 @@ import type {
 } from 'src/constants/resourceTypes'
 import type { UseResourceData } from 'src/hooks/useResource'
 import type { UseResourceListData } from 'src/hooks/useResourceList'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 type Resource = ResourceTypePlural | DevopnessResourceTypePlural
 

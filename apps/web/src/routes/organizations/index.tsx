@@ -1,7 +1,7 @@
 import { LoadStarship, ResourceCardGrid } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { ResourceViewToolbar } from 'src/app/_components/ResourceViewSwitcher'
+import { ResourceViewToolbar } from '@components/ResourceViewSwitcher'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceViewMode } from 'src/hooks/useResourceViewMode'

@@ -18,7 +18,7 @@ import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { getColor } from 'src/helpers/theme'
 import type { ValidPathSegment } from 'src/utils/joinPaths'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { DesktopButtons } from './DesktopButton'
 import { MobileButton } from './MobileButton'

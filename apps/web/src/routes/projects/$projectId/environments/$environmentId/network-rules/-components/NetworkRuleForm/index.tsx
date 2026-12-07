@@ -12,7 +12,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { useNotifications } from 'src/hooks/notification'
 import { useNetworkRule } from 'src/services/hooks/networkRule'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { DetailsStepFormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'

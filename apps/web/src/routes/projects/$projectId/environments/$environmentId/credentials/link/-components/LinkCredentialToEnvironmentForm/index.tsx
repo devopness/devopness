@@ -17,7 +17,7 @@ import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials/cre
 import { useEnvironment } from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import { Redirect } from 'src/utils/router-redirect'
+import { Redirect } from 'src/utils/routerRedirect'
 
 type LinkCredentialToEnvironmentFormData = {
   credential_id: OptionProps<string>

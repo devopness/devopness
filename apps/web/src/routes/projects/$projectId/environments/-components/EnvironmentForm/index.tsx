@@ -13,7 +13,7 @@ import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import { useEnvironment } from 'src/services/hooks/environment'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { DetailsStepFormData as FormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'

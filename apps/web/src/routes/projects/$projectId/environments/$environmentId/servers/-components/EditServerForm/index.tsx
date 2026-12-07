@@ -32,8 +32,8 @@ import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import useServer from 'src/services/hooks/server'
 import int from 'src/utils/int'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined } from 'src/utils/typeGuards'
 
 const MIN_PARALLEL_ACTIONS = 0
 const MAX_PARALLEL_ACTIONS = 65535

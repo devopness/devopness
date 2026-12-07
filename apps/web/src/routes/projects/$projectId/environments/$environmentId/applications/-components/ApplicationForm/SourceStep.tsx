@@ -6,8 +6,9 @@ import {
 } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form-v7'
 import { useStaticApplications } from '@hooks/static'
+
 import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { RepositoryStepFormData } from './RepositoryStep'
 import { RepositoryStep } from './RepositoryStep'

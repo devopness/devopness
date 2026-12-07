@@ -2,7 +2,7 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import { usePipeline } from 'src/services/hooks/pipeline'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 function usePipelineStep(props?: {
   stepId: number | null | undefined

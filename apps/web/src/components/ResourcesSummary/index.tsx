@@ -34,10 +34,10 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
-import { textDefinitions } from 'src/utils/text-definitions'
+import { textDefinitions } from 'src/utils/textDefinitions'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { toSearchParams } from 'src/utils/toSearchParams'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 import { EmptyPage, resourceTypePluralToDescription } from './emptyPage'
 import {

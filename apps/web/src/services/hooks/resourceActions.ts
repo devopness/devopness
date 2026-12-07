@@ -5,8 +5,8 @@ import { resourceTypePluralOptions } from 'src/constants/resourceTypes'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
-import type { CamelCase, Singularize } from 'src/utils/type-guards'
-import { isObjectKeyValidator } from 'src/utils/type-guards'
+import type { CamelCase, Singularize } from 'src/utils/typeGuards'
+import { isObjectKeyValidator } from 'src/utils/typeGuards'
 
 /**
  * Gets a method type from the Devopness API client by combining a resource name and operation

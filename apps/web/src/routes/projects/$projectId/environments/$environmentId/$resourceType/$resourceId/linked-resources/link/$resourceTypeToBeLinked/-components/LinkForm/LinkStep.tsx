@@ -7,7 +7,7 @@ import { formatTextToSingular } from 'src/helpers/format'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useResourceList } from 'src/hooks/useResourceList'
 import type { getResourceName } from 'src/utils/resourceType'
-import { Redirect } from 'src/utils/router-redirect'
+import { Redirect } from 'src/utils/routerRedirect'
 
 type LinkStepFormData = {
   resource: OptionProps<number | 'redirect'>

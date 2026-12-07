@@ -160,7 +160,7 @@ navigate({ to: '/projects/$projectId/environments', params: { projectId } })
 navigate({ to: `/projects/${projectId}/roles/${roleId}` })
 ```
 
-**Redirects:** `import { Redirect } from 'src/utils/router-redirect'` (NOT from `@tanstack/react-router`)
+**Redirects:** `import { Redirect } from 'src/utils/routerRedirect'` (NOT from `@tanstack/react-router`)
 
 **Query strings:** Use `window.location.search` (NOT `location.search` from TanStack Router)
 
@@ -183,7 +183,7 @@ generate: ({ navigate, projectId, resourceId }) => ({
 ### Gotchas
 
 1. **Infinite loading on forms:** Pass `projectId` to `useIsProjectOwner(projectId)`
-2. **Redirect import:** Use `src/utils/router-redirect`, NOT `@tanstack/react-router`
+2. **Redirect import:** Use `src/utils/routerRedirect`, NOT `@tanstack/react-router`
 3. **useUserPermissions:** ALWAYS pass `{ environmentId }` in TanStack Router components
 4. **Missing parseParams:** Routes without `params: { parse: parseParams }` get string params instead of numbers
 5. **Hash-based tabs:** Use `window.location.hash`, NOT `location.hash` from `useLocation()` — TanStack Router silently swallows hash mutations

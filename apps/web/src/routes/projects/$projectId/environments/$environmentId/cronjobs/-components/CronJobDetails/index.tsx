@@ -14,7 +14,7 @@ import { useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useCronJob from 'src/services/hooks/cronJob'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 function CronJobDetails() {
   const { tabAnchor, setTabAnchor } = useTabAnchor('details')

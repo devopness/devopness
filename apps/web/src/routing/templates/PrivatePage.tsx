@@ -48,8 +48,8 @@ import shouldHideSubmenuNavigateCrumbs from 'src/routing/templates/shouldHideSub
 import { useActions } from 'src/services/hooks/actions'
 import { useUser } from 'src/services/hooks/user/user'
 import int from 'src/utils/int'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined } from 'src/utils/type-guards'
+import type { TypeGuardReadonlyArray } from 'src/utils/typeGuards'
+import { isDefined } from 'src/utils/typeGuards'
 import { mutate } from 'swr'
 import getBreadCrumbTooltipTitle from 'src/utils/getBreadCrumbTooltipTitle'
 

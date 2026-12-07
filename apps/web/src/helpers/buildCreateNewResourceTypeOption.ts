@@ -5,7 +5,7 @@ import type {
   DevopnessResourceType,
   ResourceType,
 } from 'src/constants/resourceTypes'
-import type { CamelCase } from 'src/utils/type-guards'
+import type { CamelCase } from 'src/utils/typeGuards'
 
 /**
  * Forms.Select Option configuration that does not depend on resourceType

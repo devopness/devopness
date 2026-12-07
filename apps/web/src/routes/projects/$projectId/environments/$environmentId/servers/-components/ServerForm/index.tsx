@@ -12,7 +12,7 @@ import { Analytics } from 'src/helpers/Analytics'
 import { useProject } from 'src/services/hooks/project'
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
-import { isValidAction as isValidId } from 'src/utils/type-guards'
+import { isValidAction as isValidId } from 'src/utils/typeGuards'
 
 import type { CredentialStepFormData } from './CredentialStep'
 import { CredentialStep } from './CredentialStep'

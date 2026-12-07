@@ -7,7 +7,7 @@
 // and looks native to the log viewer.
 import { createPortal } from 'react-dom'
 import { useNotifications } from 'src/hooks/notification'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { StyledCopyLogButton } from '../styled'
 

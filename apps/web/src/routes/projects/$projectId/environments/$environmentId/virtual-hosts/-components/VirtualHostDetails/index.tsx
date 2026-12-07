@@ -15,7 +15,7 @@ import NavigationLink from 'src/components/NavigationLink'
 import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useVirtualHost } from 'src/services/hooks/virtualHost'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 function VirtualHostDetails() {
   const { tabAnchor, setTabAnchor } = useTabAnchor('details')

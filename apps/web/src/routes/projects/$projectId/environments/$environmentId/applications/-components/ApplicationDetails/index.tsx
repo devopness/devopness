@@ -20,7 +20,7 @@ import { PipelinesSummaryTable } from 'src/components/ResourceSummary/Pipelines'
 import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useApplication from 'src/services/hooks/application'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 function ApplicationDetails() {
   const { tabAnchor, setTabAnchor } = useTabAnchor('details')

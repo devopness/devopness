@@ -22,8 +22,8 @@ import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
-import { textDefinitions } from 'src/utils/text-definitions'
-import { isDefined } from 'src/utils/type-guards'
+import { textDefinitions } from 'src/utils/textDefinitions'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { FormData } from '..'
 

@@ -1,4 +1,4 @@
-import type { Singularize } from 'src/utils/type-guards'
+import type { Singularize } from 'src/utils/typeGuards'
 
 /**
  * Converts megabytes to gigabytes, returning the result as a string.

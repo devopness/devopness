@@ -35,4 +35,4 @@ function QuestionIcon() {
   )
 }
 
-export { QuestionIcon }
+export default QuestionIcon

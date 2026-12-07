@@ -14,7 +14,7 @@ import {
 import usePagination from 'src/hooks/usePagination'
 import { useTeamInvitations } from 'src/services/hooks/teams'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { InvitationsEmptySummary } from './EmptySummary'
 

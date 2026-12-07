@@ -3,7 +3,7 @@ import '@testing-library/jest-dom'
 import { SdkModels } from '@devopness/sdk-js'
 import { fireEvent, render } from '@testing-library/react'
 import moment from 'moment'
-import { buildModuleSubDescription } from 'src/utils/ProgressViewerUtils/ProgressViewerHeader'
+import { buildModuleSubDescription } from '@components/ProgressViewerUtils/ProgressViewerHeader'
 
 import type { ProgressViewerHeaderData } from '.'
 import ProgressViewerHeader from '.'

@@ -16,7 +16,7 @@ import { useUserEnvironments } from 'src/services/hooks/user/userEnvironments'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { BillingMobileCards } from './BillingMobileCards'
 import { TruncatedUsageLinkText } from './BillingUsageText'

@@ -15,9 +15,9 @@ import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourc
 import type { Icon } from 'src/helpers/iconLoader'
 import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { joinPaths } from 'src/utils/joinPaths'
-import { Redirect } from 'src/utils/router-redirect'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import type { TypeGuardReadonlyArray } from 'src/utils/typeGuards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { Img } from './styled'
 import { formatPipelineToFormOption } from './utils'

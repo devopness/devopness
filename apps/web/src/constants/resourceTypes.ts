@@ -8,8 +8,8 @@ import type {
   Singularize,
   SnakeCase,
   TypeGuardReadonlyArray,
-} from 'src/utils/type-guards'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+} from 'src/utils/typeGuards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 /**
  * Type of an infrastructure resource managed through a Devopness environment

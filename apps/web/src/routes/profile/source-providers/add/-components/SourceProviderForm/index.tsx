@@ -9,8 +9,8 @@ import {
   extractProviderQueryParams,
   getCredentialNavigationPath,
   type OAuthCallbackState,
-} from 'src/utils/oauth-state'
-import { isDefined } from 'src/utils/type-guards'
+} from 'src/utils/oauthState'
+import { isDefined } from 'src/utils/typeGuards'
 
 const GIF_SPACESHIP = getAssetURLFor('images/devopness_spaceship.gif')
 

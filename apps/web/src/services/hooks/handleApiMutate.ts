@@ -6,7 +6,7 @@ import { isApiUnavailableError } from 'src/helpers/isApiUnavailableError'
 import { useNotifications } from 'src/hooks/notification'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { markApiUnavailable } from 'src/services/devopness/apiAvailability'
-import { isValidAction } from 'src/utils/type-guards'
+import { isValidAction } from 'src/utils/typeGuards'
 
 export const useHandleApiMutate = () => {
   const { dispatchEvent: dispatchEventPaymentRequired } = useEventListener(

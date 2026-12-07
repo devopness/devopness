@@ -3,7 +3,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import { useOrganization } from 'src/services/hooks/organizations/organization'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
-import { failWhenUndefined, isDefined } from 'src/utils/type-guards'
+import { failWhenUndefined, isDefined } from 'src/utils/typeGuards'
 
 /**
  * Type of a Operation a Role can receive to operate on a given a Resource

@@ -13,7 +13,7 @@ import { useNotifications } from 'src/hooks/notification'
 import { useDaemon } from 'src/services/hooks/daemons'
 import { useProject } from 'src/services/hooks/project'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { DetailsStepFormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'

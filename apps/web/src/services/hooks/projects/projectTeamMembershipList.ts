@@ -3,7 +3,7 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 

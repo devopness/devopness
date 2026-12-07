@@ -1,5 +1,5 @@
 import type { SdkModels } from '@devopness/sdk-js'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 /**
  * Keep the template helpers narrowly focused on manifest parsing so the form

@@ -22,8 +22,8 @@ import { useRepositoriesByCredential } from 'src/services/hooks/repositoriesBySo
 import { useRepository } from 'src/services/hooks/repository'
 import { useStaticCredential } from 'src/services/hooks/static/credentials'
 import int from 'src/utils/int'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
 import { SourceCredentialSelect } from './SourceCredentialSelect'

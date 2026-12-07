@@ -5,7 +5,7 @@ import type {
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import { isObjectKeyValidator } from 'src/utils/type-guards'
+import { isObjectKeyValidator } from 'src/utils/typeGuards'
 
 type SchemaSupportedResourceTypes =
   | ResourceTypePlural

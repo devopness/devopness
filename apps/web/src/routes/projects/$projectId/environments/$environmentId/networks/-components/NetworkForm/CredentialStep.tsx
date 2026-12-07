@@ -17,8 +17,8 @@ import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourc
 import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import type { useNetwork } from 'src/services/hooks/network/network'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { addNetworkImage } from './index'
 import type { RegionStepFormData } from './RegionStep'

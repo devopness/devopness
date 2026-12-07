@@ -10,8 +10,8 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { Analytics } from 'src/helpers/Analytics'
 import useServer, { useServerCommands } from 'src/services/hooks/server'
 import { int } from 'src/utils/int'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { ConnectStep } from './ConnectStep'
 

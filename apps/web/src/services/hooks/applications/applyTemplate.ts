@@ -1,6 +1,6 @@
 import type { SdkExceptions } from '@devopness/sdk-js'
 import devopnessApi from 'src/services/devopness/api'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 

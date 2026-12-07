@@ -9,7 +9,7 @@ import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import useSshKey from 'src/services/hooks/sshKey'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { BuildingStepFormData } from './BuildingStep'
 import { BuildingStep } from './BuildingStep'

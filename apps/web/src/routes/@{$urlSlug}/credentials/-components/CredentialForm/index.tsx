@@ -19,9 +19,9 @@ import {
   fetcher as fetchCredentialSettings,
   useOrganizationCredentialSettings,
 } from 'src/services/hooks/credentials/organizationCredentialSettings'
-import type { OAuthCallbackState } from 'src/utils/oauth-state'
-import { encodeOAuthState } from 'src/utils/oauth-state'
-import { isDefined } from 'src/utils/type-guards'
+import type { OAuthCallbackState } from 'src/utils/oauthState'
+import { encodeOAuthState } from 'src/utils/oauthState'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { CredentialStepFormData } from './steps/cloud-provider/CredentialStep'
 import { CredentialStep } from './steps/cloud-provider/CredentialStep'

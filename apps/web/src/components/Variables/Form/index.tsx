@@ -26,8 +26,8 @@ import { useResource } from 'src/hooks/useResource'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useStaticResource } from 'src/services/hooks/static'
 import { useVariable } from 'src/services/hooks/variables'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 interface VariableFormProps {
   mode: 'add' | 'edit'

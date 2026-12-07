@@ -26,8 +26,8 @@ import {
   useCredentialEnvironmentLink,
 } from 'src/services/hooks/credentials'
 import int from 'src/utils/int'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { ProvisionSettingsStepFormData } from './Forms/ProviderProvisionSettingsForm'
 import { Img } from './styled'

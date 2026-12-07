@@ -1,6 +1,6 @@
 import moment from 'moment'
 
-import { formatDurationTime } from '.'
+import { formatDurationTime, formatTimestamp } from '.'
 
 describe('Test timeFormatters', () => {
   it('Should return parsed duration for same time', () => {
@@ -43,5 +43,17 @@ describe('Test timeFormatters', () => {
     const duration = formatDurationTime(null, null)
 
     expect(duration).toEqual('00:00')
+  })
+})
+
+describe('formatTimestamp', () => {
+  it('Should return parsed time successfully', () => {
+    expect(formatTimestamp(new Date('2024-11-21T17:03:46.764Z'))).toEqual(
+      'November 21, 2024 at 17:03:46 GMT'
+    )
+
+    expect(formatTimestamp(new Date('2024-11-19T02:42:45.764Z'))).toEqual(
+      'November 19, 2024 at 02:42:45 GMT'
+    )
   })
 })

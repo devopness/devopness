@@ -16,7 +16,7 @@ import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { useAction } from 'src/services/hooks/action'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 export interface ActionRetryFormProps {
   actionId: number

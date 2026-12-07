@@ -11,7 +11,7 @@ import {
 import { Controller, useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useVariable } from 'src/services/hooks/variables'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 interface DetailsStepProps {
   variable: ReturnType<typeof useVariable>['data']

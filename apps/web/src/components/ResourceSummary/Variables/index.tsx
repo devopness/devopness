@@ -25,8 +25,8 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import type { CamelCase } from 'src/utils/type-guards'
-import { isObjectKeyValidator, isValidResourceId } from 'src/utils/type-guards'
+import type { CamelCase } from 'src/utils/typeGuards'
+import { isObjectKeyValidator, isValidResourceId } from 'src/utils/typeGuards'
 
 type VariablesSummaryTableProps = Pick<
   RouteParams,

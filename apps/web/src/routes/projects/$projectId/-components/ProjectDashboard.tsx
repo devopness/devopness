@@ -22,7 +22,7 @@ import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import useProject from 'src/services/hooks/project'
 import { joinPaths } from 'src/utils/joinPaths'
 import { resolveCardContentProps } from 'src/utils/resolveCardContentProps'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 interface ProjectDashboardProps {
   projectId: number

@@ -6,7 +6,7 @@ import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import type { Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getFont } from 'src/helpers/theme'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 const ICON_SIZE = 80 // size in px
 

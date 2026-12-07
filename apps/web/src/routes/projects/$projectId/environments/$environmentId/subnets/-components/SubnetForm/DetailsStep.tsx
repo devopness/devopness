@@ -8,7 +8,7 @@ import {
 } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import { textDefinitions } from 'src/utils/text-definitions'
+import { textDefinitions } from 'src/utils/textDefinitions'
 
 import { addSubnetImage } from '.'
 import { Img } from './styled'

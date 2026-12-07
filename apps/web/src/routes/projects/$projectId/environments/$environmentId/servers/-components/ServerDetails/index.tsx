@@ -15,7 +15,7 @@ import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import useServer from 'src/services/hooks/server/server'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 function ServerDetails() {
   const { tabAnchor, setTabAnchor } = useTabAnchor('details')

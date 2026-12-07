@@ -16,7 +16,7 @@ import { getColor } from 'src/helpers/theme'
 import usePagination from 'src/hooks/usePagination'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import useProject from 'src/services/hooks/project'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { EnvironmentCredentialsEmptySummary } from './EmptySummary'
 

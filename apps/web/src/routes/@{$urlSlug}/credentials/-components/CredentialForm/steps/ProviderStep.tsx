@@ -8,7 +8,8 @@ import {
 import { useFormContext, useWatch } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useCredential } from 'src/services/hooks/credentials'
-import { isDefined } from 'src/utils/type-guards'
+
+import { isDefined } from 'src/utils/typeGuards'
 
 type ProviderCode = NonNullable<
   ReturnType<typeof useCredential>['data']

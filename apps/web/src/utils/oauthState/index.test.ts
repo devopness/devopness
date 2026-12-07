@@ -6,7 +6,7 @@ import {
   extractProviderQueryParams,
   getCredentialNavigationPath,
   type OAuthCallbackState,
-} from './oauth-state'
+} from '.'
 
 describe('oauth-state utilities', () => {
   describe('decodeOAuthState', () => {

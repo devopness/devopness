@@ -14,7 +14,7 @@ import { useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useDaemon } from 'src/services/hooks/daemon'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 function DaemonDetails() {
   const { tabAnchor, setTabAnchor } = useTabAnchor('details')

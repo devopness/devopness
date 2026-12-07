@@ -5,8 +5,8 @@ import type {
 } from 'src/constants/resourceTypes'
 import { singularizeResourceType as singularizeModelName } from 'src/helpers/pageTitle'
 import { isResourceId as isModelId } from 'src/utils/isResourceId'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import type { TypeGuardReadonlyArray } from 'src/utils/typeGuards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 type MODEL_TYPES =
   | ResourceTypePlural

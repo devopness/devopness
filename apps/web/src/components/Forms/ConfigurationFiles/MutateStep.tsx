@@ -14,7 +14,7 @@ import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { useConfigFile } from 'src/services/hooks/configFiles/configFile'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { isConfigFileSymlink } from './helpers'
 

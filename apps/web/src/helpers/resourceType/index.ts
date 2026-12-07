@@ -11,8 +11,8 @@ import {
   SUPPORTED_OPERATIONS,
 } from 'src/helpers/pageHelpUrl'
 import { isResourceId as isModelId, isResourceId } from 'src/utils/isResourceId'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import type { TypeGuardReadonlyArray } from 'src/utils/typeGuards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 const NON_RESOURCE_ROUTES = [...PUBLIC_ROUTES] as const
 

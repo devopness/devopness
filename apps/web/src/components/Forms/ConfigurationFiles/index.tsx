@@ -1,4 +1,4 @@
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 export function getSuccessMessage(configFileId: number | string | undefined): {
   [resourceType: string]: string

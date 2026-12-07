@@ -16,7 +16,7 @@ import { EnvironmentsSummaryTable } from 'src/components/ResourceSummary/Credent
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useCredential } from 'src/services/hooks/credentials'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 type CredentialDetailsProps = {
   organizationId: number | string

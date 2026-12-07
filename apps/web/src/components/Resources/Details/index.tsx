@@ -71,8 +71,8 @@ import {
   RESOURCE_SCHEMAS,
 } from 'src/utils/resourceType/resourceSchemas'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import type { CamelCase } from 'src/utils/type-guards'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import type { CamelCase } from 'src/utils/typeGuards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 import {
   applicationDeploymentSection as deploymentSection,

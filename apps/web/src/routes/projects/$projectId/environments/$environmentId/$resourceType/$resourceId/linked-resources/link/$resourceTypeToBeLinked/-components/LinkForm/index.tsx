@@ -29,8 +29,8 @@ import { BannerNotFoundContent as NotFound } from 'src/routing/templates/BannerN
 import { useEnvironment } from 'src/services/hooks/environments'
 import { useResourceLink } from 'src/services/hooks/resourceLink'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 import type { LinkStepFormData } from './LinkStep'
 import { LinkStep } from './LinkStep'

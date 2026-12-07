@@ -30,7 +30,7 @@ import { joinPaths } from 'src/utils/joinPaths'
 import LoggerUtils from 'src/utils/LoggerUtils'
 import { shouldExpandLogsByDefault } from 'src/utils/shouldExpandActionLogsByDefault'
 import { formatDateTime, formatDurationTime } from 'src/utils/timeFormatters'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 import ProgressViewerDrawer from './ProgressViewerDrawer'
 import { DrawerContainer, FlexContainer } from './styled'

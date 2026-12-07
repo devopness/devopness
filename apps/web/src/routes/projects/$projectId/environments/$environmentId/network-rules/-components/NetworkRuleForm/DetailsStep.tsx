@@ -15,9 +15,9 @@ import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useNetworkRule } from 'src/services/hooks/networkRule'
-import { textDefinitions as textDefinitionsCidrBlock } from 'src/utils/text-definitions'
-import type { Unwrap } from 'src/utils/type-guards'
-import { isDefined } from 'src/utils/type-guards'
+import { textDefinitions as textDefinitionsCidrBlock } from 'src/utils/textDefinitions'
+import type { Unwrap } from 'src/utils/typeGuards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { textDefinitions } from './text-definitions'
 

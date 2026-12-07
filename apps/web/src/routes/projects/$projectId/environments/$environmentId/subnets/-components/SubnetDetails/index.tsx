@@ -14,7 +14,7 @@ import NavigationLink from 'src/components/NavigationLink'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 function SubnetDetails() {
   const { tabAnchor, setTabAnchor } = useTabAnchor('details')

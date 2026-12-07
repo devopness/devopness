@@ -14,7 +14,7 @@ import usePagination from 'src/hooks/usePagination'
 import { useActionsByResourceType } from 'src/services/hooks/actionsByResource'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import { Timer } from 'src/utils/ProgressViewerUtils/ProgressViewerTable/index'
+import { Timer } from '@components/ProgressViewerUtils/ProgressViewerTable/index'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')

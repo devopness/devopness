@@ -13,8 +13,8 @@ import { EMPTY_CONTENT } from 'src/constants/content'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { getTextContent } from 'src/utils/getTextContent'
-import { QuestionIcon } from 'src/utils/QuestionIcon'
-import { isDefined } from 'src/utils/type-guards'
+import QuestionIcon from '@components/QuestionIcon'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { StyledTooltipTextWrapper } from './styled'
 import type {

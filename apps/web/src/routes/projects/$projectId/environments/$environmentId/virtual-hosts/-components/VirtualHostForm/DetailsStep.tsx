@@ -11,7 +11,7 @@ import { Controller, useFormContext } from 'react-hook-form-v7'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type { useVirtualHost } from 'src/services/hooks/virtualHost'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 type DetailsStepFormData = {
   type: OptionProps<

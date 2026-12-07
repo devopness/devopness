@@ -7,7 +7,7 @@ import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { validateIpAddress } from 'src/helpers/validateIpAddress'
 import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { StepDetails } from '../index'
 import type { ProvisionSettingsStepFormData } from './ProviderProvisionSettingsForm'

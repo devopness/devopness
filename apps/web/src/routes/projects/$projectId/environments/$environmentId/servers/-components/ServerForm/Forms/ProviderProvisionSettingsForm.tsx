@@ -20,8 +20,8 @@ import { useNetworks } from 'src/services/hooks/network/networkList'
 import { useStaticCloudProviderServiceInstances } from 'src/services/hooks/static/cloudProviderServicesInstances'
 import { useSubnets } from 'src/services/hooks/subnet/subnetList'
 import int from 'src/utils/int'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { FormData } from '../index'
 

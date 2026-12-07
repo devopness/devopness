@@ -5,7 +5,7 @@ import type {
 } from 'src/constants/resourceTypes'
 import type { Params } from 'src/constants/routes'
 import type { SUPPORTED_OPERATIONS } from 'src/helpers/pageHelpUrl'
-import type { Pop } from 'src/utils/type-guards'
+import type { Pop } from 'src/utils/typeGuards'
 
 type ValidPathSegment =
   | `:${Params}`

@@ -22,8 +22,8 @@ import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 type FormData = MutateStepFormData
 

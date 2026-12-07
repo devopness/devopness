@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { LazyLog } from '@melloware/react-logviewer'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { CopyLogButton } from './CopyLogButton'
 import { ContainerLazyLog } from './styled'

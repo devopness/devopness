@@ -12,7 +12,7 @@ import { useStaticApplications } from '@hooks/static'
 import { Controller, useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { parseStackSelectionValue } from './stackSelection'
 import type { StackStepFormData } from './StackStep'

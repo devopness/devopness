@@ -11,7 +11,7 @@
  * @see https://tanstack.com/router/latest/docs/framework/react/guide/file-based-routing#splat-routes
  */
 import { createFileRoute } from '@tanstack/react-router'
-import { Redirect } from 'src/utils/router-redirect'
+import { Redirect } from 'src/utils/routerRedirect'
 
 export const Route = createFileRoute('/oauth/authorize/$')({
   component: () => <Redirect to="/oauth/authorize" />,

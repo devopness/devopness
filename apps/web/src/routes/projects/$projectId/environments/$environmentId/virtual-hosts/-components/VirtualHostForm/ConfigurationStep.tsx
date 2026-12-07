@@ -24,8 +24,8 @@ import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useApplications } from 'src/services/hooks/applications'
 import type { useVirtualHost } from 'src/services/hooks/virtualHost'
 import int from 'src/utils/int'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined } from 'src/utils/typeGuards'
 
 type ConfigurationStepFormData = {
   application?: OptionProps<number | 'redirect'> | null

@@ -1,4 +1,4 @@
-import { textDefinitions as textDefinitionsBase } from 'src/utils/text-definitions'
+import { textDefinitions as textDefinitionsBase } from 'src/utils/textDefinitions'
 
 const textDefinitions = {
   name: {

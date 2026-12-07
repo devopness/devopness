@@ -8,7 +8,7 @@ import usePagination from 'src/hooks/usePagination'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import type { UseResourceLinksByLinkTypeDataProps } from 'src/services/hooks/resourceLinksByLinkType'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { ResourceName } from './utils'
 

@@ -1,6 +1,6 @@
 import type { SdkModels } from '@devopness/sdk-js'
 import type { OptionProps } from '@devopness/ui-react'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import {
   buildTemplateInputSubmissionValues,

@@ -1,8 +1,9 @@
 import type { SdkModels } from '@devopness/sdk-js'
 import { CheckBox, Input, Label, TextArea } from '@devopness/ui-react'
+
 import type { RegisterOptions } from 'react-hook-form-v7'
 import { Controller, useFormContext } from 'react-hook-form-v7'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 type DynamicFieldFormData = Record<
   string,

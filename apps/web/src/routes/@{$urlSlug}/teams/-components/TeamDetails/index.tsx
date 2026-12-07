@@ -13,7 +13,7 @@ import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useTeam } from 'src/services/hooks/team'
 import { useTeamMemberships } from 'src/services/hooks/teams/teamMembershipList'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { TeamDetailsEnvironmentsSummary } from './EnvironmentsSummary'
 import { TeamDetailsInvitationsSummary } from './InvitationsSummary'

@@ -7,8 +7,8 @@ import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useVirtualHosts } from 'src/services/hooks/virtualHost'
 import int from 'src/utils/int'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined } from 'src/utils/typeGuards'
 
 type DetailsStepFormData = {
   virtualHost: NestedValue<OptionProps<number | 'redirect'>>

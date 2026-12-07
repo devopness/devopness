@@ -14,7 +14,7 @@ import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import type { useAction } from 'src/services/hooks/action'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
 const MODULE_ICONS = resourceTypePluralOptions
   .map((resourceTypePlural) =>

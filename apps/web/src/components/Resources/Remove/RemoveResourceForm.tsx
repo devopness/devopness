@@ -33,7 +33,7 @@ import {
   isDefined,
   isObjectKeyValidator,
   isValidAction,
-} from 'src/utils/type-guards'
+} from 'src/utils/typeGuards'
 
 type RemoveResourceAdapterPayload = {
   resourceId: string | number

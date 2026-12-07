@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useNotifications } from 'src/hooks/notification'
 
-import { isDefined } from './type-guards'
+import { isDefined } from '../typeGuards'
 
 type RedirectProps = {
   to: string

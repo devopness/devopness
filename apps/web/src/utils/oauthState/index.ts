@@ -1,5 +1,5 @@
 /**
- * OAuth callback state utilities.
+ * OAuth callback state helpers.
  * Centralizes state encoding/decoding and query parameter extraction logic.
  */
 

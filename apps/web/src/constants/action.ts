@@ -2,7 +2,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import type { IconType } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 import type { Operation } from 'src/hooks/useUserPermissions'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
+import type { TypeGuardReadonlyArray } from 'src/utils/typeGuards'
 
 const actionStatusToIcon = {
   failed: 'error',

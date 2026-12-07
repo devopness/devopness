@@ -1,5 +1,5 @@
 import type React from 'react'
-import { typedMemo } from 'src/utils/type-guards'
+import { typedMemo } from 'src/utils/typeGuards'
 
 interface ConditionalWrapperProps {
   condition: unknown

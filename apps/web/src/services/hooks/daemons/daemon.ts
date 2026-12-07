@@ -1,6 +1,6 @@
 import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import devopnessApi from 'src/services/devopness/api'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 

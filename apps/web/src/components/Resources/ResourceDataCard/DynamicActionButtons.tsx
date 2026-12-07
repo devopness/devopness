@@ -2,7 +2,7 @@ import { ActionButtons } from '@components/SubMenu'
 import { ActionsContainer, Button, getColor } from '@devopness/ui-react'
 import { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 interface ActionButtonsProps {
   actions: ResourceSummaryTableProps['actions']

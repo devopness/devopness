@@ -5,7 +5,7 @@ import { parseParams } from 'src/constants/params'
 import { useNotifications } from 'src/hooks/notification'
 import { useIsOrganizationOwner } from 'src/hooks/useIsOrganizationOwner'
 import { useAuth } from 'src/services/clerk/auth'
-import { Redirect } from 'src/utils/router-redirect'
+import { Redirect } from 'src/utils/routerRedirect'
 
 import { OrganizationForm } from '../../organizations/-components/OrganizationForm'
 

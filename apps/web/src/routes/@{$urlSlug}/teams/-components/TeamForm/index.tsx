@@ -17,7 +17,7 @@ import {
   useOrganizationTeamMemberships,
   useTeamMemberships,
 } from 'src/services/hooks/teams'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import DetailsStep from './DetailsStep'
 import { ReviewStep } from './ReviewStep'

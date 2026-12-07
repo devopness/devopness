@@ -10,7 +10,7 @@ import {
 import type { NavigateFn } from '@tanstack/react-router'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type {
   ActionButtonsProps,

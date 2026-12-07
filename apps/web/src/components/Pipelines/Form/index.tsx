@@ -15,7 +15,7 @@ import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import { useNotifications } from 'src/hooks/notification'
 import usePipeline from 'src/services/hooks/pipeline'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { DetailsStepFormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'

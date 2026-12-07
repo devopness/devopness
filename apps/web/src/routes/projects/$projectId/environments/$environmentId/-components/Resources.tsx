@@ -23,7 +23,7 @@ import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useEnvironment } from 'src/services/hooks/environments'
 import { joinPaths } from 'src/utils/joinPaths'
 import { resolveCardContentProps } from 'src/utils/resolveCardContentProps'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import { CredentialsSummary } from './CredentialsSummary'
 

@@ -3,7 +3,7 @@ import type { BreadCrumbOption } from '@devopness/ui-react'
 import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import { getMiniCardBackground } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/typeGuards'
 
 import type { BreadcrumbGenerator } from '.'
 import { getCrumbConfigurationOption, navigationModuleOptions } from '.'

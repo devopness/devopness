@@ -12,7 +12,7 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isObjectKeyValidator } from 'src/utils/type-guards'
+import { isObjectKeyValidator } from 'src/utils/typeGuards'
 
 import {
   DrawerBody,

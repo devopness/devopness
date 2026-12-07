@@ -24,8 +24,8 @@ import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getFont, getMiniCardBackground } from 'src/helpers/theme'
 import type { UseResourceListData } from 'src/hooks/useResourceList'
 import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
-import { QuestionIcon } from 'src/utils/QuestionIcon'
-import { isDefined } from 'src/utils/type-guards'
+import QuestionIcon from '@components/QuestionIcon'
+import { isDefined } from 'src/utils/typeGuards'
 
 function DefaultResourceIcon({ char }: { char: string }) {
   return (

@@ -9,8 +9,8 @@ import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import type { useServers } from 'src/services/hooks/servers'
 import { joinPaths } from 'src/utils/joinPaths'
-import { Redirect } from 'src/utils/router-redirect'
-import { isDefined } from 'src/utils/type-guards'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined } from 'src/utils/typeGuards'
 
 type TargetStepProps = {
   defaultTargets: ReturnType<typeof useResourceLinksByLinkType>['data']
