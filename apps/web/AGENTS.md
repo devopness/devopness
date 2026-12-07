@@ -1,7 +1,7 @@
 # AGENTS
 
 Action-oriented guidance for AI agents and contributors working in `apps/web`. For repository-wide process, read [CONTRIBUTING.md](../../CONTRIBUTING.md).
-For repository-wide rules (including how to write comments), see the root [AGENTS.md](../../AGENTS.md).
+For repository-wide rules, see the root [AGENTS.md](../../AGENTS.md).
 
 ## Commands
 
