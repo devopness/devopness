@@ -8,7 +8,7 @@ This guide covers adding an application, configuring environment variables, sett
 
 ## 🚀 Adding an Application
 
-Using the configuration below, follow the guide [Add an Application](https://www.devopness.com/docs/applications/add-application) to add your application to Devopness.
+Using the configuration below, follow the guide [Add an Application](https://devopness.com/docs/applications/add-application) to add your application to Devopness.
 
 | Property        | Value                            |
 | --------------- | -------------------------------- |
@@ -20,7 +20,7 @@ Using the configuration below, follow the guide [Add an Application](https://www
 
 ## ⚙️ Configuring Environment Variables
 
-Using the table below, follow the guide [Add an Environment Variable](https://www.devopness.com/docs/variables/add-variable) to configure the environment variables for your application.
+Using the table below, follow the guide [Add an Environment Variable](https://devopness.com/docs/variables/add-variable) to configure the environment variables for your application.
 
 Generate a value for `APP_KEY` locally with `php artisan key:generate --show` before saving it.
 
@@ -33,7 +33,7 @@ Generate a value for `APP_KEY` locally with `php artisan key:generate --show` be
 
 ## 🌐 Creating a Virtual Host
 
-Using the configuration below, follow the guide [Add a Virtual Host](https://www.devopness.com/docs/virtual-hosts/add-virtual-host) to create a virtual host for your application.
+Using the configuration below, follow the guide [Add a Virtual Host](https://devopness.com/docs/virtual-hosts/add-virtual-host) to create a virtual host for your application.
 
 | Property       | Value                  |
 | -------------- | ---------------------- |
@@ -48,7 +48,7 @@ The Laravel framework serves all HTTP traffic through the `public/` directory; s
 
 This example ships with `SESSION_DRIVER=file`, `CACHE_STORE=file`, and `QUEUE_CONNECTION=sync` in `.env.example` so the first deploy works without any database tables.
 
-Follow the guide [Deploy Application](https://www.devopness.com/docs/applications/deploy-application) to deploy your application.
+Follow the guide [Deploy Application](https://devopness.com/docs/applications/deploy-application) to deploy your application.
 
 If you switch any of those stores to a database driver (or set `DB_CONNECTION` to MySQL or PostgreSQL), point the database at a location the application can reach and run the migrations through your Devopness application's `Build Command` so they execute on the server after `composer install`:
 

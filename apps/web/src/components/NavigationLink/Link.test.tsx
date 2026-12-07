@@ -7,7 +7,7 @@ import { render, screen } from '@testing-library/react'
 import LinkComponent from '.'
 
 const MockLink = {
-  href: 'https://www.devopness.com',
+  href: 'https://devopness.com',
 }
 
 describe('Link', () => {
@@ -33,7 +33,7 @@ describe('Link', () => {
       />
     )
 
-    const expectedText = screen.getByText('https://www.devopness.com')
+    const expectedText = screen.getByText('https://devopness.com')
     expect(expectedText).toBeInTheDocument()
   })
 
@@ -46,7 +46,7 @@ describe('Link', () => {
       />
     )
 
-    const expectedText = screen.getByText('https://www.devopness.com')
+    const expectedText = screen.getByText('https://devopness.com')
 
     expect(expectedText).toBeInTheDocument()
   })
@@ -60,7 +60,7 @@ describe('Link', () => {
       />
     )
 
-    const expectedText = screen.getByText('https://www.devopness.com')
+    const expectedText = screen.getByText('https://devopness.com')
 
     expect(expectedText).toBeInTheDocument()
   })
@@ -74,7 +74,7 @@ describe('Link', () => {
       />
     )
 
-    const expectedText = screen.getByText('https://www.devopness.com')
+    const expectedText = screen.getByText('https://devopness.com')
 
     expect(expectedText).toBeInTheDocument()
   })
@@ -88,7 +88,7 @@ describe('Link', () => {
       />
     )
 
-    const expectedText = screen.getByText('https://www.devopness.com')
+    const expectedText = screen.getByText('https://devopness.com')
 
     expect(expectedText).toBeInTheDocument()
   })
@@ -102,7 +102,7 @@ describe('Link', () => {
       />
     )
 
-    const expectedText = screen.getByText('https://www.devopness.com')
+    const expectedText = screen.getByText('https://devopness.com')
 
     expect(expectedText).toBeInTheDocument()
   })
@@ -115,7 +115,7 @@ describe('Link', () => {
       />
     )
 
-    const expectedText = screen.getByText('https://www.devopness.com')
+    const expectedText = screen.getByText('https://devopness.com')
 
     expect(expectedText).toBeInTheDocument()
   })
@@ -131,7 +131,7 @@ describe('Link', () => {
       />
     )
 
-    const expectedText = screen.getByText('https://www.devopness.com')
+    const expectedText = screen.getByText('https://devopness.com')
 
     expect(expectedText).toBeInTheDocument()
   })

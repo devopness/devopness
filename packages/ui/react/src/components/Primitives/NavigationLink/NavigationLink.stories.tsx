@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>
 
 const Primary: Story = {
   args: {
-    to: 'http://www.devopness.com',
+    to: 'http://devopness.com',
     children: 'NavigationLink',
     target: '_blank',
   },

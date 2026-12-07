@@ -29,7 +29,7 @@
       {
         "name": "pipeline_run",
         "human_readable": "Pipeline run",
-        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at www.devopness.com/docs/roles",
+        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at devopness.com/docs/roles",
         "required_permissions": ["application:read"]
       },
       {
@@ -70,7 +70,7 @@
       {
         "name": "pipeline_run",
         "human_readable": "Pipeline run",
-        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at www.devopness.com/docs/roles",
+        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at devopness.com/docs/roles",
         "required_permissions": ["cronjob:read"]
       },
       {
@@ -111,7 +111,7 @@
       {
         "name": "pipeline_run",
         "human_readable": "Pipeline run",
-        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at www.devopness.com/docs/roles",
+        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at devopness.com/docs/roles",
         "required_permissions": ["daemon:read"]
       },
       {
@@ -181,7 +181,7 @@
       {
         "name": "pipeline_run",
         "human_readable": "Pipeline run",
-        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at www.devopness.com/docs/roles",
+        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at devopness.com/docs/roles",
         "required_permissions": ["network-rule:read"]
       },
       {
@@ -222,7 +222,7 @@
       {
         "name": "pipeline_run",
         "human_readable": "Pipeline run",
-        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at www.devopness.com/docs/roles",
+        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at devopness.com/docs/roles",
         "required_permissions": ["server:read"]
       },
       {
@@ -263,7 +263,7 @@
       {
         "name": "pipeline_run",
         "human_readable": "Pipeline run",
-        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at www.devopness.com/docs/roles",
+        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at devopness.com/docs/roles",
         "required_permissions": ["service:read"]
       },
       {
@@ -304,7 +304,7 @@
       {
         "name": "pipeline_run",
         "human_readable": "Pipeline run",
-        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at www.devopness.com/docs/roles",
+        "hint": "Grant team members the ability to run pipelines on resources of this type. Learn more at devopness.com/docs/roles",
         "required_permissions": ["ssh-key:read"]
       },
       {

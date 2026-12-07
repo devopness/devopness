@@ -8,7 +8,7 @@ This guide covers adding an application, configuring environment variables, crea
 
 ## 🚀 Adding an Application
 
-Using the configuration below, follow the guide [Add an Application](https://www.devopness.com/docs/applications/add-application) to add your application to Devopness.
+Using the configuration below, follow the guide [Add an Application](https://devopness.com/docs/applications/add-application) to add your application to Devopness.
 
 | Property       | Value                               |
 | -------------- | ----------------------------------- |
@@ -20,7 +20,7 @@ Using the configuration below, follow the guide [Add an Application](https://www
 
 ## ⚙️ Configuring Environment Variables
 
-Using the table below, follow the guide [Add an Environment Variable](https://www.devopness.com/docs/variables/add-variable) to configure the environment variables for your application.
+Using the table below, follow the guide [Add an Environment Variable](https://devopness.com/docs/variables/add-variable) to configure the environment variables for your application.
 
 | Variable Key | Variable Value |
 | ------------ | -------------- |
@@ -29,7 +29,7 @@ Using the table below, follow the guide [Add an Environment Variable](https://ww
 
 ## 🛠️ Creating a Daemon
 
-Using the configuration below, follow the guide [Add a Daemon](https://www.devopness.com/docs/daemons/add-daemon) to create a daemon for your application.
+Using the configuration below, follow the guide [Add a Daemon](https://devopness.com/docs/daemons/add-daemon) to create a daemon for your application.
 
 | Property    | Value                      |
 | ----------- | -------------------------- |
@@ -39,7 +39,7 @@ Using the configuration below, follow the guide [Add a Daemon](https://www.devop
 
 ## 🌐 Creating a Virtual Host
 
-Using the configuration below, follow the guide [Add a Virtual Host](https://www.devopness.com/docs/virtual-hosts/add-virtual-host) to create a virtual host for your application.
+Using the configuration below, follow the guide [Add a Virtual Host](https://devopness.com/docs/virtual-hosts/add-virtual-host) to create a virtual host for your application.
 
 | Property       | Value                                                 |
 | -------------- | ----------------------------------------------------- |
@@ -50,7 +50,7 @@ Using the configuration below, follow the guide [Add a Virtual Host](https://www
 
 ## 🚢 Deploying the Application
 
-Follow the guide [Deploy Application](https://www.devopness.com/docs/applications/deploy-application) to deploy your application.
+Follow the guide [Deploy Application](https://devopness.com/docs/applications/deploy-application) to deploy your application.
 
 ## ✍️ Contributing
 
