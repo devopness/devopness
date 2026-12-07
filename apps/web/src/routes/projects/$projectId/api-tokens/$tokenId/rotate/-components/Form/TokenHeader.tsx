@@ -1,0 +1,22 @@
+import { FormText, Illustration } from '@devopness/ui-react'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+
+import { Img } from './styled'
+
+const tokenImage = getImageAssetURLFor('add-project-image.png')
+
+function TokenHeader() {
+  return (
+    <>
+      <FormText
+        title="Manage your resources with API Token"
+        subTitle={`In Devopness, an API Token is a secure way to access your resources without exposing your credentials.`}
+      />
+      <Illustration>
+        <Img src={tokenImage} />
+      </Illustration>
+    </>
+  )
+}
+
+export { TokenHeader }

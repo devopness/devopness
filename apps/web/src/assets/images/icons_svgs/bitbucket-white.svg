@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Camada_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="48px" height="48px" viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g>
+	<polygon fill="none" points="19.094,30.877 28.903,30.877 31.273,17.049 16.486,17.049 	"/>
+	<path fill="#FFFFFF" d="M2.028,2.869C1.586,2.862,1.156,3.054,0.868,3.39C0.576,3.73,0.447,4.177,0.522,4.615l6.392,38.804
+		c0.163,0.985,1.01,1.703,2.003,1.711h30.664c0.747,0.009,1.39-0.529,1.506-1.264l6.393-39.243c0.075-0.438-0.055-0.889-0.342-1.225
+		c-0.292-0.336-0.718-0.528-1.164-0.521L2.028,2.869z M28.945,30.914h-9.789l-2.649-13.849h14.809L28.945,30.914z"/>
+	
+		<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="-58.6284" y1="107.7764" x2="-58.7419" y2="107.6569" gradientTransform="matrix(206 0 0 -152.7284 12126.125 16481.375)">
+		<stop  offset="0" style="stop-color:#0052CC"/>
+		<stop  offset="0.0433" style="stop-color:#105DCF"/>
+		<stop  offset="0.2514" style="stop-color:#578DDD"/>
+		<stop  offset="0.4475" style="stop-color:#93B6E9"/>
+		<stop  offset="0.6258" style="stop-color:#C2D5F3"/>
+		<stop  offset="0.7831" style="stop-color:#E3ECF9"/>
+		<stop  offset="0.9131" style="stop-color:#F8FAFE"/>
+		<stop  offset="1" style="stop-color:#FFFFFF"/>
+	</linearGradient>
+	<path fill="url(#SVGID_1_)" d="M45.405,17.049H31.286L28.92,30.885h-9.78L7.59,44.588c0.367,0.321,0.834,0.492,1.318,0.5h30.647
+		c0.747,0.009,1.39-0.525,1.507-1.264L45.405,17.049z"/>
+</g>
+</svg>

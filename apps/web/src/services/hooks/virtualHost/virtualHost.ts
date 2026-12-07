@@ -1,0 +1,117 @@
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/typeGuards'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
+
+const fetcher = ([_key, resourceId]: [string, number]) =>
+  devopnessApi.virtualHosts.getVirtualHost(resourceId)
+
+function useVirtualHost(
+  virtualHostId: number | null | undefined,
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
+) {
+  const { apiMutate, isMutating } = useHandleApiMutate()
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >(
+    handleFetchSWR(isDefined(virtualHostId), [
+      `/virtual-hosts/${virtualHostId}`,
+      virtualHostId,
+    ]),
+    fetcher,
+    options
+  )
+
+  const create = async (
+    {
+      environmentId,
+      ...data
+    }: { environmentId?: number } & Parameters<
+      typeof devopnessApi.virtualHosts.addEnvironmentVirtualHost
+    >[1],
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.virtualHosts.addEnvironmentVirtualHost>
+      >
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    if (!isDefined(environmentId)) return
+
+    apiMutate(
+      () =>
+        devopnessApi.virtualHosts.addEnvironmentVirtualHost(
+          environmentId,
+          data
+        ),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
+  const update = async (
+    {
+      resourceId,
+      ...data
+    }: { resourceId?: number } & Omit<
+      Parameters<typeof devopnessApi.virtualHosts.updateVirtualHost>[1],
+      'id'
+    >,
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.virtualHosts.updateVirtualHost>
+      >
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    if (!isDefined(resourceId)) return
+
+    apiMutate(
+      () =>
+        devopnessApi.virtualHosts.updateVirtualHost(resourceId, {
+          ...data,
+          id: resourceId,
+        }),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
+  const remove = async (
+    data: { resourceId: number },
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.virtualHosts.deleteVirtualHost>
+      >
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    apiMutate(
+      () => devopnessApi.virtualHosts.deleteVirtualHost(data.resourceId),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
+  return {
+    data: data?.data as
+      | (Awaited<ReturnType<typeof fetcher>>['data'] & {
+          ssl_certificate: SdkModels.SslCertificateRelation | null
+        })
+      | undefined,
+    isLoading: !error && !data,
+    isSubmitting: isMutating,
+    isValidating,
+    isError: !!error,
+    error,
+    create,
+    update,
+    remove,
+  }
+}
+
+export { useVirtualHost }

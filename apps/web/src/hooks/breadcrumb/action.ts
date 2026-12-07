@@ -1,0 +1,252 @@
+import { SdkModels } from '@devopness/sdk-js'
+import type { BreadCrumbOption } from '@devopness/ui-react'
+import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
+import { getMiniCardBackground } from 'src/helpers/theme'
+import { joinPaths } from 'src/utils/joinPaths'
+import { isDefined } from 'src/utils/typeGuards'
+
+import type { BreadcrumbGenerator } from '.'
+import { getCrumbConfigurationOption, navigationModuleOptions } from '.'
+
+const getActionContext = (
+  openedAction: SdkModels.Action | undefined
+): 'organization' | 'project' | 'environment' => {
+  if (!isDefined(openedAction)) return 'organization'
+
+  // TODO: Remove this temporary workaround for credentials created before the
+  // "Credential at Organization Level" project.
+  //
+  // Those credentials still include `project` and `environment` fields in the
+  // API response, so the context check below does not work correctly.
+  // Remove this special handling once the API no longer returns those fields.
+  if (openedAction.resource.type === 'credential') {
+    return 'organization'
+  }
+
+  return !isDefined(openedAction.project) &&
+    !isDefined(openedAction.environment)
+    ? 'organization'
+    : isDefined(openedAction.project) && !isDefined(openedAction.environment)
+      ? 'project'
+      : 'environment'
+}
+
+const handleGetActionLabel = (action: SdkModels.Action | undefined) => {
+  const actionResource = action?.resource
+
+  if (actionResource?.data) {
+    return actionResource.data.name
+  }
+
+  return actionResource?.type_human_readable
+}
+
+/**
+ * Generates scope-aware breadcrumbs for action pages
+ * Returns breadcrumb chain based on action scope (org/project/environment level)
+ */
+function generateActionBreadcrumbs(
+  openedAction: SdkModels.Action | undefined,
+  navigate: ReturnType<typeof import('@tanstack/react-router').useNavigate>
+): BreadCrumbOption[] {
+  if (!isDefined(openedAction)) return []
+
+  const context = getActionContext(openedAction)
+
+  const projectBreadcrumb = {
+    badge: {
+      backgroundColor: getMiniCardBackground(openedAction.project?.id ?? 0),
+    },
+    label: openedAction.project?.name ?? 'Project',
+    onClick: () =>
+      navigate({
+        to: '/projects/$projectId',
+        params: { projectId: openedAction.project!.id },
+      }),
+    list: [],
+  }
+
+  const environmentBreadcrumb = {
+    badge: {
+      backgroundColor: getMiniCardBackground(openedAction.environment?.id ?? 0),
+    },
+    label: openedAction.environment?.name ?? 'Environment',
+    onClick: () =>
+      navigate({
+        to: '/projects/$projectId/environments/$environmentId',
+        params: {
+          projectId: openedAction.project!.id,
+          environmentId: openedAction.environment!.id,
+        },
+      }),
+    list: [],
+  }
+
+  const navigateCrumbSettings = getCrumbConfigurationOption(
+    `${openedAction.resource.type}s` as const,
+    openedAction.resource
+  )
+
+  const resourceBreadcrumb = {
+    label: navigateCrumbSettings.label,
+    badge: navigateCrumbSettings.badge,
+    list:
+      context == 'organization'
+        ? []
+        : navigationModuleOptions(
+            String(openedAction.project?.id),
+            String(openedAction.environment?.id),
+            navigate
+          ),
+    onClick: () =>
+      navigate({
+        to:
+          context == 'organization'
+            ? (`/@${openedAction.organization!.url_slug}/${navigateCrumbSettings.navigationPath}` as any)
+            : (`/projects/${openedAction.project!.id}/environments/${openedAction.environment!.id}/${navigateCrumbSettings.navigationPath}/` as any),
+      }),
+  }
+
+  // Organization-level actions: sidebar establishes org context.
+  if (context === 'organization') {
+    return [resourceBreadcrumb]
+  }
+
+  // Project-level actions
+  if (context === 'project') {
+    return [projectBreadcrumb, resourceBreadcrumb]
+  }
+
+  // Environment-level actions (full hierarchy)
+  if (context === 'environment') {
+    return [projectBreadcrumb, environmentBreadcrumb, resourceBreadcrumb]
+  }
+
+  return []
+}
+
+/**
+ * Generates subcrumbs for action pages (resource name and action ID)
+ */
+function generateActionSubcrumbs(
+  openedAction: SdkModels.Action | undefined,
+  navigate: ReturnType<typeof import('@tanstack/react-router').useNavigate>,
+  includeRetrySubcrumb = false
+): NavigateOptionProps[] {
+  if (!isDefined(openedAction)) {
+    return [{ label: 'Action', list: [] }]
+  }
+
+  const context = getActionContext(openedAction)
+
+  const actionTypeRemove = openedAction.type === SdkModels.ActionType.Delete
+
+  const navigateBasePath =
+    context === 'organization'
+      ? `/@${openedAction.organization!.url_slug}`
+      : context === 'project'
+        ? `/projects/${openedAction.project!.id}`
+        : context === 'environment'
+          ? `/projects/${openedAction.project!.id}/environments/${openedAction.environment!.id}`
+          : undefined
+
+  const resourceTypeHumanReadable =
+    openedAction.resource.type_human_readable ?? 'Resource'
+  const resourceTypeHumanReadablePlural = `${resourceTypeHumanReadable}s`
+
+  const navigateCrumbSettings = getCrumbConfigurationOption(
+    `${openedAction.resource.type}s` as const,
+    openedAction.resource
+  )
+
+  // Dropdown options only for environment-level actions
+  const handleGetDropdownOptions = () =>
+    isDefined(navigateBasePath)
+      ? [
+          {
+            label: `All ${resourceTypeHumanReadablePlural}`,
+            url: `${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`,
+          },
+          {
+            label: `Add ${resourceTypeHumanReadable}`,
+            url: `${navigateBasePath}/${navigateCrumbSettings.navigationPath}/add`,
+          },
+        ]
+      : []
+
+  const subcrumbs: NavigateOptionProps[] = [
+    {
+      label: handleGetActionLabel(openedAction) ?? '',
+      list: handleGetDropdownOptions(),
+      link:
+        actionTypeRemove || !isDefined(navigateBasePath)
+          ? undefined
+          : {
+              url: joinPaths([
+                navigateBasePath as any,
+                navigateCrumbSettings.navigationPath,
+                String(openedAction.resource.id) as ':resourceId',
+              ]),
+            },
+    },
+    {
+      label: `#${openedAction.id}`,
+      list: [],
+      ...(includeRetrySubcrumb
+        ? { link: { url: `/actions/${openedAction.id}` } }
+        : {}),
+    },
+  ]
+
+  if (includeRetrySubcrumb) {
+    subcrumbs.push({
+      label: 'Retry',
+      list: [],
+    })
+  }
+
+  return subcrumbs
+}
+
+export const breadcrumb: readonly BreadcrumbGenerator[] = [
+  {
+    regex: '/actions/[0-9]+[/]?$',
+    generate: ({ action: openedAction, navigate }) => {
+      const navigateCrumbSettings = getCrumbConfigurationOption(
+        isDefined(openedAction)
+          ? (`${openedAction.resource.type}s` as const)
+          : undefined,
+        openedAction?.resource
+      )
+
+      return {
+        meta: {
+          breadcrumbs: generateActionBreadcrumbs(openedAction, navigate),
+          subcrumbs: generateActionSubcrumbs(openedAction, navigate, false),
+          breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle,
+        },
+      }
+    },
+  },
+  {
+    regex: '/actions/[0-9]+/retry[/]?$',
+    generate: ({ action: openedAction, navigate }) => {
+      const navigateCrumbSettings = getCrumbConfigurationOption(
+        isDefined(openedAction)
+          ? (`${openedAction.resource.type}s` as const)
+          : undefined,
+        openedAction?.resource
+      )
+
+      return {
+        meta: {
+          breadcrumbs: generateActionBreadcrumbs(openedAction, navigate),
+          subcrumbs: generateActionSubcrumbs(openedAction, navigate, true),
+          breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle,
+        },
+      }
+    },
+  },
+] as const
+
+export { generateActionBreadcrumbs, generateActionSubcrumbs, getActionContext }

@@ -1,0 +1,68 @@
+/** @type {import('ts-jest').JestConfigWithTsJest} */
+module.exports = {
+  setupFiles: ['<rootDir>/jest.polyfills.js'],
+
+  setupFilesAfterEnv: ['<rootDir>/tests/setupTests.ts'],
+  testEnvironment: 'jest-fixed-jsdom',
+
+  moduleFileExtensions: [
+    'js',
+    'jsx',
+    'ts',
+    'tsx',
+    'mjs', // MSW 2.x and its dependencies (like `rettime`) use ESM-only `.mjs` files
+    'mts',
+  ],
+
+  // TODO: refactor this to get paths from tsconfig.json, so we don't have to maintain them in two places
+  // See: https://kulshekhar.github.io/ts-jest/docs/getting-started/paths-mapping
+  // Task: https://devopness.atlassian.net/browse/DVN-13299
+  moduleNameMapper: {
+    '^src(.*)$': '<rootDir>/src$1',
+    '^tests-utils/custom-render': '<rootDir>/tests/custom-render.tsx',
+    '^tests-utils/server': '<rootDir>/tests/msw/server.ts',
+    '^tests/setupTests': '<rootDir>/tests/setupTests.ts',
+    '^tests-utils/msw(.*)$': '<rootDir>/tests/msw/paths$1',
+    '^app(.*)$': '<rootDir>/src/app$1',
+    '^assets(.*)$': '<rootDir>/src/assets$1',
+    '^@components/(.*)$': '<rootDir>/src/components/$1',
+    '^@assets/(.*)$': '<rootDir>/src/assets/$1',
+    '^@hooks/static': '<rootDir>/src/services/hooks/static/index.ts',
+  },
+  transform: {
+    '\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
+      '<rootDir>config/fileTransformer.ts',
+    // Support transforming both standard TS/JS and ESM-only modules (`.mjs`)
+    '\\.[jt]sx?$|\\.m[jt]s$': [
+      '<rootDir>/tests/importMetaTransformer.js',
+      {
+        compiler: 'typescript6',
+      },
+    ],
+  },
+
+  /**
+   * TODO: Update TypeScript to ^5.6 after this issue is resolved [ts-jest#4561](https://github.com/kulshekhar/ts-jest/issues/4561)
+   *
+   * On TypeScript 5.6.3, ts-jest fails to transform modules, and causes errors
+   */
+  transformIgnorePatterns: [
+    // Keep ESM-only packages native under Jest's VM-module support.
+    'node_modules/(?!(.bun))',
+  ],
+  coverageDirectory: 'coverage',
+
+  testMatch: ['**/?(*.)+(spec|test).[tj]s?(x)'],
+
+  clearMocks: true,
+
+  // Keep the ESM-heavy suite from accumulating in a single Node process.
+  maxWorkers: 2,
+  testEnvironmentOptions: {
+    /**
+     * MSW 2.x uses `exports` in its `package.json` to provide different bundles.
+     * This tells Jest to prefer the 'node' environment bundles for compatibility.
+     */
+    customExportConditions: ['node', 'node-addons'],
+  },
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Camada_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="48px" height="48px" viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g>
+	
+		<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="-58.5361" y1="107.8887" x2="-58.4134" y2="107.7669" gradientTransform="matrix(189.3834 0 0 -189.8058 11090.625 20482.75)">
+		<stop  offset="0" style="stop-color:#387EB8"/>
+		<stop  offset="1" style="stop-color:#366994"/>
+	</linearGradient>
+	<path fill="url(#SVGID_1_)" d="M23.791,0.498c-11.932,0-11.187,5.174-11.187,5.174l0.013,5.36h11.386v1.609H8.095
+		c0,0-7.635-0.866-7.635,11.174c0,12.039,6.664,11.611,6.664,11.611h3.978v-5.586c0,0-0.215-6.664,6.557-6.664h11.293
+		c0,0,6.345,0.103,6.345-6.132V6.736C35.297,6.736,36.26,0.498,23.791,0.498L23.791,0.498L23.791,0.498z M17.513,4.103
+		c1.133,0,2.049,0.916,2.049,2.049c0,1.133-0.916,2.048-2.049,2.048s-2.048-0.916-2.048-2.048
+		C15.464,5.018,16.38,4.103,17.513,4.103L17.513,4.103L17.513,4.103z"/>
+	
+		<linearGradient id="SVGID_2_" gradientUnits="userSpaceOnUse" x1="-58.8091" y1="108.1494" x2="-58.6773" y2="108.0246" gradientTransform="matrix(189.3834 0 0 -189.8058 11156.625 20547)">
+		<stop  offset="0" style="stop-color:#FFE052"/>
+		<stop  offset="1" style="stop-color:#FFC331"/>
+	</linearGradient>
+	<path fill="url(#SVGID_2_)" d="M24.13,47.254c11.931,0,11.186-5.174,11.186-5.174l-0.014-5.361H23.917v-1.609h15.909
+		c0,0,7.634,0.866,7.634-11.173c0-12.039-6.664-11.612-6.664-11.612h-3.977v5.586c0,0,0.214,6.665-6.558,6.665H18.969
+		c0,0-6.345-0.103-6.345,6.131v10.31C12.624,41.016,11.661,47.254,24.13,47.254L24.13,47.254L24.13,47.254z M30.408,43.648
+		c-1.133,0-2.049-0.915-2.049-2.048s0.916-2.048,2.049-2.048s2.049,0.915,2.049,2.048S31.541,43.648,30.408,43.648L30.408,43.648
+		L30.408,43.648z"/>
+</g>
+</svg>

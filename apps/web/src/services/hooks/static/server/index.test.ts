@@ -1,0 +1,73 @@
+import { faker } from '@faker-js/faker'
+import { renderHook, waitFor } from '@testing-library/react'
+import { http, HttpResponse } from 'msw'
+import { buildMockUrl } from 'tests-utils/msw/buildMockUrl'
+import { serverOptionsStaticMock } from 'tests-utils/msw/static/server-options/responseMock'
+import { BASE_ENDPOINT_GET_SERVER_OPTIONS } from 'tests-utils/msw/static/server-options/utils'
+import server from 'tests-utils/server'
+import { requestSpy } from 'tests/setupTests'
+
+import { useStaticServer } from '.'
+
+describe('useStaticServer', () => {
+  it('should return data correctly', async () => {
+    const someKeyToForceReFetch = faker.word.words()
+    const { result } = renderHook(() =>
+      useStaticServer(true, someKeyToForceReFetch)
+    )
+
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.isLoading).toBeTruthy()
+    expect(result.current.isError).toBeFalsy()
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy()
+    })
+
+    expect(result.current.data).toStrictEqual(serverOptionsStaticMock)
+    expect(result.current.isLoading).toBeFalsy()
+    expect(result.current.isError).toBeFalsy()
+
+    expect(requestSpy).toHaveBeenCalledTimes(1)
+  })
+
+  it('should return error correctly', async () => {
+    server.use(
+      http.get(
+        buildMockUrl(BASE_ENDPOINT_GET_SERVER_OPTIONS),
+        () =>
+          new HttpResponse('Internal Server Error', {
+            status: 500,
+          })
+      )
+    )
+
+    const { result } = renderHook(() =>
+      useStaticServer(true, 'static/server-options-error')
+    )
+
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.isLoading).toBeTruthy()
+    expect(result.current.isError).toBeFalsy()
+
+    await waitFor(() => {
+      expect(result.current.isError).toBeTruthy()
+    })
+
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.isLoading).toBeFalsy()
+  })
+
+  it('should not fetch data if shouldFetch is false', async () => {
+    const someKeyToForceReFetch = faker.word.words()
+    const { result } = renderHook(() =>
+      useStaticServer(false, someKeyToForceReFetch)
+    )
+
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.isLoading).toBeFalsy()
+    expect(result.current.isError).toBeFalsy()
+
+    expect(requestSpy).not.toHaveBeenCalled()
+  })
+})

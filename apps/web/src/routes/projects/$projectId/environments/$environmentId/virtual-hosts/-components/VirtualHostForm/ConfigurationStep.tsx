@@ -1,0 +1,301 @@
+import { useMemo, useState } from 'react'
+import type { SdkModels } from '@devopness/sdk-js'
+import {
+  Button,
+  Input,
+  Label,
+  FormText,
+  Select,
+  Review,
+  type OptionProps,
+} from '@devopness/ui-react'
+import { Controller, useFormContext } from 'react-hook-form-v7'
+import { RootDirectoryPrefix } from 'src/components/Forms/RootDirectoryPrefix'
+import NavigationLink from 'src/components/NavigationLink'
+import {
+  formatResourceTypePluralToHumanReadable,
+  resourceTypeHumanReadable as label,
+} from 'src/constants/resourceTypes'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
+import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useApplications } from 'src/services/hooks/applications'
+import type { useVirtualHost } from 'src/services/hooks/virtualHost'
+import int from 'src/utils/int'
+import { Redirect } from 'src/utils/routerRedirect'
+import { isDefined } from 'src/utils/typeGuards'
+
+type ConfigurationStepFormData = {
+  application?: OptionProps<number | 'redirect'> | null
+  root_directory?: string
+  application_listen_address?: string
+}
+
+type ConfigurationStepPageProps = {
+  projectId: number
+  environmentId: number
+  virtualHost: ReturnType<typeof useVirtualHost>['data']
+}
+
+const ADD_NEW_APPLICATION = {
+  icon: 'add',
+  label: `Create a new ${formatResourceTypePluralToHumanReadable('applications').toLowerCase()}`,
+  value: 'redirect',
+  isCreateLink: true,
+} as const satisfies OptionProps<'redirect'>
+
+const RESOURCE_TYPE =
+  formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()
+
+function ConfigurationStep({
+  projectId,
+  environmentId,
+  virtualHost,
+}: ConfigurationStepPageProps) {
+  const applicationId = int(
+    new URL(location.href).searchParams.get('application-id')
+  )
+  const [isApplicationReadOnly, setIsApplicationReadOnly] = useState(false)
+
+  const [isApplicationEditReadOnly, setIsApplicationEditReadOnly] = useState(
+    isDefined(virtualHost)
+  )
+
+  const [
+    showApplicationEditWarningMessage,
+    setShowApplicationEditWarningMessage,
+  ] = useState(false)
+
+  const { formState, control, register, setValue, clearErrors } =
+    useFormContext<ConfigurationStepFormData>()
+  const { data, isLoading: isLoadingApplications } = useApplications({
+    environmentId,
+    options: {
+      onSuccess: ({ data }) => {
+        const defaultApplication = data.find(({ id }) => id === applicationId)
+
+        if (!isDefined(defaultApplication)) return
+
+        setValue('application', {
+          label: defaultApplication.name,
+          value: defaultApplication.id,
+        })
+        setIsApplicationReadOnly(true)
+      },
+    },
+  })
+
+  const applicationOptions = useMemo(
+    () => [
+      ...data.map(({ id, name }) => ({
+        label: name,
+        value: id,
+      })),
+      ADD_NEW_APPLICATION,
+    ],
+    [data]
+  )
+
+  const formValues = useFormValuesV7<ConfigurationStepFormData>()
+
+  if (formValues.application?.value === 'redirect') {
+    return (
+      <Redirect
+        to={`/projects/${projectId}/environments/${environmentId}/applications/add`}
+      />
+    )
+  }
+
+  const application = formValues.application
+  const isApplicationLinked = isDefined(application)
+
+  const applicationName =
+    isApplicationLinked && application.value !== 'redirect'
+      ? application.label
+      : '<default>'
+
+  const rootDirectoryHelpValue = isApplicationLinked
+    ? `The document root location, within the ${label.application} directory, that contains the public files to be served when a user visits this ${RESOURCE_TYPE}. If no ${label.application} is linked, use an absolute path starting with / instead.`
+    : `The document root location where the index file will be served for this ${RESOURCE_TYPE}. If no ${label.application} is linked, use an absolute path starting with / instead.`
+
+  return (
+    <>
+      <FormText
+        title={`Configure ${formatResourceTypePluralToHumanReadable('virtual-hosts')} settings`}
+        subTitle={`
+          Configure the application, address, and directory for your ${RESOURCE_TYPE}
+          to customize its functionality according to your needs.
+        `}
+      />
+
+      <ConditionalComponent condition={showApplicationEditWarningMessage}>
+        <div
+          style={{
+            paddingTop: '1rem',
+          }}
+        >
+          <Review
+            icon="cloudWarning"
+            iconColor={getColor('amber.500')}
+            backgroundColor={getColor('amber.150')}
+            hasPrefixMargin={false}
+            prefix="WARNING:"
+            content={`
+              After changing the application, remember to redeploy the ${RESOURCE_TYPE}.
+               This ensures that all dependent resources (cronjobs, ssl certificates)
+               can keep their references to directories and files from the updated
+               application.`}
+          />
+        </div>
+      </ConditionalComponent>
+
+      <Label
+        key="application_label"
+        value="Application"
+        isOptional
+        helpValue={`The application from the current environment associated with this ${RESOURCE_TYPE}.`}
+      />
+      <div
+        style={{
+          display: 'flex',
+          gap: '0.625rem',
+        }}
+      >
+        <Controller
+          control={control}
+          render={({
+            field: { name, onBlur, onChange, value },
+            fieldState,
+          }) => (
+            <Select<number | 'redirect'>
+              isClearable={!isApplicationReadOnly && !isApplicationEditReadOnly}
+              options={applicationOptions}
+              error={fieldState.error}
+              isLoading={isLoadingApplications}
+              isReadOnly={isApplicationReadOnly || isApplicationEditReadOnly}
+              onChange={async (e) => {
+                // await onChange is needed to trigger repository
+                // validation with the updated source provider value
+                await onChange(e)
+                clearErrors('root_directory')
+                setValue('root_directory', '')
+              }}
+              name={name}
+              onBlur={onBlur}
+              value={value}
+            />
+          )}
+          key="application"
+          name="application"
+          defaultValue={
+            isDefined(virtualHost) &&
+            'application' in virtualHost &&
+            isDefined(virtualHost.application)
+              ? {
+                  label: (
+                    virtualHost.application as SdkModels.ApplicationRelation
+                  ).name,
+                  value: (
+                    virtualHost.application as SdkModels.ApplicationRelation
+                  ).id,
+                }
+              : null
+          }
+        />
+        <ConditionalComponent condition={isDefined(virtualHost)}>
+          <Button
+            type="button"
+            style={{
+              borderColor: getColor('slate.300'),
+              backgroundColor: getColor('gray.200'),
+            }}
+            buttonType="outlinedAuxiliary"
+            onClick={() => {
+              setIsApplicationEditReadOnly((enabled) => !enabled)
+              setShowApplicationEditWarningMessage((enabled) => !enabled)
+            }}
+          >
+            {iconLoader('edit', 18, getColor('slate.400'))}
+          </Button>
+        </ConditionalComponent>
+      </div>
+
+      <Label
+        key="root_directory_label"
+        value="Root directory"
+        isOptional
+        helpValue={rootDirectoryHelpValue}
+      />
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem',
+        }}
+      >
+        <ConditionalComponent condition={isApplicationLinked}>
+          <RootDirectoryPrefix>
+            <ConditionalWrapper
+              condition={application?.value !== 'redirect'}
+              wrapper={(children) => (
+                <NavigationLink
+                  isExternalUrl
+                  to={
+                    application?.value !== 'redirect'
+                      ? `/projects/${projectId}/environments/${environmentId}/applications/${application?.value}`
+                      : undefined
+                  }
+                >
+                  {children}
+                </NavigationLink>
+              )}
+            >
+              {applicationName}
+            </ConditionalWrapper>
+            {' /'}
+          </RootDirectoryPrefix>
+        </ConditionalComponent>
+        <div
+          style={{
+            flex: '1',
+          }}
+        >
+          <Input
+            type="text"
+            key="root_directory"
+            placeholder={isApplicationLinked ? 'public' : '/public'}
+            error={formState.errors?.root_directory}
+            {...register('root_directory')}
+            defaultValue={virtualHost?.root_directory ?? undefined}
+          />
+        </div>
+      </div>
+
+      <Label
+        key="application_listen_address_label"
+        value="Application listen address"
+        isOptional
+        helpValue={`
+          If this ${RESOURCE_TYPE} is linked to an application that runs in the background
+          (for example, in a container or started by a daemon), external requests to the
+          virtual host address are forwarded to the application listening address defined here.
+          This can be an IP address or host name.
+          Examples: http://127.0.0.1:8000 or http://localhost:3000/some/route/
+        `}
+      />
+      <Input
+        type="text"
+        key="application_listen_address"
+        placeholder="http://localhost:3000"
+        error={formState.errors?.application_listen_address}
+        {...register('application_listen_address')}
+        defaultValue={virtualHost?.application_listen_address ?? undefined}
+      />
+    </>
+  )
+}
+
+export { ConfigurationStep }
+export type { ConfigurationStepFormData }

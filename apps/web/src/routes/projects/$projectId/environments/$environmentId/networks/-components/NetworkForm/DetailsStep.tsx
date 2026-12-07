@@ -1,0 +1,83 @@
+import type { SdkModels } from '@devopness/sdk-js'
+import { Input, Label, FormText, Illustration } from '@devopness/ui-react'
+import { useFormContext } from 'react-hook-form-v7'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
+import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
+import type { useNetwork } from 'src/services/hooks/network/network'
+import { textDefinitions } from 'src/utils/textDefinitions'
+import { isDefined } from 'src/utils/typeGuards'
+
+import { addNetworkImage } from './index'
+import { Img } from './styled'
+
+type DetailsStepFormData = {
+  name: string
+  cidr_block: string
+}
+
+type DetailsStepProps = {
+  network: ReturnType<typeof useNetwork>['data']
+  inputSettings: SdkModels.CloudProviderInputSettings[] | undefined
+}
+
+function DetailsStep({ inputSettings, network }: DetailsStepProps) {
+  const { register, formState } = useFormContext<DetailsStepFormData>()
+  const hasCidrBlock =
+    inputSettings?.some(({ name }) => name === 'cidr_block') || false
+
+  return (
+    <>
+      <FormText
+        title="Provide network details"
+        subTitle={textDefinitions.cidrBlockDetails.subTitle}
+      />
+
+      <Illustration>
+        <Img src={addNetworkImage} />
+      </Illustration>
+
+      <Label
+        value={textDefinitions.input.name.label}
+        helpValue={textDefinitions.editableName('network')}
+      />
+      <Input
+        type="text"
+        key="name"
+        placeholder="my-network"
+        error={formState.errors?.name}
+        {...register('name', {
+          required: true,
+        })}
+        defaultValue={network?.name}
+        readOnly={isDefined(network)}
+      />
+
+      <ConditionalComponent condition={hasCidrBlock}>
+        <Label
+          value="CIDR block"
+          helpValue={textDefinitions.cidrBlockTooltip}
+        />
+        <Input
+          type="text"
+          key="provision_input.settings.cidr_block"
+          placeholder={textDefinitions.cidrBlockPlaceholder}
+          error={formState.errors?.cidr_block}
+          {...register('cidr_block', {
+            required: true,
+            validate: (value) => validateCidrBlock(value),
+          })}
+          defaultValue={
+            isDefined(network) &&
+            'cidr_block' in network.provision_input.settings
+              ? network.provision_input.settings.cidr_block
+              : undefined
+          }
+          readOnly={isDefined(network)}
+        />
+      </ConditionalComponent>
+    </>
+  )
+}
+
+export { DetailsStep }
+export type { DetailsStepFormData }

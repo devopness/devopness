@@ -1,0 +1,42 @@
+import styled from 'styled-components'
+
+export const Main = styled.main`
+  display: grid;
+  grid-template-columns: 1fr;
+  height: 100vh;
+
+  @media (min-width: 960px) {
+    grid-template-columns: 0.5fr 1fr;
+  }
+`
+
+export const CoverBlock = styled.div`
+  display: none;
+
+  @media (min-width: 960px) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+
+    img.starship {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+`
+
+export const FormBlock = styled.div`
+  background-color: white;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+`
+
+export const FormContent = styled.div`
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+`

@@ -1,0 +1,142 @@
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import int from 'src/utils/int'
+import { isDefined } from 'src/utils/typeGuards'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
+
+const fetcher = ([_key, teamId]: [string, number]) =>
+  devopnessApi.teams.getTeam(teamId)
+
+const useTeam = (
+  teamId?: number | undefined,
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
+) => {
+  const { apiMutate, isMutating } = useHandleApiMutate()
+
+  const { data, error, isValidating, mutate } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >(
+    handleFetchSWR(isDefined(teamId), [`/teams/${teamId}`, int(teamId)]),
+    fetcher,
+    options
+  )
+
+  const create = async (
+    data: SdkModels.TeamOrganizationCreate & { organizationId: string },
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.teams.addOrganizationTeam>
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    apiMutate(
+      () => devopnessApi.teams.addOrganizationTeam(data.organizationId, data),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
+  interface TeamUpdate {
+    teamId: number
+    name: string
+  }
+  const update = async (
+    { teamId, name }: TeamUpdate,
+    callbackSuccess?: (
+      response: Awaited<ReturnType<typeof devopnessApi.teams.updateTeam>>
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    apiMutate(
+      () =>
+        devopnessApi.teams.updateTeam(teamId, {
+          id: teamId,
+          name,
+        }),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
+  const remove = async (
+    data: { resourceId: number },
+    callback: (
+      response: Awaited<ReturnType<typeof devopnessApi.teams.deleteTeam>>
+    ) => void,
+    errorCallback?: (response: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    apiMutate(
+      () => devopnessApi.teams.deleteTeam(data.resourceId),
+      async (response) => {
+        await mutate()
+        return callback(response)
+      },
+      errorCallback
+    )
+  }
+
+  const invitation = async (
+    teamId: number,
+    invitation: SdkModels.InvitationTeamCreate,
+    callbackSuccess: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.teams.invitations.addTeamInvitation>
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    apiMutate(
+      () =>
+        devopnessApi.teams.invitations.addTeamInvitation(teamId, invitation),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
+  const acceptInvitation = async (
+    invitationId: string,
+    token: string,
+    callbackSuccess: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.teamInvitations.acceptTeamInvitation>
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    apiMutate(
+      () =>
+        devopnessApi.teamInvitations.acceptTeamInvitation(invitationId, token),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
+  return {
+    data: data?.data,
+    pageCount: data?.pageCount ?? 0,
+    isLoading: !error && !data,
+    isError: !!error,
+    error,
+    isValidating,
+    isRemoving: isMutating,
+    isUpdating: isMutating,
+    isRemovingTeamMember: isMutating,
+    isSendingInvitation: isMutating,
+    isCreating: isMutating,
+    isSubmitting: isMutating,
+    create,
+    invitation,
+    acceptInvitation,
+    mutate,
+    update,
+    isUnlinking: isMutating,
+    remove,
+  }
+}
+
+export { useTeam }

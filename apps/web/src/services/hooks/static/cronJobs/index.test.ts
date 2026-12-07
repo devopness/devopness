@@ -1,0 +1,71 @@
+import { faker } from '@faker-js/faker'
+import { renderHook, waitFor } from '@testing-library/react'
+import { http, HttpResponse } from 'msw'
+import { buildMockUrl } from 'tests-utils/msw/buildMockUrl'
+import { cronJobOptionsStaticMock } from 'tests-utils/msw/static/cronjob-options/responseMock'
+import { BASE_ENDPOINT_GET_CRONJOB_OPTIONS } from 'tests-utils/msw/static/cronjob-options/utils'
+import server from 'tests-utils/server'
+import { requestSpy } from 'tests/setupTests'
+
+import { useStaticCronJobs } from '.'
+
+describe('useStaticCronJobs', () => {
+  it('should return data correctly', async () => {
+    const someKeyToForceReFetch = faker.word.words()
+    const { result } = renderHook(() =>
+      useStaticCronJobs(true, someKeyToForceReFetch)
+    )
+
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.isLoading).toBeTruthy()
+    expect(result.current.isError).toBeFalsy()
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy()
+    })
+
+    expect(result.current.data).toStrictEqual(cronJobOptionsStaticMock)
+    expect(result.current.isLoading).toBeFalsy()
+    expect(result.current.isError).toBeFalsy()
+  })
+
+  it('should return error correctly', async () => {
+    server.use(
+      http.get(
+        buildMockUrl(BASE_ENDPOINT_GET_CRONJOB_OPTIONS),
+        () =>
+          new HttpResponse('Internal Server Error', {
+            status: 500,
+          })
+      )
+    )
+
+    const { result } = renderHook(() =>
+      useStaticCronJobs(true, 'static/cronjob-options-error')
+    )
+
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.isLoading).toBeTruthy()
+    expect(result.current.isError).toBeFalsy()
+
+    await waitFor(() => {
+      expect(result.current.isError).toBeTruthy()
+    })
+
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.isLoading).toBeFalsy()
+  })
+
+  it('should not fetch data if shouldFetch is false', async () => {
+    const someKeyToForceReFetch = faker.word.words()
+    const { result } = renderHook(() =>
+      useStaticCronJobs(false, someKeyToForceReFetch)
+    )
+
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.isLoading).toBeFalsy()
+    expect(result.current.isError).toBeFalsy()
+
+    expect(requestSpy).not.toHaveBeenCalled()
+  })
+})

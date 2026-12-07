@@ -1,0 +1,35 @@
+import { createFileRoute, useParams } from '@tanstack/react-router'
+import { FormLoading } from '@devopness/ui-react'
+import { RunPipelineForm } from 'src/components/Pipelines/RunForm'
+import { parseParams } from 'src/constants/params'
+import { useAuth } from 'src/services/clerk/auth'
+
+export const Route = createFileRoute(
+  '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/$operationName/'
+)({
+  component: () => {
+    const { isLoaded } = useAuth()
+    const { projectId, environmentId, sshKeyId, operationName } = useParams({
+      from: '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/$operationName/',
+    })
+
+    if (!isLoaded) return <FormLoading />
+
+    const resourceDetailsUrl = `/projects/${projectId}/environments/${environmentId}/ssh-keys/${sshKeyId}`
+
+    return (
+      <RunPipelineForm
+        projectId={projectId}
+        environmentId={environmentId}
+        resourceTypePlural="ssh-keys"
+        resourceId={sshKeyId}
+        operationName={operationName}
+        resourceDetailsUrl={resourceDetailsUrl}
+      />
+    )
+  },
+  head: () => ({
+    meta: [{ title: 'Run Pipeline - Devopness' }],
+  }),
+  params: { parse: parseParams },
+})

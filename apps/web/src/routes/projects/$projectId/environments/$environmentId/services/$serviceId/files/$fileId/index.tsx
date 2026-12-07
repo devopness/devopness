@@ -1,0 +1,41 @@
+import { FileDetails } from '@components/Files/Details'
+import { ViewDetailsLoading } from '@devopness/ui-react'
+import { createFileRoute } from '@tanstack/react-router'
+import { parseParams } from 'src/constants/params'
+import { useAuth } from 'src/services/clerk/auth'
+
+const headMetadata = {
+  meta: [
+    {
+      title: 'Configuration File Details - Devopness',
+      name: 'description',
+      content: 'View your configuration file details.',
+    },
+  ],
+}
+
+export const Route = createFileRoute(
+  '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/'
+)({
+  component: RouteComponent,
+  head: () => headMetadata,
+  params: { parse: parseParams },
+})
+
+function RouteComponent() {
+  const { serviceId, fileId } = Route.useParams()
+
+  const { isLoaded } = useAuth()
+
+  if (!isLoaded) {
+    return <ViewDetailsLoading />
+  }
+
+  return (
+    <FileDetails
+      fileId={fileId}
+      resourceId={serviceId}
+      resourceType="services"
+    />
+  )
+}
