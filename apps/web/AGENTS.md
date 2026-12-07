@@ -32,7 +32,7 @@ src/
 ├── routes/           # TanStack Router file routes
 ├── routing/          # Shared routing helpers
 ├── components/       # Shared UI
-├── services/hooks/   # SWR hooks by resource
+├── services/hooks/   # SWR hooks by resource type
 ├── hooks/
 ├── constants/
 ├── helpers/
