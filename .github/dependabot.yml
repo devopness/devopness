@@ -186,3 +186,25 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+
+  # Release and CI workflows run third-party Actions with publishing credentials; keep human review on bumps.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: friday
+      time: "04:00"
+      timezone: UTC
+    open-pull-requests-limit: 10
+    groups:
+      # Catch-all so remaining minor and patch bumps arrive in one PR instead of one each.
+      catch-all-minor-patch:
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - "*"
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
