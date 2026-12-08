@@ -31,7 +31,10 @@ Closes #123 <!-- or a full GitHub issue URL, or N/A if there is none -->
 <!-- What you ran or checked and what you observed. "Tests pass" alone is not enough; a planned check is not a result. Link evidence instead of reciting CI counts, and say what you did not check. Agents: list only what you actually ran; never claim manual testing. -->
 
 ## Risks
-<!-- What could break, when, and what reviewers should check. Name any breaking change and what users must do. -->
+<!-- Start with the risk level and a short reason, in this form:
+Low: <reason, at most 20 words>
+Use Medium when callers or users may notice a behavior change, and High when the change can break them or needs extra care in review.
+Add one bullet only for a breaking change, saying what users must do, or for something reviewers must check. -->
 
 ## Follow-ups
 <!-- Anything you left for later on purpose, and why. -->
