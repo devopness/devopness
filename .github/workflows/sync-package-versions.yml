@@ -150,7 +150,7 @@ jobs:
         # We do this before the commit so the sync PR does not fail later on package lint.
         run: npm run lint:fix
 
-      - uses: stefanzweifel/git-auto-commit-action@v7
+      - uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
         with:
           commit_message: "chore: sync '${{ matrix.name }}' version"
           file_pattern: '${{ matrix.path }}/pyproject.toml ${{ matrix.path }}/*.lock packages/**/CHANGELOG.md'
@@ -209,7 +209,7 @@ jobs:
             git stash pop
           fi
 
-      - uses: stefanzweifel/git-auto-commit-action@v7
+      - uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
         with:
           commit_message: 'chore: update package-lock.json'
           file_pattern: 'package-lock.json'
