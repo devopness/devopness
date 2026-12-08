@@ -161,7 +161,7 @@ jobs:
 
       - name: Commit shared spec updates
         if: github.event.pull_request.head.repo.full_name == github.repository
-        uses: stefanzweifel/git-auto-commit-action@v7
+        uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
         with:
           commit_message: 'feat: update shared API spec'
           # Use a single space-separated pattern list here.

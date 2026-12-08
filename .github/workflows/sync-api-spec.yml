@@ -73,7 +73,7 @@ jobs:
 
       - name: Commit generated changes
         if: steps.changes.outputs.has_changes == 'true'
-        uses: stefanzweifel/git-auto-commit-action@v7
+        uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
         with:
           commit_message: 'feat: update auto generated models'
           file_pattern: 'apps/api-docs/docs/spec/**'

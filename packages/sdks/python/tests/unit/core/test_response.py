@@ -101,6 +101,56 @@ class TestDevopnessResponse(unittest.TestCase):
         assert response.data[0].id == 123
         assert response.data[1].id == 456
 
+    def test_devopness_response_with_non_array_list_body(self) -> None:
+        payloads = (
+            (b"null", "NoneType"),
+            (b"42", "int"),
+            (b'{"error": "oops"}', "dict"),
+            (b'"str"', "str"),
+        )
+
+        for state, mode in (
+            (self.strict_state, "strict"),
+            (self.lenient_state, "non-strict"),
+        ):
+            for body, json_type in payloads:
+                with self.subTest(mode=mode, body=body):
+                    with warnings.catch_warnings(record=True) as recorded_warnings:
+                        warnings.simplefilter("always")
+                        response: DevopnessResponse[list[DummyModel]] = (
+                            DevopnessResponse(
+                                build_response(body, state=state),
+                                list[DummyModel],
+                            )
+                        )
+
+                    data = cast(Any, response.data)
+
+                    assert isinstance(data, str)
+                    assert data == body.decode("utf-8")
+
+                    assert len(recorded_warnings) == 1
+                    warning_message = str(recorded_warnings[0].message)
+                    assert (
+                        "Failed to deserialize response body into list"
+                        in warning_message
+                    )
+                    assert (
+                        "Expected a JSON array of DummyModel items" in warning_message
+                    )
+                    assert f"got {json_type}" in warning_message
+                    assert "Returning raw response data instead" in warning_message
+
+    def test_devopness_response_with_valid_list_in_non_strict_mode(self) -> None:
+        response: DevopnessResponse[list[DummyModel]] = DevopnessResponse(
+            build_response([{"id": 789}], state=self.lenient_state),
+            list[DummyModel],
+        )
+
+        assert isinstance(response.data, list)
+        assert len(response.data) == 1
+        assert response.data[0].id == 789
+
     def test_devopness_response_with_str(self) -> None:
         response: DevopnessResponse[str] = DevopnessResponse(
             build_response(b"Hello", state=self.strict_state),
@@ -370,6 +420,46 @@ class TestDevopnessResponseAsync(unittest.IsolatedAsyncioTestCase):
         assert data.id == "not-an-int"
         assert data.name == "Sample user"
         assert data["name"] == "Sample user"
+
+    async def test_devopness_response_async_with_non_array_list_body(self) -> None:
+        payloads = (
+            (b"null", "NoneType"),
+            (b"42", "int"),
+            (b'{"error": "oops"}', "dict"),
+            (b'"str"', "str"),
+        )
+
+        for state, mode in (
+            (self.strict_state, "strict"),
+            (self.lenient_state, "non-strict"),
+        ):
+            for body, json_type in payloads:
+                with self.subTest(mode=mode, body=body):
+                    with warnings.catch_warnings(record=True) as recorded_warnings:
+                        warnings.simplefilter("always")
+                        response: DevopnessResponse[
+                            list[DummyModel]
+                        ] = await DevopnessResponse.from_async(
+                            build_async_response(body, state=state),
+                            list[DummyModel],
+                        )
+
+                    data = cast(Any, response.data)
+
+                    assert isinstance(data, str)
+                    assert data == body.decode("utf-8")
+
+                    assert len(recorded_warnings) == 1
+                    warning_message = str(recorded_warnings[0].message)
+                    assert (
+                        "Failed to deserialize response body into list"
+                        in warning_message
+                    )
+                    assert (
+                        "Expected a JSON array of DummyModel items" in warning_message
+                    )
+                    assert f"got {json_type}" in warning_message
+                    assert "Returning raw response data instead" in warning_message
 
     async def test_devopness_response_async_with_invalid_int_body(self) -> None:
         with warnings.catch_warnings(record=True) as recorded_warnings:

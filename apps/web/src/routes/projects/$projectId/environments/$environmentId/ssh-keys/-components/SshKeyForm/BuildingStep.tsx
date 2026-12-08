@@ -5,7 +5,7 @@ import {
   TextArea,
   Illustration,
 } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form-v7'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type useSshKey from 'src/services/hooks/sshKey'
 import { isDefined } from 'src/utils/typeGuards'
@@ -25,7 +25,10 @@ type BuildingStepProps = {
 const connectStepImage = getImageAssetURLFor('ssh-key_devopness_connect.png')
 
 function BuildingStep({ sshKey }: BuildingStepProps) {
-  const { register, errors } = useFormContext<BuildingStepFormData>()
+  const {
+    register,
+    formState: { errors },
+  } = useFormContext<BuildingStepFormData>()
 
   return (
     <>
@@ -50,10 +53,9 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
       <Input
         type="text"
         key="name"
-        name="name"
         placeholder="MacBook"
         error={errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
         defaultValue={sshKey?.name}
@@ -69,7 +71,7 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
       />
       <TextArea
         key="public_key"
-        name="public_key"
+        {...register('public_key', { required: true })}
         placeholder="Add your public key"
         readOnly={isDefined(sshKey)}
         defaultValue={
@@ -77,9 +79,6 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
             ? 'The public SSH key is hidden for security reasons'
             : undefined
         }
-        inputRef={register({
-          required: true,
-        })}
         error={errors?.public_key}
       />
 
@@ -89,15 +88,14 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
       />
       <Input
         type="text"
-        name="to_os_user"
         key="to_os_user"
         placeholder="devopness"
-        value="devopness"
-        onChange={() => {}} // Suppress React warning - field is controlled but read-only
         error={errors?.to_os_user}
-        ref={register({
+        {...register('to_os_user', {
           required: true,
         })}
+        value="devopness"
+        onChange={() => {}} // Suppress React warning - field is controlled but read-only
         readOnly
       />
     </>
