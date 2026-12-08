@@ -15,8 +15,6 @@ TOKEN_RESPONSE = b'{"access_token": "abc", "refresh_token": "def", "expires_in":
 
 
 class RecordingTransport(httpx.BaseTransport):
-    """Test transport that records every request reaching the transport layer."""
-
     def __init__(self) -> None:
         self.requests: list[httpx.Request] = []
 
@@ -26,8 +24,6 @@ class RecordingTransport(httpx.BaseTransport):
 
 
 class RecordingAsyncTransport(httpx.AsyncBaseTransport):
-    """Test transport that records every request reaching the transport layer."""
-
     def __init__(self) -> None:
         self.requests: list[httpx.Request] = []
 
@@ -127,8 +123,6 @@ class TestTokenChangeRequestWithPrefixedBaseUrl(unittest.TestCase):
 
 
 class TestTokenChangeRequestWithPrefixedBaseUrlAsync(unittest.IsolatedAsyncioTestCase):
-    """Async counterparts of the prefixed base_url regression tests."""
-
     def setUp(self) -> None:
         self.transport = RecordingAsyncTransport()
 
