@@ -1,10 +1,10 @@
 import React from 'react'
 import { Label, FormText, Select, type OptionProps } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { formatTextToSingular } from 'src/helpers/format'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type { useResourceList } from 'src/hooks/useResourceList'
 import type { getResourceName } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/routerRedirect'
@@ -57,7 +57,7 @@ function LinkStep({
     ADD_NEW_RESOURCE,
   ]
 
-  const formValues = useFormValues<LinkStepFormData>()
+  const formValues = useFormValuesV7<LinkStepFormData>()
 
   if (formValues.resource?.value === 'redirect') {
     return (
@@ -76,14 +76,13 @@ function LinkStep({
       <Label value={resourceToBeLinkedHumanReadable} />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field }) => (
           <Select
-            inputRef={ref}
             options={resourceOptions}
             error={formState.errors?.resource}
             placeholder={`Select...`}
             aria-label={resourceToBeLinkedHumanReadable}
-            {...controllerProps}
+            {...field}
           />
         )}
         key="resource"
@@ -91,7 +90,6 @@ function LinkStep({
         rules={{
           required: true,
         }}
-        defaultValue={null}
       />
     </>
   )

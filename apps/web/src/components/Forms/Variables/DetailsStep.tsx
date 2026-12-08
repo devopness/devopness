@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
@@ -8,14 +8,14 @@ import {
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useVariable } from 'src/services/hooks/variables'
 import { isDefined } from 'src/utils/typeGuards'
 
 interface DetailsStepProps {
   variable: ReturnType<typeof useVariable>['data']
-  targetOptions: OptionProps[]
+  targetOptions: OptionProps<VariableTarget>[]
   isLoadingOptions: boolean
 }
 
@@ -52,8 +52,8 @@ function DetailsStep({
     ? targetOptions.find((option) => option.value === variable.target)
     : undefined
   const targetDefaultValue = isDefined(variable)
-    ? (targetSelected ?? null)
-    : (targetSelected ?? targetOptions[0] ?? null)
+    ? targetSelected
+    : (targetSelected ?? targetOptions[0])
 
   useEffect(() => {
     if (isDefined(variable)) return
@@ -92,9 +92,8 @@ function DetailsStep({
         type="text"
         aria-label="key"
         key="key"
-        name="key"
         error={formState.errors?.key}
-        ref={register({
+        {...register('key', {
           required: true,
         })}
         defaultValue={variable?.key}
@@ -109,9 +108,8 @@ function DetailsStep({
       <TextArea
         aria-label="value"
         key="value"
-        name="value"
         error={formState.errors?.value}
-        inputRef={register({
+        {...register('value', {
           required: true,
         })}
         defaultValue={variable?.value ?? undefined}
@@ -130,20 +128,17 @@ function DetailsStep({
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field }) => (
           <Select
-            inputRef={ref}
             options={targetOptions}
             isLoading={isLoadingOptions}
             error={formState.errors?.target}
-            {...controllerProps}
+            {...field}
             isReadOnly={isDefined(variable)}
           />
         )}
-        aria-label="target"
         key="target"
         name="target"
-        placeholder="Select..."
         rules={{
           required: true,
         }}
@@ -158,18 +153,15 @@ function DetailsStep({
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field }) => (
           <Select
-            inputRef={ref}
             options={VISIBILITY_OPTIONS}
             error={formState.errors?.hidden}
-            {...controllerProps}
+            {...field}
           />
         )}
-        aria-label="hidden"
         key="hidden"
         name="hidden"
-        placeholder="Select..."
         rules={{
           required: true,
         }}
@@ -190,11 +182,10 @@ function DetailsStep({
       />
       <TextArea
         key="description"
-        name="description"
         placeholder={`Add a description to this ${label.variable}`}
         error={formState.errors?.description}
         defaultValue={variable?.description ?? undefined}
-        inputRef={register()}
+        {...register('description')}
       />
     </>
   )

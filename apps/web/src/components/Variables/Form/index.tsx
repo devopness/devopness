@@ -10,8 +10,8 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import type { DetailsStepFormData as FormData } from 'src/components/Forms/Variables/DetailsStep'
 import { DetailsStep } from 'src/components/Forms/Variables/DetailsStep'
 import {
@@ -91,25 +91,25 @@ function VariableForm({
   const { data: resourceData, isLoading: isLoadingResource } =
     resources[resourceTypePlural]
 
-  const targetOptions: OptionProps<SdkModels.VariableTarget | undefined>[] =
-    useMemo(() => {
-      if (!isDefined(staticResource)) return []
-      if (!isDefined(resourceData)) return []
+  const targetOptions: OptionProps<SdkModels.VariableTarget>[] = useMemo(() => {
+    if (!isDefined(staticResource)) return []
+    if (!isDefined(resourceData)) return []
 
-      return (
-        getTargetOption({
-          staticData: staticResource,
-          variableResourceType: 'type' in resourceData ? resourceData.type : '',
-          variableResourceVersion:
-            'version' in resourceData
-              ? (resourceData.version ?? undefined)
-              : undefined,
-        })?.map(({ name, name_human_readable }) => ({
-          value: name,
-          label: name_human_readable || '',
-        })) ?? []
-      )
-    }, [staticResource, resourceData])
+    return (
+      getTargetOption({
+        staticData: staticResource,
+        variableResourceType: 'type' in resourceData ? resourceData.type : '',
+        variableResourceVersion:
+          'version' in resourceData
+            ? (resourceData.version ?? undefined)
+            : undefined,
+      })?.flatMap(({ name, name_human_readable }) =>
+        isDefined(name)
+          ? [{ value: name, label: name_human_readable || '' }]
+          : []
+      ) ?? []
+    )
+  }, [staticResource, resourceData])
 
   const isLoading =
     isLoadingVariable ||
