@@ -8,8 +8,7 @@ import {
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext, useWatch } from 'react-hook-form'
+import { Controller, useFormContext, useWatch } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
@@ -21,8 +20,8 @@ import { addSubnetImage } from './index'
 import { Img } from './styled'
 
 type CredentialStepFormData = {
-  network: NestedValue<OptionProps<SdkModels.NetworkRelation | 'add-network'>>
-  region: NestedValue<OptionProps<string>>
+  network: OptionProps<SdkModels.NetworkRelation | 'add-network'> | null
+  region: OptionProps<string> | null
 }
 
 type CredentialStepProps = {
@@ -135,14 +134,13 @@ function CredentialStep({ projectId, environmentId }: CredentialStepProps) {
       <Label value={label.network} />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select<UnpackNestedValue<CredentialStepFormData['network']>['value']>
-            inputRef={ref}
+        render={({ field, fieldState }) => (
+          <Select<NonNullable<CredentialStepFormData['network']>['value']>
             options={networkOptions}
-            error={formState.errors?.network}
+            error={fieldState.error}
             isLoading={isLoadingNetworks}
             isClearable
-            {...controllerProps}
+            {...field}
           />
         )}
         key="network"

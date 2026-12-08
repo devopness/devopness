@@ -407,10 +407,12 @@ def is_token_change_request(endpoint: str) -> bool:
     """
     Checks if the request is to a endpoint that updates the access token.
     """
-    return endpoint in [
-        "/users/login",
-        "/users/refresh-token",
-    ]
+    return endpoint.rstrip("/").endswith(
+        (
+            "/users/login",
+            "/users/refresh-token",
+        )
+    )
 
 
 def parse_payload(
