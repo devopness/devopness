@@ -67,7 +67,7 @@ jobs:
           chmod +x /tmp/cs-version.sh
 
       - name: Create Release Pull Request or Publish Packages
-        uses: changesets/action@v2
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2 Pinned to a commit because this action runs with an automation personal access token that can publish packages and push release commits.
         with:
           github-token: ${{ secrets.DEVOPNESS_AUTOMATION_PAT }}
           pr-title: 'chore: version packages'
@@ -118,7 +118,7 @@ jobs:
         run: make package-sdk-python
 
       - name: Publish '${{ matrix.name }}' to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3 Pinned to a commit because this action publishes to PyPI with OIDC and previously followed the movable release/v1 branch.
         if: steps.version_check.outputs.should_publish == 'true'
         with:
           verbose: true
