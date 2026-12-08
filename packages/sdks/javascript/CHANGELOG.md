@@ -1,5 +1,11 @@
 # @devopness/sdk-js
 
+## 3.6.10
+
+### Patch Changes
+
+- [#3971](https://github.com/devopness/devopness/pull/3971) [`91db074`](https://github.com/devopness/devopness/commit/91db074af6b55857b3b6276eb2f8ceef145ef9ae) Thanks [@pratik340](https://github.com/pratik340)! - Reject expired-token 401 responses with `ApiError` instead of resolving the request promise with the failed response. The `onTokenExpired` callback still fires first, so token-refresh hooks keep working.
+
 ## 3.6.9
 
 ### Patch Changes

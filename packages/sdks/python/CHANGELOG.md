@@ -1,5 +1,13 @@
 # @devopness/sdk-python
 
+## 2.8.13
+
+### Patch Changes
+
+- [#3991](https://github.com/devopness/devopness/pull/3991) [`e81c4ca`](https://github.com/devopness/devopness/commit/e81c4ca2d8c5b1265b5f48dc3beb2192e8c022c3) Thanks [@pratik340](https://github.com/pratik340)! - Fix the Python SDK to handle non-array JSON response bodies for `list[Model]` deserialization gracefully. Previously, when a `list[Model]` endpoint returned a 2xx body that was not a JSON array (e.g. `null`, a number, an object, or a string), the response parser raised an uncaught `TypeError: 'X' object is not iterable` with no endpoint, model, or payload context — in both strict and non-strict validation modes. The failure now routes into the existing deserialization error path: a warning names the expected item model and the received JSON type, and the raw response body is returned, consistent with the handling of malformed primitive bodies.
+
+- [#3968](https://github.com/devopness/devopness/pull/3968) [`0c09c17`](https://github.com/devopness/devopness/commit/0c09c171ee64f727cf34d2d8f3122dab6e667695) Thanks [@pratik340](https://github.com/pratik340)! - Fix the Python SDK to recognize token-change endpoints (`/users/login`, `/users/refresh-token`) when the configured `base_url` contains a path prefix. Previously, with a prefixed `base_url` (e.g. `https://example.com/api/v1`) and `auto_refresh_token` enabled, the client could recurse through its own request hook until a `RecursionError` on the first request, and the fresh access token returned by a successful login response was silently discarded.
+
 ## 2.8.12
 
 ### Patch Changes
