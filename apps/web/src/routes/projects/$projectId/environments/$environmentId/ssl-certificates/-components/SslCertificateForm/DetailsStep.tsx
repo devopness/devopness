@@ -1,18 +1,17 @@
-import React, { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Label, FormText, Select, type OptionProps } from '@devopness/ui-react'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import { useVirtualHosts } from 'src/services/hooks/virtualHost'
 import int from 'src/utils/int'
 import { Redirect } from 'src/utils/routerRedirect'
 import { isDefined } from 'src/utils/typeGuards'
 
 type DetailsStepFormData = {
-  virtualHost: NestedValue<OptionProps<number | 'redirect'>>
-  issuer: NestedValue<OptionProps<SdkModels.SslCertificateIssuer>>
+  virtualHost: OptionProps<number | 'redirect'>
+  issuer: OptionProps<SdkModels.SslCertificateIssuer>
 }
 
 // TODO: refactor this workaround once API shares this data using /static endpoint
@@ -70,7 +69,7 @@ function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
     [data]
   )
 
-  const formValues = useFormValues<DetailsStepFormData>()
+  const formValues = useFormValuesV7<DetailsStepFormData>()
 
   if (formValues.virtualHost?.value === 'redirect') {
     return (
@@ -101,17 +100,12 @@ function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select<
-            NonNullable<
-              UnpackNestedValue<DetailsStepFormData['virtualHost']>
-            >['value']
-          >
-            inputRef={ref}
+        render={({ field }) => (
+          <Select<DetailsStepFormData['virtualHost']['value']>
             options={virtualHostOptions}
             error={formState.errors?.virtualHost}
             isLoading={isLoadingVirtualHosts}
-            {...controllerProps}
+            {...field}
             isReadOnly={isVirtualHostReadOnly}
           />
         )}
@@ -120,7 +114,6 @@ function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
         rules={{
           required: true,
         }}
-        defaultValue={null}
       />
 
       <Label
@@ -134,13 +127,12 @@ function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field }) => (
           <Select
-            inputRef={ref}
             options={SSL_CERTIFICATE_ISSUERS}
             error={formState.errors?.issuer}
             isReadOnly
-            {...controllerProps}
+            {...field}
           />
         )}
         key="issuer"

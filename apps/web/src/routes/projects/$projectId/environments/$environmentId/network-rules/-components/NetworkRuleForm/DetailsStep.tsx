@@ -8,12 +8,11 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useStaticNetworkRules } from '@hooks/static'
-import type { NestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
-import { useFormValues } from 'src/hooks/useFormValues'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
 import type { useNetworkRule } from 'src/services/hooks/networkRule'
 import { textDefinitions as textDefinitionsCidrBlock } from 'src/utils/textDefinitions'
 import type { Unwrap } from 'src/utils/typeGuards'
@@ -27,16 +26,14 @@ type StaticNetworkRuleOptions = NonNullable<
 
 type DetailsStepFormData = {
   name: string
-  direction: NestedValue<
-    OptionProps<Unwrap<StaticNetworkRuleOptions['directions'][number]['value']>>
+  direction: OptionProps<
+    Unwrap<StaticNetworkRuleOptions['directions'][number]['value']>
   >
-  protocol: NestedValue<
-    OptionProps<
-      Unwrap<
-        Pick<StaticNetworkRuleOptions['protocols'][number], 'defaults'> & {
-          protocol: StaticNetworkRuleOptions['protocols'][number]['value']
-        }
-      >
+  protocol: OptionProps<
+    Unwrap<
+      Pick<StaticNetworkRuleOptions['protocols'][number], 'defaults'> & {
+        protocol: StaticNetworkRuleOptions['protocols'][number]['value']
+      }
     >
   >
   cidr_block: string
@@ -50,7 +47,7 @@ type DetailsStepProps = {
 function DetailsStep({ networkRule }: DetailsStepProps) {
   const { register, control, formState, setValue } =
     useFormContext<DetailsStepFormData>()
-  const { protocol, direction } = useFormValues<DetailsStepFormData>()
+  const { protocol, direction } = useFormValuesV7<DetailsStepFormData>()
 
   const { data: staticNetworkRules } = useStaticNetworkRules()
   const protocolOptions = useMemo(
@@ -119,9 +116,8 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
       <Input
         type="text"
         key="name"
-        name="name"
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
         placeholder={textDefinitions.name.placeholder}
@@ -136,18 +132,16 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
           />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
+            render={({ field }) => (
               <Select
-                inputRef={ref}
                 options={directionOptions}
                 error={formState.errors?.direction}
                 isLoading={isDefined(networkRule) && !isDefined(direction)}
-                {...controllerProps}
+                {...field}
               />
             )}
             key="direction"
             name="direction"
-            defaultValue={null}
             rules={{
               required: true,
             }}
@@ -160,18 +154,16 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
           />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
+            render={({ field }) => (
               <Select
-                inputRef={ref}
                 options={protocolOptions}
                 error={formState.errors?.protocol}
                 isLoading={isDefined(networkRule) && !isDefined(protocol)}
-                {...controllerProps}
+                {...field}
               />
             )}
             key="protocol"
             name="protocol"
-            defaultValue={null}
             rules={{
               required: true,
             }}
@@ -188,12 +180,11 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
           <Input
             type="text"
             key="cidr_block"
-            name="cidr_block"
             placeholder="10.108.0.0/20"
             error={formState.errors?.cidr_block}
             required
             defaultValue={networkRule?.cidr_block}
-            ref={register({
+            {...register('cidr_block', {
               required: true,
               validate: (value) =>
                 validateCidrBlock(value, {
@@ -211,14 +202,13 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
           <Input
             type="number"
             key="port"
-            name="port"
             error={formState.errors?.port}
             readOnly={isDefined(networkRule)}
             placeholder="8080"
             defaultValue={
               networkRule?.port ?? protocol?.value.defaults.port ?? undefined
             }
-            ref={register({
+            {...register('port', {
               required: true,
             })}
           />

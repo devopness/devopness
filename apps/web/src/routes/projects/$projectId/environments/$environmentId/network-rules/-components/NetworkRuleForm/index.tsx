@@ -7,8 +7,8 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { useNotifications } from 'src/hooks/notification'
 import { useNetworkRule } from 'src/services/hooks/networkRule'
 import int from 'src/utils/int'
