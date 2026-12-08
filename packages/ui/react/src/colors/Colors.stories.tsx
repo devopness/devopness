@@ -1,7 +1,3 @@
-/**
- * Storybook documentation for the Devopness color palette used by styled-components and apps/web.
- */
-
 import type { Meta, StoryObj } from '@storybook/react'
 import type { CSSProperties, ReactNode } from 'react'
 
@@ -76,7 +72,7 @@ const Swatch = ({
     />
     <div style={{ padding: '8px 10px', fontSize: 12 }}>
       <div style={{ fontWeight: 600 }}>{token}</div>
-      <div style={{ color: getColor('gray.800'), marginTop: 4 }}>{hex}</div>
+      <div style={{ color: getColor('gray.900'), marginTop: 4 }}>{hex}</div>
     </div>
   </div>
 )
@@ -147,7 +143,7 @@ const ModeledChip = ({
           <div>{hex}</div>
         </span>
       </div>
-      <div style={{ fontSize: 11, color: getColor('gray.800'), marginTop: 4 }}>
+      <div style={{ fontSize: 11, color: getColor('gray.900'), marginTop: 4 }}>
         {subtitle}
       </div>
     </div>
