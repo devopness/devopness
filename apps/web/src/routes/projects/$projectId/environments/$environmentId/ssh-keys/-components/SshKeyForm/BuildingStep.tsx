@@ -30,11 +30,6 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
     formState: { errors },
   } = useFormContext<BuildingStepFormData>()
 
-  // TextArea forwards its ref via `inputRef` instead of `ref`
-  const { ref: publicKeyRef, ...publicKeyField } = register('public_key', {
-    required: true,
-  })
-
   return (
     <>
       <FormText
@@ -76,7 +71,7 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
       />
       <TextArea
         key="public_key"
-        {...publicKeyField}
+        {...register('public_key', { required: true })}
         placeholder="Add your public key"
         readOnly={isDefined(sshKey)}
         defaultValue={
@@ -84,7 +79,6 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
             ? 'The public SSH key is hidden for security reasons'
             : undefined
         }
-        inputRef={publicKeyRef}
         error={errors?.public_key}
       />
 
