@@ -39,7 +39,7 @@ jobs:
       run:
         working-directory: apps/web
     steps:
-      - uses: actions/checkout@v6 # Pinned for a consistent checkout implementation on fork PRs.
+      - uses: actions/checkout@v7 # Pinned for a consistent checkout implementation on fork PRs.
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.head_ref }}
