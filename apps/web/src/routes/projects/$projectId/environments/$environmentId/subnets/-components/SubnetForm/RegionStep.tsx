@@ -6,27 +6,32 @@ import {
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext, useWatch } from 'react-hook-form-v7'
 
 import { addSubnetImage } from '.'
 import { Img } from './styled'
+
+type RegionStepFormData = {
+  region?: OptionProps<string> | null
+  zone?: OptionProps<string> | null
+}
 
 type RegionStepProps = {
   inputs: {
     id: string
     label: string
-    key: string
-    initialValue?: OptionProps
-    options: OptionProps[]
+    key: keyof RegionStepFormData
+    initialValue?: OptionProps<string>
+    options: OptionProps<string>[]
   }[]
 }
 function RegionStep({ inputs }: RegionStepProps) {
-  const { control, formState, setValue, watch } = useFormContext()
-  const watchRegion = watch('region')
+  const { control, setValue } = useFormContext<RegionStepFormData>()
+  const watchRegion = useWatch({ control, name: 'region' })
 
   useEffect(() => {
     setValue('zone', null)
-  }, [watchRegion])
+  }, [setValue, watchRegion])
 
   return (
     <>
@@ -44,13 +49,12 @@ function RegionStep({ inputs }: RegionStepProps) {
           <Label value={label} />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
+            render={({ field, fieldState }) => (
               <Select
-                inputRef={ref}
                 options={options}
-                error={formState.errors ? formState.errors[key] : null}
+                error={fieldState.error}
                 isReadOnly={!!initialValue}
-                {...controllerProps}
+                {...field}
               />
             )}
             name={key}

@@ -1,5 +1,4 @@
-import React, { useMemo } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { useMemo } from 'react'
 import { FormText, Review, ReviewBox } from '@devopness/ui-react'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import {
@@ -8,27 +7,31 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
+import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+
+import type { FormData } from './index'
 
 const DETAIL_ICON_COLOR = getColor('slate.400')
 
 function ReviewStep() {
-  const { watch } = useFormContext()
-
-  const name = watch('name')
-  const type = watch('type')
-  const region = watch('region')
-  const zone = watch('zone')
-  const cidr_block = watch('cidr_block')
-  const network = watch('network')
+  const { name, type, region, zone, cidr_block, network } =
+    useFormValuesV7<FormData>()
+  const networkValue =
+    network?.value && typeof network.value === 'object'
+      ? network.value
+      : undefined
 
   const networkProviderIcon = useMemo(() => {
-    if (!network?.value?.provider_name) return undefined
-    return network.value.provider_name
-  }, [network])
+    if (!networkValue?.provider_name) return undefined
+    return networkValue.provider_name
+  }, [networkValue])
 
   const networkCidrBlock = useMemo(() => {
-    return network?.value?.provision_input?.settings?.cidr_block
-  }, [network])
+    const settings = networkValue?.provision_input?.settings
+    return settings && 'cidr_block' in settings
+      ? settings.cidr_block
+      : undefined
+  }, [networkValue])
 
   return (
     <>
@@ -46,9 +49,9 @@ function ReviewStep() {
         />
       </ReviewBox>
       <ReviewBox type="default">
-        {network?.value?.provider_name && (
+        {networkValue?.provider_name && (
           <Review
-            content={`Cloud Provider: ${network.value.provider_name_human_readable || EMPTY_CONTENT}`}
+            content={`Cloud Provider: ${networkValue.provider_name_human_readable || EMPTY_CONTENT}`}
             icon={networkProviderIcon}
             iconColor={DETAIL_ICON_COLOR}
             isIconAfterLabel={true}

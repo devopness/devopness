@@ -6,7 +6,8 @@ import {
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { SdkModels } from '@devopness/sdk-js'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { textDefinitions } from 'src/utils/textDefinitions'
 
@@ -17,8 +18,13 @@ type DetailsStepProps = {
   typeOptions: OptionProps[]
 }
 
+type DetailsStepFormData = {
+  name: string
+  type: OptionProps<SdkModels.SubnetType>
+}
+
 function DetailsStep({ typeOptions }: DetailsStepProps) {
-  const { register, formState, control } = useFormContext()
+  const { register, formState, control } = useFormContext<DetailsStepFormData>()
 
   return (
     <>
@@ -38,10 +44,9 @@ function DetailsStep({ typeOptions }: DetailsStepProps) {
       <Input
         type="text"
         key="name"
-        name="name"
         placeholder="My subnet"
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
       />
@@ -49,12 +54,11 @@ function DetailsStep({ typeOptions }: DetailsStepProps) {
       <Label value="Type" />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field, fieldState }) => (
           <Select
-            inputRef={ref}
             options={typeOptions}
-            error={formState.errors?.type}
-            {...controllerProps}
+            error={fieldState.error}
+            {...field}
           />
         )}
         key="type"
@@ -62,10 +66,10 @@ function DetailsStep({ typeOptions }: DetailsStepProps) {
         rules={{
           required: true,
         }}
-        defaultValue={null}
       />
     </>
   )
 }
 
 export { DetailsStep }
+export type { DetailsStepFormData }
