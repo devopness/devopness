@@ -1,5 +1,6 @@
 import React from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
+import type { SdkModels } from '@devopness/sdk-js'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { render, screen, waitFor } from 'tests-utils/custom-render'
 
 import { DetailsStep } from './DetailsStep'
@@ -23,7 +24,7 @@ describe('DetailsStep', () => {
           targetOptions={[
             {
               label: 'Environment variable',
-              value: 'os_env_var',
+              value: 'os_env_var' as SdkModels.VariableTarget,
             },
           ]}
         />
@@ -48,7 +49,7 @@ describe('DetailsStep', () => {
           targetOptions={[
             {
               label: 'Environment variable',
-              value: 'os_env_var',
+              value: 'os_env_var' as SdkModels.VariableTarget,
             },
           ]}
         />

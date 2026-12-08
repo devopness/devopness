@@ -10,7 +10,7 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form-v7'
 import { useNotifications } from 'src/hooks/notification'
 import { useCredential } from 'src/services/hooks/credentials'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials/credentialEnvironmentLink'
@@ -116,38 +116,34 @@ export function LinkCredentialForm({
       <Label value="Project" />
       <Controller
         control={form.control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field }) => (
           <Select
-            inputRef={ref}
             placeholder="Select a project"
             options={projectOptions}
             isLoading={projectsQuery.isLoading}
             error={form.formState.errors?.project_id}
-            {...controllerProps}
+            {...field}
           />
         )}
         name="project_id"
         rules={{ required: true }}
-        defaultValue={null}
       />
 
       <Label value="Environment" />
       <Controller
         control={form.control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field }) => (
           <Select
-            inputRef={ref}
             placeholder="Select an environment"
             options={environmentOptions}
             isLoading={environmentsQuery.isLoading}
             isDisabled={!projectId}
             error={form.formState.errors?.environment_id}
-            {...controllerProps}
+            {...field}
           />
         )}
         name="environment_id"
         rules={{ required: true }}
-        defaultValue={null}
       />
     </>
   )

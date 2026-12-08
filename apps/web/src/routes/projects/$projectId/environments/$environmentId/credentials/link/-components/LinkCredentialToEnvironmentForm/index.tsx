@@ -10,7 +10,7 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form-v7'
 import { useNotifications } from 'src/hooks/notification'
 import { useCredentials } from 'src/services/hooks/credentials'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials/credentialEnvironmentLink'
@@ -102,19 +102,17 @@ export function LinkCredentialToEnvironmentForm({
       <Label value="Credential" />
       <Controller
         control={form.control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field }) => (
           <Select
-            inputRef={ref}
             placeholder="Select a credential"
             options={credentialOptions}
             isLoading={credentialsQuery.isLoading}
             error={form.formState.errors?.credential_id}
-            {...controllerProps}
+            {...field}
           />
         )}
         name="credential_id"
         rules={{ required: true }}
-        defaultValue={null}
       />
     </>
   )
