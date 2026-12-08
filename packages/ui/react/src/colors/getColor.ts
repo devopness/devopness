@@ -174,4 +174,10 @@ const getOpacity = <
 
 export type { Color }
 
-export { getColor, getOpacity }
+/**
+ * Canonical token map used by `getColor`. Exported so documentation can render swatches
+ * without duplicating hex values alongside this file.
+ */
+const devopnessColorPalette = colors
+
+export { devopnessColorPalette, getColor, getOpacity }
