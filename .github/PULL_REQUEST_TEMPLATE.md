@@ -1,7 +1,7 @@
 <!--
 Write in plain English that anyone can follow, including non-native speakers: short sentences, no jargon, no corporate lingo.
 A reader who opens no files should know why this PR exists and what it does.
-One problem per PR. Every section needs real content, kept to one to three sentences or a short list of bullets.
+One problem per PR. Every section needs real content, kept to one to three short sentences or a short list of bullets. Be specific: name what changed, who it affects, or what you checked, and avoid vague statements like "improved performance" or "various fixes".
 Put every command, log, and error output in a fenced code block, such as ```shell, instead of inline code in a sentence.
 
 Title: a conventional commit that says what users get, not how the code changed.
@@ -33,7 +33,7 @@ Closes #123 <!-- or a full GitHub issue URL, or N/A if there is none -->
 
 ## Risks
 <!-- Start with the risk level and a short reason, in this form:
-Low: <reason, at most 20 words>
+Low: <one short sentence saying why>
 Use Medium when callers or users may notice a behavior change, and High when the change can break them or needs extra care in review.
 Add one bullet only for a breaking change, saying what users must do, or for something reviewers must check. -->
 
