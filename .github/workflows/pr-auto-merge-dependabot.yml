@@ -27,7 +27,9 @@ jobs:
       # Auto-merge only when every updated dependency is a semver patch or minor bump.
       # Security updates also need their manifest in /, /packages/sdks/javascript or
       # /packages/sdks/python; elsewhere they wait for a human. Majors, missing or
-      # unknown update types always wait for a human. Merge still waits for required checks.
+      # unknown update types always wait for a human. github-actions PRs always wait
+      # for a human because fetch-metadata reports that ecosystem as github_actions.
+      # Merge still waits for required checks.
       - name: Evaluate auto-merge eligibility
         id: eligibility
         env:
@@ -35,10 +37,13 @@ jobs:
           DEPENDENCY_GROUP: ${{ steps.metadata.outputs.dependency-group }}
           GHSA_ID: ${{ steps.metadata.outputs.ghsa-id }}
           DIRECTORY: ${{ steps.metadata.outputs.directory }}
+          PACKAGE_ECOSYSTEM: ${{ steps.metadata.outputs.package-ecosystem }}
         run: |
           set -euo pipefail
           eligible=false
-          if [ -n "${DEPENDENCIES_JSON}" ] && [ "${DEPENDENCIES_JSON}" != "[]" ]; then
+          if [ "${PACKAGE_ECOSYSTEM}" = "github_actions" ]; then
+            :
+          elif [ -n "${DEPENDENCIES_JSON}" ] && [ "${DEPENDENCIES_JSON}" != "[]" ]; then
             if jq -e '
               all(.[];
                 .updateType == "version-update:semver-patch"
