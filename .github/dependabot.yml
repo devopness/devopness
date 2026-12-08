@@ -192,7 +192,7 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
-      day: friday
+      day: tuesday
       time: "04:00"
       timezone: UTC
     open-pull-requests-limit: 10
