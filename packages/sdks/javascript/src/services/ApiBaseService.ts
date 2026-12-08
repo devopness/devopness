@@ -167,7 +167,10 @@ export class ApiBaseService {
         if (this.isTokenExpired(error.response)) {
           // access_token is expired
           this.clientState.onTokenExpired(this.clientState.accessToken);
-          return error.response;
+          // hand the failed request back the same way as every other non-2xx
+          // response: returning it here would resolve the request promise
+          // with the 401 response, surfacing the auth failure as a success
+          throw new ApiError(error);
         }
         if (error.response) {
           // server responded, but with a status code other than 2xx

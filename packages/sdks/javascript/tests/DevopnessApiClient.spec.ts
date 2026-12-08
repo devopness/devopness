@@ -3,6 +3,7 @@ import axios from "axios";
 import MockAdapter from "axios-mock-adapter";
 
 import { DevopnessApiClient } from "../src/DevopnessApiClient";
+import { ApiError } from "../src/common/Exceptions";
 
 const reqMock = new MockAdapter(axios);
 
@@ -62,7 +63,7 @@ test("expired access_token should trigger callback function", async () => {
   apiClient.onTokenExpired = mockRefreshTokenCallback;
 
   reqMock.onGet("/users/me").replyOnce(401, {});
-  await apiClient.users.getUserMe();
+  await expect(apiClient.users.getUserMe()).rejects.toThrow(ApiError);
 
   expect(mockRefreshTokenCallback).toHaveBeenCalled();
   expect(mockRefreshTokenCallback.mock.calls).toHaveLength(1);
