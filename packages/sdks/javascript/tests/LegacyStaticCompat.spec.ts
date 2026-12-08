@@ -294,7 +294,6 @@ test("O: legacy accessToken requests, apiToken precedence, and the legacy expiry
   ApiBaseService.onTokenExpired = legacyCallback;
   nextStatus = 401;
 
-  // the expired-token 401 rejects with ApiError like every other non-2xx response
   await expect(legacyService.getUserMe()).rejects.toThrow(ApiError);
 
   expect(legacyCallback).toHaveBeenCalledTimes(1);
@@ -475,7 +474,6 @@ test("S: a legacy expiry callback stays functional after modern client construct
 
   reqMock.onGet("/users/me").reply(() => [401, {}]);
 
-  // the expired-token 401 rejects with ApiError like every other non-2xx response
   await expect(legacyService.getUserMe()).rejects.toThrow(ApiError);
 
   // the ORIGINAL legacy callback fired, with the legacy access token
