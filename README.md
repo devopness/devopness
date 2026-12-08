@@ -26,7 +26,7 @@ Manage apps, Linux servers, and cloud infrastructure from anywhere: web, mobile,
 [![PyPI version](https://img.shields.io/pypi/v/devopness?label=pypi)](https://pypi.org/project/devopness/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/WxKbZ3g37Q)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/devopness/devopness)
+[<img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"/>](https://deepwiki.com/devopness/devopness)
 [![GitHub stars](https://img.shields.io/github/stars/devopness/devopness?style=social)](https://github.com/devopness/devopness/stargazers)
 
 **[Devopness app](https://app.devopness.com/)** · [Docs](https://devopness.com/docs/) · [Discord](https://discord.gg/WxKbZ3g37Q)
