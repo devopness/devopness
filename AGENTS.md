@@ -41,11 +41,6 @@ This file is for fast, action-oriented instructions for AI agents.
   - Read `.github/PULL_REQUEST_TEMPLATE.md` to understand required sections
   - Read `.github/workflows/pr-lint.yml` to understand validation workflow
   - Read `.github/scripts/pr-validate-description.js` to understand validation rules
-  - Required sections in PR description:
-    - `## Description of changes` - checklist with `- [x]` items (cannot be placeholder text like `<add item here>`)
-    - `## GitHub issues resolved by this PR` - must contain issue numbers (`#123`) or explicitly state `N/A`
-    - `## Quality Assurance` - must contain success criteria (not just the placeholder template text)
-    - `## More info` - optional additional context
   - Verify PR format matches template BEFORE creating/updating the PR
   - After creating/updating a PR, monitor CI checks and fix any validation failures immediately
 - Keep PR mechanics and validation in:
@@ -53,4 +48,4 @@ This file is for fast, action-oriented instructions for AI agents.
   - `.github/workflows/pr-lint.yml`
   - `.github/scripts/pr-validate-description.js`
 - Use `CONTRIBUTING.md` for broader process and release expectations
-- Summarize actual commands and outcomes in the PR QA checklist
+- Keep each PR description section to one to three sentences or a short list, and put commands, logs, and error output in fenced code blocks (for example a shell block), as the template asks
