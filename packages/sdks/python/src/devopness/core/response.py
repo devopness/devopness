@@ -241,6 +241,15 @@ class DevopnessResponse(Generic[T]):
                     )
 
                 list_data = json.loads(raw_data.decode("utf-8"))
+                if not isinstance(list_data, list):
+                    # Route into the existing ValueError handler below, which
+                    # warns with the model name and returns the raw body, so
+                    # non-array bodies never escape as a bare TypeError.
+                    raise ValueError(
+                        f"Expected a JSON array of "
+                        f"{self._model_name(model_args[0])} items, "
+                        f"got {type(list_data).__name__}"
+                    )
                 return [model_args[0].from_dict(item) for item in list_data]
 
             # Handle DevopnessBaseModel
