@@ -9,8 +9,7 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useStaticEnvironment } from '@hooks/static'
-import type { NestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type useEnvironment from 'src/services/hooks/environment'
@@ -22,7 +21,7 @@ const environmentImage = getImageAssetURLFor('add-environment-image.png')
 
 type DetailsStepFormData = {
   name: string
-  type: NestedValue<OptionProps<string>>
+  type: OptionProps<string>
   description?: string
 }
 
@@ -61,11 +60,10 @@ function DetailsStep({ environment }: DetailsStepProps) {
       />
       <Input
         type="text"
-        name="name"
         placeholder="Production"
         error={formState.errors?.name}
         defaultValue={environment?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
       />
@@ -76,13 +74,12 @@ function DetailsStep({ environment }: DetailsStepProps) {
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ field }) => (
           <Select
-            inputRef={ref}
             options={typeOptions}
             error={formState.errors?.type}
             isLoading={isLoadingStaticData}
-            {...controllerProps}
+            {...field}
           />
         )}
         key="type"
@@ -96,7 +93,7 @@ function DetailsStep({ environment }: DetailsStepProps) {
                 label: environment.type_human_readable,
                 value: environment.type,
               }
-            : null
+            : undefined
         }
       />
 
@@ -107,11 +104,10 @@ function DetailsStep({ environment }: DetailsStepProps) {
       />
       <TextArea
         key="description"
-        name="description"
+        {...register('description')}
         placeholder={`Add a description to this ${label.environment}`}
         error={formState.errors?.description}
         defaultValue={environment?.description ?? undefined}
-        inputRef={register()}
       />
     </>
   )
