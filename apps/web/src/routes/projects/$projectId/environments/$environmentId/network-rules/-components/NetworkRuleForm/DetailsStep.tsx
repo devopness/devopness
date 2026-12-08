@@ -132,7 +132,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
           />
           <Controller
             control={control}
-            render={({ field: { ref: _ref, ...field } }) => (
+            render={({ field }) => (
               <Select
                 options={directionOptions}
                 error={formState.errors?.direction}
@@ -154,7 +154,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
           />
           <Controller
             control={control}
-            render={({ field: { ref: _ref, ...field } }) => (
+            render={({ field }) => (
               <Select
                 options={protocolOptions}
                 error={formState.errors?.protocol}
