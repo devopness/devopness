@@ -2,7 +2,7 @@ import axios from "axios";
 import MockAdapter from "axios-mock-adapter";
 import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 
-import { ArgumentNullException } from "../src/common/Exceptions";
+import { ApiError, ArgumentNullException } from "../src/common/Exceptions";
 import { DevopnessApiClient } from "../src/DevopnessApiClient";
 import { UsersApiService } from "../src/api/generated/apis/users-api";
 import { UsersEnvironmentsApiService } from "../src/api/generated/apis/users-environments-api";
@@ -294,7 +294,7 @@ test("O: legacy accessToken requests, apiToken precedence, and the legacy expiry
   ApiBaseService.onTokenExpired = legacyCallback;
   nextStatus = 401;
 
-  await legacyService.getUserMe(); // resolves: the interceptor swallows the expired-token 401
+  await expect(legacyService.getUserMe()).rejects.toThrow(ApiError);
 
   expect(legacyCallback).toHaveBeenCalledTimes(1);
   expect(legacyCallback).toHaveBeenCalledWith(expired);
@@ -474,7 +474,7 @@ test("S: a legacy expiry callback stays functional after modern client construct
 
   reqMock.onGet("/users/me").reply(() => [401, {}]);
 
-  await legacyService.getUserMe(); // resolves: the interceptor swallows the expired-token 401
+  await expect(legacyService.getUserMe()).rejects.toThrow(ApiError);
 
   // the ORIGINAL legacy callback fired, with the legacy access token
   expect(legacyCallback).toHaveBeenCalledTimes(1);

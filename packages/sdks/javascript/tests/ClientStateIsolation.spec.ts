@@ -2,6 +2,7 @@ import axios from "axios";
 import MockAdapter from "axios-mock-adapter";
 import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 
+import { ApiError } from "../src/common/Exceptions";
 import { DevopnessApiClient } from "../src/DevopnessApiClient";
 
 /**
@@ -110,7 +111,7 @@ test("D: a 401 with an expired token fires only the owning client's callback", a
 
   reqMock.onGet("/users/me").replyOnce(401, {});
 
-  await clientA.users.getUserMe();
+  await expect(clientA.users.getUserMe()).rejects.toThrow(ApiError);
 
   expect(callbackA).toHaveBeenCalledTimes(1);
   expect(callbackB).not.toHaveBeenCalled();
@@ -129,7 +130,7 @@ test("D (reverse): only clientB's callback fires when its request expires", asyn
 
   reqMock.onGet("/users/me").replyOnce(401, {});
 
-  await clientB.users.getUserMe();
+  await expect(clientB.users.getUserMe()).rejects.toThrow(ApiError);
 
   expect(callbackB).toHaveBeenCalledTimes(1);
   expect(callbackA).not.toHaveBeenCalled();

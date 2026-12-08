@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Container,
   type OptionProps,
@@ -8,20 +8,20 @@ import {
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
-import type { Unwrap } from 'src/utils/typeGuards'
 import { isDefined } from 'src/utils/typeGuards'
 
 import type { CidrBlockStepFormData } from './CidrBlockStep'
 import { CidrBlockStep } from './CidrBlockStep'
 import type { CredentialStepFormData } from './CredentialStep'
 import { CredentialStep } from './CredentialStep'
+import type { DetailsStepFormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'
 import { ReviewStep } from './ReviewStep'
 
@@ -29,7 +29,7 @@ const addSubnetImage = getImageAssetURLFor('add-network-image.svg')
 const typeOptions: OptionProps[] = [
   {
     label: 'Public',
-    value: 'public',
+    value: SdkModels.SubnetType.Public,
   },
   {
     label: 'Private',
@@ -37,14 +37,11 @@ const typeOptions: OptionProps[] = [
   },
 ]
 
-type FormData = Unwrap<
-  CredentialStepFormData &
-    CidrBlockStepFormData & {
-      name: string
-      type: OptionProps<SdkModels.SubnetType>
-      zone: OptionProps<string | undefined>
-    }
->
+type FormData = CredentialStepFormData &
+  CidrBlockStepFormData &
+  DetailsStepFormData & {
+    zone: OptionProps<string | undefined>
+  }
 
 interface SubnetFormProps {
   projectId: number
@@ -61,9 +58,6 @@ function SubnetForm({ projectId, environmentId }: SubnetFormProps) {
     mode: 'all',
   })
   const { setValue } = useFormMethods
-
-  // Watch the selected network
-  const selectedNetwork = useFormMethods.watch('network')
 
   // Region is automatically set in CredentialStep based on the selected network
   const returnToSubnets = () => {
@@ -94,7 +88,7 @@ function SubnetForm({ projectId, environmentId }: SubnetFormProps) {
       {
         networkId: selectedNetworkData.id,
         name: name,
-        type: type?.value,
+        type: type.value,
         credential_id: selectedNetworkData.credential?.id ?? 0,
         provision_input: {
           settings: {
@@ -176,10 +170,10 @@ function SubnetForm({ projectId, environmentId }: SubnetFormProps) {
   const steppers: StepperDataProps[] = buildSteps()
 
   useEffect(() => {
-    setValue(
-      'type',
-      typeOptions.find(({ value }) => value === 'public')
-    )
+    setValue('type', {
+      label: 'Public',
+      value: SdkModels.SubnetType.Public,
+    })
   }, [setValue])
 
   return (
@@ -204,3 +198,4 @@ function SubnetForm({ projectId, environmentId }: SubnetFormProps) {
 }
 
 export { addSubnetImage, SubnetForm }
+export type { FormData }

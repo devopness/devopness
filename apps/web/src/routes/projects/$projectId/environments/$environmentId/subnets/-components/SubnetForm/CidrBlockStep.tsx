@@ -1,10 +1,11 @@
 import { Input, Label, FormText, Illustration } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form-v7'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
 import { textDefinitions } from 'src/utils/textDefinitions'
 import { isDefined } from 'src/utils/typeGuards'
 
+import type { CredentialStepFormData } from './CredentialStep'
 import { addSubnetImage } from '.'
 import { Img } from './styled'
 
@@ -13,10 +14,23 @@ type CidrBlockStepFormData = {
 }
 
 function CidrBlockStep() {
-  const { formState, register, watch } = useFormContext()
+  const { formState, register, watch } = useFormContext<
+    CidrBlockStepFormData & CredentialStepFormData
+  >()
   const selectedNetwork = watch('network')
+  const networkValue = selectedNetwork?.value
+  const networkSettings =
+    networkValue &&
+    typeof networkValue === 'object' &&
+    'provision_input' in networkValue
+      ? networkValue.provision_input?.settings
+      : undefined
   const networkCidrBlock =
-    selectedNetwork?.value?.provision_input?.settings?.cidr_block
+    networkSettings &&
+    'cidr_block' in networkSettings &&
+    typeof networkSettings.cidr_block === 'string'
+      ? networkSettings.cidr_block
+      : undefined
 
   return (
     <>
@@ -57,11 +71,10 @@ function CidrBlockStep() {
       <Input
         type="text"
         key="provision_input.settings.cidr_block"
-        name="cidr_block"
         placeholder={textDefinitions.cidrBlockPlaceholder}
         error={formState.errors?.cidr_block}
         required={true}
-        ref={register({
+        {...register('cidr_block', {
           required: true,
           validate: (value) =>
             validateCidrBlock(value, {
