@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Radio, FormText, Review } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form-v7'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 
@@ -14,7 +14,12 @@ function DiskVolumesStep({
   cspName,
   canKeepPersistentDisks,
 }: DiskVolumesStepProps) {
-  const { control, errors, watch, setValue } = useFormContext()
+  const {
+    control,
+    watch,
+    setValue,
+    formState: { errors },
+  } = useFormContext()
   const isNoSelected = watch('deletePersistentDisks') === 'no'
 
   useEffect(() => {
@@ -37,12 +42,12 @@ function DiskVolumesStep({
           rules={{
             required: true,
           }}
-          render={({ name, value, onChange }) => (
+          render={({ field }) => (
             <Radio.Root
               label="Delete persistent disks after deleting server?"
-              name={name}
-              value={value}
-              onChange={onChange}
+              name={field.name}
+              value={field.value}
+              onChange={field.onChange}
               error={
                 errors?.deletePersistentDisks?.message as string | undefined
               }

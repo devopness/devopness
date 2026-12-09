@@ -1,5 +1,5 @@
 import { Input, Label } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form-v7'
 import ProjectHeader from 'src/components/Projects/Header'
 
 function FormStep() {
@@ -14,11 +14,10 @@ function FormStep() {
       />
       <Input
         key="project_name"
-        name="name"
         type="text"
         placeholder="Company X Project"
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
       />

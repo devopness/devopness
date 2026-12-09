@@ -1,4 +1,3 @@
-import React from 'react'
 import {
   Container,
   FormLoading,
@@ -6,7 +5,7 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form-v7'
 import { Analytics } from 'src/helpers/Analytics'
 import useServer, { useServerCommands } from 'src/services/hooks/server'
 import { int } from 'src/utils/int'
