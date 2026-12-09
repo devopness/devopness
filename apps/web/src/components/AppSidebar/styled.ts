@@ -273,13 +273,14 @@ export const SidebarNavLink = styled.div<{
 }>`
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: ${({ $collapsed }) =>
+    $collapsed ? 'center' : 'space-between'};
   gap: 10px;
   min-height: 32px;
   width: 100%;
   padding: ${({ $collapsed, $isAction }) =>
     $collapsed
-      ? `8px 12px 8px ${SIDEBAR_COLLAPSED_SIDE_PADDING_PX}px`
+      ? `8px ${SIDEBAR_COLLAPSED_SIDE_PADDING_PX}px`
       : $isAction
         ? '8px 12px 8px 20px'
         : '8px 12px'};
