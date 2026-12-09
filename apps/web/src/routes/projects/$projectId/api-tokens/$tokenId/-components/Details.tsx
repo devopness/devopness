@@ -40,11 +40,14 @@ function ApiTokenDetails() {
           },
           {
             label: 'Role',
-            value: (
-              <NavigationLink to={`/@${orgUrlSlug}/roles/${token.role?.id}`}>
-                {token.role?.name}
-              </NavigationLink>
-            ),
+            value:
+              orgUrlSlug && token.role?.id ? (
+                <NavigationLink to={`/@${orgUrlSlug}/roles/${token.role.id}`}>
+                  {token.role.name}
+                </NavigationLink>
+              ) : (
+                (token.role?.name ?? '-')
+              ),
           },
         ],
       },
