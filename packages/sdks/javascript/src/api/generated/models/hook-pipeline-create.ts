@@ -14,6 +14,7 @@
 
 import { HookIncomingSettings } from './hook-incoming-settings';
 import { HookOutgoingSettings } from './hook-outgoing-settings';
+import { HookSecretAlgorithm } from './hook-secret-algorithm';
 import { HookTriggerWhen } from './hook-trigger-when';
 
 /**
@@ -41,11 +42,11 @@ export interface HookPipelineCreate {
      */
     requires_secret?: boolean;
     /**
-     * The cryptographic hash function to be used by Devopness when validating digitally signed incoming requests for hooks that require secret validation. This field is required when <code>requires_secret</code> is <code>true</code>. Must not be greater than 20 characters.
-     * @type {string}
+     * 
+     * @type {HookSecretAlgorithm}
      * @memberof HookPipelineCreate
      */
-    secret_algorithm?: string;
+    secret_algorithm?: HookSecretAlgorithm;
     /**
      * The name of the HTTP request header from which the request digital signature should be extracted. This field is required when <code>requires_secret</code> is <code>true</code>. Must not be greater than 64 characters.
      * @type {string}
@@ -64,6 +65,12 @@ export interface HookPipelineCreate {
      * @memberof HookPipelineCreate
      */
     secret_signature_has_algorithm_prefix?: boolean;
+    /**
+     * URL that outgoing hooks make a request to. This field is required when <code>type</code> is <code>out</code>.
+     * @type {string}
+     * @memberof HookPipelineCreate
+     */
+    target_url?: string;
     /**
      * 
      * @type {HookTriggerWhen}

@@ -14,28 +14,13 @@ Run the package scripts from `packages/ui/react` so the local ESLint, Prettier, 
 - `npm run build-storybook`
 - `npm run format`
 
-## Changesets (REQUIRED for package changes)
+## Changesets
 
-**IMPORTANT:** Changes to this package require a changeset or the PR will fail CI checks.
+Changes to this package need a changeset when they affect published output. There is no CI check yet; include the file in the PR before requesting review.
 
-From the repository root, run:
-
-```bash
-npx @changesets/cli
-```
-
-Follow the prompts to:
-
-1. Select `@devopness/ui-react` as the changed package
-2. Choose bump type:
-   - **patch** (0.0.x): bug fixes, documentation updates, internal refactors
-   - **minor** (0.x.0): new features, new components, non-breaking API additions
-   - **major** (x.0.0): breaking changes (rare - discuss with maintainers first)
-3. Write a user-facing summary of the change
-
-This creates a file in `.changeset/` that MUST be included in your PR.
-
-**When to skip:** Only skip if your changes don't affect the published package (e.g., editing this AGENTS.md file, updating Storybook config without changing components).
+- Create one with `npx @changesets/cli` from the repository root, using the package ID `@devopness/ui-react`.
+- Use the bump matrix in [`CONTRIBUTING.md`](../../../CONTRIBUTING.md) and the writing checklist in [`.changeset/README.md`](../../../.changeset/README.md) instead of a package-local list.
+- Skip only when the change cannot affect the published package, such as editing this AGENTS.md file.
 
 ## Generated files
 

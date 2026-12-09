@@ -1,5 +1,41 @@
 # @devopness/sdk-js
 
+## 3.6.11
+
+### Patch Changes
+
+- [#3996](https://github.com/devopness/devopness/pull/3996) [`92f2e15`](https://github.com/devopness/devopness/commit/92f2e1545799b195fe04a20032aae6497c35594a) Thanks [@devopness-automations](https://github.com/devopness-automations)! - Change `secret_algorithm` in the `HookPipelineCreate` and `HookUpdate` models from a free-form string to the `HookSecretAlgorithm` enum, which currently contains only `sha256`. This makes unsupported algorithms visible at compile time for SDK users instead of at request time.
+
+  TypeScript (create):
+
+  ```ts
+  import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";
+
+  const devopness = new DevopnessApiClient();
+
+  await devopness.hooks.addPipelineHook(SdkModels.HookTypeParam.Incoming, pipelineId, {
+    name: "my-hook",
+    secret_algorithm: SdkModels.HookSecretAlgorithm.Sha256, // 'sha256'
+  });
+  ```
+
+  Python (update):
+
+  ```py
+  from devopness import DevopnessClient
+  from devopness.models import HookSecretAlgorithm, HookTypeParam, HookUpdate
+
+  devopness = DevopnessClient()
+
+  devopness.hooks.update_hook(
+      hook_id,
+      HookTypeParam.INCOMING,
+      HookUpdate(name="my-hook", secret_algorithm=HookSecretAlgorithm.SHA256),
+  )
+  ```
+
+- [#3996](https://github.com/devopness/devopness/pull/3996) [`92f2e15`](https://github.com/devopness/devopness/commit/92f2e1545799b195fe04a20032aae6497c35594a) Thanks [@devopness-automations](https://github.com/devopness-automations)! - Add the optional `target_url` field to the `HookPipelineCreate` and `HookUpdate` models, so API clients can set the URL that outgoing hooks request when they fire.
+
 ## 3.6.10
 
 ### Patch Changes

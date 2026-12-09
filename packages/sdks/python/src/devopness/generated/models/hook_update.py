@@ -19,6 +19,7 @@ from .hook_pipeline_create_settings import (
     HookPipelineCreateSettings,
     HookPipelineCreateSettingsPlain,
 )
+from .hook_secret_algorithm import HookSecretAlgorithm, HookSecretAlgorithmPlain
 from .hook_trigger_when import HookTriggerWhen, HookTriggerWhenPlain
 
 
@@ -31,10 +32,11 @@ class HookUpdate(DevopnessBaseModel):
         name (str): The name of the outgoing hook. Must not be greater than 60 characters.
         active (bool, optional): Determines if the hook is currently active.
         requires_secret (bool, optional): Tells if requests to this hook must only be accepted when a HTTP header is sent with a message authentication code ([HMAC](https://en.wikipedia.org/wiki/HMAC)) generated based on the secret provided by Devopness and shared by user with external sources.
-        secret_algorithm (str, optional): The cryptographic hash function to be used by Devopness when validating digitally signed incoming requests for hooks that require secret validation. This field is required when &lt;code&gt;requires_secret&lt;/code&gt; is &lt;code&gt;true&lt;/code&gt;. Must not be greater than 20 characters.
+        secret_algorithm (HookSecretAlgorithm, optional):
         secret_header_name (str, optional): The name of the HTTP request header from which the request digital signature should be extracted. This field is required when &lt;code&gt;requires_secret&lt;/code&gt; is &lt;code&gt;true&lt;/code&gt;. Must not be greater than 64 characters.
         secret (str, optional): The signing secret used by incoming hooks. Provide a value here to replace the existing secret without changing the hook identity. Must not be greater than 255 characters.
         secret_signature_has_algorithm_prefix (bool, optional): Whether the signature header value includes the algorithm prefix, for example &#x60;sha256&#x3D;&lt;hex&gt;&#x60;. When false, the header must contain only the raw hex HMAC. This field is required when &lt;code&gt;requires_secret&lt;/code&gt; is &lt;code&gt;true&lt;/code&gt;.
+        target_url (str, optional): URL that outgoing hooks make a request to.
         trigger_when (HookTriggerWhen, optional):
         settings (HookPipelineCreateSettings, optional):
     """
@@ -57,11 +59,7 @@ class HookUpdate(DevopnessBaseModel):
         description="Tells if requests to this hook must only be accepted when a HTTP header is sent with a message authentication code ([HMAC](https://en.wikipedia.org/wiki/HMAC)) generated based on the secret provided by Devopness and shared by user with external sources.",
         json_schema_extra={"examples": [False]},
     )
-    secret_algorithm: StrictStr | None = Field(
-        default=None,
-        description="The cryptographic hash function to be used by Devopness when validating digitally signed incoming requests for hooks that require secret validation. This field is required when <code>requires_secret</code> is <code>true</code>. Must not be greater than 20 characters.",
-        json_schema_extra={"examples": ["sha256"]},
-    )
+    secret_algorithm: HookSecretAlgorithm | None = None
     secret_header_name: StrictStr | None = Field(
         default=None,
         description="The name of the HTTP request header from which the request digital signature should be extracted. This field is required when <code>requires_secret</code> is <code>true</code>. Must not be greater than 64 characters.",
@@ -77,6 +75,11 @@ class HookUpdate(DevopnessBaseModel):
         description="Whether the signature header value includes the algorithm prefix, for example `sha256=<hex>`. When false, the header must contain only the raw hex HMAC. This field is required when <code>requires_secret</code> is <code>true</code>.",
         json_schema_extra={"examples": [False]},
     )
+    target_url: StrictStr | None = Field(
+        default=None,
+        description="URL that outgoing hooks make a request to.",
+        json_schema_extra={"examples": ["https://example.test/webhook"]},
+    )
     trigger_when: HookTriggerWhen | None = None
     settings: HookPipelineCreateSettings | None = None
 
@@ -90,9 +93,10 @@ class HookUpdatePlain(TypedDict, total=False):
     name: Required[str]
     active: bool | None
     requires_secret: bool | None
-    secret_algorithm: str | None
+    secret_algorithm: Union[HookSecretAlgorithm, HookSecretAlgorithmPlain] | None
     secret_header_name: str | None
     secret: str | None
     secret_signature_has_algorithm_prefix: bool | None
+    target_url: str | None
     trigger_when: Union[HookTriggerWhen, HookTriggerWhenPlain] | None
     settings: Union[HookPipelineCreateSettings, HookPipelineCreateSettingsPlain] | None

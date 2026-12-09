@@ -17,8 +17,14 @@
  */
 const BRANCH_NAME = "feat/update-auto-generated-models";
 const PR_BASE_BRANCH = "main";
-const PR_BODY =
-  "This PR is auto generated to update auto generated models and endpoints.";
+// The generated diff cannot tell which SDK surfaces changed, so the PR asks
+// explicitly for a changeset instead of implying that one is unnecessary.
+const PR_BODY = [
+  "This PR is auto generated to update auto generated models and endpoints.",
+  "",
+  "Before requesting review, add a changeset for every user-visible package change in this diff.",
+  "See `.changeset/README.md` for the local format and writing checklist.",
+].join("\n");
 
 /**
  * Build the PR title used by the API docs sync flow.
