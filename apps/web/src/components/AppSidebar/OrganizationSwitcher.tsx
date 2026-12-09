@@ -1,6 +1,6 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
-import { Dropdown, IconComponent, Tooltip } from '@devopness/ui-react'
+import { IconComponent } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import {
   resourceTypeToColor,
@@ -15,8 +15,9 @@ import {
   OrganizationSwitcherLabel,
   OrganizationSwitcherRoot,
   OrganizationSwitcherTrigger,
-  SwitcherTooltipTarget,
 } from './styled'
+import { SidebarScopePopover } from './SidebarScopePopover'
+
 
 type OrganizationSwitcherProps = {
   collapsed: boolean
@@ -88,6 +89,7 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
   }, [isLoading, isLoadingOrganizations, organization?.name])
 
   const isTriggerLoading = isLoading || isLoadingOrganizations
+  const [isOpen, setIsOpen] = useState(false)
 
   const trigger = (
     <OrganizationSwitcherTrigger
@@ -113,7 +115,7 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
       </OrganizationSwitcherLabel>
       <OrganizationSwitcherChevron $collapsed={collapsed}>
         <IconComponent
-          name="arrowDown"
+          name={isOpen ? 'arrowDown' : 'arrowRight'}
           size={16}
         />
       </OrganizationSwitcherChevron>
@@ -122,45 +124,14 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
 
   return (
     <OrganizationSwitcherRoot>
-      <Dropdown
+      <SidebarScopePopover
         id="sidebar-organization-switcher"
-        anchorType="content"
+        collapsed={collapsed}
+        triggerLabel="Select organization"
+        triggerAriaLabel="Select organization"
+        trigger={trigger}
         options={options}
-        popoverProps={{
-          slotProps: {
-            paper: {
-              style: {
-                marginTop: '8px',
-                backgroundColor: '#FFF',
-                minWidth: '220px',
-                maxHeight: '320px',
-                overflowY: 'auto',
-                borderRadius: '8px',
-                boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
-              },
-            },
-          },
-        }}
-        content={
-          collapsed ? (
-            <Tooltip
-              title="Select organization"
-              placement="right"
-            >
-              <SwitcherTooltipTarget>{trigger}</SwitcherTooltipTarget>
-            </Tooltip>
-          ) : (
-            trigger
-          )
-        }
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'left',
-        }}
-        anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'left',
-        }}
+        onToggle={setIsOpen}
       />
     </OrganizationSwitcherRoot>
   )

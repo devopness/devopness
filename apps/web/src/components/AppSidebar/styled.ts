@@ -120,6 +120,9 @@ export const SidebarOrgSection = styled.div<{
 }>`
   border-bottom: 1px solid ${getColor('slate.300')};
   box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+  background: ${getColor('white')};
 
   ${({ $alignWithSubmenu, $collapsed }) =>
     $alignWithSubmenu
@@ -127,9 +130,7 @@ export const SidebarOrgSection = styled.div<{
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    height: ${SUBMENU_ROW_MIN_HEIGHT};
     min-height: ${SUBMENU_ROW_MIN_HEIGHT};
-    max-height: ${SUBMENU_ROW_MIN_HEIGHT};
     padding: 0 ${$collapsed ? `${SIDEBAR_COLLAPSED_SIDE_PADDING_PX}px` : '12px'};
     flex-shrink: 0;
     overflow: hidden;
@@ -147,30 +148,156 @@ export const SidebarOrgSection = styled.div<{
 export const SidebarBody = styled.div<{ $collapsed: boolean }>`
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 0 0 auto;
   padding: ${({ $collapsed }) =>
-    $collapsed ? `12px ${SIDEBAR_COLLAPSED_SIDE_PADDING_PX}px` : '12px'};
+    $collapsed ? `10px ${SIDEBAR_COLLAPSED_SIDE_PADDING_PX}px` : '8px 12px'};
   overflow-y: auto;
+`
+
+export const SidebarContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 `
 
 export const SidebarSectionLabel = styled.span<{ $collapsed: boolean }>`
   display: block;
   flex-shrink: 0;
   font-family: ${getFont('roboto')};
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: ${getColor('slate.450')};
-  margin: 0 8px 8px;
+  margin: 10px 8px 4px;
+  padding-left: 0;
   visibility: ${({ $collapsed }) => ($collapsed ? 'hidden' : 'visible')};
   user-select: ${({ $collapsed }) => ($collapsed ? 'none' : 'auto')};
+`
+
+export const SidebarDisclosureToggle = styled.button<{
+  $collapsed: boolean
+}>`
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 2px 0 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+`
+
+
+
+export const SidebarRecentSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 2px;
+`
+
+export const SidebarRecentHeader = styled.div<{
+  $collapsed: boolean
+}>`
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin-bottom: 0;
+`
+
+export const SidebarRecentTypeHeader = styled.div<{
+  $collapsed: boolean
+}>`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  width: 100%;
+  padding-left: 0;
+  box-sizing: border-box;
+  margin-left: 0;
+`
+
+export const SidebarRecentTypeActions = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+`
+
+export const SidebarRecentItems = styled.nav`
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 0;
+  box-sizing: border-box;
+`
+
+export const SidebarGroupHeader = styled.div<{
+  $collapsed: boolean
+}>`
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  min-height: 24px;
+  box-sizing: border-box;
+`
+
+
+export const SIDEBAR_SCOPE_POPOVER_MIN_WIDTH = '220px'
+export const SIDEBAR_SCOPE_POPOVER_MAX_HEIGHT = '320px'
+
+export const SidebarGroupHeaderButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: ${getColor('purple.400')};
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: auto;
+
+  & > svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex-shrink: 0;
+    transition: opacity 120ms ease, color 120ms ease;
+    color: inherit;
+    opacity: 0.75;
+  }
+
+  &:hover {
+    color: ${getColor('purple.400')};
+  }
+
+  &:hover > svg {
+    opacity: 0.85;
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${getColor('blue.500')};
+    outline-offset: 2px;
+  }
 `
 
 export const SidebarNavList = styled.nav`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
+
+  & + & {
+    margin-top: 6px;
+  }
 
   & > * {
     display: flex;
@@ -179,13 +306,41 @@ export const SidebarNavList = styled.nav`
   }
 `
 
-export const SidebarNavLink = styled.div<{ $active: boolean }>`
+export const SidebarNavIcon = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  line-height: 0;
+  flex-shrink: 0;
+
+  svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+`
+
+export const SidebarNavLink = styled.div<{
+  $active: boolean
+  $collapsed: boolean
+  $isAction?: boolean
+}>`
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 10px;
-  min-height: 36px;
-  padding: 8px 12px;
+  min-height: 32px;
+  width: 100%;
+  padding: ${({ $collapsed, $isAction }) =>
+    $collapsed
+      ? `8px 12px 8px ${SIDEBAR_COLLAPSED_SIDE_PADDING_PX}px`
+      : $isAction
+        ? '8px 12px 8px 20px'
+        : '8px 12px'};
   border-radius: 8px;
   background: ${({ $active }) =>
     $active ? getColor('slate.300') : 'transparent'};
@@ -202,6 +357,11 @@ export const SidebarNavLink = styled.div<{ $active: boolean }>`
     background: ${getColor('slate.300')};
   }
 
+  &:focus-visible {
+    outline: 2px solid ${getColor('blue.500')};
+    outline-offset: 2px;
+  }
+
   a {
     display: flex;
     align-items: center;
@@ -212,7 +372,122 @@ export const SidebarNavLink = styled.div<{ $active: boolean }>`
   }
 `
 
-export const SidebarNavLabel = styled.span<{ $collapsed: boolean }>`
+export const SidebarNavContent = styled.span`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+`
+
+export const SidebarNavLeadingSlot = styled.span<{ $collapsed: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  line-height: 0;
+  opacity: ${({ $collapsed }) => ($collapsed ? 1 : 1)};
+
+  svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+`
+
+export const SidebarNavTrailingChevron = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+`
+
+export const SidebarNavFlexLabel = styled.span`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+`
+
+export const SidebarNavText = styled.span`
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+`
+
+
+export const SidebarRecentPlaceList = styled.nav`
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  flex: 1;
+`
+
+export const SidebarRecentPlaceRow = styled.div<{ $active: boolean }>`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: ${({ $active }) => ($active ? getColor('slate.300') : 'transparent')};
+  cursor: pointer;
+  box-sizing: border-box;
+
+  &:hover {
+    background: ${getColor('slate.300')};
+  }
+`
+
+export const SidebarRecentPlaceLines = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+`
+
+
+export const SidebarRecentPlaceIcon = styled.span`
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: ${getColor('blue.600')};
+`
+
+export const SidebarRecentPlaceLine = styled.span`
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ${getFont('roboto')};
+  font-size: 14px;
+  line-height: normal;
+  font-weight: 400;
+  color: ${getColor('blue.800')};
+`
+
+export const SidebarNavLabel = styled.span<{ $collapsed: boolean; $isAction?: boolean }>`
   display: ${({ $collapsed }) => ($collapsed ? 'none' : 'inline')};
   font-family: ${getFont('roboto')};
   font-size: 14px;
@@ -220,6 +495,7 @@ export const SidebarNavLabel = styled.span<{ $collapsed: boolean }>`
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  margin-left: ${({ $isAction }) => ($isAction ? '4px' : '0')};
 `
 
 export const OrganizationSwitcherTrigger = styled.button<{
@@ -252,13 +528,20 @@ export const OrganizationSwitcherTrigger = styled.button<{
     background: ${getColor('slate.300')};
   }
 
+  &:focus-visible {
+    outline: 2px solid ${getColor('blue.500')};
+    outline-offset: 2px;
+  }
+
   &:disabled {
     cursor: not-allowed;
     opacity: 0.7;
   }
 `
 
-export const OrganizationSwitcherLabel = styled.span<{ $collapsed: boolean }>`
+export const OrganizationSwitcherLabel = styled.span<{
+  $collapsed: boolean
+}>`
   display: ${({ $collapsed }) => ($collapsed ? 'none' : 'block')};
   flex: 1 1 0;
   min-width: 0;
@@ -283,6 +566,18 @@ export const SwitcherTooltipTarget = styled.span`
   flex: 1;
 `
 
+export const SidebarSwitcherTrigger = OrganizationSwitcherTrigger
+export const SidebarSwitcherIcon = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+`
+export const SidebarSwitcherChevron = OrganizationSwitcherChevron
+export const SidebarSwitcherTooltipTarget = SwitcherTooltipTarget
+
 export const OrganizationSwitcherRoot = styled.div`
   width: 100%;
   min-width: 0;
@@ -297,19 +592,12 @@ export const OrganizationSwitcherRoot = styled.div`
     flex: 1;
   }
 
-  /* Tooltip / dropdown wrappers must span the full row width */
   & > div > * {
     width: 100%;
     min-width: 0;
     display: flex;
     flex: 1;
-  }
-
-  & > div > * > span:has(> ${SwitcherTooltipTarget}) {
-    width: 100%;
-    min-width: 0;
-    display: flex;
-    flex: 1;
+    background: ${getColor('white')};
   }
 `
 
