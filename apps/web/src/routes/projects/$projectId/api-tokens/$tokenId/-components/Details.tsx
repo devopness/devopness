@@ -7,6 +7,7 @@ import {
 } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
+import useProject from 'src/services/hooks/project'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -15,7 +16,10 @@ function ApiTokenDetails() {
     from: '/projects/$projectId/api-tokens/$tokenId/',
   })
 
+  const { data: project } = useProject(projectId)
   const { data: token, isLoading } = useProjectAPIToken(projectId, tokenId)
+
+  const orgUrlSlug = project?.organization?.url_slug
 
   const tokenDetails = useMemo(() => {
     if (!token) {
@@ -36,13 +40,14 @@ function ApiTokenDetails() {
           },
           {
             label: 'Role',
-            value: (
-              <NavigationLink
-                to={`/projects/${projectId}/roles/${token.role?.id}`}
-              >
-                {token.role?.name}
-              </NavigationLink>
-            ),
+            value:
+              orgUrlSlug && token.role?.id ? (
+                <NavigationLink to={`/@${orgUrlSlug}/roles/${token.role.id}`}>
+                  {token.role.name}
+                </NavigationLink>
+              ) : (
+                (token.role?.name ?? '-')
+              ),
           },
         ],
       },
@@ -91,7 +96,7 @@ function ApiTokenDetails() {
     }
 
     return sections
-  }, [token, projectId])
+  }, [token, orgUrlSlug])
 
   if (isLoading) {
     return <Loading />

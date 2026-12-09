@@ -13,6 +13,10 @@ Run the package scripts from `packages/sdks/javascript` so the package-local ESL
 - `make lint`
 - `make npm ARGS=run lint:fix`
 
+## Changesets
+
+Follow the repo-wide rules in [`AGENTS.md`](../../../AGENTS.md), the bump matrix in [`CONTRIBUTING.md`](../../../CONTRIBUTING.md), and the writing checklist in [`.changeset/README.md`](../../../.changeset/README.md). Generated model updates that change public types still need a changeset.
+
 ## Generated files
 
 - Prefer editing source inputs and let generation drive changes to `src/api/generated`.

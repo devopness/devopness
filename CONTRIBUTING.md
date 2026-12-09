@@ -151,12 +151,24 @@ We publish package releases and changelogs using [GitHub Releases](https://githu
 
 ### Changesets
 
-**TL;DR:** If your changes affect packages, you'll need to add a changeset file. This helps us generate changelogs and version packages correctly.
+**TL;DR:** If your changes affect published package output, add a changeset file. This helps us generate changelogs and version packages correctly.
 
 Changesets are small files that describe what changed and what kind of version bump is required (patch, minor, or major). They are used to generate changelogs and help our release tooling determine new package versions.
 
 - Why: ensures consistent, readable changelogs and predictable versioning.
 - Where: changeset files live under the repository root in the `.changeset/` directory.
+- What: use one changeset per logical change and follow the writing checklist in [`.changeset/README.md`](.changeset/README.md).
+
+#### Choosing the bump
+
+| Bump | Use when | Example |
+| --- | --- | --- |
+| `patch` | Daily work: fixes, small additions, and breaking changes inside an existing package. In SemVer terms this covers both patch and minor. | Fixing a bug; correcting a published description; changing a public type with a documented migration |
+| `minor` | A significant product-level change such as launching or removing a service. This carries the weight SemVer would give a major. | Adding a major new option or component; launching or removing a service |
+| `major` | A rare, deliberately announced release with substantial new features | A platform-wide redesign announced as a major release |
+| No changeset | Nothing published changes: CI, generator config, tests, lockfiles, root docs, or examples | Editing a workflow or this guide |
+
+Each package is versioned on its own. When one change reaches two packages, list both IDs in the changeset; when each package needs a different example, write one changeset per package. There is no automatic grouping between packages.
 
 Read the official Changesets documentation: [Changesets](https://github.com/changesets/changesets)
 
@@ -170,13 +182,15 @@ npx @changesets/cli
 
 This interactive command will ask which packages are affected, what type of bump is required, and for a short description. It will create a new file under `.changeset/` which must be included in your **Pull Request**.
 
-Manual: you can also create a markdown file directly in `.changeset/`. See the docs for the exact file format and examples: [Adding a changeset](https://github.com/changesets/changesets/blob/main/docs/adding-a-changeset.md)
+Manual: you can also create a markdown file directly in `.changeset/`. See the docs for the exact file format and examples: [Adding a changeset](https://github.com/changesets/changesets/blob/main/docs/adding-a-changeset.md). The body is copied into every listed package's CHANGELOG, so keep it short, start with the outcome, and include a migration action for breaking changes.
 
 ### Pull Request checklist for changes that affect packages
 
-- **Include a changeset:** make sure the generated or manual changeset file is in your branch and PR.
-- **Accurate bump type:** confirm the chosen bump (patch/minor/major) matches the user-visible change.
+- **Include a changeset:** make sure the generated or manual changeset file is in your branch and PR. There is no CI check yet, so reviewers confirm it in the diff.
+- **Accurate bump type:** use the matrix above; breaking changes usually ship as `patch` with a clear migration action, while `major` is reserved for announced releases.
+- **Writing quality:** state what users can do, who notices, and one minimal example; list internal-only work in the PR description instead of the changeset.
 - **Run tests & linters:** ensure CI passes before requesting a merge.
+- **Check changeset state:** run `npx changeset status --since=origin/main` locally before requesting review.
 - **Ask if unsure:** if you’re unsure what bump to choose, add a note in the PR or start a discussion so maintainers can advise.
 
 If you need help creating a changeset or understanding bump types, start a discussion or mention maintainers on your pull request.

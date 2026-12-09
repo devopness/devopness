@@ -45,6 +45,7 @@ function ApiTokensSummary() {
   const addApiTokenDisabledTooltip = `Only the organization owner can manage ${resourceTypePluralToHumanReadablePlural['api-tokens']}.`
 
   const { data: project } = useProject(projectId)
+  const orgUrlSlug = project?.organization?.url_slug
   const {
     data: tokens,
     isLoading,
@@ -75,11 +76,14 @@ function ApiTokensSummary() {
           </NavigationLink>
         )
 
-        const formattedRole = (
-          <NavigationLink to={`/projects/${projectId}/roles/${token.role?.id}`}>
-            {token.role?.name}
-          </NavigationLink>
-        )
+        const formattedRole =
+          orgUrlSlug && token.role?.id ? (
+            <NavigationLink to={`/@${orgUrlSlug}/roles/${token.role.id}`}>
+              {token.role.name}
+            </NavigationLink>
+          ) : (
+            (token.role?.name ?? '-')
+          )
 
         return {
           ...token,
@@ -109,7 +113,7 @@ function ApiTokensSummary() {
           ),
         }
       }),
-    [tokens, projectId, navigate]
+    [tokens, projectId, orgUrlSlug, navigate]
   )
 
   const tokensSchema: TableSchemaColumn[] = useMemo(

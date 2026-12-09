@@ -101,7 +101,7 @@ For developers, team leads, founders, and agencies shipping on cloud infrastruct
 
 Open source packages and documentation for [Devopness](https://devopness.com/):
 
-| Path                                                   | Package               | Description                                                 |
+| Path                                                   | Name / ID             | Description                                                 |
 | :----------------------------------------------------- | :-------------------- | :---------------------------------------------------------- |
 | [/apps/web](apps/web/)                                 | `devopness-web`       | Devopness web app (the dashboard at app.devopness.com)    |
 | [/apps/api-docs](apps/api-docs/)                       | API docs site         | OpenAPI documentation generator                             |
@@ -119,7 +119,7 @@ Open source packages and documentation for [Devopness](https://devopness.com/):
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). If you use AI tools, also read [AGENTS.md](AGENTS.md). All contributions are subject to the [Code of Conduct](CODE_OF_CONDUCT.md).
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for release and changeset rules, and [.changeset/README.md](.changeset/README.md) for how to write a changeset entry. If you use AI tools, also read [AGENTS.md](AGENTS.md). All contributions are subject to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 Like the project? **[Star this repo](https://github.com/devopness/devopness/stargazers)**: it helps others discover Devopness.
 
