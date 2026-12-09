@@ -12,6 +12,10 @@ Run the package commands from `packages/sdks/python` so the local Makefile and P
 - `make format`
 - `make test-unit`
 
+## Changesets
+
+Follow the repo-wide rules in [`AGENTS.md`](../../../AGENTS.md), the bump matrix in [`CONTRIBUTING.md`](../../../CONTRIBUTING.md), and the writing checklist in [`.changeset/README.md`](../../../.changeset/README.md). The Changesets package ID is `@devopness/sdk-python`; the PyPI name is `devopness`. A version bump is synced to `pyproject.toml` by `.github/workflows/sync-package-versions.yml`.
+
 ## Generated files
 
 - Generated code paths include `src/devopness/generated` and model files created by `make build-sdk-python`.

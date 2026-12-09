@@ -49,3 +49,11 @@ This file is for fast, action-oriented instructions for AI agents.
   - `.github/scripts/pr-validate-description.js`
 - Use `CONTRIBUTING.md` for broader process and release expectations
 - Keep each PR description section to one to three sentences or a short list, and put commands, logs, and error output in fenced code blocks (for example a shell block), as the template asks
+
+## Changesets
+
+- A PR that changes published package output needs a changeset; use the bump matrix in `CONTRIBUTING.md` and the writing checklist in `.changeset/README.md`.
+- Write one changeset per user-visible change, not per file: lead with the outcome, say who notices, add one minimal example, and state any action readers must take. Split into one file per package when the example differs between SDKs, since the body is copied to every listed package.
+- Treat removed fields and narrowed public SDK types as breaking, and name the old behavior, the new behavior, and the migration action. Daily breaking changes ship as `patch`; launching or removing a service is `minor`; `major` is only for an announced headline release.
+- Check locally with `npx changeset status --since=origin/main`. CI does not check changesets yet, so reviewers must confirm the file is in the PR.
+- Do not add markdown templates or notes to `.changeset/`; the CLI would treat them as changesets. Put guidance in `.changeset/README.md`.
