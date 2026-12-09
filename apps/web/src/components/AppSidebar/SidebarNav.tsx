@@ -249,10 +249,9 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
                     item: item.id,
                     organization_slug: urlSlug ?? '',
                   })
-                  window.location.href = item.route.replace(
-                    '$urlSlug',
-                    urlSlug ?? ''
-                  )
+                  navigate({
+                    to: item.route.replace('$urlSlug', urlSlug ?? ''),
+                  })
                 }}
                 onKeyDown={(event) => {
                   if (event.key !== 'Enter' && event.key !== ' ') return
