@@ -378,7 +378,6 @@ export const SidebarRecentPlaceList = styled.nav`
   flex-direction: column;
   gap: 0;
   min-width: 0;
-  flex: 1;
 `
 
 export const SidebarRecentPlaceRow = styled.div<{ $active: boolean }>`

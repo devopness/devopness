@@ -314,6 +314,7 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
                   event.preventDefault()
                   event.currentTarget.click()
                 }}
+                aria-current={isActive ? 'page' : undefined}
                 aria-label={item.label}
               >
                 <SidebarNavContent>
@@ -367,6 +368,7 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
                   event.preventDefault()
                   event.currentTarget.click()
                 }}
+                aria-current={isActive ? 'page' : undefined}
                 aria-label={item.label}
               >
                 <SidebarNavContent>
