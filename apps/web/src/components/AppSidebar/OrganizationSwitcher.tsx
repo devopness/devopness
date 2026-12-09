@@ -18,7 +18,6 @@ import {
 } from './styled'
 import { SidebarScopePopover } from './SidebarScopePopover'
 
-
 type OrganizationSwitcherProps = {
   collapsed: boolean
 }

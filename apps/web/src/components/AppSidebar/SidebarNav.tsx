@@ -51,7 +51,11 @@ type EnvironmentSidebarItem = {
   tooltip: string
   icon: ValidIcon
   route: string
-  isActive: (pathname: string, projectId: string, environmentId: string) => boolean
+  isActive: (
+    pathname: string,
+    projectId: string,
+    environmentId: string
+  ) => boolean
 }
 
 const ORG_NAV_ITEMS: OrgSidebarItem[] = [
@@ -112,7 +116,8 @@ const PROJECT_NAV_ITEMS: ProjectSidebarItem[] = [
     tooltip: 'All environments in this project',
     icon: resourceTypeToIcon.environment,
     route: '/projects/$projectId/environments',
-    isActive: (pathname, projectId) => pathname === `/projects/${projectId}/environments`,
+    isActive: (pathname, projectId) =>
+      pathname === `/projects/${projectId}/environments`,
   },
   {
     id: 'settings',
@@ -120,7 +125,8 @@ const PROJECT_NAV_ITEMS: ProjectSidebarItem[] = [
     tooltip: 'Project settings',
     icon: 'settings',
     route: '/projects/$projectId/edit',
-    isActive: (pathname, projectId) => pathname === `/projects/${projectId}/edit`,
+    isActive: (pathname, projectId) =>
+      pathname === `/projects/${projectId}/edit`,
   },
 ]
 
@@ -141,7 +147,8 @@ const ENVIRONMENT_NAV_ITEMS: EnvironmentSidebarItem[] = [
     icon: resourceTypeToIcon.application,
     route: '/projects/$projectId/environments/$environmentId/applications',
     isActive: (pathname, projectId, environmentId) =>
-      pathname === `/projects/${projectId}/environments/${environmentId}/applications`,
+      pathname ===
+      `/projects/${projectId}/environments/${environmentId}/applications`,
   },
   {
     id: 'servers',
@@ -150,7 +157,8 @@ const ENVIRONMENT_NAV_ITEMS: EnvironmentSidebarItem[] = [
     icon: resourceTypeToIcon.server,
     route: '/projects/$projectId/environments/$environmentId/servers',
     isActive: (pathname, projectId, environmentId) =>
-      pathname === `/projects/${projectId}/environments/${environmentId}/servers`,
+      pathname ===
+      `/projects/${projectId}/environments/${environmentId}/servers`,
   },
   {
     id: 'settings',
@@ -200,7 +208,10 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
         style={collapsed ? { display: 'none' } : undefined}
       >
         <SidebarNavContent>
-          <SidebarNavLeadingSlot $collapsed={collapsed} aria-hidden={collapsed}>
+          <SidebarNavLeadingSlot
+            $collapsed={collapsed}
+            aria-hidden={collapsed}
+          >
             <IconComponent
               name="arrowLeft"
               size={18}
@@ -238,7 +249,10 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
                     item: item.id,
                     organization_slug: urlSlug ?? '',
                   })
-                  window.location.href = item.route.replace('$urlSlug', urlSlug ?? '')
+                  window.location.href = item.route.replace(
+                    '$urlSlug',
+                    urlSlug ?? ''
+                  )
                 }}
                 onKeyDown={(event) => {
                   if (event.key !== 'Enter' && event.key !== ' ') return
@@ -282,7 +296,11 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
                 $collapsed={collapsed}
                 role="button"
                 tabIndex={0}
-                onClick={() => navigate({ to: item.route.replace('$projectId', String(projectId)) })}
+                onClick={() =>
+                  navigate({
+                    to: item.route.replace('$projectId', String(projectId)),
+                  })
+                }
                 onKeyDown={(event) => {
                   if (event.key !== 'Enter' && event.key !== ' ') return
                   event.preventDefault()
@@ -315,7 +333,7 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
         const isActive = item.isActive(
           pathname,
           String(projectId),
-          String(environmentId),
+          String(environmentId)
         )
 
         return (
@@ -329,7 +347,13 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
                 $collapsed={collapsed}
                 role="button"
                 tabIndex={0}
-                onClick={() => navigate({ to: item.route.replace('$projectId', String(projectId)).replace('$environmentId', String(environmentId)) })}
+                onClick={() =>
+                  navigate({
+                    to: item.route
+                      .replace('$projectId', String(projectId))
+                      .replace('$environmentId', String(environmentId)),
+                  })
+                }
                 onKeyDown={(event) => {
                   if (event.key !== 'Enter' && event.key !== ' ') return
                   event.preventDefault()
@@ -358,9 +382,7 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
 
   return (
     <SidebarBody $collapsed={collapsed}>
-      <div style={{ minHeight: '42px' }}>
-        {renderBackLink()}
-      </div>
+      <div style={{ minHeight: '42px' }}>{renderBackLink()}</div>
       {isEnvironmentRoute
         ? renderEnvironmentNav()
         : isProjectRoute

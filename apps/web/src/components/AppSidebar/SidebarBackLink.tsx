@@ -2,11 +2,7 @@ import { IconComponent, Tooltip } from '@devopness/ui-react'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { getColor } from 'src/helpers/theme'
 
-import {
-  SidebarNavContent,
-  SidebarNavLabel,
-  SidebarNavLink,
-} from './styled'
+import { SidebarNavContent, SidebarNavLabel, SidebarNavLink } from './styled'
 
 type SidebarBackLinkProps = {
   collapsed: boolean
@@ -58,7 +54,9 @@ function SidebarBackLink({ collapsed, urlSlug, label }: SidebarBackLinkProps) {
     >
       {link}
     </Tooltip>
-  ) : link
+  ) : (
+    link
+  )
 }
 
 export { SidebarBackLink }

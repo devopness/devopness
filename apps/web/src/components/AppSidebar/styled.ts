@@ -188,8 +188,6 @@ export const SidebarDisclosureToggle = styled.button<{
   cursor: pointer;
 `
 
-
-
 export const SidebarRecentSection = styled.div`
   display: flex;
   flex-direction: column;
@@ -249,7 +247,6 @@ export const SidebarGroupHeader = styled.div<{
   box-sizing: border-box;
 `
 
-
 export const SIDEBAR_SCOPE_POPOVER_MIN_WIDTH = '220px'
 export const SIDEBAR_SCOPE_POPOVER_MAX_HEIGHT = '320px'
 
@@ -271,7 +268,9 @@ export const SidebarGroupHeaderButton = styled.button`
     width: 16px !important;
     height: 16px !important;
     flex-shrink: 0;
-    transition: opacity 120ms ease, color 120ms ease;
+    transition:
+      opacity 120ms ease,
+      color 120ms ease;
     color: inherit;
     opacity: 0.75;
   }
@@ -434,7 +433,6 @@ export const SidebarNavText = styled.span`
   white-space: nowrap;
 `
 
-
 export const SidebarRecentPlaceList = styled.nav`
   display: flex;
   flex-direction: column;
@@ -467,7 +465,6 @@ export const SidebarRecentPlaceLines = styled.div`
   gap: 2px;
 `
 
-
 export const SidebarRecentPlaceIcon = styled.span`
   display: inline-flex;
   align-items: center;
@@ -487,7 +484,10 @@ export const SidebarRecentPlaceLine = styled.span`
   color: ${getColor('blue.800')};
 `
 
-export const SidebarNavLabel = styled.span<{ $collapsed: boolean; $isAction?: boolean }>`
+export const SidebarNavLabel = styled.span<{
+  $collapsed: boolean
+  $isAction?: boolean
+}>`
   display: ${({ $collapsed }) => ($collapsed ? 'none' : 'inline')};
   font-family: ${getFont('roboto')};
   font-size: 14px;

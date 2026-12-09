@@ -33,14 +33,17 @@ export function SidebarScopePopover({
     )
   }, [collapsed, trigger, triggerLabel])
 
-  const handleToggle = useCallback((popupState: { isOpen: boolean }) => {
-    onToggle?.(popupState.isOpen)
-  }, [onToggle])
+  const handleToggle = useCallback(
+    (popupState: { isOpen: boolean }) => {
+      onToggle?.(popupState.isOpen)
+    },
+    [onToggle]
+  )
 
   return (
     <Dropdown
       id={id}
-      anchorType='content'
+      anchorType="content"
       options={options}
       popoverProps={{
         slotProps: {
