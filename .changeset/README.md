@@ -31,7 +31,7 @@ import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";
 
 const devopness = new DevopnessApiClient();
 
-await devopness.hooks.addPipelineHook(SdkModels.HookTypeParam.Outgoing, pipelineId, {
+await devopness.pipelines.hooks.addPipelineHook(SdkModels.HookTypeParam.Outgoing, pipelineId, {
   name: "my-hook",
   target_url: "https://example.test/webhook",
 });
@@ -53,7 +53,7 @@ from devopness.models import HookSecretAlgorithm, HookUpdate
 devopness.hooks.update_hook(
     hook_id,
     "incoming",
-    HookUpdate(name="my-hook", secret_algorithm=HookSecretAlgorithm.SHA256),
+    HookUpdate(id=hook_id, name="my-hook", secret_algorithm=HookSecretAlgorithm.SHA256),
 )
 ```
 ````
