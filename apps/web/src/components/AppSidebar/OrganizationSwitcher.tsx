@@ -112,7 +112,7 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
       </OrganizationSwitcherLabel>
       <OrganizationSwitcherChevron $collapsed={collapsed}>
         <IconComponent
-          name='arrowDown'
+          name="arrowDown"
           size={16}
         />
       </OrganizationSwitcherChevron>

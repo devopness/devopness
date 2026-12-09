@@ -70,7 +70,6 @@ function RouteComponent() {
     perPage: CARD_CONTENT_PREVIEW_LENGTH,
   })
 
-
   const modulesData = useMemo(
     () =>
       organization?.resource_summary?.map(
