@@ -140,6 +140,7 @@ When you update text only, use the docs guidelines section as your source of tru
 **When to open an issue first:**
 
 - For larger features or breaking changes, please open a [new issue](https://github.com/devopness/devopness/issues/new/choose) before investing a lot of your time, so we can discuss and plan the feature together.
+- For a small improvement to something that already exists, use the [Enhancement / Improvement](https://github.com/devopness/devopness/issues/new?template=enhancement.yml) form. For a new feature or a bigger idea, start an [Ideas & Feature Requests discussion](https://github.com/devopness/devopness/discussions/new?category=ideas-feature-requests), or join our [Discord](https://devopness.com/discord/) and talk it through with the team and community in #feature-requests.
 - Please browse current issues to make sure your issue is unique, to lighten the triage burden on our maintainers.
 
 **For smaller features:** Feel free to submit a PR directly, but please limit your pull requests to contain only one feature at a time. Separating feature work into individual pull requests helps speed up code review and reduces the barrier to merge.
