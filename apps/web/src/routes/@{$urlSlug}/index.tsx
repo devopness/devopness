@@ -70,100 +70,125 @@ function RouteComponent() {
     perPage: CARD_CONTENT_PREVIEW_LENGTH,
   })
 
-  const modulesData = useMemo(
-    () =>
-      organization?.resource_summary?.map(
-        ({
-          resource_type,
-          resource_type_plural,
-          resource_type_human_readable,
-          resource_type_human_readable_plural,
-          summary,
-        }) => {
-          const isProjects = resource_type_plural === 'projects'
+  const modulesData = useMemo(() => {
+    const summaries = organization?.resource_summary ?? []
+    const hasSettings = summaries.some(
+      ({ resource_type_plural }) => resource_type_plural === 'settings'
+    )
 
-          const itemBasePath = isProjects
-            ? `/${resource_type_plural}`
+    const summaryWithSettings = hasSettings
+      ? summaries
+      : [
+          ...summaries,
+          {
+            resource_type: 'organization',
+            resource_type_plural: 'settings',
+            resource_type_human_readable: 'Settings',
+            resource_type_human_readable_plural: 'Settings',
+            summary: { count: 1 },
+          },
+        ]
+
+    return summaryWithSettings.map(
+      ({
+        resource_type,
+        resource_type_plural,
+        resource_type_human_readable,
+        resource_type_human_readable_plural,
+        summary,
+      }) => {
+        const isProjects = resource_type_plural === 'projects'
+        const isSettings = resource_type_plural === 'settings'
+
+        const itemBasePath = isProjects
+          ? `/${resource_type_plural}`
+          : isSettings
+            ? `/@${urlSlug}/edit`
             : `/@${urlSlug}/${resource_type_plural}`
 
-          const customAddPath = isProjects
-            ? `/@${urlSlug}/${resource_type_plural}/add`
-            : undefined
+        const customAddPath = isProjects
+          ? `/@${urlSlug}/${resource_type_plural}/add`
+          : undefined
 
-          const listUrl = `/@${urlSlug}/${resource_type_plural}/`
+        const listUrl = isSettings
+          ? `/@${urlSlug}/edit`
+          : `/@${urlSlug}/${resource_type_plural}/`
 
-          const addUrl = {
-            to: `/@${urlSlug}/${resource_type_plural}/add`,
-            disabled:
-              !isLoadingPermissions &&
-              !isUserAllowedTo(`${resource_type}:create`),
-            disabledTooltip: `You don't have permission to create ${resource_type_human_readable}`,
-            tooltip: `Add ${resource_type_human_readable}`,
-            as: Link,
-          }
-
-          const resourceTypePluralTyped =
-            resource_type_plural as CardContentResourceTypePlural
-          const { data, isLoading, isError } =
-            resourceLists[resourceTypePluralTyped]
-
-          return {
-            backgroundColor:
-              resourceTypeToBackgroundColor[resource_type as ResourceType],
-            children: (
-              <CardContent
-                {...resolveCardContentProps({
-                  basePath: itemBasePath,
-                  customAddPath,
-                  maxLength: CARD_CONTENT_PREVIEW_LENGTH,
-                  resourceType: resource_type,
-                  resourceTypeLabelSingular: resource_type_human_readable,
-                  resourceTypeLabelPlural: resource_type_human_readable_plural,
-                  resources: data,
-                  isLoadingResources: isLoading,
-                  isLoadingPermissions,
-                  isError,
-                  isUserAllowedTo,
-                })}
-                linkAs={CustomDevopnessLink}
-              />
-            ),
-            color: resourceTypeToColor[resource_type as ResourceType],
-            footer: [
-              {
-                label: {
-                  content: 'view all',
-                  style: {
-                    fontSize: '0.813rem',
-                  },
-                },
-                url: {
-                  target: '_self',
-                  to: listUrl,
-                },
-                linkAs: Link,
-              },
-            ],
-            addUrl,
-            icon: resourceTypeToIcon[resource_type as ResourceType],
-            indicator: summary.count,
-            label: resource_type_human_readable_plural,
-            url: {
-              target: '_self',
-              to: listUrl,
+        const addUrl = isProjects
+          ? {
+              to: `/@${urlSlug}/${resource_type_plural}/add`,
+              disabled:
+                !isLoadingPermissions &&
+                !isUserAllowedTo(`${resource_type}:create`),
+              disabledTooltip: `You don't have permission to create ${resource_type_human_readable}`,
+              tooltip: `Add ${resource_type_human_readable}`,
               as: Link,
-            },
-          } satisfies CardListProps['data'][number]
-        }
-      ) ?? [],
-    [
-      isLoadingPermissions,
-      isUserAllowedTo,
-      organization,
-      resourceLists,
-      urlSlug,
-    ]
-  )
+            }
+          : undefined
+
+        const resourceTypePluralTyped =
+          resource_type_plural as CardContentResourceTypePlural
+        const { data, isLoading, isError } =
+          resourceLists[resourceTypePluralTyped] ?? {}
+
+        return {
+          backgroundColor:
+            resourceTypeToBackgroundColor[resource_type as ResourceType],
+          children: (
+            <CardContent
+              {...resolveCardContentProps({
+                basePath: itemBasePath,
+                customAddPath,
+                maxLength: CARD_CONTENT_PREVIEW_LENGTH,
+                resourceType: isSettings ? 'organization' : resource_type,
+                resourceTypeLabelSingular: resource_type_human_readable,
+                resourceTypeLabelPlural: resource_type_human_readable_plural,
+                resources: data,
+                isLoadingResources: isLoading,
+                isLoadingPermissions,
+                isError,
+                isUserAllowedTo,
+              })}
+              linkAs={CustomDevopnessLink}
+            />
+          ),
+          color: resourceTypeToColor[resource_type as ResourceType],
+          footer: isSettings
+            ? []
+            : [
+                {
+                  label: {
+                    content: 'view all',
+                    style: {
+                      fontSize: '0.813rem',
+                    },
+                  },
+                  url: {
+                    target: '_self',
+                    to: listUrl,
+                  },
+                  linkAs: Link,
+                },
+              ],
+          addUrl,
+          icon: isSettings ? 'gear' : resourceTypeToIcon[resource_type as ResourceType],
+          indicator: summary.count,
+          label: resource_type_human_readable_plural,
+          url: {
+            target: '_self',
+            to: listUrl,
+            as: Link,
+          },
+        } satisfies CardListProps['data'][number]
+      }
+    )
+  }, [
+    isLoadingPermissions,
+    isUserAllowedTo,
+    organization,
+    resourceLists,
+    urlSlug,
+  ])
 
   if (!isLoaded) {
     return <LoadStarship />
