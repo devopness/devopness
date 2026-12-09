@@ -16,7 +16,7 @@ import {
   FormProvider,
   useForm,
   useFormContext,
-} from 'react-hook-form-v7'
+} from 'react-hook-form'
 import {
   FormLoading,
   MultiStepForm,
@@ -25,7 +25,7 @@ import {
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useNotifications } from 'src/hooks/notification'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
@@ -101,7 +101,7 @@ type EditStepProps = {
 function EditStep({ server, projectId, environmentId }: EditStepProps) {
   const { control, formState, register, setValue } =
     useFormContext<EditStepFormData>()
-  const { credential_id } = useFormValuesV7<EditStepFormData>()
+  const { credential_id } = useFormValues<EditStepFormData>()
 
   const credentialProvider = isDefined(server)
     ? {
@@ -131,7 +131,7 @@ function EditStep({ server, projectId, environmentId }: EditStepProps) {
   const isServerSelfHosted =
     credentialProvider?.value === SdkModels.StaticCloudProviderCode.SelfHosted
 
-  const formValues = useFormValuesV7<EditStepFormData>()
+  const formValues = useFormValues<EditStepFormData>()
   const credentialProviderOptions = [credentialProvider]
     .filter(isDefined)
     .map((provider) => ({ ...provider, checked: true }))

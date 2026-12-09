@@ -4,7 +4,7 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 
 import type { FormProps } from './index'
 
@@ -13,7 +13,7 @@ interface ReviewStepProps {
 }
 
 function ReviewStep({ originalUrlSlug }: ReviewStepProps) {
-  const formValues = useFormValuesV7<FormProps>()
+  const formValues = useFormValues<FormProps>()
 
   const hasUrlSlugChanged =
     originalUrlSlug &&

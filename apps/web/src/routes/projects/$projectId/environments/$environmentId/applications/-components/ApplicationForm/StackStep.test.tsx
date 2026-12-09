@@ -1,4 +1,4 @@
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form'
 import {
   act,
   fireEvent,

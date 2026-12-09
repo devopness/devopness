@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { Input, Label, Select } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
-import { Controller, useFormContext, useWatch } from 'react-hook-form-v7'
+import { Controller, useFormContext, useWatch } from 'react-hook-form'
 import { useProject } from 'src/services/hooks/project'
 import { useRoles } from 'src/services/hooks/roles'
 import {

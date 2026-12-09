@@ -7,13 +7,13 @@ import {
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/typeGuards'
 
 import type { DaemonFormData as FormData } from '.'
 
 function ReviewStep() {
-  const formValues = useFormValuesV7<FormData>()
+  const formValues = useFormValues<FormData>()
   const application = formValues.application
   const applicationName =
     isDefined(application) && application.value !== 'redirect'

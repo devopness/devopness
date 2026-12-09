@@ -6,7 +6,7 @@ import {
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
-import { Controller, useFormContext, useWatch } from 'react-hook-form-v7'
+import { Controller, useFormContext, useWatch } from 'react-hook-form'
 
 import { addSubnetImage } from '.'
 import { Img } from './styled'

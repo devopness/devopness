@@ -17,7 +17,7 @@ import {
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate, useParams } from '@tanstack/react-router'
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form'
 import { useNotifications } from 'src/hooks/notification'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import { formatDateTime } from 'src/utils/timeFormatters'

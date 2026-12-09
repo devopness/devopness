@@ -1,6 +1,6 @@
 import { useMediaQuery } from '@mui/material'
 import { render, screen } from '@testing-library/react'
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form'
 
 import { RunStep } from './RunStep'
 

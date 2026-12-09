@@ -9,13 +9,13 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { FormLoading, Review } from '@devopness/ui-react'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import type { useApplication } from 'src/services/hooks/application'
 import { useCredential } from 'src/services/hooks/credentials'
 import { useRepositoriesByCredential } from 'src/services/hooks/repositoriesBySourceProvider'
@@ -69,7 +69,7 @@ function RepositoryStep({
     setShowSourceProviderEditWarningMessage,
   ] = useState(false)
 
-  const formValues = useFormValuesV7<Partial<RepositoryStepFormData>>()
+  const formValues = useFormValues<Partial<RepositoryStepFormData>>()
 
   const defaultApplicationName = isDefined(application)
     ? application.name

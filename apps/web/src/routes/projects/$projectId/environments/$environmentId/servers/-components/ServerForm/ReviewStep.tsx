@@ -10,7 +10,7 @@ import {
 } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useEnvironment } from 'src/services/hooks/environment'
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
@@ -39,7 +39,7 @@ function ReviewStep() {
     subnet,
     server_os: serverOs,
     os_version_code: osVersionCode,
-  } = useFormValuesV7<FormData>()
+  } = useFormValues<FormData>()
   const provider = credentialProvider?.value as
     | `${SdkModels.StaticCloudProviderCode}`
     | undefined

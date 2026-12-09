@@ -1,5 +1,5 @@
 import { Input, Label } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form-v7'
+import { useFormContext } from 'react-hook-form'
 import ProjectHeader from 'src/components/Projects/Header'
 
 function FormStep() {

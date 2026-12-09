@@ -8,12 +8,12 @@ import {
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import type { Icon } from 'src/helpers/iconLoader'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/routerRedirect'
 import type { TypeGuardReadonlyArray } from 'src/utils/typeGuards'
@@ -137,7 +137,7 @@ function SourceStep({
   branches,
   tags,
 }: SourceStepProps) {
-  const { source_type, pipeline } = useFormValuesV7<SourceStepFormData>()
+  const { source_type, pipeline } = useFormValues<SourceStepFormData>()
   const { control, setValue } = useFormContext<SourceStepFormData>()
   const pipelineOptions = useMemo(
     () => [

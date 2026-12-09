@@ -7,9 +7,9 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import type { useStaticResource } from '@hooks/static'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import type { useVirtualHost } from 'src/services/hooks/virtualHost'
 import { isDefined } from 'src/utils/typeGuards'
 
@@ -32,7 +32,7 @@ type DetailsStepPageProps = {
 function DetailsStep({ virtualHost, virtualHostTypes }: DetailsStepPageProps) {
   const { register, formState, control } = useFormContext<DetailsStepFormData>()
 
-  const formValues = useFormValuesV7<DetailsStepFormData>()
+  const formValues = useFormValues<DetailsStepFormData>()
 
   const virtualHostTypeOptions = (virtualHostTypes?.map((virtualHostType) => ({
     label: virtualHostType.name_human_readable,

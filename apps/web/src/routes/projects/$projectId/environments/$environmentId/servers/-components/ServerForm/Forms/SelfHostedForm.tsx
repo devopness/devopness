@@ -2,8 +2,8 @@ import { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Input, Label, FormText } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
-import { useFormContext } from 'react-hook-form-v7'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormContext } from 'react-hook-form'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { validateIpAddress } from 'src/helpers/validateIpAddress'
 import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import int from 'src/utils/int'
@@ -29,7 +29,7 @@ function SelfHostedForm() {
     useFormContext<SelfHostedStepFormData>()
 
   const { cloud_service: cloudService } =
-    useFormValuesV7<SelfHostedStepFormData>()
+    useFormValues<SelfHostedStepFormData>()
   const { environmentId } = useParams({ strict: false })
   const { credentialCloudService } = useEnvironmentCredentialSettings({
     environmentId: int(environmentId),

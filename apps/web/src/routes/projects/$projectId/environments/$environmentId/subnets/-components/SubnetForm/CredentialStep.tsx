@@ -8,7 +8,7 @@ import {
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
-import { Controller, useFormContext, useWatch } from 'react-hook-form-v7'
+import { Controller, useFormContext, useWatch } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'

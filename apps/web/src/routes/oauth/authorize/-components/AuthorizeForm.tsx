@@ -5,7 +5,7 @@ import {
   MultiStepForm,
   type StepperDataProps,
 } from '@devopness/ui-react'
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { RedirectStep } from './RedirectStep'

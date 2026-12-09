@@ -5,14 +5,14 @@ import UnfoldLessIcon from '@mui/icons-material/UnfoldLess'
 import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore'
 import Skeleton from '@mui/material/Skeleton'
 import isEmpty from 'lodash/isEmpty'
-import { useFormContext } from 'react-hook-form-v7'
+import { useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import {
   clearNestedPermissionError,
   extractNestedPermissionError,
 } from 'src/helpers/form-errors'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import type { useStaticPermissions } from 'src/services/hooks/static'
 import { isDefined } from 'src/utils/typeGuards'
 
@@ -65,7 +65,7 @@ function PermissionsStep({
     useFormContext<PermissionsStepFormData>()
 
   const { permissions: selectedPermissions } =
-    useFormValuesV7<PermissionsStepFormData>()
+    useFormValues<PermissionsStepFormData>()
 
   const [expandedAccordions, setExpandedAccordions] = useState<
     Record<string, boolean>

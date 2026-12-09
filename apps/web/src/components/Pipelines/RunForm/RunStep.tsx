@@ -13,7 +13,7 @@ import {
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import {
   ResourceName,
   ResourceProvider,
@@ -21,7 +21,7 @@ import {
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { joinPaths } from 'src/utils/joinPaths'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/typeGuards'
@@ -60,7 +60,7 @@ function RunStep({
     source_type: sourceTypeField,
     source_ref: sourceRefField,
     targets,
-  } = useFormValuesV7<Partial<RunPipelineFormData>>()
+  } = useFormValues<Partial<RunPipelineFormData>>()
   const shouldShowTriggerCommentField = supportsTriggerComment
 
   const sourceTypeName = sourceTypeField?.label

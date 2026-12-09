@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Input, Label, Select } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import Header from './Header'
 import type { TeamInvitationFormData } from './index'

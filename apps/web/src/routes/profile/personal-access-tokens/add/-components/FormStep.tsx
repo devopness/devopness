@@ -1,5 +1,5 @@
 import { Input, Label, Select } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import {
   ApiTokenExpirationInterval,
   formatAPITokenExpirationLabel,

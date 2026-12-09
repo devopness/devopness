@@ -8,11 +8,11 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useStaticNetworkRules } from '@hooks/static'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import type { useNetworkRule } from 'src/services/hooks/networkRule'
 import { textDefinitions as textDefinitionsCidrBlock } from 'src/utils/textDefinitions'
 import type { Unwrap } from 'src/utils/typeGuards'
@@ -47,7 +47,7 @@ type DetailsStepProps = {
 function DetailsStep({ networkRule }: DetailsStepProps) {
   const { register, control, formState, setValue } =
     useFormContext<DetailsStepFormData>()
-  const { protocol, direction } = useFormValuesV7<DetailsStepFormData>()
+  const { protocol, direction } = useFormValues<DetailsStepFormData>()
 
   const { data: staticNetworkRules } = useStaticNetworkRules()
   const protocolOptions = useMemo(

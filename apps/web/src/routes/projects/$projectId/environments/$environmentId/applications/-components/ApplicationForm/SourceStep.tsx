@@ -4,10 +4,10 @@ import {
   FormText,
   type OptionProps,
 } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form-v7'
+import { useFormContext } from 'react-hook-form'
 import { useStaticApplications } from '@hooks/static'
 
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/typeGuards'
 
 import type { RepositoryStepFormData } from './RepositoryStep'
@@ -82,7 +82,7 @@ function SourceStep({
     // Missing form defaults should still render the template-first copy.
     setup_mode: setupMode = 'template',
     template_id: templateId,
-  } = useFormValuesV7<SourceStepFormData>()
+  } = useFormValues<SourceStepFormData>()
 
   const templateCards = useMemo<TemplateCard[]>(
     () =>

@@ -1,7 +1,7 @@
 import type { SdkModels } from '@devopness/sdk-js'
 import { FormText } from '@devopness/ui-react'
 import { getColor, getFont } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 
 import type { ProviderStepFormData } from '../ProviderStep'
 
@@ -12,7 +12,7 @@ interface ProviderRedirectStepProps {
 function ProviderRedirectStep({
   authMethodSettings,
 }: ProviderRedirectStepProps) {
-  const { provider } = useFormValuesV7<ProviderStepFormData>()
+  const { provider } = useFormValues<ProviderStepFormData>()
 
   return (
     <>

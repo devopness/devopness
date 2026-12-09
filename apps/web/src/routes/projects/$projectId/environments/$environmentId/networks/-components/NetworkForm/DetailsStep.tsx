@@ -1,6 +1,6 @@
 import type { SdkModels } from '@devopness/sdk-js'
 import { Input, Label, FormText, Illustration } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form-v7'
+import { useFormContext } from 'react-hook-form'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
 import type { useNetwork } from 'src/services/hooks/network/network'
