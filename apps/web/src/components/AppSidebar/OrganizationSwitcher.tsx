@@ -15,7 +15,6 @@ import {
   OrganizationSwitcherLabel,
   OrganizationSwitcherRoot,
   OrganizationSwitcherTrigger,
-  SwitcherTooltipTarget,
 } from './styled'
 
 type OrganizationSwitcherProps = {
@@ -122,46 +121,35 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
 
   return (
     <OrganizationSwitcherRoot>
-      <Dropdown
-        id="sidebar-organization-switcher"
-        anchorType="content"
-        options={options}
-        popoverProps={{
-          slotProps: {
-            paper: {
-              style: {
-                marginTop: '8px',
-                backgroundColor: '#FFF',
-                minWidth: '220px',
-                maxHeight: '320px',
-                overflowY: 'auto',
-                borderRadius: '8px',
-                boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
+      <Tooltip title={collapsed ? 'Select organization' : ''}>
+        <span>
+          <Dropdown
+            id="sidebar-organization-switcher"
+            anchorType="content"
+            options={options}
+            content={trigger}
+            transformOrigin={{
+              vertical: 'top',
+              horizontal: 'left',
+            }}
+            anchorOrigin={{
+              vertical: 'bottom',
+              horizontal: 'left',
+            }}
+            aria-label="Select organization"
+            popoverProps={{
+              slotProps: {
+                paper: {
+                  style: {
+                    minWidth: '220px',
+                    boxShadow: '0 6px 20px rgba(0,0,0,0.12)',
+                  },
+                },
               },
-            },
-          },
-        }}
-        content={
-          collapsed ? (
-            <Tooltip
-              title="Select organization"
-              placement="right"
-            >
-              <SwitcherTooltipTarget>{trigger}</SwitcherTooltipTarget>
-            </Tooltip>
-          ) : (
-            trigger
-          )
-        }
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'left',
-        }}
-        anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'left',
-        }}
-      />
+            }}
+          />
+        </span>
+      </Tooltip>
     </OrganizationSwitcherRoot>
   )
 }

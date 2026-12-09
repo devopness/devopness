@@ -10,54 +10,11 @@ function normalizePath(pathname: string) {
   return pathname
 }
 
-export function isHomeNavActive(
-  pathname: string,
-  urlSlug: string | undefined
-): boolean {
-  if (!urlSlug) return false
-
+export function isPathActiveOrDescendant(pathname: string, path: string) {
   const normalized = normalizePath(pathname)
-  const orgRoot = `/@${urlSlug}`
-
-  return normalized === orgRoot
+  return normalized === path || normalized.startsWith(`${path}/`)
 }
 
-export function isProjectsNavActive(
-  pathname: string,
-  urlSlug: string | undefined
-): boolean {
-  if (!urlSlug) return false
-
-  if (pathname.startsWith(`/@${urlSlug}/projects`)) return true
-
-  if (pathname.startsWith('/projects/')) return true
-
-  return false
-}
-
-export function isCredentialsNavActive(
-  pathname: string,
-  urlSlug: string | undefined
-): boolean {
-  if (!urlSlug) return false
-
-  return pathname.startsWith(`/@${urlSlug}/credentials`)
-}
-
-export function isTeamsNavActive(
-  pathname: string,
-  urlSlug: string | undefined
-): boolean {
-  if (!urlSlug) return false
-
-  return pathname.startsWith(`/@${urlSlug}/teams`)
-}
-
-export function isRolesNavActive(
-  pathname: string,
-  urlSlug: string | undefined
-): boolean {
-  if (!urlSlug) return false
-
-  return pathname.startsWith(`/@${urlSlug}/roles`)
+export function isExactPath(pathname: string, path: string) {
+  return normalizePath(pathname) === path
 }

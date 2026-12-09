@@ -134,7 +134,7 @@ type ActionEventParams = {
     source: 'sidebar'
   }
   'Sidebar Nav Clicked': {
-    item: 'home' | 'projects' | 'credentials' | 'teams' | 'roles'
+    item: 'home' | 'projects' | 'credentials' | 'teams' | 'roles' | 'settings'
     organization_slug: string
   }
 }

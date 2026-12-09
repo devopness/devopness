@@ -1,20 +1,28 @@
 /**
- * Desktop organization sidebar column: org switcher, org-scoped nav, resize handle.
- * Brand/logo and collapse toggle live in AppTopBar (SidebarBrandToggle), not here.
+ * Desktop navigation shell: brand, scope switcher, scope-specific nav, resize handle.
+ * Org pages keep an org shell; project pages switch to a project shell so the sidebar
+ * stays focused on one navigation level at a time.
  */
+import { useParams } from '@tanstack/react-router'
 import { useSidebar } from 'src/context/sidebar.context'
 import { useOrganizationContext } from 'src/hooks/useOrganizationContext'
+import int from 'src/utils/int'
 
 import OrganizationSwitcher from './OrganizationSwitcher'
 import SidebarNav from './SidebarNav'
+import { RecentContext } from './RecentContext'
 import SidebarResizeHandle from './SidebarResizeHandle'
 import { SidebarArea, SidebarOrgSection } from './styled'
 
 function AppSidebar() {
   const { isCollapsed, isDesktop, isResizing, sidebarWidth } = useSidebar()
   const { urlSlug } = useOrganizationContext()
+  const params = useParams({ strict: false })
+  const projectId = int(params.projectId)
 
   if (!isDesktop) return null
+
+  const isProjectRoute = !!projectId
 
   return (
     <SidebarArea
@@ -34,6 +42,13 @@ function AppSidebar() {
         collapsed={isCollapsed}
         urlSlug={urlSlug}
       />
+      {!isCollapsed ? (
+        <RecentContext
+          collapsed={isCollapsed}
+          projectId={isProjectRoute ? projectId : undefined}
+          organizationSlug={isProjectRoute ? undefined : urlSlug}
+        />
+      ) : null}
     </SidebarArea>
   )
 }
