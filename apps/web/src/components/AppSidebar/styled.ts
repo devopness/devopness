@@ -364,7 +364,6 @@ export const SidebarRecentPlaceLine = styled.span`
 
 export const SidebarNavLabel = styled.span<{
   $collapsed: boolean
-  $isAction?: boolean
 }>`
   display: ${({ $collapsed }) => ($collapsed ? 'none' : 'inline')};
   font-family: ${getFont('roboto')};
@@ -373,7 +372,6 @@ export const SidebarNavLabel = styled.span<{
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-left: ${({ $isAction }) => ($isAction ? '4px' : '0')};
 `
 
 export const OrganizationSwitcherTrigger = styled.button<{
@@ -436,25 +434,6 @@ export const OrganizationSwitcherChevron = styled.span<{ $collapsed: boolean }>`
   display: ${({ $collapsed }) => ($collapsed ? 'none' : 'inline-flex')};
   flex-shrink: 0;
 `
-
-export const SwitcherTooltipTarget = styled.span`
-  display: flex;
-  width: 100%;
-  min-width: 0;
-  flex: 1;
-`
-
-export const SidebarSwitcherTrigger = OrganizationSwitcherTrigger
-export const SidebarSwitcherIcon = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-`
-export const SidebarSwitcherChevron = OrganizationSwitcherChevron
-export const SidebarSwitcherTooltipTarget = SwitcherTooltipTarget
 
 export const OrganizationSwitcherRoot = styled.div`
   width: 100%;

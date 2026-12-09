@@ -138,7 +138,7 @@ const PROJECT_NAV_ITEMS: ProjectSidebarItem[] = [
     icon: 'settings',
     route: '/projects/$projectId/edit',
     isActive: (pathname, projectId) =>
-      isExactPath(pathname, `/projects/${projectId}/edit`),
+      isPathActiveOrDescendant(pathname, `/projects/${projectId}/edit`),
   },
 ]
 
@@ -186,7 +186,7 @@ const ENVIRONMENT_NAV_ITEMS: EnvironmentSidebarItem[] = [
     icon: 'settings',
     route: '/projects/$projectId/environments/$environmentId/edit',
     isActive: (pathname, projectId, environmentId) =>
-      isExactPath(
+      isPathActiveOrDescendant(
         pathname,
         `/projects/${projectId}/environments/${environmentId}/edit`
       ),
