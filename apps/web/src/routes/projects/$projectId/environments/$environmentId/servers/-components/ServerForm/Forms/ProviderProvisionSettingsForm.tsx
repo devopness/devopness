@@ -8,13 +8,13 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import type { MultiValue } from 'react-select'
 import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { convertMegabytesToGB } from 'src/helpers/format'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import { useNetworks } from 'src/services/hooks/network/networkList'
 import { useStaticCloudProviderServiceInstances } from 'src/services/hooks/static/cloudProviderServicesInstances'
@@ -64,7 +64,7 @@ function ProviderProvisionSettingsForm() {
     instance,
     network,
     subnet,
-  } = useFormValuesV7<FormData>()
+  } = useFormValues<FormData>()
   const providerName = credentialProvider?.value
   const { projectId, environmentId } = useParams({ strict: false })
 

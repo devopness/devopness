@@ -8,7 +8,7 @@ import {
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { useRoles } from 'src/services/hooks/roles'

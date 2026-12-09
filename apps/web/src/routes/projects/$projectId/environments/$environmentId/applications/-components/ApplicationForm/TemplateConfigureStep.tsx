@@ -8,10 +8,10 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { MAX_RESOURCES_PER_PAGE } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { Redirect } from 'src/utils/routerRedirect'
 
@@ -78,7 +78,7 @@ function TemplateConfigureStep({
   organizationSlug,
 }: TemplateConfigureStepProps) {
   const { formState } = useFormContext<TemplateConfigureFormData>()
-  const formValues = useFormValuesV7<TemplateConfigureFormData>()
+  const formValues = useFormValues<TemplateConfigureFormData>()
 
   const templateInputs = getTemplateInputs(template.manifest)
   const sourceCredentialInput = getTemplateSourceCredentialInput(

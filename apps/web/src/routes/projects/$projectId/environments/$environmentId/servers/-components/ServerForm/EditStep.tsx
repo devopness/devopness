@@ -9,11 +9,11 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useLocation, useParams } from '@tanstack/react-router'
-import type { Validate } from 'react-hook-form-v7'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import type { Validate } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import type useServer from 'src/services/hooks/server'
 import int from 'src/utils/int'
@@ -88,7 +88,7 @@ function EditStep({ server }: EditStepProps) {
   const { control, formState, register, setValue } =
     useFormContext<EditStepFormData>()
   const { projectId, environmentId } = useParams({ strict: false })
-  const { credential_id } = useFormValuesV7<EditStepFormData>()
+  const { credential_id } = useFormValues<EditStepFormData>()
 
   const credentialProvider = isDefined(server)
     ? {
@@ -118,7 +118,7 @@ function EditStep({ server }: EditStepProps) {
   const isServerSelfHosted =
     credentialProvider?.value === SdkModels.StaticCloudProviderCode.SelfHosted
 
-  const formValues = useFormValuesV7<EditStepFormData>()
+  const formValues = useFormValues<EditStepFormData>()
   const credentialProviderOptions = [credentialProvider]
     .filter(isDefined)
     .map((provider) => ({ ...provider, checked: true }))

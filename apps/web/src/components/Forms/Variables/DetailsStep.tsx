@@ -8,7 +8,7 @@ import {
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useVariable } from 'src/services/hooks/variables'
 import { isDefined } from 'src/utils/typeGuards'

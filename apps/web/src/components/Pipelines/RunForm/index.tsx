@@ -10,8 +10,8 @@ import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import camelCase from 'lodash/camelCase'
 import startCase from 'lodash/startCase'
-import type { SubmitHandler } from 'react-hook-form-v7'
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   ALLOWED_TARGET_RESOURCE_TYPES,

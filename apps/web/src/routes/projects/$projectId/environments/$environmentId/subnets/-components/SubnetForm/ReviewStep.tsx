@@ -7,7 +7,7 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 
 import type { FormData } from './index'
 
@@ -15,7 +15,7 @@ const DETAIL_ICON_COLOR = getColor('slate.400')
 
 function ReviewStep() {
   const { name, type, region, zone, cidr_block, network } =
-    useFormValuesV7<FormData>()
+    useFormValues<FormData>()
   const networkValue =
     network?.value && typeof network.value === 'object'
       ? network.value

@@ -1,4 +1,4 @@
-import type { FieldError } from 'react-hook-form-v7'
+import type { FieldError } from 'react-hook-form'
 
 /**
  * Helper functions for managing nested permission errors in React Hook Form.

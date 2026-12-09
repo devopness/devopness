@@ -5,7 +5,7 @@ import {
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import type { useDaemon } from 'src/services/hooks/daemon'
 import type { useProject } from 'src/services/hooks/project'
 import { isDefined } from 'src/utils/typeGuards'

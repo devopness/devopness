@@ -5,12 +5,12 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 
 import type { FormData } from './index'
 
 function ReviewStep() {
-  const formValues = useFormValuesV7<FormData>()
+  const formValues = useFormValues<FormData>()
 
   return (
     <>

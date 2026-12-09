@@ -10,7 +10,7 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCloudProviderServices } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form'
 import {
   ConfirmationStep,
   confirmCheckboxInputKey,

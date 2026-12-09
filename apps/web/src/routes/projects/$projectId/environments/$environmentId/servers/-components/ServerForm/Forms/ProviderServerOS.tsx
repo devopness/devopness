@@ -12,11 +12,11 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getRandomCharacters } from 'src/helpers/random'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
@@ -44,7 +44,7 @@ function ProviderServerOS() {
     credential_provider: credentialProvider,
     name: serverName,
     server_os: serverOs,
-  } = useFormValuesV7<FormData>()
+  } = useFormValues<FormData>()
 
   const { credentialCloudService } = useEnvironmentCredentialSettings({
     environmentId: int(environmentId),

@@ -5,7 +5,7 @@ import {
   FormText,
   type RadioSelectCardsItem,
 } from '@devopness/ui-react'
-import { useFormContext, useWatch } from 'react-hook-form-v7'
+import { useFormContext, useWatch } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useCredential } from 'src/services/hooks/credentials'
 

@@ -8,7 +8,7 @@ import {
   type OptionProps,
   Select,
 } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { RootDirectoryPrefix } from 'src/components/Forms/RootDirectoryPrefix'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -16,7 +16,7 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useApplications } from 'src/services/hooks/applications'
 import type { useDaemon } from 'src/services/hooks/daemon'
 import int from 'src/utils/int'
@@ -90,7 +90,7 @@ function WorkingDirectoryStep({
     [data]
   )
 
-  const formValues = useFormValuesV7<WorkingDirectoryStepFormData>()
+  const formValues = useFormValues<WorkingDirectoryStepFormData>()
 
   if (formValues.application?.value === 'redirect') {
     return (

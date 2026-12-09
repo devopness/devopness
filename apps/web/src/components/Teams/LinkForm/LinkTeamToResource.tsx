@@ -8,8 +8,8 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import type { Control } from 'react-hook-form-v7'
-import { FormProvider, useForm, useWatch } from 'react-hook-form-v7'
+import type { Control } from 'react-hook-form'
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import { useEnvironments } from 'src/services/hooks/environments'

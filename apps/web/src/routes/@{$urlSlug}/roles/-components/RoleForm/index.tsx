@@ -10,8 +10,8 @@ import { useStaticPermissions } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import isEmpty from 'lodash/isEmpty'
 import queryString from 'query-string'
-import type { SubmitHandler } from 'react-hook-form-v7'
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   clearNestedPermissionError,

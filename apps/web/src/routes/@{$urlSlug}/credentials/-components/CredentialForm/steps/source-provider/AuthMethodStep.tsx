@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Label, Select, FormText, type OptionProps } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 
 interface AuthMethodFormData {
   auth_method?: string | OptionProps<string>

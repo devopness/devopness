@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Label, FormText, Select, type OptionProps } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useVirtualHosts } from 'src/services/hooks/virtualHost'
 import int from 'src/utils/int'
 import { Redirect } from 'src/utils/routerRedirect'
@@ -69,7 +69,7 @@ function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
     [data]
   )
 
-  const formValues = useFormValuesV7<DetailsStepFormData>()
+  const formValues = useFormValues<DetailsStepFormData>()
 
   if (formValues.virtualHost?.value === 'redirect') {
     return (

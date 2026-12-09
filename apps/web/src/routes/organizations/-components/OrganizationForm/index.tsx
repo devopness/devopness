@@ -6,7 +6,7 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form'
 import { useNotifications } from 'src/hooks/notification'
 import { useOrganization } from 'src/services/hooks/organizations'
 

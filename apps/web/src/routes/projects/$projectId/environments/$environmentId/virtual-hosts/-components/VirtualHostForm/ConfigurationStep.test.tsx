@@ -1,5 +1,5 @@
 import React from 'react'
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form'
 import { render, screen } from 'tests-utils/custom-render'
 
 import { ConfigurationStep } from './ConfigurationStep'
