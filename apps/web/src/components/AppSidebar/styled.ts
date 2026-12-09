@@ -148,7 +148,7 @@ export const SidebarOrgSection = styled.div<{
 export const SidebarBody = styled.div<{ $collapsed: boolean }>`
   display: flex;
   flex-direction: column;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   min-height: 0;
   padding: ${({ $collapsed }) =>
     $collapsed ? `8px ${SIDEBAR_COLLAPSED_SIDE_PADDING_PX}px` : '8px 12px'};
