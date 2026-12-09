@@ -28,7 +28,7 @@ type SidebarNavProps = {
 }
 
 type OrgSidebarItem = {
-  id: 'home' | 'projects' | 'credentials' | 'teams' | 'roles'
+  id: 'home' | 'projects' | 'credentials' | 'teams' | 'roles' | 'settings'
   label: string
   tooltip: string
   icon: ValidIcon
@@ -98,6 +98,14 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     icon: resourceTypeToIcon.role,
     route: '/@$urlSlug/roles',
     isActive: isRolesNavActive,
+  },
+  {
+    id: 'settings',
+    label: 'Settings',
+    tooltip: 'Organization settings',
+    icon: 'settings',
+    route: '/@$urlSlug/edit',
+    isActive: (pathname, slug) => pathname === `/@${slug}/edit`,
   },
 ]
 

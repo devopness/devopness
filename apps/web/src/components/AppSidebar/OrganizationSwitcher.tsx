@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
-import { Dropdown, IconComponent } from '@devopness/ui-react'
+import { Dropdown, IconComponent, Tooltip } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import {
   resourceTypeToColor,
@@ -87,7 +87,6 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
   }, [isLoading, isLoadingOrganizations, organization?.name])
 
   const isTriggerLoading = isLoading || isLoadingOrganizations
-  const [isOpen, setIsOpen] = useState(false)
 
   const trigger = (
     <OrganizationSwitcherTrigger
@@ -113,7 +112,7 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
       </OrganizationSwitcherLabel>
       <OrganizationSwitcherChevron $collapsed={collapsed}>
         <IconComponent
-          name={isOpen ? 'arrowDown' : 'arrowRight'}
+          name='arrowDown'
           size={16}
         />
       </OrganizationSwitcherChevron>
@@ -122,22 +121,35 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
 
   return (
     <OrganizationSwitcherRoot>
-      <Dropdown
-        id="sidebar-organization-switcher"
-        anchorType="content"
-        options={options}
-        content={trigger}
-        onToggle={(popupState) => setIsOpen(popupState.isOpen)}
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'left',
-        }}
-        anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'left',
-        }}
-        aria-label="Select organization"
-      />
+      <Tooltip title={collapsed ? 'Select organization' : ''}>
+        <span>
+          <Dropdown
+            id="sidebar-organization-switcher"
+            anchorType="content"
+            options={options}
+            content={trigger}
+            transformOrigin={{
+              vertical: 'top',
+              horizontal: 'left',
+            }}
+            anchorOrigin={{
+              vertical: 'bottom',
+              horizontal: 'left',
+            }}
+            aria-label="Select organization"
+            popoverProps={{
+              slotProps: {
+                paper: {
+                  style: {
+                    minWidth: '220px',
+                    boxShadow: '0 6px 20px rgba(0,0,0,0.12)',
+                  },
+                },
+              },
+            }}
+          />
+        </span>
+      </Tooltip>
     </OrganizationSwitcherRoot>
   )
 }
