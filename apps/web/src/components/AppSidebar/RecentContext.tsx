@@ -3,7 +3,7 @@
  * Org pages show recent projects for the current organization.
  * Project and environment pages show recent environments for the current project.
  */
-import { useLocation } from '@tanstack/react-router'
+import { useLocation, useNavigate } from '@tanstack/react-router'
 import { IconComponent } from '@devopness/ui-react'
 import { resourceTypeToIcon } from 'src/constants/resourceTypes'
 import { useEnvironments } from 'src/services/hooks/environments'
@@ -37,6 +37,7 @@ function RecentContext({
   organizationSlug,
 }: RecentContextProps) {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const isProjectScope = typeof projectId === 'number'
 
   const { data: recentProjects = [] } = useProjects({
@@ -87,10 +88,11 @@ function RecentContext({
               $active={isActive}
               role="button"
               tabIndex={0}
+              aria-current={isActive ? 'page' : undefined}
               aria-label={place.name}
               title={place.name}
               onClick={() => {
-                window.location.href = place.route
+                navigate({ to: place.route })
               }}
               onKeyDown={(event) => {
                 if (event.key !== 'Enter' && event.key !== ' ') return

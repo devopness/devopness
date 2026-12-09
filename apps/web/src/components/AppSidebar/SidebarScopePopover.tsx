@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
 import { Dropdown, Tooltip } from '@devopness/ui-react'
 
@@ -33,6 +33,10 @@ export function SidebarScopePopover({
     )
   }, [collapsed, trigger, triggerLabel])
 
+  const handleToggle = useCallback((popupState: { isOpen: boolean }) => {
+    onToggle?.(popupState.isOpen)
+  }, [onToggle])
+
   return (
     <Dropdown
       id={id}
@@ -55,9 +59,7 @@ export function SidebarScopePopover({
         },
       }}
       content={content}
-      onToggle={(popupState) => {
-        onToggle?.(popupState.isOpen)
-      }}
+      onToggle={handleToggle}
       transformOrigin={{
         vertical: 'top',
         horizontal: 'left',
