@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
-import { IconComponent } from '@devopness/ui-react'
+import { Dropdown, IconComponent } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import {
   resourceTypeToColor,
@@ -16,7 +16,6 @@ import {
   OrganizationSwitcherRoot,
   OrganizationSwitcherTrigger,
 } from './styled'
-import { SidebarScopePopover } from './SidebarScopePopover'
 
 type OrganizationSwitcherProps = {
   collapsed: boolean
@@ -123,14 +122,21 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
 
   return (
     <OrganizationSwitcherRoot>
-      <SidebarScopePopover
+      <Dropdown
         id="sidebar-organization-switcher"
-        collapsed={collapsed}
-        triggerLabel="Select organization"
-        triggerAriaLabel="Select organization"
-        trigger={trigger}
+        anchorType="content"
         options={options}
-        onToggle={setIsOpen}
+        content={trigger}
+        onToggle={(popupState) => setIsOpen(popupState.isOpen)}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'left',
+        }}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left',
+        }}
+        aria-label="Select organization"
       />
     </OrganizationSwitcherRoot>
   )

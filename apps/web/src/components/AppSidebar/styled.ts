@@ -175,26 +175,6 @@ export const SidebarSectionLabel = styled.span<{ $collapsed: boolean }>`
   user-select: ${({ $collapsed }) => ($collapsed ? 'none' : 'auto')};
 `
 
-export const SidebarDisclosureToggle = styled.button<{
-  $collapsed: boolean
-}>`
-  display: block;
-  width: 100%;
-  padding: 0;
-  margin: 2px 0 0;
-  border: none;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-`
-
-export const SidebarRecentSection = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-top: 2px;
-`
-
 export const SidebarRecentHeader = styled.div<{
   $collapsed: boolean
 }>`
@@ -205,27 +185,6 @@ export const SidebarRecentHeader = styled.div<{
   margin-bottom: 0;
 `
 
-export const SidebarRecentTypeHeader = styled.div<{
-  $collapsed: boolean
-}>`
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 8px;
-  width: 100%;
-  padding-left: 0;
-  box-sizing: border-box;
-  margin-left: 0;
-`
-
-export const SidebarRecentTypeActions = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-  min-width: 0;
-`
-
 export const SidebarRecentItems = styled.nav`
   display: flex;
   flex-direction: column;
@@ -233,22 +192,6 @@ export const SidebarRecentItems = styled.nav`
   padding-left: 0;
   box-sizing: border-box;
 `
-
-export const SidebarGroupHeader = styled.div<{
-  $collapsed: boolean
-}>`
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  width: 100%;
-  padding: 0;
-  min-height: 24px;
-  box-sizing: border-box;
-`
-
-export const SIDEBAR_SCOPE_POPOVER_MIN_WIDTH = '220px'
-export const SIDEBAR_SCOPE_POPOVER_MAX_HEIGHT = '320px'
 
 export const SidebarGroupHeaderButton = styled.button`
   display: inline-flex;

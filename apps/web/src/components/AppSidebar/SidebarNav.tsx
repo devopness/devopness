@@ -253,6 +253,7 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
                     to: item.route.replace('$urlSlug', urlSlug ?? ''),
                   })
                 }}
+                aria-current={isActive ? 'page' : undefined}
                 onKeyDown={(event) => {
                   if (event.key !== 'Enter' && event.key !== ' ') return
                   event.preventDefault()
