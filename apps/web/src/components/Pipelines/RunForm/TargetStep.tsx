@@ -1,11 +1,11 @@
 import { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Controller } from 'react-hook-form-v7'
+import { Controller } from 'react-hook-form'
 import { Label, FormText, Select, type OptionProps } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form-v7'
+import { useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import type useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import type { useServers } from 'src/services/hooks/servers'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -74,7 +74,7 @@ function TargetStep({
     [defaultTargets, targets]
   )
 
-  const currentValues = useFormValuesV7<TargetStepFormData>()
+  const currentValues = useFormValues<TargetStepFormData>()
 
   // Set default targets when they become available (after async load completes)
   useEffect(() => {

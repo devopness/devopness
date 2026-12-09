@@ -1,12 +1,12 @@
 import { useEffect, useMemo } from 'react'
 import { Button, Label, Select, type OptionProps } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import { Redirect } from 'src/utils/routerRedirect'
 import { isDefined } from 'src/utils/typeGuards'
@@ -59,7 +59,7 @@ function SourceCredentialSelect({
   const { pathname } = useLocation()
   const { control, formState, clearErrors, setValue } =
     useFormContext<SourceCredentialFieldFormData>()
-  const formValues = useFormValuesV7<SourceCredentialFieldFormData>()
+  const formValues = useFormValues<SourceCredentialFieldFormData>()
 
   const { data: credentials, isValidating } = useCredentialEnvironmentLink({
     environmentId,

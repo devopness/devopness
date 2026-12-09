@@ -10,7 +10,7 @@ import {
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { camelCase, startCase } from 'lodash'
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'

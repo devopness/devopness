@@ -1,4 +1,4 @@
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import { FormProvider, useForm } from 'react-hook-form'
 import { useProject } from 'src/services/hooks/project'
 import { useRoles } from 'src/services/hooks/roles'
 import { render } from 'tests-utils/custom-render'

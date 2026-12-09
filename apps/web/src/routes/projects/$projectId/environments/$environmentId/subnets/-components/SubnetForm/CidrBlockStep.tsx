@@ -1,5 +1,5 @@
 import { Input, Label, FormText, Illustration } from '@devopness/ui-react'
-import { useFormContext } from 'react-hook-form-v7'
+import { useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
 import { textDefinitions } from 'src/utils/textDefinitions'

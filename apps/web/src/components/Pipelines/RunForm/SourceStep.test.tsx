@@ -1,5 +1,5 @@
 import type { SdkModels } from '@devopness/sdk-js'
-import { FormProvider, useForm, useWatch } from 'react-hook-form-v7'
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { render, screen, waitFor } from 'tests-utils/custom-render'
 
 import { SourceStep } from './SourceStep'

@@ -10,11 +10,11 @@ import {
 } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation } from '@tanstack/react-router'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import type { useNetwork } from 'src/services/hooks/network/network'
 import { Redirect } from 'src/utils/routerRedirect'
@@ -59,7 +59,7 @@ function CredentialStep({
     watch,
   } = useFormContext<CredentialStepFormData>()
   const { credential_provider: credentialProvider, credential } =
-    useFormValuesV7<CredentialStepFormData>()
+    useFormValues<CredentialStepFormData>()
   const {
     data: staticCredentialData,
     isLoading: isLoadingCredentialProviders,

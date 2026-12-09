@@ -14,11 +14,10 @@ function FormStep() {
       />
       <Input
         key="project_name"
-        name="name"
         type="text"
         placeholder="Company X Project"
         error={formState.errors?.name}
-        ref={register({
+        {...register('name', {
           required: true,
         })}
       />

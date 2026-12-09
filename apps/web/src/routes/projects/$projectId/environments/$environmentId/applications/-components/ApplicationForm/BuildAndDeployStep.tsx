@@ -9,9 +9,9 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useStaticApplications } from '@hooks/static'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/typeGuards'
 
 import { parseStackSelectionValue } from './stackSelection'
@@ -71,7 +71,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
   const { formState, control, register, setValue } =
     useFormContext<BuildAndDeployFormData>()
 
-  const currentValues = useFormValuesV7<
+  const currentValues = useFormValues<
     BuildAndDeployFormData & Pick<StackStepFormData, 'stack_selection'>
   >()
   const { data: staticApplications } = useStaticApplications()

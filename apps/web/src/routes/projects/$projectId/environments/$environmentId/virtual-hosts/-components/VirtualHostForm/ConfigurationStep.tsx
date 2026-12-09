@@ -9,7 +9,7 @@ import {
   Review,
   type OptionProps,
 } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { RootDirectoryPrefix } from 'src/components/Forms/RootDirectoryPrefix'
 import NavigationLink from 'src/components/NavigationLink'
 import {
@@ -20,7 +20,7 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useApplications } from 'src/services/hooks/applications'
 import type { useVirtualHost } from 'src/services/hooks/virtualHost'
 import int from 'src/utils/int'
@@ -98,7 +98,7 @@ function ConfigurationStep({
     [data]
   )
 
-  const formValues = useFormValuesV7<ConfigurationStepFormData>()
+  const formValues = useFormValues<ConfigurationStepFormData>()
 
   if (formValues.application?.value === 'redirect') {
     return (

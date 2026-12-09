@@ -1,10 +1,10 @@
 import React from 'react'
 import { Label, FormText, Select, type OptionProps } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { formatTextToSingular } from 'src/helpers/format'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import type { useResourceList } from 'src/hooks/useResourceList'
 import type { getResourceName } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/routerRedirect'
@@ -57,7 +57,7 @@ function LinkStep({
     ADD_NEW_RESOURCE,
   ]
 
-  const formValues = useFormValuesV7<LinkStepFormData>()
+  const formValues = useFormValues<LinkStepFormData>()
 
   if (formValues.resource?.value === 'redirect') {
     return (

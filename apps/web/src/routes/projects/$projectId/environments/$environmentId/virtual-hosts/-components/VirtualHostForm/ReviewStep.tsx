@@ -9,7 +9,7 @@ import {
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/typeGuards'
 
 import type { ConfigurationStepFormData } from './ConfigurationStep'
@@ -24,7 +24,7 @@ const RESOURCE_TYPE_HUMAN_READABLE =
   formatResourceTypePluralToHumanReadable(RESOURCE_TYPE_PLURAL)
 
 function ReviewStep() {
-  const formValues = useFormValuesV7<FormData>()
+  const formValues = useFormValues<FormData>()
 
   const application = formValues.application
   const isApplicationLinked = isDefined(application)

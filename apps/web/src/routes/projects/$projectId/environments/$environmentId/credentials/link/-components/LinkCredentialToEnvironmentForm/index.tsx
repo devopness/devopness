@@ -10,7 +10,7 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form-v7'
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useNotifications } from 'src/hooks/notification'
 import { useCredentials } from 'src/services/hooks/credentials'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials/credentialEnvironmentLink'

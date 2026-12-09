@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FormProvider, useForm, useWatch } from 'react-hook-form-v7'
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import type { OptionProps } from '@devopness/ui-react'
 import type { SdkModels } from '@devopness/sdk-js'
 import userEvent from '@testing-library/user-event'

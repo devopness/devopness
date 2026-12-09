@@ -1,7 +1,7 @@
 import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Alert, Input, Label, FormText, Select } from '@devopness/ui-react'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useStaticCronJobs } from 'src/services/hooks/static/cronJobs'
 import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
 import { textDefinitions } from 'src/utils/textDefinitions'

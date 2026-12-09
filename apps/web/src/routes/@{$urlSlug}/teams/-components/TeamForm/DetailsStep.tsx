@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Button, Input, Label, Review, Select } from '@devopness/ui-react'
 import queryString from 'query-string'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import type { useTeam } from 'src/services/hooks/team'
 import { Redirect } from 'src/utils/routerRedirect'
 import { isDefined } from 'src/utils/typeGuards'
@@ -41,7 +41,7 @@ function DetailsStep({
   shouldEnableRoleEdit,
 }: DetailsStepProps) {
   const { register, control, formState } = useFormContext<TeamFormData>()
-  const formValues = useFormValuesV7<TeamFormData>()
+  const formValues = useFormValues<TeamFormData>()
 
   const isEditMode = mode === 'edit'
 

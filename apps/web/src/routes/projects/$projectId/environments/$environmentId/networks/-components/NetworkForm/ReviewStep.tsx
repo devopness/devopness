@@ -2,7 +2,7 @@ import { FormText, ReviewBox, Review } from '@devopness/ui-react'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useEnvironment } from 'src/services/hooks/environment'
 
 import type { FormData } from './index'
@@ -20,7 +20,7 @@ function ReviewStep({ environmentId }: ReviewStepProps) {
     zone,
     name,
     cidr_block: cidrBlock,
-  } = useFormValuesV7<FormData>()
+  } = useFormValues<FormData>()
 
   return (
     <>

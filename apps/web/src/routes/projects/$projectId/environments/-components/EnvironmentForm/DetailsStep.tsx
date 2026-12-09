@@ -9,7 +9,7 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useStaticEnvironment } from '@hooks/static'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type useEnvironment from 'src/services/hooks/environment'

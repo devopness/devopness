@@ -12,7 +12,7 @@ import {
 } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation, useParams } from '@tanstack/react-router'
-import { Controller, useFormContext } from 'react-hook-form-v7'
+import { Controller, useFormContext } from 'react-hook-form'
 import {
   resourceTypeHumanReadable as label,
   SELF_HOSTED_SERVER_ICON_COLOR,
@@ -20,7 +20,7 @@ import {
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { getColor } from 'src/helpers/theme'
-import { useFormValuesV7 } from 'src/hooks/useFormValuesV7'
+import { useFormValues } from 'src/hooks/useFormValues'
 import {
   useCredential,
   useCredentialEnvironmentLink,
@@ -121,7 +121,7 @@ function CredentialStep({
     },
   })
   const { credential_id, credential_provider } =
-    useFormValuesV7<CredentialStepFormData>()
+    useFormValues<CredentialStepFormData>()
 
   const {
     data: staticCredentialData,

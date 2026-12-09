@@ -10,8 +10,8 @@ import {
   type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form-v7'
-import { FormProvider, useForm } from 'react-hook-form-v7'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import type { DetailsStepFormData as FormData } from 'src/components/Forms/Variables/DetailsStep'
 import { DetailsStep } from 'src/components/Forms/Variables/DetailsStep'
 import {
