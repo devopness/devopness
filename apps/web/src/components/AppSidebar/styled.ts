@@ -273,17 +273,12 @@ export const SidebarNavLink = styled.div<{
 }>`
   display: flex;
   align-items: center;
-  justify-content: ${({ $collapsed }) =>
-    $collapsed ? 'center' : 'space-between'};
+  justify-content: space-between;
   gap: 10px;
   min-height: 32px;
   width: 100%;
   padding: ${({ $collapsed, $isAction }) =>
-    $collapsed
-      ? `8px ${SIDEBAR_COLLAPSED_SIDE_PADDING_PX}px`
-      : $isAction
-        ? '8px 12px 8px 20px'
-        : '8px 12px'};
+    $collapsed ? `8px 0` : $isAction ? '8px 12px 8px 20px' : '8px 12px'};
   border-radius: 8px;
   background: ${({ $active }) =>
     $active ? getColor('slate.300') : 'transparent'};
@@ -329,11 +324,12 @@ export const SidebarNavLeadingSlot = styled.span<{ $collapsed: boolean }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
+  width: ${({ $collapsed }) => ($collapsed ? '100%' : '18px')};
   height: 18px;
-  flex: 0 0 18px;
+  flex: ${({ $collapsed }) => ($collapsed ? '1 1 auto' : '0 0 18px')};
   line-height: 0;
   opacity: ${({ $collapsed }) => ($collapsed ? 1 : 1)};
+  margin: 0;
 
   svg {
     display: block;
