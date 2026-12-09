@@ -1,0 +1,36 @@
+name: ✨ Enhancement / Improvement
+description: Suggest an improvement to something that already exists
+title: '[Enhancement]: '
+labels: ['type: enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a small improvement to something that already exists.
+
+        For a new feature or a bigger idea, start an [Ideas & Feature Requests discussion](https://github.com/devopness/devopness/discussions/new?category=ideas-feature-requests), or join our [Discord](https://devopness.com/discord/) and talk it through with the team and community in #feature-requests.
+  - type: textarea
+    attributes:
+      label: Problem to be solved
+      description: What is difficult, confusing or missing today?
+      placeholder: "e.g. I'm always frustrated when I try to [...] but [...]"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Impact: why does this matter?"
+      description: "Who is affected, and what does it cost them? For example: extra clicks, longer waits, confusion, errors, or leaving the page to check the docs."
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Describe the change you'd like
+      description: A clear and concise description of what you want to happen.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Additional context
+      description: Screenshots, or a link to a Discord thread or discussion.
+    validations:
+      required: false
