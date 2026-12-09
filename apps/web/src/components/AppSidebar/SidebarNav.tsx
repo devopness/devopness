@@ -5,19 +5,8 @@ import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { resourceTypeToIcon } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import {
-  isCredentialsNavActive,
-  isEnvironmentApplicationsNavActive,
-  isEnvironmentHomeNavActive,
-  isEnvironmentServersNavActive,
-  isEnvironmentSettingsNavActive,
-  isHomeNavActive,
-  isOrgSettingsNavActive,
-  isProjectEnvironmentsNavActive,
-  isProjectHomeNavActive,
-  isProjectSettingsNavActive,
-  isProjectsNavActive,
-  isRolesNavActive,
-  isTeamsNavActive,
+  isExactPath,
+  isPathActiveOrDescendant,
 } from 'src/hooks/useOrganizationContext/isNavActive'
 import int from 'src/utils/int'
 
@@ -73,7 +62,7 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     tooltip: 'Organization home',
     icon: 'home',
     route: '/@$urlSlug',
-    isActive: isHomeNavActive,
+    isActive: (pathname, slug) => isExactPath(pathname, `/@${slug}`),
   },
   {
     id: 'projects',
@@ -81,7 +70,9 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     tooltip: 'All projects in selected organization',
     icon: 'folder',
     route: '/@$urlSlug/projects',
-    isActive: isProjectsNavActive,
+    isActive: (pathname, slug) =>
+      isPathActiveOrDescendant(pathname, `/@${slug}/projects`) ||
+      isPathActiveOrDescendant(pathname, '/projects'),
   },
   {
     id: 'credentials',
@@ -89,7 +80,8 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     tooltip: 'All credentials in selected organization',
     icon: resourceTypeToIcon.credential,
     route: '/@$urlSlug/credentials',
-    isActive: isCredentialsNavActive,
+    isActive: (pathname, slug) =>
+      isPathActiveOrDescendant(pathname, `/@${slug}/credentials`),
   },
   {
     id: 'teams',
@@ -97,7 +89,8 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     tooltip: 'All teams in selected organization',
     icon: resourceTypeToIcon.team,
     route: '/@$urlSlug/teams',
-    isActive: isTeamsNavActive,
+    isActive: (pathname, slug) =>
+      isPathActiveOrDescendant(pathname, `/@${slug}/teams`),
   },
   {
     id: 'roles',
@@ -105,7 +98,8 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     tooltip: 'All roles in selected organization',
     icon: resourceTypeToIcon.role,
     route: '/@$urlSlug/roles',
-    isActive: isRolesNavActive,
+    isActive: (pathname, slug) =>
+      isPathActiveOrDescendant(pathname, `/@${slug}/roles`),
   },
   {
     id: 'settings',
@@ -113,7 +107,8 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     tooltip: 'Organization settings',
     icon: 'settings',
     route: '/@$urlSlug/edit',
-    isActive: (pathname, slug) => isOrgSettingsNavActive(pathname, slug),
+    isActive: (pathname, slug) =>
+      isPathActiveOrDescendant(pathname, `/@${slug}/edit`),
   },
 ]
 
@@ -124,7 +119,8 @@ const PROJECT_NAV_ITEMS: ProjectSidebarItem[] = [
     tooltip: 'Project home',
     icon: 'home',
     route: '/projects/$projectId',
-    isActive: (pathname, projectId) => isProjectHomeNavActive(pathname, String(projectId)),
+    isActive: (pathname, projectId) =>
+      isExactPath(pathname, `/projects/${projectId}`),
   },
   {
     id: 'environments',
@@ -133,7 +129,7 @@ const PROJECT_NAV_ITEMS: ProjectSidebarItem[] = [
     icon: resourceTypeToIcon.environment,
     route: '/projects/$projectId/environments',
     isActive: (pathname, projectId) =>
-      isProjectEnvironmentsNavActive(pathname, String(projectId)),
+      isExactPath(pathname, `/projects/${projectId}/environments`),
   },
   {
     id: 'settings',
@@ -142,7 +138,7 @@ const PROJECT_NAV_ITEMS: ProjectSidebarItem[] = [
     icon: 'settings',
     route: '/projects/$projectId/edit',
     isActive: (pathname, projectId) =>
-      isProjectSettingsNavActive(pathname, String(projectId)),
+      isExactPath(pathname, `/projects/${projectId}/edit`),
   },
 ]
 
@@ -154,7 +150,10 @@ const ENVIRONMENT_NAV_ITEMS: EnvironmentSidebarItem[] = [
     icon: 'home',
     route: '/projects/$projectId/environments/$environmentId',
     isActive: (pathname, projectId, environmentId) =>
-      isEnvironmentHomeNavActive(pathname, String(projectId), String(environmentId)),
+      isExactPath(
+        pathname,
+        `/projects/${projectId}/environments/${environmentId}`
+      ),
   },
   {
     id: 'applications',
@@ -163,7 +162,10 @@ const ENVIRONMENT_NAV_ITEMS: EnvironmentSidebarItem[] = [
     icon: resourceTypeToIcon.application,
     route: '/projects/$projectId/environments/$environmentId/applications',
     isActive: (pathname, projectId, environmentId) =>
-      isEnvironmentApplicationsNavActive(pathname, String(projectId), String(environmentId)),
+      isPathActiveOrDescendant(
+        pathname,
+        `/projects/${projectId}/environments/${environmentId}/applications`
+      ),
   },
   {
     id: 'servers',
@@ -172,7 +174,10 @@ const ENVIRONMENT_NAV_ITEMS: EnvironmentSidebarItem[] = [
     icon: resourceTypeToIcon.server,
     route: '/projects/$projectId/environments/$environmentId/servers',
     isActive: (pathname, projectId, environmentId) =>
-      isEnvironmentServersNavActive(pathname, String(projectId), String(environmentId)),
+      isPathActiveOrDescendant(
+        pathname,
+        `/projects/${projectId}/environments/${environmentId}/servers`
+      ),
   },
   {
     id: 'settings',
@@ -181,7 +186,10 @@ const ENVIRONMENT_NAV_ITEMS: EnvironmentSidebarItem[] = [
     icon: 'settings',
     route: '/projects/$projectId/environments/$environmentId/edit',
     isActive: (pathname, projectId, environmentId) =>
-      isEnvironmentSettingsNavActive(pathname, String(projectId), String(environmentId)),
+      isExactPath(
+        pathname,
+        `/projects/${projectId}/environments/${environmentId}/edit`
+      ),
   },
 ]
 
