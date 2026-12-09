@@ -10,16 +10,31 @@ function normalizePath(pathname: string) {
   return pathname
 }
 
+function isPathActiveOrDescendant(pathname: string, path: string) {
+  const normalized = normalizePath(pathname)
+  return normalized === path || normalized.startsWith(`${path}/`)
+}
+
+function isExactPath(pathname: string, path: string) {
+  return normalizePath(pathname) === path
+}
+
 export function isHomeNavActive(
   pathname: string,
   urlSlug: string | undefined
 ): boolean {
   if (!urlSlug) return false
 
-  const normalized = normalizePath(pathname)
-  const orgRoot = `/@${urlSlug}`
+  return isExactPath(pathname, `/@${urlSlug}`)
+}
 
-  return normalized === orgRoot
+export function isOrgSettingsNavActive(
+  pathname: string,
+  urlSlug: string | undefined
+): boolean {
+  if (!urlSlug) return false
+
+  return isPathActiveOrDescendant(pathname, `/@${urlSlug}/edit`)
 }
 
 export function isProjectsNavActive(
@@ -33,6 +48,85 @@ export function isProjectsNavActive(
   if (pathname.startsWith('/projects/')) return true
 
   return false
+}
+
+export function isProjectHomeNavActive(
+  pathname: string,
+  projectId: string | undefined
+): boolean {
+  if (!projectId) return false
+
+  return isExactPath(pathname, `/projects/${projectId}`)
+}
+
+export function isProjectEnvironmentsNavActive(
+  pathname: string,
+  projectId: string | undefined
+): boolean {
+  if (!projectId) return false
+
+  return isExactPath(pathname, `/projects/${projectId}/environments`)
+}
+
+export function isProjectSettingsNavActive(
+  pathname: string,
+  projectId: string | undefined
+): boolean {
+  if (!projectId) return false
+
+  return isExactPath(pathname, `/projects/${projectId}/edit`)
+}
+
+export function isEnvironmentHomeNavActive(
+  pathname: string,
+  projectId: string | undefined,
+  environmentId: string | undefined
+): boolean {
+  if (!projectId || !environmentId) return false
+
+  return isExactPath(
+    pathname,
+    `/projects/${projectId}/environments/${environmentId}`
+  )
+}
+
+export function isEnvironmentApplicationsNavActive(
+  pathname: string,
+  projectId: string | undefined,
+  environmentId: string | undefined
+): boolean {
+  if (!projectId || !environmentId) return false
+
+  return isPathActiveOrDescendant(
+    pathname,
+    `/projects/${projectId}/environments/${environmentId}/applications`
+  )
+}
+
+export function isEnvironmentServersNavActive(
+  pathname: string,
+  projectId: string | undefined,
+  environmentId: string | undefined
+): boolean {
+  if (!projectId || !environmentId) return false
+
+  return isPathActiveOrDescendant(
+    pathname,
+    `/projects/${projectId}/environments/${environmentId}/servers`
+  )
+}
+
+export function isEnvironmentSettingsNavActive(
+  pathname: string,
+  projectId: string | undefined,
+  environmentId: string | undefined
+): boolean {
+  if (!projectId || !environmentId) return false
+
+  return isExactPath(
+    pathname,
+    `/projects/${projectId}/environments/${environmentId}/edit`
+  )
 }
 
 export function isCredentialsNavActive(

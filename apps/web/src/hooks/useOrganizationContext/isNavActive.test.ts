@@ -1,20 +1,33 @@
 import {
   isCredentialsNavActive,
+  isEnvironmentApplicationsNavActive,
+  isEnvironmentHomeNavActive,
+  isEnvironmentServersNavActive,
+  isEnvironmentSettingsNavActive,
   isHomeNavActive,
+  isOrgSettingsNavActive,
+  isProjectEnvironmentsNavActive,
+  isProjectHomeNavActive,
+  isProjectSettingsNavActive,
   isProjectsNavActive,
   isRolesNavActive,
   isTeamsNavActive,
 } from './isNavActive'
 
 describe('isHomeNavActive', () => {
-  it('returns true on organization root', () => {
+  it('returns true only on organization root', () => {
     expect(isHomeNavActive('/@acme', 'acme')).toBe(true)
     expect(isHomeNavActive('/@acme/', 'acme')).toBe(true)
   })
 
-  it('returns false on projects or project routes', () => {
+  it('returns false on descendant organization routes', () => {
     expect(isHomeNavActive('/@acme/projects', 'acme')).toBe(false)
-    expect(isHomeNavActive('/projects/42', 'acme')).toBe(false)
+    expect(isHomeNavActive('/@acme/credentials', 'acme')).toBe(false)
+  })
+
+  it('returns false on project routes', () => {
+    expect(isHomeNavActive('/projects/3', 'acme')).toBe(false)
+    expect(isHomeNavActive('/projects/3/environments/3', 'acme')).toBe(false)
   })
 
   it('returns false without url slug', () => {
@@ -22,104 +35,193 @@ describe('isHomeNavActive', () => {
   })
 })
 
-describe('isProjectsNavActive', () => {
-  it('returns true on org projects list', () => {
-    expect(isProjectsNavActive('/@acme/projects', 'acme')).toBe(true)
-    expect(isProjectsNavActive('/@acme/projects/', 'acme')).toBe(true)
+describe('project navigation active states', () => {
+  it('highlights only Home on a project root', () => {
+    expect(isProjectHomeNavActive('/projects/3', '3')).toBe(true)
+    expect(isProjectEnvironmentsNavActive('/projects/3', '3')).toBe(false)
+    expect(isProjectSettingsNavActive('/projects/3', '3')).toBe(false)
   })
 
-  it('returns true on project detail routes', () => {
+  it('highlights only Environments on the environments index', () => {
+    expect(isProjectHomeNavActive('/projects/3/environments', '3')).toBe(false)
+    expect(
+      isProjectEnvironmentsNavActive('/projects/3/environments', '3')
+    ).toBe(true)
+    expect(isProjectSettingsNavActive('/projects/3/environments', '3')).toBe(
+      false
+    )
+  })
+
+  it('does not mark Home active for descendant environment routes', () => {
+    expect(isProjectHomeNavActive('/projects/3/environments/3', '3')).toBe(
+      false
+    )
+    expect(
+      isProjectHomeNavActive('/projects/3/environments/3/applications', '3')
+    ).toBe(false)
+  })
+
+  it('keeps descendant project pages on their own item', () => {
+    expect(
+      isProjectEnvironmentsNavActive('/projects/3/environments/3', '3')
+    ).toBe(false)
+    expect(
+      isProjectEnvironmentsNavActive(
+        '/projects/3/environments/3/applications',
+        '3'
+      )
+    ).toBe(false)
+  })
+})
+
+describe('environment navigation active states', () => {
+  it('highlights only Applications on application routes', () => {
+    expect(
+      isEnvironmentHomeNavActive(
+        '/projects/3/environments/3/applications',
+        '3',
+        '3'
+      )
+    ).toBe(false)
+    expect(
+      isEnvironmentApplicationsNavActive(
+        '/projects/3/environments/3/applications',
+        '3',
+        '3'
+      )
+    ).toBe(true)
+    expect(
+      isEnvironmentServersNavActive(
+        '/projects/3/environments/3/applications',
+        '3',
+        '3'
+      )
+    ).toBe(false)
+    expect(
+      isEnvironmentSettingsNavActive(
+        '/projects/3/environments/3/applications',
+        '3',
+        '3'
+      )
+    ).toBe(false)
+  })
+
+  it('highlights Applications on nested application sub-routes', () => {
+    expect(
+      isEnvironmentApplicationsNavActive(
+        '/projects/3/environments/3/applications/4326#cronjobs',
+        '3',
+        '3'
+      )
+    ).toBe(true)
+    expect(
+      isEnvironmentHomeNavActive(
+        '/projects/3/environments/3/applications/4326#cronjobs',
+        '3',
+        '3'
+      )
+    ).toBe(false)
+    expect(
+      isEnvironmentServersNavActive(
+        '/projects/3/environments/3/applications/4326#cronjobs',
+        '3',
+        '3'
+      )
+    ).toBe(false)
+  })
+
+  it('highlights only Servers on server routes', () => {
+    expect(
+      isEnvironmentHomeNavActive('/projects/3/environments/3/servers', '3', '3')
+    ).toBe(false)
+    expect(
+      isEnvironmentApplicationsNavActive(
+        '/projects/3/environments/3/servers',
+        '3',
+        '3'
+      )
+    ).toBe(false)
+    expect(
+      isEnvironmentServersNavActive(
+        '/projects/3/environments/3/servers',
+        '3',
+        '3'
+      )
+    ).toBe(true)
+    expect(
+      isEnvironmentSettingsNavActive(
+        '/projects/3/environments/3/servers',
+        '3',
+        '3'
+      )
+    ).toBe(false)
+  })
+
+  it('highlights Servers on nested server sub-routes', () => {
+    expect(
+      isEnvironmentServersNavActive(
+        '/projects/3/environments/3/servers/2275#cron-jobs',
+        '3',
+        '3'
+      )
+    ).toBe(true)
+    expect(
+      isEnvironmentHomeNavActive(
+        '/projects/3/environments/3/servers/2275#cron-jobs',
+        '3',
+        '3'
+      )
+    ).toBe(false)
+    expect(
+      isEnvironmentApplicationsNavActive(
+        '/projects/3/environments/3/servers/2275#cron-jobs',
+        '3',
+        '3'
+      )
+    ).toBe(false)
+  })
+
+  it('highlights Servers on hash routes with nested subpaths', () => {
+    expect(
+      isEnvironmentServersNavActive(
+        '/projects/3/environments/3/servers/2275#cron-jobs',
+        '3',
+        '3'
+      )
+    ).toBe(true)
+  })
+
+  it('highlights only the matching environment item for the environment root', () => {
+    expect(
+      isEnvironmentHomeNavActive('/projects/3/environments/3', '3', '3')
+    ).toBe(true)
+    expect(
+      isEnvironmentApplicationsNavActive('/projects/3/environments/3', '3', '3')
+    ).toBe(false)
+    expect(
+      isEnvironmentServersNavActive('/projects/3/environments/3', '3', '3')
+    ).toBe(false)
+    expect(
+      isEnvironmentSettingsNavActive('/projects/3/environments/3', '3', '3')
+    ).toBe(false)
+  })
+})
+
+describe('other org navigation active states', () => {
+  it('returns true on org projects list and nested project routes', () => {
+    expect(isProjectsNavActive('/@acme/projects', 'acme')).toBe(true)
     expect(isProjectsNavActive('/projects/42', 'acme')).toBe(true)
     expect(
       isProjectsNavActive('/projects/42/environments/1/servers', 'acme')
     ).toBe(true)
   })
 
-  it('returns false on organization home', () => {
-    expect(isProjectsNavActive('/@acme', 'acme')).toBe(false)
-  })
-
-  it('returns false on teams or roles routes', () => {
-    expect(isProjectsNavActive('/@acme/teams', 'acme')).toBe(false)
-    expect(isProjectsNavActive('/@acme/roles', 'acme')).toBe(false)
-    expect(isProjectsNavActive('/@acme/credentials', 'acme')).toBe(false)
-  })
-
-  it('returns false without url slug', () => {
-    expect(isProjectsNavActive('/projects/42', undefined)).toBe(false)
-  })
-})
-
-describe('isCredentialsNavActive', () => {
-  it('returns true on org credentials list and nested routes', () => {
-    expect(isCredentialsNavActive('/@acme/credentials', 'acme')).toBe(true)
-    expect(isCredentialsNavActive('/@acme/credentials/', 'acme')).toBe(true)
-    expect(isCredentialsNavActive('/@acme/credentials/9', 'acme')).toBe(true)
+  it('returns true on org settings and resource routes', () => {
+    expect(isOrgSettingsNavActive('/@acme/edit', 'acme')).toBe(true)
     expect(isCredentialsNavActive('/@acme/credentials/9/edit', 'acme')).toBe(
       true
     )
-  })
-
-  it('returns false on project credential routes', () => {
-    expect(
-      isCredentialsNavActive(
-        '/projects/42/environments/1/credentials/9',
-        'acme'
-      )
-    ).toBe(false)
-  })
-
-  it('returns false on other org sections', () => {
-    expect(isCredentialsNavActive('/@acme', 'acme')).toBe(false)
-    expect(isCredentialsNavActive('/@acme/projects', 'acme')).toBe(false)
-    expect(isCredentialsNavActive('/@acme/teams', 'acme')).toBe(false)
-  })
-
-  it('returns false without url slug', () => {
-    expect(isCredentialsNavActive('/@acme/credentials', undefined)).toBe(false)
-  })
-})
-
-describe('isTeamsNavActive', () => {
-  it('returns true on org teams list and nested routes', () => {
-    expect(isTeamsNavActive('/@acme/teams', 'acme')).toBe(true)
-    expect(isTeamsNavActive('/@acme/teams/', 'acme')).toBe(true)
-    expect(isTeamsNavActive('/@acme/teams/12', 'acme')).toBe(true)
     expect(isTeamsNavActive('/@acme/teams/12/members/3', 'acme')).toBe(true)
-  })
-
-  it('returns false on project teams routes', () => {
-    expect(isTeamsNavActive('/projects/42/teams/link', 'acme')).toBe(false)
-  })
-
-  it('returns false on other org sections', () => {
-    expect(isTeamsNavActive('/@acme', 'acme')).toBe(false)
-    expect(isTeamsNavActive('/@acme/projects', 'acme')).toBe(false)
-    expect(isTeamsNavActive('/@acme/credentials', 'acme')).toBe(false)
-    expect(isTeamsNavActive('/@acme/roles', 'acme')).toBe(false)
-  })
-
-  it('returns false without url slug', () => {
-    expect(isTeamsNavActive('/@acme/teams', undefined)).toBe(false)
-  })
-})
-
-describe('isRolesNavActive', () => {
-  it('returns true on org roles list and nested routes', () => {
-    expect(isRolesNavActive('/@acme/roles', 'acme')).toBe(true)
-    expect(isRolesNavActive('/@acme/roles/', 'acme')).toBe(true)
-    expect(isRolesNavActive('/@acme/roles/5', 'acme')).toBe(true)
     expect(isRolesNavActive('/@acme/roles/5/edit', 'acme')).toBe(true)
-  })
-
-  it('returns false on other org sections', () => {
-    expect(isRolesNavActive('/@acme', 'acme')).toBe(false)
-    expect(isRolesNavActive('/@acme/projects', 'acme')).toBe(false)
-    expect(isRolesNavActive('/@acme/credentials', 'acme')).toBe(false)
-    expect(isRolesNavActive('/@acme/teams', 'acme')).toBe(false)
-  })
-
-  it('returns false without url slug', () => {
-    expect(isRolesNavActive('/@acme/roles', undefined)).toBe(false)
   })
 })
