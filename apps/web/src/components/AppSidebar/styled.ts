@@ -155,12 +155,6 @@ export const SidebarBody = styled.div<{ $collapsed: boolean }>`
   overflow-y: auto;
 `
 
-export const SidebarContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-`
-
 export const SidebarSectionLabel = styled.span<{ $collapsed: boolean }>`
   display: block;
   flex-shrink: 0;
@@ -174,63 +168,6 @@ export const SidebarSectionLabel = styled.span<{ $collapsed: boolean }>`
   padding-left: 0;
   visibility: ${({ $collapsed }) => ($collapsed ? 'hidden' : 'visible')};
   user-select: ${({ $collapsed }) => ($collapsed ? 'none' : 'auto')};
-`
-
-export const SidebarRecentHeader = styled.div<{
-  $collapsed: boolean
-}>`
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  margin-bottom: 0;
-`
-
-export const SidebarRecentItems = styled.nav`
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  padding-left: 0;
-  box-sizing: border-box;
-`
-
-export const SidebarGroupHeaderButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: ${getColor('purple.400')};
-  cursor: pointer;
-  flex-shrink: 0;
-  margin-left: auto;
-
-  & > svg {
-    width: 16px !important;
-    height: 16px !important;
-    flex-shrink: 0;
-    transition:
-      opacity 120ms ease,
-      color 120ms ease;
-    color: inherit;
-    opacity: 0.75;
-  }
-
-  &:hover {
-    color: ${getColor('purple.400')};
-  }
-
-  &:hover > svg {
-    opacity: 0.85;
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${getColor('blue.500')};
-    outline-offset: 2px;
-  }
 `
 
 export const SidebarNavList = styled.nav`

@@ -27,45 +27,21 @@ type SidebarNavProps = {
   urlSlug: string | undefined
 }
 
-type OrgSidebarItem = {
-  id: 'home' | 'projects' | 'credentials' | 'teams' | 'roles' | 'settings'
+type SidebarItem = {
+  id: 'home' | 'projects' | 'credentials' | 'teams' | 'roles' | 'settings' | 'environments' | 'applications' | 'servers'
   label: string
   tooltip: string
   icon: ValidIcon
   route: string
-  isActive: (pathname: string, slug: string) => boolean
 }
 
-type ProjectSidebarItem = {
-  id: 'home' | 'environments' | 'settings'
-  label: string
-  tooltip: string
-  icon: ValidIcon
-  route: string
-  isActive: (pathname: string, projectId: string) => boolean
-}
-
-type EnvironmentSidebarItem = {
-  id: 'home' | 'applications' | 'servers' | 'settings'
-  label: string
-  tooltip: string
-  icon: ValidIcon
-  route: string
-  isActive: (
-    pathname: string,
-    projectId: string,
-    environmentId: string
-  ) => boolean
-}
-
-const ORG_NAV_ITEMS: OrgSidebarItem[] = [
+const ORG_NAV_ITEMS: SidebarItem[] = [
   {
     id: 'home',
     label: 'Home',
     tooltip: 'Organization home',
     icon: 'home',
     route: '/@$urlSlug',
-    isActive: isHomeNavActive,
   },
   {
     id: 'projects',
@@ -73,7 +49,6 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     tooltip: 'All projects in selected organization',
     icon: 'folder',
     route: '/@$urlSlug/projects',
-    isActive: isProjectsNavActive,
   },
   {
     id: 'credentials',
@@ -81,7 +56,6 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     tooltip: 'All credentials in selected organization',
     icon: resourceTypeToIcon.credential,
     route: '/@$urlSlug/credentials',
-    isActive: isCredentialsNavActive,
   },
   {
     id: 'teams',
@@ -89,7 +63,6 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     tooltip: 'All teams in selected organization',
     icon: resourceTypeToIcon.team,
     route: '/@$urlSlug/teams',
-    isActive: isTeamsNavActive,
   },
   {
     id: 'roles',
@@ -97,7 +70,6 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     tooltip: 'All roles in selected organization',
     icon: resourceTypeToIcon.role,
     route: '/@$urlSlug/roles',
-    isActive: isRolesNavActive,
   },
   {
     id: 'settings',
@@ -105,18 +77,16 @@ const ORG_NAV_ITEMS: OrgSidebarItem[] = [
     tooltip: 'Organization settings',
     icon: 'settings',
     route: '/@$urlSlug/edit',
-    isActive: (pathname, slug) => pathname === `/@${slug}/edit`,
   },
 ]
 
-const PROJECT_NAV_ITEMS: ProjectSidebarItem[] = [
+const PROJECT_NAV_ITEMS: SidebarItem[] = [
   {
     id: 'home',
     label: 'Home',
     tooltip: 'Project home',
     icon: 'home',
     route: '/projects/$projectId',
-    isActive: (pathname, projectId) => pathname === `/projects/${projectId}`,
   },
   {
     id: 'environments',
@@ -124,8 +94,6 @@ const PROJECT_NAV_ITEMS: ProjectSidebarItem[] = [
     tooltip: 'All environments in this project',
     icon: resourceTypeToIcon.environment,
     route: '/projects/$projectId/environments',
-    isActive: (pathname, projectId) =>
-      pathname === `/projects/${projectId}/environments`,
   },
   {
     id: 'settings',
@@ -133,20 +101,16 @@ const PROJECT_NAV_ITEMS: ProjectSidebarItem[] = [
     tooltip: 'Project settings',
     icon: 'settings',
     route: '/projects/$projectId/edit',
-    isActive: (pathname, projectId) =>
-      pathname === `/projects/${projectId}/edit`,
   },
 ]
 
-const ENVIRONMENT_NAV_ITEMS: EnvironmentSidebarItem[] = [
+const ENVIRONMENT_NAV_ITEMS: SidebarItem[] = [
   {
     id: 'home',
     label: 'Home',
     tooltip: 'Environment home',
     icon: 'home',
     route: '/projects/$projectId/environments/$environmentId',
-    isActive: (pathname, projectId, environmentId) =>
-      pathname === `/projects/${projectId}/environments/${environmentId}`,
   },
   {
     id: 'applications',
@@ -154,9 +118,6 @@ const ENVIRONMENT_NAV_ITEMS: EnvironmentSidebarItem[] = [
     tooltip: 'All applications in this environment',
     icon: resourceTypeToIcon.application,
     route: '/projects/$projectId/environments/$environmentId/applications',
-    isActive: (pathname, projectId, environmentId) =>
-      pathname ===
-      `/projects/${projectId}/environments/${environmentId}/applications`,
   },
   {
     id: 'servers',
@@ -164,9 +125,6 @@ const ENVIRONMENT_NAV_ITEMS: EnvironmentSidebarItem[] = [
     tooltip: 'All servers in this environment',
     icon: resourceTypeToIcon.server,
     route: '/projects/$projectId/environments/$environmentId/servers',
-    isActive: (pathname, projectId, environmentId) =>
-      pathname ===
-      `/projects/${projectId}/environments/${environmentId}/servers`,
   },
   {
     id: 'settings',
@@ -174,10 +132,55 @@ const ENVIRONMENT_NAV_ITEMS: EnvironmentSidebarItem[] = [
     tooltip: 'Environment settings',
     icon: 'settings',
     route: '/projects/$projectId/environments/$environmentId/edit',
-    isActive: (pathname, projectId, environmentId) =>
-      pathname === `/projects/${projectId}/environments/${environmentId}/edit`,
   },
 ]
+
+
+function renderSidebarItem({
+  item,
+  collapsed,
+  isActive,
+  onClick,
+}: {
+  item: SidebarItem
+  collapsed: boolean
+  isActive: boolean
+  onClick: () => void
+}) {
+  return (
+    <Tooltip
+      placement="right"
+      title={item.tooltip}
+    >
+      <SidebarNavLink
+        $active={isActive}
+        $collapsed={collapsed}
+        role="button"
+        tabIndex={0}
+        onClick={onClick}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return
+          event.preventDefault()
+          event.currentTarget.click()
+        }}
+        aria-current={isActive ? 'page' : undefined}
+        aria-label={item.label}
+      >
+        <SidebarNavContent>
+          <SidebarNavLeadingSlot $collapsed={collapsed}>
+            <IconComponent
+              name={item.icon}
+              size={18}
+            />
+          </SidebarNavLeadingSlot>
+          <SidebarNavLabel $collapsed={collapsed}>
+            {item.label}
+          </SidebarNavLabel>
+        </SidebarNavContent>
+      </SidebarNavLink>
+    </Tooltip>
+  )
+}
 
 function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
   const { pathname } = useLocation()
@@ -236,168 +239,119 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
     )
   }
 
-  const renderOrgNav = () => (
+  const renderSidebarList = (
+    items: SidebarItem[],
+    getIsActive: (item: SidebarItem) => boolean,
+    onClick: (item: SidebarItem) => void
+  ) => (
     <SidebarNavList>
-      {ORG_NAV_ITEMS.map((item) => {
-        const isActive = item.isActive(pathname, urlSlug ?? '')
+      {items.map((item) => {
+        const isActive = getIsActive(item)
 
         return (
           <Fragment key={item.id}>
-            <Tooltip
-              placement="right"
-              title={item.tooltip}
-            >
-              <SidebarNavLink
-                $active={isActive}
-                $collapsed={collapsed}
-                role="button"
-                tabIndex={0}
-                onClick={() => {
-                  Analytics.trackActionEvent('Sidebar Nav Clicked', {
-                    item: item.id,
-                    organization_slug: urlSlug ?? '',
-                  })
-                  navigate({
-                    to: item.route.replace('$urlSlug', urlSlug ?? ''),
-                  })
-                }}
-                aria-current={isActive ? 'page' : undefined}
-                onKeyDown={(event) => {
-                  if (event.key !== 'Enter' && event.key !== ' ') return
-                  event.preventDefault()
-                  event.currentTarget.click()
-                }}
-                aria-label={item.label}
-              >
-                <SidebarNavContent>
-                  <SidebarNavLeadingSlot $collapsed={collapsed}>
-                    <IconComponent
-                      name={item.icon}
-                      size={18}
-                    />
-                  </SidebarNavLeadingSlot>
-                  <SidebarNavLabel $collapsed={collapsed}>
-                    {item.label}
-                  </SidebarNavLabel>
-                </SidebarNavContent>
-              </SidebarNavLink>
-            </Tooltip>
-          </Fragment>
-        )
-      })}
-    </SidebarNavList>
-  )
-
-  const renderProjectNav = () => (
-    <SidebarNavList>
-      {PROJECT_NAV_ITEMS.map((item) => {
-        const isActive = item.isActive(pathname, String(projectId))
-
-        return (
-          <Fragment key={item.id}>
-            <Tooltip
-              placement="right"
-              title={item.tooltip}
-            >
-              <SidebarNavLink
-                $active={isActive}
-                $collapsed={collapsed}
-                role="button"
-                tabIndex={0}
-                onClick={() =>
-                  navigate({
-                    to: item.route.replace('$projectId', String(projectId)),
-                  })
+            {renderSidebarItem({
+              item,
+              collapsed,
+              isActive,
+              onClick: () => {
+                if (!isActive) {
+                  onClick(item)
+                } else {
+                  onClick(item)
                 }
-                onKeyDown={(event) => {
-                  if (event.key !== 'Enter' && event.key !== ' ') return
-                  event.preventDefault()
-                  event.currentTarget.click()
-                }}
-                aria-current={isActive ? 'page' : undefined}
-                aria-label={item.label}
-              >
-                <SidebarNavContent>
-                  <SidebarNavLeadingSlot $collapsed={collapsed}>
-                    <IconComponent
-                      name={item.icon}
-                      size={18}
-                    />
-                  </SidebarNavLeadingSlot>
-                  <SidebarNavLabel $collapsed={collapsed}>
-                    {item.label}
-                  </SidebarNavLabel>
-                </SidebarNavContent>
-              </SidebarNavLink>
-            </Tooltip>
+              },
+            })}
           </Fragment>
         )
       })}
     </SidebarNavList>
   )
 
-  const renderEnvironmentNav = () => (
-    <SidebarNavList>
-      {ENVIRONMENT_NAV_ITEMS.map((item) => {
-        const isActive = item.isActive(
-          pathname,
-          String(projectId),
-          String(environmentId)
-        )
-
-        return (
-          <Fragment key={item.id}>
-            <Tooltip
-              placement="right"
-              title={item.tooltip}
-            >
-              <SidebarNavLink
-                $active={isActive}
-                $collapsed={collapsed}
-                role="button"
-                tabIndex={0}
-                onClick={() =>
-                  navigate({
-                    to: item.route
-                      .replace('$projectId', String(projectId))
-                      .replace('$environmentId', String(environmentId)),
-                  })
-                }
-                onKeyDown={(event) => {
-                  if (event.key !== 'Enter' && event.key !== ' ') return
-                  event.preventDefault()
-                  event.currentTarget.click()
-                }}
-                aria-current={isActive ? 'page' : undefined}
-                aria-label={item.label}
-              >
-                <SidebarNavContent>
-                  <SidebarNavLeadingSlot $collapsed={collapsed}>
-                    <IconComponent
-                      name={item.icon}
-                      size={18}
-                    />
-                  </SidebarNavLeadingSlot>
-                  <SidebarNavLabel $collapsed={collapsed}>
-                    {item.label}
-                  </SidebarNavLabel>
-                </SidebarNavContent>
-              </SidebarNavLink>
-            </Tooltip>
-          </Fragment>
-        )
-      })}
-    </SidebarNavList>
-  )
+  const activeNavItems = isEnvironmentRoute
+    ? ENVIRONMENT_NAV_ITEMS
+    : isProjectRoute
+      ? PROJECT_NAV_ITEMS
+      : ORG_NAV_ITEMS
 
   return (
     <SidebarBody $collapsed={collapsed}>
       <div style={{ minHeight: '42px' }}>{renderBackLink()}</div>
-      {isEnvironmentRoute
-        ? renderEnvironmentNav()
-        : isProjectRoute
-          ? renderProjectNav()
-          : renderOrgNav()}
+      {renderSidebarList(
+        activeNavItems,
+        (item) => {
+          if (isEnvironmentRoute) {
+            return (
+              pathname ===
+              `/projects/${projectId}/environments/${environmentId}`
+                ? item.id === 'home'
+                : pathname ===
+                  `/projects/${projectId}/environments/${environmentId}/applications`
+                    ? item.id === 'applications'
+                    : pathname ===
+                      `/projects/${projectId}/environments/${environmentId}/servers`
+                        ? item.id === 'servers'
+                        : pathname ===
+                          `/projects/${projectId}/environments/${environmentId}/edit`
+                            ? item.id === 'settings'
+                            : false
+            )
+          }
+
+          if (isProjectRoute) {
+            return (
+              pathname === `/projects/${projectId}`
+                ? item.id === 'home'
+                : pathname === `/projects/${projectId}/environments`
+                  ? item.id === 'environments'
+                  : pathname === `/projects/${projectId}/edit`
+                    ? item.id === 'settings'
+                    : false
+            )
+          }
+
+          return (
+            pathname === `/@${urlSlug}`
+              ? item.id === 'home'
+              : pathname === `/@${urlSlug}/projects`
+                ? item.id === 'projects'
+                : pathname === `/@${urlSlug}/credentials`
+                  ? item.id === 'credentials'
+                  : pathname === `/@${urlSlug}/teams`
+                    ? item.id === 'teams'
+                    : pathname === `/@${urlSlug}/roles`
+                      ? item.id === 'roles'
+                      : pathname === `/@${urlSlug}/edit`
+                        ? item.id === 'settings'
+                        : false
+          )
+        },
+        (item) => {
+          if (isEnvironmentRoute) {
+            navigate({
+              to: item.route
+                .replace('$projectId', String(projectId))
+                .replace('$environmentId', String(environmentId)),
+            })
+            return
+          }
+
+          if (isProjectRoute) {
+            navigate({
+              to: item.route.replace('$projectId', String(projectId)),
+            })
+            return
+          }
+
+          Analytics.trackActionEvent('Sidebar Nav Clicked', {
+            item: item.id,
+            organization_slug: urlSlug ?? '',
+          })
+          navigate({
+            to: item.route.replace('$urlSlug', urlSlug ?? ''),
+          })
+        }
+      )}
     </SidebarBody>
   )
 }
