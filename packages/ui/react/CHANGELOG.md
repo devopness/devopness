@@ -1,5 +1,11 @@
 # @devopness/ui-react
 
+## 2.213.6
+
+### Patch Changes
+
+- [#3994](https://github.com/devopness/devopness/pull/3994) [`7bdad68`](https://github.com/devopness/devopness/commit/7bdad68407f70857c642f7e9bf991a7562788898) Thanks [@jfoliveira](https://github.com/jfoliveira)! - Document the Devopness color palette in Storybook and export `devopnessColorPalette` so documentation can render swatches from the same token map as `getColor`.
+
 ## 2.213.5
 
 ### Patch Changes
