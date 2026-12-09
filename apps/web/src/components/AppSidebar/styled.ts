@@ -148,9 +148,10 @@ export const SidebarOrgSection = styled.div<{
 export const SidebarBody = styled.div<{ $collapsed: boolean }>`
   display: flex;
   flex-direction: column;
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
   padding: ${({ $collapsed }) =>
-    $collapsed ? `10px ${SIDEBAR_COLLAPSED_SIDE_PADDING_PX}px` : '8px 12px'};
+    $collapsed ? `8px ${SIDEBAR_COLLAPSED_SIDE_PADDING_PX}px` : '8px 12px'};
   overflow-y: auto;
 `
 
@@ -378,6 +379,7 @@ export const SidebarRecentPlaceList = styled.nav`
   flex-direction: column;
   gap: 0;
   min-width: 0;
+  flex: 1;
 `
 
 export const SidebarRecentPlaceRow = styled.div<{ $active: boolean }>`
