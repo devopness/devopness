@@ -71,6 +71,10 @@ type ResourceSummaryTableProps = {
      */
     add?: boolean
     /**
+     * show/hide edit button (boolean: show enabled/disabled, undefined: hide)
+     */
+    edit?: boolean
+    /**
      * show/hide accept button (boolean: show enabled/disabled, undefined: hide)
      */
     accept?: boolean
