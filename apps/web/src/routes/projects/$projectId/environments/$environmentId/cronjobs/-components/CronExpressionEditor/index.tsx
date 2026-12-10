@@ -14,7 +14,6 @@ interface CronExpressionEditorProps {
   options: SelectOption[]
   setInputValue: (data: string) => void
   controllerProps: any
-  /** Form validation error (e.g. from react-hook-form `fieldState.error`) */
   fieldError?: InputProps['error']
 }
 
