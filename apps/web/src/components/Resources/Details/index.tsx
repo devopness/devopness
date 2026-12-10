@@ -214,12 +214,14 @@ function LinkedResourceTable({
   manageButtonUrl,
   manageButtonText,
   supportedOperations,
+  compact,
 }: Pick<RouteParams, 'parentResourceType' | 'parentResourceId'> & {
   linkType: NonNullable<
     Parameters<typeof useResourceLinksByLinkType>[0]['linkType']
   >
   resourceType: ResourceType
   showManageButton: boolean
+  compact?: boolean
   manageButtonUrl?: string
   manageButtonText?: string
   supportedOperations: NonNullable<
@@ -387,6 +389,7 @@ function LinkedResourceTable({
       parentResourceTypePlural
     )
     const emptyPageProps = {
+      compact,
       icon: resourceTypeToIcon[resourceType],
       title: `No ${resourceTypeHumanReadablePlural} linked to this ${parentTypeHumanReadable} yet`,
     }
@@ -532,6 +535,7 @@ function LinkedResourceTable({
   return (
     <ResourcesSummary
       data={formattedTableData}
+      compact={compact}
       navigateCallback={navigateCallback}
       isLoading={isLoading}
       pageCount={pageCount}
