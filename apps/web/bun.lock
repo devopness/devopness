@@ -6,8 +6,8 @@
       "name": "devopness-web",
       "dependencies": {
         "@clerk/clerk-react": "^5.61.3",
-        "@devopness/sdk-js": "3.6.8",
-        "@devopness/ui-react": "2.213.4",
+        "@devopness/sdk-js": "3.6.9",
+        "@devopness/ui-react": "2.213.5",
         "@melloware/react-logviewer": "~6.6.0",
         "@mui/icons-material": "^9.6.0",
         "@mui/material": "^9.6.0",
@@ -199,9 +199,9 @@
 
     "@csstools/css-tokenizer": ["@csstools/css-tokenizer@3.0.4", "", {}, "sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw=="],
 
-    "@devopness/sdk-js": ["@devopness/sdk-js@3.6.8", "", { "dependencies": { "@types/parse-link-header": "^2.0.3", "axios": "^1.21.1", "parse-link-header": "^2.0.0" } }, "sha512-7m0O6BqP0Qxbms44kw1XMQGa2sDwHyhpil83AIdUX6linl3vHKq1KmwRbt5Ddm2WC+M1OX9zYpdNV4W1TTokZg=="],
+    "@devopness/sdk-js": ["@devopness/sdk-js@3.6.9", "", { "dependencies": { "@types/parse-link-header": "^2.0.3", "axios": "^1.21.1", "parse-link-header": "^2.0.0" } }, "sha512-NLn2/IBHQ83xzr8KKRYKYCQYp+rJRPj/QdWarBfATeG1yYkkQkGcR6n8HJCSYAHwi9UgeDwUxfdkyKoXY7O+9A=="],
 
-    "@devopness/ui-react": ["@devopness/ui-react@2.213.4", "", { "dependencies": { "@mui/icons-material": "9.6.0", "@mui/material": "9.6.0", "@mui/styled-engine-sc": "9.6.0", "@radix-ui/react-slot": "^1.4.0", "@radix-ui/themes": "^3.3.0", "@tanstack/react-table": "^9.3.1", "classnames": "^2.5.1", "framer-motion": "^14.14.0", "ldrs": "^1.1.9", "lodash": "^4.18.1", "material-ui-popup-state": "^5.3.7", "path-browserify": "^1.0.1", "react-dnd": "16.0.1", "react-dnd-html5-backend": "16.0.1", "react-icons": "^5.7.0", "react-select": "^5.10.2", "react-spinners": "^0.17.1", "styled-components": "^6.7.0" }, "peerDependencies": { "react": "^19.3.0", "react-dom": "^19.3.0" } }, "sha512-OXiWKfOxxXFrSkrmJ68PcvhEJz2fStuUNVx3era79yj4g3y2a9YOQRioOMXd9GGkhsJP4tsVjfrlBumUBXtRxg=="],
+    "@devopness/ui-react": ["@devopness/ui-react@2.213.5", "", { "dependencies": { "@mui/icons-material": "9.6.0", "@mui/material": "9.6.0", "@mui/styled-engine-sc": "9.6.0", "@radix-ui/react-slot": "^1.4.0", "@radix-ui/themes": "^3.3.0", "@tanstack/react-table": "^9.3.1", "classnames": "^2.5.1", "framer-motion": "^14.14.0", "ldrs": "^1.1.9", "lodash": "^4.18.1", "material-ui-popup-state": "^5.3.7", "path-browserify": "^1.0.1", "react-dnd": "16.0.1", "react-dnd-html5-backend": "16.0.1", "react-icons": "^5.7.0", "react-select": "^5.10.2", "react-spinners": "^0.17.1", "styled-components": "^6.7.0" }, "peerDependencies": { "react": "^19.3.0", "react-dom": "^19.3.0" } }, "sha512-hawomQ7Fr+UdLe4vu0KqRY+4G1ETrJ9gBeieqEcadulobCHi8iK+NNTTbUQ3GnUE4UkSU+j6+QrKl0eYjgplmw=="],
 
     "@emnapi/core": ["@emnapi/core@1.10.0", "", { "dependencies": { "@emnapi/wasi-threads": "1.2.1", "tslib": "^2.4.0" } }, "sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw=="],
 
