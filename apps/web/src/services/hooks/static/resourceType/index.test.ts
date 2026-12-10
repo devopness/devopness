@@ -1,7 +1,6 @@
 import '@testing-library/jest-dom'
 
 import { renderHook, waitFor } from '@testing-library/react'
-import { faker } from '@faker-js/faker'
 import { http, HttpResponse } from 'msw'
 import { buildMockUrl } from 'tests-utils/msw/buildMockUrl'
 import { resourceTypesOptionsStaticMock } from 'tests-utils/msw/static/resource-types/responseMock'
@@ -15,16 +14,18 @@ import { useStaticResourceType } from '.'
 
 describe('useStaticResourceType', () => {
   const resourceTypeTestVariations = resourceTypesOptions.map(
-    (resourceType, index) => ({
+    (resourceType) => ({
       resourceType,
-      expectedData: resourceTypesOptionsStaticMock[index],
+      expectedData: resourceTypesOptionsStaticMock.find(
+        (resourceTypeMock) => resourceTypeMock.resource_type === resourceType
+      ),
     })
   )
   describe.each(resourceTypeTestVariations)(
     'when "resourceType" is "$resourceType"',
     ({ expectedData, resourceType }) => {
       it('should return data correctly', async () => {
-        const someKeyToForceReFetch = faker.word.words()
+        const someKeyToForceReFetch = `static/resource-types-${resourceType}`
         const { result } = renderHook(() =>
           useStaticResourceType(resourceType, true, someKeyToForceReFetch)
         )
@@ -73,7 +74,7 @@ describe('useStaticResourceType', () => {
       })
 
       it('should not fetch data when "fetch" is false', async () => {
-        const someKeyToForceReFetch = faker.word.words()
+        const someKeyToForceReFetch = `static/resource-types-${resourceType}-disabled`
         const { result } = renderHook(() =>
           useStaticResourceType(resourceType, false, someKeyToForceReFetch)
         )
