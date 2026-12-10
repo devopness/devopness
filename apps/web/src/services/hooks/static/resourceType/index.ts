@@ -35,11 +35,7 @@ function useStaticResourceType(
   >(handleFetchSWR(fetch && isDefined(resourceType), [key]), fetcher, options)
 
   const staticResourceType = isDefined(resourceType)
-    ? data?.data?.find(
-        (resource) =>
-          resource.resource_type === resourceType ||
-          formatTextToSingular(resource.resource_type) === resourceType
-      )
+    ? data?.data?.find((resource) => resource.resource_type === resourceType)
     : undefined
 
   return {

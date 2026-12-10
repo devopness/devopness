@@ -2,6 +2,7 @@ import '@testing-library/jest-dom'
 
 import { renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
+import { formatTextToSingular } from 'src/helpers/format'
 import { buildMockUrl } from 'tests-utils/msw/buildMockUrl'
 import { resourceTypesOptionsStaticMock } from 'tests-utils/msw/static/resource-types/responseMock'
 import {
@@ -14,12 +15,17 @@ import { useStaticResourceType } from '.'
 
 describe('useStaticResourceType', () => {
   const resourceTypeTestVariations = resourceTypesOptions.map(
-    (resourceType) => ({
-      resourceType,
-      expectedData: resourceTypesOptionsStaticMock.find(
-        (resourceTypeMock) => resourceTypeMock.resource_type === resourceType
-      ),
-    })
+    (resourceType) => {
+      const resourceTypeSingular = formatTextToSingular(resourceType)
+
+      return {
+        resourceType,
+        expectedData: resourceTypesOptionsStaticMock.find(
+          (resourceTypeMock) =>
+            resourceTypeMock.resource_type === resourceTypeSingular
+        ),
+      }
+    }
   )
   describe.each(resourceTypeTestVariations)(
     'when "resourceType" is "$resourceType"',
