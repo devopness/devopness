@@ -14,7 +14,7 @@ from devopness.base import (
     DevopnessClientState,
 )
 from devopness.client_state import DEVOPNESS_CLIENT_STATE_EXTENSION_KEY
-from devopness.core import DevopnessResponse
+from devopness.core import DevopnessResponse, Pagination
 
 
 class DummyModel(DevopnessBaseModel):
@@ -32,9 +32,10 @@ def build_response(
     status_code: int = 200,
     headers: dict[str, Any] | None = None,
     state: DevopnessClientState | None = None,
+    url: str = "https://api.example.com/resource",
 ) -> Mock:
     response = Mock(spec=httpx.Response)
-    request = httpx.Request("GET", "https://api.example.com/resource")
+    request = httpx.Request("GET", url)
 
     if type(content) in (dict, list):
         response.read.return_value = json.dumps(content).encode("utf-8")
@@ -305,6 +306,104 @@ class TestDevopnessResponse(unittest.TestCase):
         )
 
         assert response.page_count == 1
+
+    def test_devopness_response_pagination_first_page(self) -> None:
+        response: DevopnessResponse[None] = DevopnessResponse(
+            build_response(
+                url="https://api.example.com/resource?per_page=15",
+                headers={
+                    "link": (
+                        '<https://api.example.com/resource?page=1>; rel="first", '
+                        '<https://api.example.com/resource?page=2>; rel="next", '
+                        '<https://api.example.com/resource?page=5>; rel="last"'
+                    )
+                },
+                state=self.strict_state,
+            ),
+        )
+
+        assert response.page_count == 5
+        assert response.pagination == Pagination(
+            current_page=1,
+            per_page=15,
+            page_count=5,
+            has_more_items=True,
+        )
+
+    def test_devopness_response_pagination_middle_page(self) -> None:
+        response: DevopnessResponse[None] = DevopnessResponse(
+            build_response(
+                headers={
+                    "link": (
+                        '<https://api.example.com/resource?page=1>; rel="first", '
+                        '<https://api.example.com/resource?page=1>; rel="prev", '
+                        '<https://api.example.com/resource?page=3>; rel="next", '
+                        '<https://api.example.com/resource?page=5>; rel="last"'
+                    )
+                },
+                state=self.strict_state,
+            ),
+        )
+
+        assert response.pagination == Pagination(
+            current_page=2,
+            per_page=None,
+            page_count=5,
+            has_more_items=True,
+        )
+
+    def test_devopness_response_pagination_last_page(self) -> None:
+        response: DevopnessResponse[None] = DevopnessResponse(
+            build_response(
+                headers={
+                    "link": (
+                        '<https://api.example.com/resource?page=1>; rel="first", '
+                        '<https://api.example.com/resource?page=4>; rel="prev", '
+                        '<https://api.example.com/resource?page=5>; rel="last"'
+                    )
+                },
+                state=self.strict_state,
+            ),
+        )
+
+        assert response.pagination == Pagination(
+            current_page=5,
+            per_page=None,
+            page_count=5,
+            has_more_items=False,
+        )
+
+    def test_devopness_response_pagination_single_page(self) -> None:
+        response: DevopnessResponse[None] = DevopnessResponse(
+            build_response(
+                headers={
+                    "link": (
+                        '<https://api.example.com/resource?page=1>; rel="first", '
+                        '<https://api.example.com/resource?page=1>; rel="last"'
+                    )
+                },
+                state=self.strict_state,
+            ),
+        )
+
+        assert response.pagination == Pagination(
+            current_page=1,
+            per_page=None,
+            page_count=1,
+            has_more_items=False,
+        )
+
+    def test_devopness_response_pagination_without_link_header(self) -> None:
+        response: DevopnessResponse[None] = DevopnessResponse(
+            build_response(state=self.strict_state),
+        )
+
+        assert response.pagination == Pagination(
+            current_page=1,
+            per_page=None,
+            page_count=1,
+            has_more_items=False,
+        )
 
     def test_devopness_response_strict_validation_raises(self) -> None:
         with self.assertRaises(ValidationError):
