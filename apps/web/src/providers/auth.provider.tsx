@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { ClerkProvider } from '@clerk/clerk-react'
+import { ClerkProvider } from '@clerk/react'
 import { getColor } from '@devopness/ui-react'
 import { BannerErrorBoundaryFallback } from 'src/routing/templates/BannerErrorBoundary'
 import { ClerkAuthHandler } from 'src/services/clerk/auth'
@@ -44,7 +44,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
               formFieldAction: 'formFieldAction',
               footer: 'footer',
             },
-            layout: {
+            options: {
               socialButtonsVariant: 'blockButton',
             },
           }}

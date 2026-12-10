@@ -1,4 +1,4 @@
-import { SignIn as ClerkSignIn } from '@clerk/clerk-react'
+import { SignIn as ClerkSignIn } from '@clerk/react'
 import { Cover } from '@devopness/ui-react'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getCookie } from 'src/helpers/cookie'
