@@ -45,6 +45,7 @@ function FileForm({
   environmentId,
 }: FileFormProps) {
   const navigate = useNavigate()
+  const returnTo = new URLSearchParams(window.location.search).get('returnTo')
 
   const { notifySuccess } = useNotifications()
 
@@ -133,6 +134,11 @@ function FileForm({
         const fileIdToNavigate =
           mode === 'add' ? (response.data?.id as number) : fileId
 
+        if (returnTo) {
+          navigate({ to: returnTo })
+          return
+        }
+
         navigate({
           to: `${resourceDetails}/files/${fileIdToNavigate}`,
         })
@@ -144,6 +150,11 @@ function FileForm({
   }
 
   const onCancel = () => {
+    if (returnTo) {
+      navigate({ to: returnTo })
+      return
+    }
+
     const navigateProps: Parameters<typeof navigate>[0] =
       mode === 'add'
         ? {

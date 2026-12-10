@@ -47,6 +47,7 @@ function VariableForm({
   environmentId,
 }: VariableFormProps) {
   const navigate = useNavigate()
+  const returnTo = new URLSearchParams(window.location.search).get('returnTo')
 
   const resourceType = formatResourceTypePluralToSingular(resourceTypePlural)
 
@@ -178,6 +179,11 @@ function VariableForm({
         const variableIdToNavigate =
           mode === 'add' ? (response.data?.id as number) : variableId
 
+        if (returnTo) {
+          navigate({ to: returnTo })
+          return
+        }
+
         navigate({
           to: `${resourceDetails}/variables/${variableIdToNavigate}`,
         })
@@ -189,6 +195,11 @@ function VariableForm({
   }
 
   const onCancel = () => {
+    if (returnTo) {
+      navigate({ to: returnTo })
+      return
+    }
+
     const navigateProps: Parameters<typeof navigate>[0] =
       mode === 'add'
         ? {
