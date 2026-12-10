@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
-import { Autocomplete } from '@devopness/ui-react'
+import { Autocomplete, type InputProps } from '@devopness/ui-react'
 
 import { Description, Error, Wrapper } from './styled'
 
@@ -14,6 +14,8 @@ interface CronExpressionEditorProps {
   options: SelectOption[]
   setInputValue: (data: string) => void
   controllerProps: any
+  /** Form validation error (e.g. from react-hook-form `fieldState.error`) */
+  fieldError?: InputProps['error']
 }
 
 export default function CronExpressionEditor({
@@ -21,6 +23,7 @@ export default function CronExpressionEditor({
   options,
   setInputValue,
   controllerProps,
+  fieldError,
 }: CronExpressionEditorProps) {
   const [cron, setCron] = useState(() => {
     if (typeof value === 'string') return value
@@ -92,6 +95,7 @@ export default function CronExpressionEditor({
         }}
         inputProps={{
           value: cron,
+          error: fieldError,
           ...controllerProps,
         }}
       />
