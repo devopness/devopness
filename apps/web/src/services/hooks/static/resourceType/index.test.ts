@@ -37,7 +37,16 @@ describe('useStaticResourceType', () => {
         )
 
         await waitFor(() => {
-          expect(result.current.isLoading).toBeFalsy()
+          expect(result.current.data).toStrictEqual(expectedData)
+        })
+
+        // Temporary debug output to inspect the actual resolved payload in CI.
+        // Remove after confirming the `credentials` case.
+        // eslint-disable-next-line no-console
+        console.log('resourceType test payload', {
+          resourceType,
+          expectedData,
+          resultData: result.current.data,
         })
 
         expect(result.current.data).toStrictEqual(expectedData)

@@ -35,12 +35,18 @@ function useStaticResourceType(
   >(handleFetchSWR(fetch && isDefined(resourceType), [key]), fetcher, options)
 
   const staticResourceType = isDefined(resourceType)
-    ? data?.data?.find(
-        (resource) =>
-          resource.resource_type === resourceType ||
-          formatTextToSingular(resource.resource_type) === resourceType
-      )
+    ? data?.data?.find((resource) => resource.resource_type === resourceType)
     : undefined
+
+  // Temporary debug output to inspect the runtime lookup result in CI.
+  // Remove after confirming the `credentials` case.
+  // eslint-disable-next-line no-console
+  console.log('useStaticResourceType debug', {
+    resourceTypePlural,
+    resourceType,
+    hasData: Boolean(data?.data?.length),
+    staticResourceType,
+  })
 
   return {
     data: staticResourceType,
