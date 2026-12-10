@@ -14,19 +14,27 @@ import server from 'tests-utils/server'
 import { useStaticResourceType } from '.'
 
 describe('useStaticResourceType', () => {
-  const resourceTypeTestVariations = resourceTypesOptions.map(
-    (resourceType) => {
-      const resourceTypeSingular = formatTextToSingular(resourceType)
+  // resourceTypePluralOptions lists "credentials" twice (SDK enum plus manual
+  // credential entry). Colliding SWR keys from duplicate cases caused the last
+  // credentials success test to flake when the shared cache was still settling.
+  const resourceTypeTestVariations = [
+    ...new Map(
+      resourceTypesOptions.map((resourceType) => {
+        const resourceTypeSingular = formatTextToSingular(resourceType)
 
-      return {
-        resourceType,
-        expectedData: resourceTypesOptionsStaticMock.find(
-          (resourceTypeMock) =>
-            resourceTypeMock.resource_type === resourceTypeSingular
-        ),
-      }
-    }
-  )
+        return [
+          resourceType,
+          {
+            resourceType,
+            expectedData: resourceTypesOptionsStaticMock.find(
+              (resourceTypeMock) =>
+                resourceTypeMock.resource_type === resourceTypeSingular
+            ),
+          },
+        ] as const
+      })
+    ).values(),
+  ]
   describe.each(resourceTypeTestVariations)(
     'when "resourceType" is "$resourceType"',
     ({ expectedData, resourceType }) => {
@@ -36,10 +44,15 @@ describe('useStaticResourceType', () => {
           useStaticResourceType(resourceType, true, someKeyToForceReFetch)
         )
 
+        expect(result.current.data).toBeUndefined()
+        expect(result.current.isLoading).toBeTruthy()
+        expect(result.current.isError).toBeFalsy()
+
         await waitFor(() => {
-          expect(result.current.data).toStrictEqual(expectedData)
+          expect(result.current.isLoading).toBeFalsy()
         })
 
+        expect(result.current.data).toStrictEqual(expectedData)
         expect(result.current.isError).toBeFalsy()
       })
 
