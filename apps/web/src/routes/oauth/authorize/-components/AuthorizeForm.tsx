@@ -1,16 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import {
-  ErrorBanner,
-  Container,
-  MultiStepForm,
-  type StepperDataProps,
-} from '@devopness/ui-react'
-import { FormProvider, useForm } from 'react-hook-form'
 import { useAuth } from 'src/services/clerk/auth'
 
-import { RedirectStep } from './RedirectStep'
-
-type OauthAuthorizeFormData = {}
+import { StatusBanner } from './StatusBanner'
 
 type AuthorizeError =
   | 'missing_params'
@@ -25,33 +16,36 @@ const ERROR_MESSAGES: Record<
   { title: string; description: string }
 > = {
   missing_params: {
-    title: 'Missing authorization parameters',
+    title: 'No app is asking for access',
     description:
-      'This page requires a valid authorization request. The required "next" query parameter was not provided in the URL. Please ensure you are accessing this page through an OAuth client application.',
+      'This page opens from an app that wants to connect to your Devopness account, and the link you used did not include its request. Open the link from that app and try again.',
   },
   invalid_params: {
-    title: 'Invalid authorization request',
+    title: 'We could not read this request',
     description:
-      'The authorization parameters could not be decoded. The "next" query parameter contains malformed data. Please go back to the application that sent you here and try again.',
+      'The link from the app is damaged, so Devopness cannot tell which app is asking. Go back to the app and try again.',
   },
   incomplete_params: {
-    title: 'Incomplete authorization request',
+    title: 'This request is missing details',
     description:
-      'The authorization request is missing required fields (redirect_uri, client_name). Please go back to the application that sent you here and try again.',
+      'The app did not say who it is or where to send you back, so Devopness cannot ask for your approval. Go back to the app and try again.',
   },
   auth_failed: {
-    title: 'Authentication failed',
+    title: 'We could not confirm your sign-in',
     description:
-      'Could not authenticate your session. Please reload the page to try again. If the problem persists, sign out and sign back in.',
+      'Nothing was approved. Reload the page, and sign out and back in if it keeps happening.',
   },
   request_failed: {
-    title: 'Authorization request failed',
+    title: 'We could not finish approving access',
     description:
-      'The authorization server returned an error. Please go back to the application that sent you here and try again. If the problem persists, contact support.',
+      'Nothing was approved. Try again, or go back to the app and start over; if it keeps failing, contact support.',
   },
 }
 
 const DEVOPNESS_URL_API = import.meta.env.VITE_DEVOPNESS_URL_API
+
+const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
+  .VITE_DEVOPNESS_WEB_APP_HOMEPAGE
 
 // The API starts the OAuth flow at /oauth/authorize, this web screen collects consent,
 // and the confirm step finishes the flow on /oauth/authorize/confirm.
@@ -75,10 +69,7 @@ const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize/
  *   source credential. No user interaction — auto-processes and redirects.
  */
 function AuthorizeForm() {
-  const { token } = useAuth()
-  const useFormMethods = useForm<OauthAuthorizeFormData>({
-    mode: 'onBlur',
-  })
+  const { token, getToken } = useAuth()
 
   const [error, setError] = useState<AuthorizeError>(null)
 
@@ -105,24 +96,28 @@ function AuthorizeForm() {
       const decoded = atob(nextEncoded)
       const json = JSON.parse(decoded)
 
-      if (!json.redirect_uri || !json.client_name) {
+      if (
+        typeof json.redirect_uri !== 'string' ||
+        typeof json.client_name !== 'string' ||
+        !json.redirect_uri.trim() ||
+        !json.client_name.trim()
+      ) {
         setError('incomplete_params')
+        return
       }
 
-      setParams(json)
+      new URL(json.redirect_uri)
+
+      setParams({
+        redirect_uri: json.redirect_uri,
+        client_name: json.client_name,
+        ...(typeof json.state === 'string' ? { state: json.state } : {}),
+      })
     } catch (err: unknown) {
       setErrorDetail(err instanceof Error ? err.message : String(err))
       setError('invalid_params')
     }
   }, [searchParams])
-
-  const steppersData: StepperDataProps[] = [
-    {
-      label: 'Authentication',
-      component: <RedirectStep clientName={params?.client_name as string} />,
-      validateFields: [],
-    },
-  ]
 
   const onCancel = () => {
     if (!params?.redirect_uri) {
@@ -144,7 +139,7 @@ function AuthorizeForm() {
       // In case the token is not yet set in the devopnessApi service,
       // try to get it the auth source again
       if (!currentToken) {
-        currentToken = await useAuth().getToken()
+        currentToken = await getToken()
       }
 
       if (!currentToken) {
@@ -203,34 +198,67 @@ function AuthorizeForm() {
 
   if (error) {
     const { title, description } = ERROR_MESSAGES[error]
+    const canRetry = error === 'request_failed' || error === 'auth_failed'
+    const primaryAction =
+      error === 'auth_failed'
+        ? {
+            label: 'Reload page',
+            onClick: () => window.location.reload(),
+          }
+        : canRetry
+          ? {
+              label: 'Try again',
+              onClick: () => {
+                setError(null)
+                setErrorDetail(undefined)
+              },
+            }
+          : {
+              label: 'Go to Devopness',
+              onClick: () => window.location.assign(DEVOPNESS_WEB_APP_HOMEPAGE),
+            }
 
     return (
-      <ErrorBanner
+      <StatusBanner
+        tone="error"
+        icon="error"
         title={title}
         description={description}
-        errorDetail={errorDetail}
+        detail={error === 'request_failed' ? errorDetail : undefined}
+        primaryAction={primaryAction}
+        secondaryAction={
+          canRetry && params
+            ? {
+                label: `Return to ${params.client_name}`,
+                onClick: onCancel,
+              }
+            : undefined
+        }
       />
     )
   }
 
+  if (!params) {
+    return null
+  }
+
   return (
-    <Container shouldRemoveTopMargin>
-      <FormProvider {...useFormMethods}>
-        <MultiStepForm
-          getValues={useFormMethods.getValues}
-          trigger={useFormMethods.trigger}
-          setError={useFormMethods.setError}
-          errors={useFormMethods.formState.errors}
-          clearErrors={useFormMethods.clearErrors}
-          handleSubmit={useFormMethods.handleSubmit}
-          steppersData={steppersData}
-          onSubmit={onSubmit}
-          onCancel={onCancel}
-          error={null}
-          submitting={isLoading}
-        />
-      </FormProvider>
-    </Container>
+    <StatusBanner
+      tone="info"
+      icon="key"
+      title={`Allow ${params.client_name} to access your Devopness account?`}
+      description={`Approving gives ${params.client_name} full access to your account: it can provision resources, deploy apps and run CI/CD tasks as you.`}
+      facts={[
+        ['App', params.client_name],
+        ['Returns you to', new URL(params.redirect_uri).host],
+      ]}
+      primaryAction={{
+        label: 'Approve',
+        onClick: onSubmit,
+        loading: isLoading,
+      }}
+      secondaryAction={{ label: 'Deny', onClick: onCancel }}
+    />
   )
 }
 
