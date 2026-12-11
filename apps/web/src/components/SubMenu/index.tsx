@@ -1,5 +1,6 @@
 import React, { Fragment, useMemo } from 'react'
 import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
+import { Icon } from '@devopness/ui-react'
 import {
   Button,
   Dropdown,
@@ -753,11 +754,13 @@ function SubMenu({
   const helpDocUrl = helpLink.split('?')[0]
 
   const [isHelpDropdownOpen, setIsHelpDropdownOpen] = React.useState(false)
+  const [anchorEl, setAnchorEl] = React.useState<HTMLDivElement | null>(null)
 
   const handleHelpClick = (event: React.MouseEvent<HTMLElement>) => {
     Analytics.trackActionEvent('Help Button Clicked', {
       page_title: document.title,
     })
+    setAnchorEl(event.currentTarget as HTMLDivElement)
     setIsHelpDropdownOpen(true)
   }
 
@@ -773,7 +776,7 @@ function SubMenu({
       badge: {
         icon: true,
         name: 'openInNewWindow',
-        iconSize: 12,
+        size: 12,
         color: '',
       },
       tooltip: '(opens in a new tab)',
@@ -789,7 +792,7 @@ function SubMenu({
       badge: {
         icon: true,
         name: 'openInNewWindow',
-        iconSize: 12,
+        size: 12,
         color: '',
       },
       tooltip: '(opens in a new tab)',
@@ -805,7 +808,7 @@ function SubMenu({
       badge: {
         icon: true,
         name: 'github',
-        iconSize: 12,
+        size: 12,
         color: '',
       },
       tooltip: 'Ask questions and share ideas',
@@ -821,7 +824,7 @@ function SubMenu({
       badge: {
         icon: true,
         name: 'discord',
-        iconSize: 12,
+        size: 12,
         color: '',
       },
       tooltip: 'Chat with the community in real time',
@@ -832,8 +835,11 @@ function SubMenu({
     <Container>
       <Popover
         title="Help"
-        anchorEl={undefined}
-        onClose={() => setIsHelpDropdownOpen(false)}
+        anchorEl={anchorEl}
+        onClose={() => {
+          setAnchorEl(null)
+          setIsHelpDropdownOpen(false)
+        }}
         open={isHelpDropdownOpen}
         disableAutoFocus
         hideArrow
@@ -853,9 +859,10 @@ function SubMenu({
               <NavigationLink
                 to={option.url}
                 hideUnderline
-                target={option.linkProps.target}
-                rel={option.linkProps.rel}
-                hideExternalUrlIcon={option.linkProps.hideExternalUrlIcon}
+                isExternalUrl
+                target={option.linkProps?.target}
+                rel={option.linkProps?.rel}
+                hideExternalUrlIcon={option.linkProps?.hideExternalUrlIcon}
                 style={{
                   display: 'block',
                   marginRight: 'auto',
@@ -871,7 +878,7 @@ function SubMenu({
                 >
                   <Icon
                     name={option.badge?.name}
-                    size={option.badge?.iconSize ?? 13}
+                    size={option.badge?.size ?? 13}
                     color={option.badge?.color}
                     aria-hidden="true"
                   />
@@ -904,9 +911,10 @@ function SubMenu({
               <NavigationLink
                 to={option.url}
                 hideUnderline
-                target={option.linkProps.target}
-                rel={option.linkProps.rel}
-                hideExternalUrlIcon={option.linkProps.hideExternalUrlIcon}
+                isExternalUrl
+                target={option.linkProps?.target}
+                rel={option.linkProps?.rel}
+                hideExternalUrlIcon={option.linkProps?.hideExternalUrlIcon}
                 style={{
                   display: 'block',
                   marginRight: 'auto',
@@ -922,7 +930,7 @@ function SubMenu({
                 >
                   <Icon
                     name={option.badge?.name}
-                    size={option.badge?.iconSize ?? 13}
+                    size={option.badge?.size ?? 13}
                     color={option.badge?.color}
                     aria-hidden="true"
                   />

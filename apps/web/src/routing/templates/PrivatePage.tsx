@@ -29,6 +29,7 @@ import { SIDEBAR_BRAND_ONLY_WIDTH_PX } from 'src/constants/sidebar'
 import { useBreadcrumb as useBreadcrumbFromContext } from 'src/context/breadcrumb.context'
 import { SidebarProvider, useSidebar } from 'src/context/sidebar.context'
 import { Analytics } from 'src/helpers/Analytics'
+import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
 import { relativePathToResourceTypeDetails } from 'src/helpers/relativePathToResourceTypeDetails'
@@ -500,6 +501,7 @@ function PrivatePageContent({ children }: PropsWithChildren) {
                   )
                 }}
                 navigate={navigate}
+                helpLink={buildHelpLinkFromUrl()}
               />
             )}
           </NavContent>
