@@ -87,7 +87,7 @@ const staticCredentialLoading = {
   isValidating: true,
 }
 
-const setSearch = (search: Record<string, string> = {}) => {
+const setSearch = (search: Record<string, unknown> = {}) => {
   mockUseLocation.mockReturnValue({ search })
 }
 
@@ -154,7 +154,6 @@ describe('CredentialForm - provider pre-selection from `?provider=` query param'
         expect(getProviderRadio(expectedLabel)).toBeChecked()
       })
 
-      // Exactly one card must be selected
       const checkedRadios = getAllProviderRadios().filter(
         (radio) => (radio as HTMLInputElement).checked
       )
@@ -175,6 +174,30 @@ describe('CredentialForm - provider pre-selection from `?provider=` query param'
       expect(radio).not.toBeChecked()
     })
   })
+
+  it.each([
+    ['number', 123],
+    ['boolean', true],
+    ['array', ['gcp', 'aws']],
+    ['object', { code: 'gcp' }],
+  ])(
+    'ignores a non-string `provider` param without crashing (%s)',
+    async (_description, providerParam) => {
+      // TanStack Router can parse `?provider=123` / `?provider=true` into
+      // non-string values; the form must ignore them instead of throwing.
+      setSearch({ provider: providerParam })
+
+      renderAddForm()
+
+      await waitFor(() => {
+        expect(getProviderRadio(/google cloud/i)).toBeInTheDocument()
+      })
+
+      getAllProviderRadios().forEach((radio) => {
+        expect(radio).not.toBeChecked()
+      })
+    }
+  )
 
   it('does not pre-select the filtered-out self-hosted provider even if requested', async () => {
     setSearch({ provider: SdkModels.StaticCloudProviderCode.SelfHosted })
@@ -199,10 +222,8 @@ describe('CredentialForm - provider pre-selection from `?provider=` query param'
 
     const { rerender } = renderAddForm()
 
-    // While loading there are no provider cards at all
     expect(screen.queryAllByRole('radio')).toHaveLength(0)
 
-    // Static data arrives
     mockUseStaticCredential.mockReturnValue(staticCredentialLoaded)
     rerender(
       <CredentialForm

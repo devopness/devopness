@@ -50,7 +50,12 @@ function CredentialForm({
   const { triggerNotification } = useNotifications()
   const { search } = useLocation()
   const returnTo = (search as any).returnTo as string | undefined
-  const providerParam = (search as any).provider as string | undefined
+  // The router may parse `?provider=` into a non-string (e.g. `123` -> number,
+  // `true` -> boolean, repeated keys -> array), so a type cast is not enough.
+  // Ignore anything that is not a string to avoid crashing while matching.
+  const rawProviderParam: unknown = (search as any).provider
+  const providerParam =
+    typeof rawProviderParam === 'string' ? rawProviderParam : undefined
 
   const {
     data: staticCredentialData,
