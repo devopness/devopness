@@ -1,9 +1,13 @@
 import React, { Fragment, useMemo } from 'react'
-import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
-import { Icon } from '@devopness/ui-react'
+import type {
+  ButtonProps,
+  DropdownOption,
+  IconProps,
+} from '@devopness/ui-react'
 import {
   Button,
   Dropdown,
+  IconComponent as Icon,
   Popover,
   Tooltip,
   NavigationLink as Link,
@@ -764,69 +768,36 @@ function SubMenu({
     setIsHelpDropdownOpen(true)
   }
 
-  const dropdownOptions: DropdownOption[] = [
+  type HelpOption = {
+    label: string
+    url: string
+    icon: IconProps['name']
+    tooltip: string
+  }
+
+  const helpOptions: HelpOption[] = [
     {
       label: 'Documentation',
       url: helpDocUrl,
-      linkProps: {
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        hideExternalUrlIcon: false,
-      },
-      badge: {
-        icon: true,
-        name: 'openInNewWindow',
-        size: 12,
-        color: '',
-      },
+      icon: 'openInNewWindow',
       tooltip: '(opens in a new tab)',
     },
     {
       label: 'Changelog',
       url: 'https://devopness.com/changelog',
-      linkProps: {
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        hideExternalUrlIcon: false,
-      },
-      badge: {
-        icon: true,
-        name: 'openInNewWindow',
-        size: 12,
-        color: '',
-      },
+      icon: 'openInNewWindow',
       tooltip: '(opens in a new tab)',
     },
     {
       label: 'GitHub Discussions',
       url: 'https://github.com/devopness/devopness/discussions',
-      linkProps: {
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        hideExternalUrlIcon: false,
-      },
-      badge: {
-        icon: true,
-        name: 'github',
-        size: 12,
-        color: '',
-      },
+      icon: 'github',
       tooltip: 'Ask questions and share ideas',
     },
     {
       label: 'Discord Community',
       url: 'https://discord.gg/devopness',
-      linkProps: {
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        hideExternalUrlIcon: false,
-      },
-      badge: {
-        icon: true,
-        name: 'discord',
-        size: 12,
-        color: '',
-      },
+      icon: 'discord',
       tooltip: 'Chat with the community in real time',
     },
   ]
@@ -842,7 +813,6 @@ function SubMenu({
         }}
         open={isHelpDropdownOpen}
         disableAutoFocus
-        hideArrow
       >
         <div
           style={{
@@ -853,16 +823,28 @@ function SubMenu({
             boxSizing: 'border-box',
           }}
         >
-          <span style={{ fontWeight: 500, color: 'blue.800', fontSize: '14px', marginBottom: '8px' }}>Resources</span>
-          {dropdownOptions.slice(0, 2).map((option, index) => (
-            <Tooltip title={option.tooltip} key={index}>
+          <span
+            style={{
+              fontWeight: 500,
+              color: 'blue.800',
+              fontSize: '14px',
+              marginBottom: '8px',
+            }}
+          >
+            Resources
+          </span>
+          {helpOptions.slice(0, 2).map((option, index) => (
+            <Tooltip
+              title={option.tooltip}
+              key={index}
+            >
               <NavigationLink
                 to={option.url}
                 hideUnderline
                 isExternalUrl
-                target={option.linkProps?.target}
-                rel={option.linkProps?.rel}
-                hideExternalUrlIcon={option.linkProps?.hideExternalUrlIcon}
+                target="_blank"
+                rel="noopener noreferrer"
+                hideExternalUrlIcon={false}
                 style={{
                   display: 'block',
                   marginRight: 'auto',
@@ -877,9 +859,8 @@ function SubMenu({
                   }}
                 >
                   <Icon
-                    name={option.badge?.name}
-                    size={option.badge?.size ?? 13}
-                    color={option.badge?.color}
+                    name={option.icon}
+                    size={13}
                     aria-hidden="true"
                   />
                   <span>
@@ -905,16 +886,29 @@ function SubMenu({
               </NavigationLink>
             </Tooltip>
           ))}
-          <span style={{ fontWeight: 500, color: 'blue.800', fontSize: '14px', marginTop: '16px', marginBottom: '8px' }}>Support & community</span>
-          {dropdownOptions.slice(2).map((option, index) => (
-            <Tooltip title={option.tooltip} key={index + 2}>
+          <span
+            style={{
+              fontWeight: 500,
+              color: 'blue.800',
+              fontSize: '14px',
+              marginTop: '16px',
+              marginBottom: '8px',
+            }}
+          >
+            Support & community
+          </span>
+          {helpOptions.slice(2).map((option, index) => (
+            <Tooltip
+              title={option.tooltip}
+              key={index + 2}
+            >
               <NavigationLink
                 to={option.url}
                 hideUnderline
                 isExternalUrl
-                target={option.linkProps?.target}
-                rel={option.linkProps?.rel}
-                hideExternalUrlIcon={option.linkProps?.hideExternalUrlIcon}
+                target="_blank"
+                rel="noopener noreferrer"
+                hideExternalUrlIcon={false}
                 style={{
                   display: 'block',
                   marginRight: 'auto',
@@ -929,9 +923,8 @@ function SubMenu({
                   }}
                 >
                   <Icon
-                    name={option.badge?.name}
-                    size={option.badge?.size ?? 13}
-                    color={option.badge?.color}
+                    name={option.icon}
+                    size={13}
                     aria-hidden="true"
                   />
                   <span>

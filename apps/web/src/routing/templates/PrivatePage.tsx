@@ -1,12 +1,7 @@
 import path from 'path'
 import type { PropsWithChildren } from 'react'
 import { Suspense, useEffect } from 'react'
-import {
-  Button,
-  LoadStarship,
-  BreadCrumbs,
-  ImageThemes,
-} from '@devopness/ui-react'
+import { LoadStarship, BreadCrumbs, ImageThemes } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { ErrorBoundary } from 'react-error-boundary'
@@ -16,7 +11,6 @@ import {
   SidebarMobileMenuButton,
 } from 'src/components/AppSidebar/MobileSidebarDrawer'
 import SidebarBrandToggle from 'src/components/AppSidebar/SidebarBrandToggle'
-import { useHelpCenter } from 'src/components/HelpCenter'
 import { NotificationsPopover } from 'src/components/Notifications/NotificationsPopover'
 import Submenu from 'src/components/SubMenu'
 import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
@@ -29,9 +23,9 @@ import { SIDEBAR_BRAND_ONLY_WIDTH_PX } from 'src/constants/sidebar'
 import { useBreadcrumb as useBreadcrumbFromContext } from 'src/context/breadcrumb.context'
 import { SidebarProvider, useSidebar } from 'src/context/sidebar.context'
 import { Analytics } from 'src/helpers/Analytics'
-import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
+import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
 import { relativePathToResourceTypeDetails } from 'src/helpers/relativePathToResourceTypeDetails'
 import {
   getLastResourceTypeFromUrl,
@@ -184,8 +178,6 @@ function PrivatePageContent({ children }: PropsWithChildren) {
     params?.virtualHostId ??
     params?.resourceId
 
-  const { asyncClose, close, isOpened, open } = useHelpCenter()
-
   const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
 
   const environmentId = int(params?.environmentId)
@@ -288,11 +280,6 @@ function PrivatePageContent({ children }: PropsWithChildren) {
     staticResourceTypeData?.supported_operations.filter(
       ({ operation }) => !IGNORED_OPERATIONS_ACTIONS_MENU.includes(operation)
     ) ?? []
-
-  const handleToggleHelpCenter = () => {
-    if (!isOpened) open()
-    else close()
-  }
 
   useEffect(() => {
     // Here analytics is tracking direct access to a page by typing the browser
