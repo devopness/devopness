@@ -93,6 +93,7 @@ function StatusBanner({
               buttonType="outlinedSecondary"
               disabled={isBusy}
               onClick={secondaryAction.onClick}
+              style={{ borderWidth: '1px' }}
               type="button"
             >
               {secondaryAction.label}

@@ -74,6 +74,23 @@ describe('StatusBanner', () => {
     expect(labels).toEqual(['Cancel', 'Confirm'])
   })
 
+  it('uses a 1px border on the outlined secondary action', () => {
+    render(
+      <StatusBanner
+        {...baseProps}
+        tone="info"
+        secondaryAction={{ label: 'Cancel', onClick: jest.fn() }}
+      />
+    )
+
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveStyle({
+      borderWidth: '1px',
+    })
+    expect(screen.getByRole('button', { name: 'Confirm' })).toHaveStyle({
+      borderWidth: '2px',
+    })
+  })
+
   it('ignores clicks on the primary action while it is loading', async () => {
     const onClick = jest.fn()
     const { user } = render(

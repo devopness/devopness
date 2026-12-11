@@ -93,6 +93,16 @@ describe('AuthorizeForm', () => {
     ).toBeInTheDocument()
   })
 
+  it('shows Go home when the next parameter is missing', async () => {
+    mockSearch = ''
+
+    render(<AuthorizeForm />)
+
+    expect(
+      await screen.findByRole('button', { name: 'Go home' })
+    ).toBeInTheDocument()
+  })
+
   it('shows the consent screen with the app details and Cancel before Confirm', async () => {
     const next = btoa(
       JSON.stringify({

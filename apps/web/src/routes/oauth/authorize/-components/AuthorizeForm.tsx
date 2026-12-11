@@ -229,7 +229,7 @@ function AuthorizeForm() {
               },
             }
           : {
-              label: 'Go to Devopness',
+              label: 'Go home',
               onClick: () => window.location.assign(DEVOPNESS_WEB_APP_HOMEPAGE),
             }
 
