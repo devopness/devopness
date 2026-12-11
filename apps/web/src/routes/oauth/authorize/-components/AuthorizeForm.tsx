@@ -123,11 +123,10 @@ function AuthorizeForm() {
         return
       }
 
-      setParams({
-        redirect_uri: json.redirect_uri,
-        client_name: json.client_name,
-        ...(typeof json.state === 'string' ? { state: json.state } : {}),
-      })
+      // Forward the whole decoded authorization request: the confirm endpoint
+      // validates response_type/client_id/PKCE params that the consent screen
+      // does not display, so a display-only whitelist breaks the OAuth flow.
+      setParams(json)
     } catch (err: unknown) {
       setErrorDetail(err instanceof Error ? err.message : String(err))
       setError('invalid_params')

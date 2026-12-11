@@ -25,6 +25,7 @@ describe('AuthorizeForm', () => {
 
   afterEach(() => {
     global.URLSearchParams = OriginalURLSearchParams
+    jest.restoreAllMocks()
   })
 
   it('shows the incomplete request screen when client_name is not a string', async () => {
@@ -129,5 +130,39 @@ describe('AuthorizeForm', () => {
       .getAllByRole('button')
       .map((button) => button.textContent)
     expect(labels).toEqual(['Cancel', 'Confirm'])
+  })
+
+  it('forwards every parameter from next to the confirm request', async () => {
+    const payload = {
+      response_type: 'code',
+      client_id: '2935a432-77a1-433a-a344-c92fd1e026ad',
+      code_challenge: 'eyTeQV-euby3RhN-p9CiEEiJBhCG0HTBR2gR5c6K3e4',
+      code_challenge_method: 'S256',
+      redirect_uri: 'http://127.0.0.1:54321/callback',
+      state: 'rSKvL_3HcaTPnM8y61c3GNsYzAjutQ8JFj5xOTH8ho0',
+      resource: 'https://dev-mcp.devopness.com/mcp',
+      scope: '',
+      client_name: 'opencode',
+    }
+    mockSearch = `?next=${encodeURIComponent(btoa(JSON.stringify(payload)))}`
+
+    // A failed response keeps the test away from window.location navigation,
+    // which jsdom does not implement. Only the outgoing URL matters here.
+    const fetchSpy = jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: false,
+      status: 400,
+      statusText: 'Bad Request',
+      json: async () => ({ error: 'expected test error' }),
+    } as Response)
+
+    const { user } = render(<AuthorizeForm />)
+    await user.click(await screen.findByRole('button', { name: 'Confirm' }))
+
+    await waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1))
+
+    const requestedUrl = new URL(fetchSpy.mock.calls[0][0] as string)
+    expect(Object.fromEntries(requestedUrl.searchParams.entries())).toEqual(
+      payload
+    )
   })
 })
