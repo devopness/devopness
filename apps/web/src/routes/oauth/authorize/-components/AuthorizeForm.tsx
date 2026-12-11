@@ -51,6 +51,18 @@ const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
 // and the confirm step finishes the flow on /oauth/authorize/confirm.
 const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize/confirm`
 
+const BLOCKED_REDIRECT_URI_PROTOCOLS = new Set([
+  'javascript:',
+  'data:',
+  'vbscript:',
+])
+
+function redirectUriHasBlockedProtocol(redirectUri: string): boolean {
+  return BLOCKED_REDIRECT_URI_PROTOCOLS.has(
+    new URL(redirectUri).protocol.toLowerCase()
+  )
+}
+
 /**
  * Handles the outbound OAuth consent screen — a third-party client (e.g., Devopness MCP
  * server in AI code editors) asks the user to grant access TO their Devopness account.
@@ -106,7 +118,10 @@ function AuthorizeForm() {
         return
       }
 
-      new URL(json.redirect_uri)
+      if (redirectUriHasBlockedProtocol(json.redirect_uri)) {
+        setError('invalid_params')
+        return
+      }
 
       setParams({
         redirect_uri: json.redirect_uri,

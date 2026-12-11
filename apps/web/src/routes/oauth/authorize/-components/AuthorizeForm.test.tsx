@@ -53,6 +53,46 @@ describe('AuthorizeForm', () => {
     ).not.toBeInTheDocument()
   })
 
+  it.each([
+    'javascript:alert(1)',
+    'data:text/html,hello',
+    'vbscript:msgbox(1)',
+  ])('rejects redirect_uri with blocked scheme %s', async (redirect_uri) => {
+    const next = btoa(
+      JSON.stringify({
+        redirect_uri,
+        client_name: 'Cursor',
+      })
+    )
+    mockSearch = `?next=${encodeURIComponent(next)}`
+
+    render(<AuthorizeForm />)
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('heading', {
+          name: /invalid authorization request/i,
+        })
+      ).toBeInTheDocument()
+    })
+  })
+
+  it('shows consent for a custom redirect_uri scheme', async () => {
+    const next = btoa(
+      JSON.stringify({
+        redirect_uri: 'cursor://callback',
+        client_name: 'Cursor',
+      })
+    )
+    mockSearch = `?next=${encodeURIComponent(next)}`
+
+    render(<AuthorizeForm />)
+
+    expect(
+      await screen.findByRole('heading', { name: 'Authorize application' })
+    ).toBeInTheDocument()
+  })
+
   it('shows the consent screen with the app details and Cancel before Confirm', async () => {
     const next = btoa(
       JSON.stringify({
