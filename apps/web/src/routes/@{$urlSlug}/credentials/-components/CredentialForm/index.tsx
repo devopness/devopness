@@ -81,25 +81,8 @@ function CredentialForm({
 
   const isEditRoute = mode === 'edit'
 
-  /**
-   * Resolves the `?provider=` query param to one of the supported provider options.
-   * Accepts the provider code (e.g. `gcp`, `aws`, `github`) or a slug of the
-   * provider display name (e.g. `google-cloud`, `digital-ocean`), case-insensitive
-   * and ignoring separators, so `Digital-Ocean` matches `DigitalOcean`.
-   */
-  const findProviderOption = (param: string) => {
-    const normalize = (value: string) =>
-      value.toLowerCase().replace(/[^a-z0-9]/g, '')
-
-    const normalizedParam = normalize(param)
-    if (normalizedParam === '') return undefined
-
-    return providerOptions.find(
-      ({ value, label }) =>
-        normalize(value) === normalizedParam ||
-        normalize(label) === normalizedParam
-    )
-  }
+  const findProviderOption = (param: string) =>
+    providerOptions.find(({ value }) => value === param)
 
   const useFormMethods = useForm<MutateCredentialFormData>({
     mode: 'onBlur',
