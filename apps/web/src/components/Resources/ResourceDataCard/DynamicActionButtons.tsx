@@ -67,6 +67,18 @@ export function DynamicActionButtons({
           run
         </Button>
       )}
+      {isDefined(actions?.edit) && (
+        <Button
+          type="button"
+          icon="edit"
+          buttonType="borderless"
+          typeSize="medium"
+          onClick={() => navigateCallback('edit', row)}
+          disabled={!actions?.edit || row.id === 0}
+        >
+          edit
+        </Button>
+      )}
       {isDefined(actions?.remove) && (
         <Button
           noPadding

@@ -46,7 +46,7 @@
     "cidr-tools": "^13.0.4",
     "clsx": "^2.1.1",
     "cron-validate": "^1.5.3",
-    "cronstrue": "^3.61.0",
+    "cronstrue": "^3.64.0",
     "dotenv-cli": "^11.1.0",
     "framer-motion": "^15.0.1",
     "ip-bigint": "^10.0.4",

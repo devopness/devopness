@@ -26,7 +26,11 @@ import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import type { CamelCase } from 'src/utils/typeGuards'
-import { isObjectKeyValidator, isValidResourceId } from 'src/utils/typeGuards'
+import {
+  isDefined,
+  isObjectKeyValidator,
+  isValidResourceId,
+} from 'src/utils/typeGuards'
 
 type VariablesSummaryTableProps = Pick<
   RouteParams,
@@ -44,6 +48,7 @@ function VariablesSummaryTable({
 }: VariablesSummaryTableProps) {
   const navigate = useNavigate()
   const currentPathname = window.location.pathname as `/${string}/${string}`
+  const currentListUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`
   const variableTypeHumanReadable = label[formatTextToSingular(type)]
 
   const { pagination, currentPage, setPageCount } = usePagination()
@@ -97,18 +102,33 @@ function VariablesSummaryTable({
   const navigateCallback: Parameters<
     typeof ResourcesSummary
   >[0]['navigateCallback'] = (action, rowData) => {
+    const rowId = int(rowData.id)
+
     const actionPathMapper: Record<string, any> = {
       deploy: joinPaths([currentPathname, 'deploy']),
-      remove: joinPaths([
+      edit: isValidResourceId(rowId)
+        ? `${joinPaths([
+            currentPathname,
+            type,
+            String(rowId) as any,
+            'edit',
+          ])}?${new URLSearchParams({
+            returnTo: currentListUrl,
+          }).toString()}`
+        : undefined,
+      remove: `${joinPaths([
         currentPathname,
         type,
-        String(rowData.id) as any,
+        String(rowId) as any,
         'remove',
-      ]),
+      ])}?${new URLSearchParams({
+        returnTo: currentListUrl,
+      }).toString()}`,
       add: joinPaths([currentPathname, type, 'add']),
     }
 
     if (!isObjectKeyValidator(actionPathMapper)(action)) return
+    if (!isDefined(actionPathMapper[action])) return
 
     navigate({
       to: actionPathMapper[action] as any,
@@ -199,6 +219,7 @@ function VariablesSummaryTable({
       actions={{
         add: true,
         remove: true,
+        edit: true,
       }}
       onAdd={() =>
         navigate({

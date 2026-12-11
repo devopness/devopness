@@ -265,6 +265,24 @@ function ResourceSummaryTable({
                 accept
               </Button>
             </ConditionalComponent>
+            <ConditionalComponent condition={isDefined(actions?.edit)}>
+              <Button
+                noPadding
+                typeSize="medium"
+                icon="edit"
+                buttonType="borderless"
+                color={getColor('blue.800')}
+                iconColor={getColor('blue.800')}
+                iconSize={ACTION_ICON_SIZE}
+                onClick={() => {
+                  navigateCallback('edit', row.original)
+                }}
+                disabled={!actions?.edit || row.original.id === 0}
+                style={{ padding: '0 8px' }}
+              >
+                edit
+              </Button>
+            </ConditionalComponent>
             <ConditionalComponent condition={isDefined(actions?.invitations)}>
               <Button
                 type="button"
