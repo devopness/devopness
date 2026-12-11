@@ -176,6 +176,7 @@ describe('AuthorizeForm', () => {
     }
     mockSearch = `?next=${encodeURIComponent(btoa(JSON.stringify(payload)))}`
 
+    // A failed response avoids the navigation that jsdom does not implement.
     const fetchSpy = jest.spyOn(global, 'fetch').mockResolvedValue({
       ok: false,
       status: 400,
