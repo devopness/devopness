@@ -165,4 +165,30 @@ describe('AuthorizeForm', () => {
       payload
     )
   })
+
+  it('omits a non-string state from the confirm request', async () => {
+    const payload = {
+      response_type: 'code',
+      client_id: 'client-id',
+      redirect_uri: 'http://127.0.0.1:54321/callback',
+      state: { unexpected: true },
+      client_name: 'opencode',
+    }
+    mockSearch = `?next=${encodeURIComponent(btoa(JSON.stringify(payload)))}`
+
+    const fetchSpy = jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: false,
+      status: 400,
+      statusText: 'Bad Request',
+      json: async () => ({ error: 'expected test error' }),
+    } as Response)
+
+    const { user } = render(<AuthorizeForm />)
+    await user.click(await screen.findByRole('button', { name: 'Confirm' }))
+
+    await waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1))
+
+    const requestedUrl = new URL(fetchSpy.mock.calls[0][0] as string)
+    expect(requestedUrl.searchParams.has('state')).toBe(false)
+  })
 })

@@ -126,6 +126,11 @@ function AuthorizeForm() {
       // Forward the whole decoded authorization request: the confirm endpoint
       // validates response_type/client_id/PKCE params that the consent screen
       // does not display, so a display-only whitelist breaks the OAuth flow.
+      // Keep the non-string state guard so a malformed payload cannot turn the
+      // state parameter into "[object Object]" on the cancel or confirm URL.
+      if (typeof json.state !== 'string') {
+        delete json.state
+      }
       setParams(json)
     } catch (err: unknown) {
       setErrorDetail(err instanceof Error ? err.message : String(err))
