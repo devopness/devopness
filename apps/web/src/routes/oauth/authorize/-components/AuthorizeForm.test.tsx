@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from 'tests-utils/custom-render'
+import { render, screen, waitFor, within } from 'tests-utils/custom-render'
 
 import { AuthorizeForm } from './AuthorizeForm'
 
@@ -41,15 +41,43 @@ describe('AuthorizeForm', () => {
     await waitFor(() => {
       expect(
         screen.getByRole('heading', {
-          name: /this request is missing details/i,
+          name: /incomplete authorization request/i,
         })
       ).toBeInTheDocument()
     })
 
     expect(
       screen.queryByRole('heading', {
-        name: /allow .+ to access your devopness account/i,
+        name: /^authorize /i,
       })
     ).not.toBeInTheDocument()
+  })
+
+  it('shows the consent screen with the app details and Cancel before Confirm', async () => {
+    const next = btoa(
+      JSON.stringify({
+        redirect_uri: 'http://127.0.0.1:54321/callback',
+        client_name: 'Cursor',
+      })
+    )
+    mockSearch = `?next=${encodeURIComponent(next)}`
+
+    render(<AuthorizeForm />)
+
+    expect(
+      await screen.findByRole('heading', { name: 'Authorize application' })
+    ).toBeInTheDocument()
+
+    const details = screen.getByText('Name').closest('dl') as HTMLElement
+    expect(within(details).getByText('Cursor')).toBeInTheDocument()
+    expect(within(details).getByText('127.0.0.1:54321')).toBeInTheDocument()
+    expect(
+      within(details).getByText('Full account: provisioning, deploying, CI/CD')
+    ).toBeInTheDocument()
+
+    const labels = screen
+      .getAllByRole('button')
+      .map((button) => button.textContent)
+    expect(labels).toEqual(['Cancel', 'Confirm'])
   })
 })

@@ -16,29 +16,29 @@ const ERROR_MESSAGES: Record<
   { title: string; description: string }
 > = {
   missing_params: {
-    title: 'No app is asking for access',
+    title: 'Missing authorization parameters',
     description:
-      'This page opens from an app that wants to connect to your Devopness account, and the link you used did not include its request. Open the link from that app and try again.',
+      'This link does not include the authorization request from the app. Go back to the app that sent you here and try again.',
   },
   invalid_params: {
-    title: 'We could not read this request',
+    title: 'Invalid authorization request',
     description:
-      'The link from the app is damaged, so Devopness cannot tell which app is asking. Go back to the app and try again.',
+      'The authorization parameters could not be decoded. Go back to the app that sent you here and try again.',
   },
   incomplete_params: {
-    title: 'This request is missing details',
+    title: 'Incomplete authorization request',
     description:
-      'The app did not say who it is or where to send you back, so Devopness cannot ask for your approval. Go back to the app and try again.',
+      'The request does not include the app name or the address to return to. Go back to the app that sent you here and try again.',
   },
   auth_failed: {
-    title: 'We could not confirm your sign-in',
+    title: 'Authentication failed',
     description:
-      'Nothing was approved. Reload the page, and sign out and back in if it keeps happening.',
+      'Could not authenticate your session. Please reload the page to try again. If the problem persists, sign out and sign back in.',
   },
   request_failed: {
-    title: 'We could not finish approving access',
+    title: 'Authorization request failed',
     description:
-      'Nothing was approved. Try again, or go back to the app and start over; if it keeps failing, contact support.',
+      'The authorization could not be completed, so nothing was authorized. Try again, or go back to the app and start over. If it keeps failing, contact support.',
   },
 }
 
@@ -246,18 +246,18 @@ function AuthorizeForm() {
     <StatusBanner
       tone="info"
       icon="key"
-      title={`Allow ${params.client_name} to access your Devopness account?`}
-      description={`Approving gives ${params.client_name} full access to your account: it can provision resources, deploy apps and run CI/CD tasks as you.`}
-      facts={[
-        ['App', params.client_name],
-        ['Returns you to', new URL(params.redirect_uri).host],
+      title="Authorize application"
+      details={[
+        ['Name', params.client_name],
+        ['Returns to', new URL(params.redirect_uri).host],
+        ['Access', 'Full account: provisioning, deploying, CI/CD'],
       ]}
       primaryAction={{
-        label: 'Approve',
+        label: 'Confirm',
         onClick: onSubmit,
         loading: isLoading,
       }}
-      secondaryAction={{ label: 'Deny', onClick: onCancel }}
+      secondaryAction={{ label: 'Cancel', onClick: onCancel }}
     />
   )
 }

@@ -71,7 +71,7 @@ export const Detail = styled.p`
   overflow-wrap: anywhere;
 `
 
-export const Facts = styled.dl`
+export const Details = styled.dl`
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 0.5rem 1.5rem;
@@ -110,10 +110,10 @@ export const Actions = styled.div`
   margin-top: 0.25rem;
 
   @media (max-width: 480px) {
-    flex-direction: column;
+    flex-wrap: wrap;
 
     button {
-      width: 100%;
+      flex: 1 1 auto;
       height: 44px;
       justify-content: center;
     }

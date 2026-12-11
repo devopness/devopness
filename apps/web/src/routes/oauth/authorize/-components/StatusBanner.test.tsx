@@ -4,9 +4,8 @@ import { StatusBanner } from './StatusBanner'
 
 const baseProps = {
   icon: 'key',
-  title: 'Allow Cursor to access your Devopness account?',
-  description: 'Approving gives Cursor full access.',
-  primaryAction: { label: 'Approve', onClick: jest.fn() },
+  title: 'Authorize Cursor',
+  primaryAction: { label: 'Confirm', onClick: jest.fn() },
 } as const
 
 describe('StatusBanner', () => {
@@ -39,19 +38,40 @@ describe('StatusBanner', () => {
     expect(screen.getByRole('alert')).toBeInTheDocument()
   })
 
-  it('renders facts and the optional secondary action', () => {
+  it('renders the details rows', () => {
     render(
       <StatusBanner
         {...baseProps}
         tone="info"
-        facts={[['Returns you to', '127.0.0.1:54321']]}
-        secondaryAction={{ label: 'Deny', onClick: jest.fn() }}
+        details={[
+          ['Name', 'Cursor'],
+          ['Returns to', '127.0.0.1:54321'],
+          ['Access', 'Full account: provisioning, deploying, CI/CD'],
+        ]}
       />
     )
 
-    expect(screen.getByText('127.0.0.1:54321')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Approve' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Deny' })).toBeInTheDocument()
+    const rows = screen.getByText('Name').closest('dl') as HTMLElement
+    expect(rows).toHaveTextContent('NameCursor')
+    expect(rows).toHaveTextContent('Returns to127.0.0.1:54321')
+    expect(rows).toHaveTextContent(
+      'AccessFull account: provisioning, deploying, CI/CD'
+    )
+  })
+
+  it('renders the secondary action before the primary action', () => {
+    render(
+      <StatusBanner
+        {...baseProps}
+        tone="info"
+        secondaryAction={{ label: 'Cancel', onClick: jest.fn() }}
+      />
+    )
+
+    const labels = screen
+      .getAllByRole('button')
+      .map((button) => button.textContent)
+    expect(labels).toEqual(['Cancel', 'Confirm'])
   })
 
   it('ignores clicks on the primary action while it is loading', async () => {
@@ -60,11 +80,11 @@ describe('StatusBanner', () => {
       <StatusBanner
         {...baseProps}
         tone="info"
-        primaryAction={{ label: 'Approve', onClick, loading: true }}
+        primaryAction={{ label: 'Confirm', onClick, loading: true }}
       />
     )
 
-    await user.click(screen.getByRole('button', { name: /approve/i }))
+    await user.click(screen.getByRole('button', { name: /confirm/i }))
 
     expect(onClick).not.toHaveBeenCalled()
   })
