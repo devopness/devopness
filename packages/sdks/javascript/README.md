@@ -36,6 +36,26 @@ The name of the methods at services is the same as the operation name in the doc
 Devopness API. You can consult the URL of an endpoint to see the operation name. For instance,
 the URL to endpoint `POST /users/login` in the documentation is: `/#operation/login`
 
+### Configuration
+
+`new DevopnessApiClient(options)` accepts an optional object with these options:
+
+| Option     | Type     | Default                     | Description                                                                                  |
+| ---------- | -------- | --------------------------- | -------------------------------------------------------------------------------------------- |
+| `apiToken` | `string` | `undefined`                 | A Personal Access Token or Project API Token, sent with every request. See [Authentication](#authentication). |
+| `baseURL`  | `string` | `https://api.devopness.com` | The base URL of the Devopness API. Change it only to reach a different API host.            |
+
+```javascript
+import { DevopnessApiClient } from '@devopness/sdk-js'
+
+const devopnessApi = new DevopnessApiClient({
+  apiToken: process.env.DEVOPNESS_API_TOKEN,
+  baseURL: 'https://api.devopness.com',
+});
+```
+
+Each client keeps its own options and token, so you can create several clients with different tokens in the same app.
+
 ### Authentication
 
 #### Authentication with Personal Access Token
@@ -105,6 +125,46 @@ async function getUserProfile() {
 }
 
 getUserProfile();
+```
+
+### Error handling
+
+When a call fails, the SDK throws one of these errors. Both are exported under `SdkExceptions`:
+
+- `SdkExceptions.ApiError`: the Devopness API answered with a status code other than 2xx, for example because of invalid input, a missing or invalid token, or a resource that does not exist. It has these properties:
+
+| Property  | Description                                                                                                                                                                                                                                    |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `status`  | The HTTP status code returned by the API, such as `401`, `404` or `422`                                                                                                                                                                        |
+| `message` | The error message from the API, or the HTTP status text when the API sends no message                                                                                                                                                          |
+| `errors`  | Optional. Validation errors as a map from each invalid field name to a list of messages, usually returned by create and update calls with status `422`. Its TypeScript type is being aligned with this shape in [#4024](https://github.com/devopness/devopness/issues/4024). |
+
+- `SdkExceptions.NetworkError`: no response came back from the API, for example because the host could not be reached or the connection was lost.
+
+Both errors extend `SdkExceptions.SdkError`, so you can catch that class to handle every error raised by the SDK.
+
+```javascript
+import { DevopnessApiClient, SdkExceptions } from '@devopness/sdk-js'
+
+const devopnessApi = new DevopnessApiClient({
+  apiToken: process.env.DEVOPNESS_API_TOKEN
+});
+
+try {
+  const currentUser = await devopnessApi.users.getUserMe();
+  console.log('User ID:', currentUser.data.id);
+} catch (error) {
+  if (error instanceof SdkExceptions.ApiError) {
+    console.error(`API error ${error.status}: ${error.message}`);
+    if (error.errors) {
+      console.error('Validation errors:', error.errors);
+    }
+  } else if (error instanceof SdkExceptions.NetworkError) {
+    console.error('Could not reach the Devopness API:', error.message);
+  } else {
+    throw error;
+  }
+}
 ```
 
 ### TypeScript support
