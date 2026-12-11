@@ -123,11 +123,16 @@ function AuthorizeForm() {
         return
       }
 
-      setParams({
-        redirect_uri: json.redirect_uri,
-        client_name: json.client_name,
-        ...(typeof json.state === 'string' ? { state: json.state } : {}),
-      })
+      // A malformed payload would turn state into "[object Object]" on the
+      // cancel or confirm URL, so keep it out when it is not a string.
+      if (typeof json.state !== 'string') {
+        delete json.state
+      }
+
+      // The confirm endpoint needs response_type/client_id/PKCE params that the
+      // consent screen never displays; forwarding only displayed fields breaks
+      // the OAuth flow.
+      setParams(json)
     } catch (err: unknown) {
       setErrorDetail(err instanceof Error ? err.message : String(err))
       setError('invalid_params')
