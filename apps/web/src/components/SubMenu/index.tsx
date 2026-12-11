@@ -1,4 +1,3 @@
-import { types } from 'util'
 import React, { Fragment, useMemo } from 'react'
 import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
 import {
@@ -11,7 +10,6 @@ import {
 import { Link as RouterLink } from '@tanstack/react-router'
 import { useMediaQuery } from '@mui/material'
 import { useLocation, type NavigateFn } from '@tanstack/react-router'
-import type { HelpCenter } from 'src/components/HelpCenter'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
@@ -38,11 +36,6 @@ enum SubMenuButtonType {
   NavigationLink = 'link',
   Dialog = 'dialog',
   Dropdown = 'dropdown',
-}
-
-type HelpCenter = {
-  footer?: React.ReactNode
-  onClose?: () => void | Promise<void>
 }
 
 type SubMenuButtonProps = Omit<ButtonProps, 'onClick'> & {
@@ -139,9 +132,6 @@ type SubMenuProps = {
    * URL to load help docs
    */
   helpLink: string
-  helpCenter?: HelpCenter
-  /**
-   */
   /**
    * When false, hides the home shortcut (e.g. desktop sidebar already provides it).
    * @default true
@@ -718,24 +708,12 @@ function ThreeDots() {
 function SubMenu({
   navigateCrumbs,
   navigateButtons: deprecatedNavigateButtons,
-  helpCenter,
   helpLink,
   showHomeButton = true,
   navigate,
   ...buttonGroupsProps
 }: SubMenuProps) {
-  const [anchorEl, setAnchorEl] = React.useState<HTMLDivElement | null>(null)
   const location = useLocation()
-  const helpLinkWithoutQueryParams = helpLink.split('?')[0]
-
-  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-    Analytics.trackActionEvent('Help Button Clicked', {
-      page_title: document.title,
-    })
-    setAnchorEl(event.currentTarget as HTMLDivElement)
-  }
-
-  const open = Boolean(anchorEl)
 
   const isNavigateButtonsVisible = (deprecatedNavigateButtons?.length ?? 0) > 0
   const isActionsGroupVisible =
@@ -772,33 +750,206 @@ function SubMenu({
   const { pathname } = useLocation()
   const isHomepage = pathname === DEVOPNESS_WEB_APP_HOMEPAGE
 
+  const helpDocUrl = helpLink.split('?')[0]
+
+  const [isHelpDropdownOpen, setIsHelpDropdownOpen] = React.useState(false)
+
+  const handleHelpClick = (event: React.MouseEvent<HTMLElement>) => {
+    Analytics.trackActionEvent('Help Button Clicked', {
+      page_title: document.title,
+    })
+    setIsHelpDropdownOpen(true)
+  }
+
+  const dropdownOptions: DropdownOption[] = [
+    {
+      label: 'Documentation',
+      url: helpDocUrl,
+      linkProps: {
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        hideExternalUrlIcon: false,
+      },
+      badge: {
+        icon: true,
+        name: 'openInNewWindow',
+        iconSize: 12,
+        color: '',
+      },
+      tooltip: '(opens in a new tab)',
+    },
+    {
+      label: 'Changelog',
+      url: 'https://devopness.com/changelog',
+      linkProps: {
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        hideExternalUrlIcon: false,
+      },
+      badge: {
+        icon: true,
+        name: 'openInNewWindow',
+        iconSize: 12,
+        color: '',
+      },
+      tooltip: '(opens in a new tab)',
+    },
+    {
+      label: 'GitHub Discussions',
+      url: 'https://github.com/devopness/devopness/discussions',
+      linkProps: {
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        hideExternalUrlIcon: false,
+      },
+      badge: {
+        icon: true,
+        name: 'github',
+        iconSize: 12,
+        color: '',
+      },
+      tooltip: 'Ask questions and share ideas',
+    },
+    {
+      label: 'Discord Community',
+      url: 'https://discord.gg/devopness',
+      linkProps: {
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        hideExternalUrlIcon: false,
+      },
+      badge: {
+        icon: true,
+        name: 'discord',
+        iconSize: 12,
+        color: '',
+      },
+      tooltip: 'Chat with the community in real time',
+    },
+  ]
+
   return (
     <Container>
       <Popover
-        title="Help Documentation"
-        anchorEl={anchorEl}
-        onClose={async () => {
-          const isAsyncOnClose = types.isAsyncFunction(helpCenter?.onClose)
-          if (helpCenter?.onClose && !types.isAsyncFunction)
-            helpCenter.onClose()
-          else if (helpCenter?.onClose && isAsyncOnClose)
-            await helpCenter?.onClose()
-          setAnchorEl(null)
-        }}
-        open={open}
-        footer={
-          <>
-            {helpCenter?.footer}
-            <Link to={helpLinkWithoutQueryParams}>Open in a new window</Link>
-          </>
-        }
+        title="Help"
+        anchorEl={undefined}
+        onClose={() => setIsHelpDropdownOpen(false)}
+        open={isHelpDropdownOpen}
+        disableAutoFocus
+        hideArrow
       >
-        <iframe
-          src={helpLink}
+        <div
           style={{
-            paddingLeft: '1rem',
+            display: 'flex',
+            flexDirection: 'column',
+            minHeight: '200px',
+            padding: '15px',
+            boxSizing: 'border-box',
           }}
-        />
+        >
+          <span style={{ fontWeight: 500, color: 'blue.800', fontSize: '14px', marginBottom: '8px' }}>Resources</span>
+          {dropdownOptions.slice(0, 2).map((option, index) => (
+            <Tooltip title={option.tooltip} key={index}>
+              <NavigationLink
+                to={option.url}
+                hideUnderline
+                target={option.linkProps.target}
+                rel={option.linkProps.rel}
+                hideExternalUrlIcon={option.linkProps.hideExternalUrlIcon}
+                style={{
+                  display: 'block',
+                  marginRight: 'auto',
+                  marginBottom: '8px',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                  }}
+                >
+                  <Icon
+                    name={option.badge?.name}
+                    size={option.badge?.iconSize ?? 13}
+                    color={option.badge?.color}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {option.label}
+                    {option.tooltip && (
+                      <span
+                        style={{
+                          marginLeft: '8px',
+                          fontSize: '12px',
+                          color: 'inherit',
+                          fontWeight: 'normal',
+                        }}
+                      >
+                        ({option.tooltip})
+                      </span>
+                    )}
+                  </span>
+                  <Icon
+                    name="openInNewWindow"
+                    aria-hidden="true"
+                  />
+                </div>
+              </NavigationLink>
+            </Tooltip>
+          ))}
+          <span style={{ fontWeight: 500, color: 'blue.800', fontSize: '14px', marginTop: '16px', marginBottom: '8px' }}>Support & community</span>
+          {dropdownOptions.slice(2).map((option, index) => (
+            <Tooltip title={option.tooltip} key={index + 2}>
+              <NavigationLink
+                to={option.url}
+                hideUnderline
+                target={option.linkProps.target}
+                rel={option.linkProps.rel}
+                hideExternalUrlIcon={option.linkProps.hideExternalUrlIcon}
+                style={{
+                  display: 'block',
+                  marginRight: 'auto',
+                  marginBottom: '8px',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                  }}
+                >
+                  <Icon
+                    name={option.badge?.name}
+                    size={option.badge?.iconSize ?? 13}
+                    color={option.badge?.color}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {option.label}
+                    {option.tooltip && (
+                      <span
+                        style={{
+                          marginLeft: '8px',
+                          fontSize: '12px',
+                          color: 'inherit',
+                          fontWeight: 'normal',
+                        }}
+                      >
+                        ({option.tooltip})
+                      </span>
+                    )}
+                  </span>
+                  <Icon
+                    name="openInNewWindow"
+                    aria-hidden="true"
+                  />
+                </div>
+              </NavigationLink>
+            </Tooltip>
+          ))}
+        </div>
       </Popover>
       {!isHomepage && showHomeButton && (
         <ContainerIcon>
@@ -818,14 +969,14 @@ function SubMenu({
       <DesktopButtons
         isShowActionsDivider={!!showActionsDivider}
         isShowCrudDivider={showCrudDivider}
-        handleClick={handleClick}
+        handleClick={handleHelpClick}
         {...buttonGroupsProps}
         navigateButtons={deprecatedNavigateButtons}
         navigate={navigate}
       />
       <MobileButton
         key={location.pathname}
-        handleClick={handleClick}
+        handleClick={handleHelpClick}
         {...buttonGroupsProps}
         navigateButtons={deprecatedNavigateButtons}
         navigate={navigate}

@@ -31,7 +31,6 @@ import { SidebarProvider, useSidebar } from 'src/context/sidebar.context'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
-import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
 import { relativePathToResourceTypeDetails } from 'src/helpers/relativePathToResourceTypeDetails'
 import {
   getLastResourceTypeFromUrl,
@@ -501,21 +500,6 @@ function PrivatePageContent({ children }: PropsWithChildren) {
                   )
                 }}
                 navigate={navigate}
-                helpLink={buildHelpLinkFromUrl()}
-                helpCenter={{
-                  footer: import.meta.env.VITE_PRODUCT_FRUITS_WORKSPACE_ID ? (
-                    <>
-                      <Button
-                        backgroundColor="#121126"
-                        borderColor="#121126"
-                        onClick={handleToggleHelpCenter}
-                      >
-                        Support
-                      </Button>
-                    </>
-                  ) : null,
-                  onClose: async () => await asyncClose(),
-                }}
               />
             )}
           </NavContent>
