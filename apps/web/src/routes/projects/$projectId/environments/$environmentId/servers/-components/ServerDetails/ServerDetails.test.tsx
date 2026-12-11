@@ -22,6 +22,8 @@ const serverDetails = {
   ...serverResponseAWSMock,
   os_version_code: null,
 }
+// The shared resource table debounces its loading state after the API responds.
+const tableWait = { timeout: 3000 }
 
 const renderServerDetails = (hash = '') => {
   const root = createRootRoute()
@@ -109,7 +111,7 @@ describe('ServerDetails', () => {
     expect(await screen.findByText(serverDetails.name)).toBeVisible()
     const panel = screen.getByRole('tabpanel', { name: 'Network Rules' })
     expect(
-      await within(panel).findByRole('link', { name: 'Allow HTTPS' })
+      await within(panel).findByRole('link', { name: 'Allow HTTPS' }, tableWait)
     ).toBeVisible()
     expect(screen.getByRole('tab', { name: 'Network Rules' })).toHaveAttribute(
       'aria-selected',
@@ -125,15 +127,28 @@ describe('ServerDetails', () => {
     )
     const { history, user } = renderServerDetails('#virtual-hosts')
 
+    const virtualHosts = await screen.findByRole('tabpanel', {
+      name: 'Virtual Hosts',
+    })
     expect(
-      await screen.findByRole('link', { name: 'example.test' })
+      await within(virtualHosts).findByRole(
+        'link',
+        { name: 'example.test' },
+        tableWait
+      )
     ).toBeVisible()
-    expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Virtual Hosts')
 
     await user.click(screen.getByRole('tab', { name: 'Network Rules' }))
 
+    const networkRules = await screen.findByRole('tabpanel', {
+      name: 'Network Rules',
+    })
     expect(
-      await screen.findByRole('link', { name: 'Allow HTTPS' })
+      await within(networkRules).findByRole(
+        'link',
+        { name: 'Allow HTTPS' },
+        tableWait
+      )
     ).toBeVisible()
     expect(history.location.hash).toBe('#network-rules')
     expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Network Rules')
