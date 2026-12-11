@@ -25,7 +25,6 @@ type StatusBannerProps = {
   icon: Icon
   title: string
   description?: string
-  /** Label/value rows shown in a bordered box under the title. */
   details?: ReadonlyArray<readonly [label: string, value: string]>
   detail?: string
   primaryAction: BannerAction
