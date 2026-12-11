@@ -76,22 +76,28 @@ function CredentialForm({
 
   const isEditRoute = mode === 'edit'
 
+  /**
+   * Resolves the `?provider=` query param to one of the supported provider options.
+   * Accepts the provider code (e.g. `gcp`, `aws`, `github`) or a slug of the
+   * provider display name (e.g. `google-cloud`, `digital-ocean`), case-insensitive
+   * and ignoring separators, so `Digital-Ocean` matches `DigitalOcean`.
+   */
+  const findProviderOption = (param: string) => {
+    const normalize = (value: string) =>
+      value.toLowerCase().replace(/[^a-z0-9]/g, '')
+
+    const normalizedParam = normalize(param)
+    if (normalizedParam === '') return undefined
+
+    return providerOptions.find(
+      ({ value, label }) =>
+        normalize(value) === normalizedParam ||
+        normalize(label) === normalizedParam
+    )
+  }
+
   const useFormMethods = useForm<MutateCredentialFormData>({
     mode: 'onBlur',
-    defaultValues:
-      !isEditRoute && isDefined(providerParam) && providerOptions.length > 0
-        ? {
-            provider: providerOptions.find(
-              ({ value }) => value === providerParam
-            ) as any,
-            provider_type: providerOptions.find(
-              ({ value }) => value === providerParam
-            )?.credential_type as any,
-            auth_method: undefined,
-          }
-        : {
-            auth_method: undefined,
-          },
   })
   const credentialType = useFormMethods.watch('provider_type')
   const isSourceCredential = credentialType === 'source_provider'
@@ -184,42 +190,42 @@ function CredentialForm({
   const isLoading = (isEditRoute && isLoadingCredential) || isLoadingStaticData
 
   useEffect(() => {
-    if (isEditRoute) {
-      if (!isDefined(credential) || useFormMethods.formState.isDirty) return
+    if (!isEditRoute) return
+    if (!isDefined(credential) || useFormMethods.formState.isDirty) return
 
-      useFormMethods.reset({
-        name: credential.name,
-        provider_type: credential.provider_type,
-        provider: {
-          value: credential.provider.code,
-          label: credential.provider.code_human_readable,
-          icon: credential.provider.code,
-        },
-        auth_method: credential.provider_auth_type,
-      })
-    } else {
-      if (!isDefined(providerParam) || providerOptions.length === 0) return
+    useFormMethods.reset({
+      name: credential.name,
+      provider_type: credential.provider_type,
+      provider: {
+        value: credential.provider.code,
+        label: credential.provider.code_human_readable,
+        icon: credential.provider.code,
+      },
+      auth_method: credential.provider_auth_type,
+    })
+  }, [isEditRoute, credential])
 
-      const currentProvider = useFormMethods.getValues('provider')
+  // Add mode: pre-select the provider from the `?provider=` query param.
+  // This must re-run when the static provider list finishes loading, since on a
+  // cold page load `providerOptions` is empty during the first render.
+  useEffect(() => {
+    if (isEditRoute) return
+    if (!isDefined(providerParam) || providerOptions.length === 0) return
 
-      // If the provider has already been initialized (either by defaultValues or
-      // by the user actively selecting a component), we shouldn't overwrite it
-      // so we avoid locking the user into a single 'providerParam' option.
-      if (isDefined(currentProvider)) return
+    // If the provider has already been set (e.g. the user actively picked one),
+    // don't overwrite it so we avoid locking the user into the `providerParam` option.
+    if (isDefined(useFormMethods.getValues('provider'))) return
 
-      const selectedProvider = providerOptions.find(
-        ({ value }) => value === providerParam
-      )
+    const selectedProvider = findProviderOption(providerParam)
+    if (!isDefined(selectedProvider)) return
 
-      if (selectedProvider) {
-        useFormMethods.setValue('provider', selectedProvider as any)
-        useFormMethods.setValue(
-          'provider_type',
-          selectedProvider.credential_type as any
-        )
-      }
-    }
-  }, [credential])
+    useFormMethods.setValue('provider', selectedProvider as any, {
+      shouldValidate: true,
+    })
+    useFormMethods.setValue('provider_type', selectedProvider.credential_type, {
+      shouldValidate: true,
+    })
+  }, [isEditRoute, providerParam, staticCredentialData])
 
   // Set default auth_method when auth methods are loaded
   useEffect(() => {
