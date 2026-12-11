@@ -8,6 +8,8 @@ import { isResourceId as isModelId } from 'src/utils/isResourceId'
 import type { TypeGuardReadonlyArray } from 'src/utils/typeGuards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
+import { DOCS_PAGE_PATHS } from './docsPages'
+
 type MODEL_TYPES =
   | ResourceTypePlural
   | Extract<DevopnessResourceTypePlural, 'members' | 'invitations' | 'steps'>
@@ -128,10 +130,24 @@ function formatDocFilename({
   return `${operation}-${singularizeModelName(model as string)}`
 }
 
+// A built page that does not exist falls back to its section page, one level
+// up, so the help center shows related docs instead of a "not found" page.
+// When the section is missing too, the built path is kept so the gap stays
+// visible instead of sending users to an unrelated page.
+function resolveExistingDocsPathname(docsPathname: string) {
+  if (DOCS_PAGE_PATHS.has(docsPathname)) return docsPathname
+
+  const sectionPathname = path.dirname(docsPathname)
+  return DOCS_PAGE_PATHS.has(sectionPathname) ? sectionPathname : docsPathname
+}
+
 function buildHelpLinkFromUrl(pageUrl: string = location.pathname) {
   const docsUrl = new URL(import.meta.env.VITE_DEVOPNESS_URL_DOCS)
   const postUrl = new URL(
-    path.join(docsUrl.pathname, buildHelpPathname(pageUrl)),
+    path.join(
+      docsUrl.pathname,
+      resolveExistingDocsPathname(buildHelpPathname(pageUrl))
+    ),
     docsUrl.origin
   )
   return postUrl.href + '/?docusaurus-data-embed&docusaurus-data-theme="light"'
