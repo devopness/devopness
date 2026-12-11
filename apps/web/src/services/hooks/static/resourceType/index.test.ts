@@ -1,8 +1,8 @@
 import '@testing-library/jest-dom'
 
 import { renderHook, waitFor } from '@testing-library/react'
-import { faker } from '@faker-js/faker'
 import { http, HttpResponse } from 'msw'
+import { formatTextToSingular } from 'src/helpers/format'
 import { buildMockUrl } from 'tests-utils/msw/buildMockUrl'
 import { resourceTypesOptionsStaticMock } from 'tests-utils/msw/static/resource-types/responseMock'
 import {
@@ -15,25 +15,31 @@ import { useStaticResourceType } from '.'
 
 describe('useStaticResourceType', () => {
   const resourceTypeTestVariations = resourceTypesOptions.map(
-    (resourceType, index) => ({
-      resourceType,
-      expectedData: resourceTypesOptionsStaticMock[index],
-    })
+    (resourceType) => {
+      const resourceTypeSingular = formatTextToSingular(resourceType)
+
+      return {
+        resourceType,
+        expectedData: resourceTypesOptionsStaticMock.find(
+          (resourceTypeMock) =>
+            resourceTypeMock.resource_type === resourceTypeSingular
+        ),
+      }
+    }
   )
   describe.each(resourceTypeTestVariations)(
     'when "resourceType" is "$resourceType"',
     ({ expectedData, resourceType }) => {
       it('should return data correctly', async () => {
-        const someKeyToForceReFetch = faker.word.words()
+        const someKeyToForceReFetch = `static/resource-types-${resourceType}`
         const { result } = renderHook(() =>
           useStaticResourceType(resourceType, true, someKeyToForceReFetch)
         )
 
         await waitFor(() => {
-          expect(result.current.isLoading).toBeFalsy()
+          expect(result.current.data).toStrictEqual(expectedData)
         })
 
-        expect(result.current.data).toStrictEqual(expectedData)
         expect(result.current.isError).toBeFalsy()
       })
 
@@ -73,7 +79,7 @@ describe('useStaticResourceType', () => {
       })
 
       it('should not fetch data when "fetch" is false', async () => {
-        const someKeyToForceReFetch = faker.word.words()
+        const someKeyToForceReFetch = `static/resource-types-${resourceType}-disabled`
         const { result } = renderHook(() =>
           useStaticResourceType(resourceType, false, someKeyToForceReFetch)
         )

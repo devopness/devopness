@@ -15,8 +15,6 @@ bun install
 cp .env.example .env
 ```
 
-Set `DEVOPNESS_URL_API` and `CLERK_PUBLISHABLE_KEY` in `.env` as needed for your environment.
-
 ## Development
 
 ```bash

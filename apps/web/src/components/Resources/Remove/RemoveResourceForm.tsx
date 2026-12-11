@@ -312,6 +312,7 @@ function RemoveResourceForm<TResourceData = unknown>({
   formDescription,
 }: RemoveResourceContentPropsForComponent<TResourceData>) {
   const navigate = useNavigate()
+  const returnTo = new URLSearchParams(window.location.search).get('returnTo')
   const path = location.pathname
 
   const confirmationFieldName =
@@ -493,6 +494,11 @@ function RemoveResourceForm<TResourceData = unknown>({
     if (isValidAction(actionId)) {
       navigate({ to: `/actions/${actionId}` })
     } else {
+      if (returnTo) {
+        navigate({ to: returnTo })
+        return
+      }
+
       const confirmSuccessRedirectPath = resolveConfirmSuccessRedirectPath({
         path,
         response,
@@ -537,6 +543,11 @@ function RemoveResourceForm<TResourceData = unknown>({
    * Cancels the remove flow.
    */
   const handleConfirmCancel = useCallback(() => {
+    if (returnTo) {
+      navigate({ to: returnTo })
+      return
+    }
+
     navigate({
       to:
         resolveNavigationPath<TResourceData>({
