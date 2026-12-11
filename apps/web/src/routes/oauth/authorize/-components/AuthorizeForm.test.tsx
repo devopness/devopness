@@ -135,12 +135,12 @@ describe('AuthorizeForm', () => {
   it('forwards every parameter from next to the confirm request', async () => {
     const payload = {
       response_type: 'code',
-      client_id: '2935a432-77a1-433a-a344-c92fd1e026ad',
-      code_challenge: 'eyTeQV-euby3RhN-p9CiEEiJBhCG0HTBR2gR5c6K3e4',
+      client_id: 'client-id',
+      code_challenge: 'code-challenge',
       code_challenge_method: 'S256',
       redirect_uri: 'http://127.0.0.1:54321/callback',
-      state: 'rSKvL_3HcaTPnM8y61c3GNsYzAjutQ8JFj5xOTH8ho0',
-      resource: 'https://dev-mcp.devopness.com/mcp',
+      state: 'state',
+      resource: 'https://mcp.example.com/mcp',
       scope: '',
       client_name: 'opencode',
     }
