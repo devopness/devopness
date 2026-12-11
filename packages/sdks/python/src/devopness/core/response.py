@@ -3,6 +3,7 @@ Devopness API Python SDK - Painless essential DevOps to everyone
 """
 
 import json
+from dataclasses import dataclass
 from typing import Any, Generic, TypeVar, cast, get_args, get_origin
 from urllib.parse import parse_qs, urlparse
 from warnings import warn
@@ -13,9 +14,19 @@ from pydantic import ValidationError
 from devopness.base import DevopnessBaseModel
 from devopness.client_state import DEVOPNESS_CLIENT_STATE_EXTENSION_KEY
 
-__all__ = ["DevopnessResponse"]
+__all__ = ["DevopnessResponse", "Pagination"]
 
 T = TypeVar("T")
+
+
+@dataclass(frozen=True)
+class Pagination:
+    """Pagination metadata extracted from an API response."""
+
+    current_page: int
+    per_page: int | None
+    page_count: int
+    has_more_items: bool
 
 
 class _OpaqueResponseData(dict[str, Any]):  # ruff:ignore[subclass-builtin]
@@ -38,16 +49,22 @@ class DevopnessResponse(Generic[T]):
     Attributes:
         status (int): HTTP status code of the response.
         data (T): Parsed response body, optionally deserialized into a model.
-        page_count (int): Total number of pages if pagination headers
+        page_count (int): Deprecated, use ``pagination.page_count`` instead.
+                          Total number of pages if pagination headers
                           are present.
         action_id (Optional[int]): Action ID extracted from the
                                    response headers (if available).
+        pagination (Pagination): Pagination metadata parsed from the
+                                 response Link header and request.
     """
 
     status: int
     data: T
     page_count: int
+    """Deprecated: use `pagination.page_count` instead."""
+
     action_id: int | None
+    pagination: Pagination
     _config: object | None
 
     def __init__(
@@ -69,7 +86,8 @@ class DevopnessResponse(Generic[T]):
         self.status = response.status_code
         self._config = self._extract_config(response)
         self.data = cast(T, self._parse_data(response, model_cls))
-        self.page_count = self._extract_last_page_number(response)
+        self.pagination = self._extract_pagination(response)
+        self.page_count = self.pagination.page_count
         self.action_id = self._parse_action_id(response)
 
     @classmethod
@@ -94,22 +112,25 @@ class DevopnessResponse(Generic[T]):
         result.status = response.status_code
         result._config = result._extract_config(response)
         result.data = cast(T, await result._async_parse_data(response, model_cls))
-        result.page_count = result._extract_last_page_number(response)
+        result.pagination = result._extract_pagination(response)
+        result.page_count = result.pagination.page_count
         result.action_id = result._parse_action_id(response)
 
         return result
 
-    def _extract_last_page_number(self, response: httpx.Response) -> int:
+    @staticmethod
+    def _extract_link_pages(response: httpx.Response) -> dict[str, int]:
         """
-        Extract the last page number from a pagination Link header.
+        Parse the pagination Link header into a mapping of relation to page.
 
         Args:
             response (httpx.Response): The HTTP response object.
 
         Returns:
-            int: The number of the last page, or 1 if it could not
-                  be determined.
+            dict[str, int]: Page numbers keyed by link relation
+                            (e.g. ``first``, ``last``, ``next``, ``prev``).
         """
+        links: dict[str, int] = {}
         link_header = response.headers.get("link", "")
 
         for link in link_header.split(","):
@@ -118,14 +139,71 @@ class DevopnessResponse(Generic[T]):
                 continue
 
             url_part, rel_part = parts[0], parts[1]
-            if rel_part == 'rel="last"':
-                try:
-                    url = urlparse(url_part.strip("<>"))
-                    page_values = parse_qs(url.query).get("page")
-                    return int(page_values[0]) if page_values else 1
-                except (ValueError, IndexError):
-                    return 1
-        return 1
+            rel = rel_part.removeprefix('rel="').removesuffix('"')
+            try:
+                url = urlparse(url_part.strip("<>"))
+                page_values = parse_qs(url.query).get("page")
+                if page_values:
+                    links[rel] = int(page_values[0])
+            except ValueError:
+                continue
+
+        return links
+
+    @staticmethod
+    def _extract_per_page(response: httpx.Response) -> int | None:
+        """
+        Extract the ``per_page`` query parameter from the originating request.
+
+        Args:
+            response (httpx.Response): The HTTP response object.
+
+        Returns:
+            Optional[int]: The requested page size, or None if unavailable.
+        """
+        try:
+            request = response.request
+        except RuntimeError:
+            return None
+
+        per_page_values = parse_qs(urlparse(str(request.url)).query).get("per_page")
+        if not per_page_values:
+            return None
+
+        try:
+            return int(per_page_values[0])
+        except ValueError:
+            return None
+
+    def _extract_pagination(self, response: httpx.Response) -> Pagination:
+        """
+        Build pagination metadata from the Link header and the request.
+
+        Args:
+            response (httpx.Response): The HTTP response object.
+
+        Returns:
+            Pagination: Metadata describing the current page and its
+                        neighbours.
+        """
+        links = self._extract_link_pages(response)
+        page_count = links.get("last", 1)
+        next_page = links.get("next")
+        prev_page = links.get("prev")
+
+        if next_page is not None:
+            current_page = next_page - 1
+        elif prev_page is not None:
+            current_page = prev_page + 1
+        else:
+            current_page = page_count
+
+        return Pagination(
+            current_page=current_page,
+            per_page=self._extract_per_page(response),
+            page_count=page_count,
+            has_more_items=next_page is not None,
+        )
 
     def _parse_action_id(self, response: httpx.Response) -> int | None:
         """

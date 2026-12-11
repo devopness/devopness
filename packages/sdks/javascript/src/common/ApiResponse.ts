@@ -1,31 +1,64 @@
 import { AxiosResponse } from "axios";
 import parseLinkHeader from "parse-link-header";
 
+interface ApiLink {
+  page: number;
+}
+
 interface ApiLinks {
-  last: {
-    page: number;
-  };
+  first?: ApiLink;
+  last?: ApiLink;
+  next?: ApiLink;
+  prev?: ApiLink;
+}
+
+export interface Pagination {
+  currentPage: number;
+  perPage: number | null;
+  pageCount: number;
+  hasMoreItems: boolean;
 }
 
 export class ApiResponse<T> {
   actionId?: number;
   data: T;
+  /** @deprecated Use pagination.pageCount instead. */
   pageCount: number;
+  pagination: Pagination;
   status: number;
 
   constructor(axiosResp: AxiosResponse<T>) {
     this.status = axiosResp.status;
     this.data = axiosResp.data;
-    this.pageCount = 1;
 
-    if (axiosResp.headers) {
-      const linkHeader = parseLinkHeader(axiosResp.headers.link) as ApiLinks | null;
-      this.pageCount = Number(linkHeader?.last?.page) || 1;
+    const linkHeader = axiosResp.headers
+      ? (parseLinkHeader(axiosResp.headers.link) as ApiLinks | null)
+      : null;
 
-      if (axiosResp.headers["x-devopness-action-id"]) {
-        // axios headers are intentionally lower cased, as per https://github.com/axios/axios/issues/413
-        this.actionId = Number(axiosResp.headers["x-devopness-action-id"]);
-      }
+    const lastPage = Number(linkHeader?.last?.page) || 1;
+    const nextPage = Number(linkHeader?.next?.page) || undefined;
+    const prevPage = Number(linkHeader?.prev?.page) || undefined;
+    const requestParams = axiosResp.config?.params as { per_page?: number } | undefined;
+    const perPage = Number(requestParams?.per_page) || null;
+
+    let currentPage = lastPage;
+    if (nextPage) {
+      currentPage = nextPage - 1;
+    } else if (prevPage) {
+      currentPage = prevPage + 1;
+    }
+
+    this.pageCount = lastPage;
+    this.pagination = {
+      currentPage,
+      perPage,
+      pageCount: lastPage,
+      hasMoreItems: Boolean(nextPage),
+    };
+
+    if (axiosResp.headers?.["x-devopness-action-id"]) {
+      // axios headers are intentionally lower cased, as per https://github.com/axios/axios/issues/413
+      this.actionId = Number(axiosResp.headers["x-devopness-action-id"]);
     }
   }
 }

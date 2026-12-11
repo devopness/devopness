@@ -77,3 +77,87 @@ test("ApiResponse has the correct action id value", () => {
 
   expect(response.actionId).toBe(54321);
 });
+
+const buildResponse = (link?: string, perPage?: number): AxiosResponse<null> =>
+  ({
+    data: null,
+    status: 200,
+    statusText: "OK",
+    config: {
+      params: perPage === undefined ? {} : { per_page: perPage },
+    } as AxiosRequestConfig,
+    headers: link ? { link } : {},
+  }) as AxiosResponse<null>;
+
+const pageLink = (page: number) => `https://test.com/path?page=${page}`;
+
+test("ApiResponse exposes pagination on the first page", () => {
+  const response = new ApiResponse<null>(
+    buildResponse(
+      `<${pageLink(1)}>; rel="first", <${pageLink(2)}>; rel="next", <${pageLink(5)}>; rel="last"`,
+      15
+    )
+  );
+
+  expect(response.pageCount).toBe(5);
+  expect(response.pagination).toEqual({
+    currentPage: 1,
+    perPage: 15,
+    pageCount: 5,
+    hasMoreItems: true,
+  });
+});
+
+test("ApiResponse exposes pagination on a middle page", () => {
+  const response = new ApiResponse<null>(
+    buildResponse(
+      `<${pageLink(1)}>; rel="first", <${pageLink(1)}>; rel="prev", <${pageLink(3)}>; rel="next", <${pageLink(5)}>; rel="last"`
+    )
+  );
+
+  expect(response.pagination).toEqual({
+    currentPage: 2,
+    perPage: null,
+    pageCount: 5,
+    hasMoreItems: true,
+  });
+});
+
+test("ApiResponse exposes pagination on the last page", () => {
+  const response = new ApiResponse<null>(
+    buildResponse(
+      `<${pageLink(1)}>; rel="first", <${pageLink(4)}>; rel="prev", <${pageLink(5)}>; rel="last"`
+    )
+  );
+
+  expect(response.pagination).toEqual({
+    currentPage: 5,
+    perPage: null,
+    pageCount: 5,
+    hasMoreItems: false,
+  });
+});
+
+test("ApiResponse exposes pagination on a single page", () => {
+  const response = new ApiResponse<null>(
+    buildResponse(`<${pageLink(1)}>; rel="first", <${pageLink(1)}>; rel="last"`)
+  );
+
+  expect(response.pagination).toEqual({
+    currentPage: 1,
+    perPage: null,
+    pageCount: 1,
+    hasMoreItems: false,
+  });
+});
+
+test("ApiResponse exposes default pagination without Link header", () => {
+  const response = new ApiResponse<null>(buildResponse());
+
+  expect(response.pagination).toEqual({
+    currentPage: 1,
+    perPage: null,
+    pageCount: 1,
+    hasMoreItems: false,
+  });
+});
