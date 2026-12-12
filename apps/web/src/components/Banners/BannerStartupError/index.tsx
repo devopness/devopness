@@ -1,5 +1,5 @@
 import { Button } from '@devopness/ui-react'
-import { BannerShell } from 'src/components/BannerShell'
+import { BannerShell } from 'src/components/Banners/BannerShell'
 import type { BrowserEnvIssue } from 'src/helpers/browserEnv'
 
 interface BannerStartupErrorProps {

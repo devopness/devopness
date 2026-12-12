@@ -1,8 +1,8 @@
 import React from 'react'
 import type { FallbackProps } from 'react-error-boundary'
 import { Button } from '@devopness/ui-react'
-import { BannerShell } from 'src/components/BannerShell'
-import { BannerErrorTechnicalDetails } from 'src/routing/templates/BannerErrorTechnicalDetails'
+import { BannerShell } from 'src/components/Banners/BannerShell'
+import { BannerErrorTechnicalDetails } from 'src/components/Banners/BannerErrorTechnicalDetails'
 
 /**
  * BannerErrorBoundary is the visible fallback for runtime crashes.

@@ -9,7 +9,7 @@ import {
   MAX_RESOURCES_PER_PAGE,
 } from 'src/constants/resourceTypes'
 import { usePagination } from 'src/hooks/usePagination'
-import { BannerNotFoundContent as NotFound } from 'src/routing/templates/BannerNotFound'
+import { BannerNotFoundContent as NotFound } from 'src/components/Banners/BannerNotFound'
 import { useEnvironment } from 'src/services/hooks/environment'
 import { useServers } from 'src/services/hooks/servers'
 import { joinPaths } from 'src/utils/joinPaths'

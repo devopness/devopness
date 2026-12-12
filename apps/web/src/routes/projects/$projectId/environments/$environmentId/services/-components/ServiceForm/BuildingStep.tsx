@@ -3,7 +3,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { Label, RadioSelectCards, FormText, Select } from '@devopness/ui-react'
 import { useStaticServices } from '@hooks/static'
 import { Controller, useFormContext } from 'react-hook-form'
-import { BannerErrorBoundary } from 'src/routing/templates/BannerErrorBoundary'
+import { BannerErrorBoundary } from 'src/components/Banners/BannerErrorBoundary'
 
 import type { ServiceFormData } from '.'
 

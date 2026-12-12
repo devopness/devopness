@@ -4,7 +4,7 @@ import { useAuth } from 'src/services/clerk/auth'
 import { parseRedirectUri } from 'src/utils/oauthRedirectUri'
 
 import { saveCompletion } from './completionStorage'
-import { StatusBanner } from './StatusBanner'
+import { StatusBanner } from 'src/components/Banners/StatusBanner/StatusBanner'
 
 type AuthorizeError =
   | 'missing_params'

@@ -16,7 +16,7 @@ import {
 } from 'src/constants/resourceTypes'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import { BannerNotFoundContent as NotFound } from 'src/routing/templates/BannerNotFound'
+import { BannerNotFoundContent as NotFound } from 'src/components/Banners/BannerNotFound'
 import { useAuth } from 'src/services/clerk/auth'
 import { useOrganization } from 'src/services/hooks/organizations'
 import { resolveCardContentProps } from 'src/utils/resolveCardContentProps'

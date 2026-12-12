@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { useLocation } from '@tanstack/react-router'
-import { BannerShell } from 'src/components/BannerShell'
+import { BannerShell } from 'src/components/Banners/BannerShell'
 import { useEventListener } from 'src/hooks/useEventListener'
-import { BannerErrorTechnicalDetails } from 'src/routing/templates/BannerErrorTechnicalDetails'
+import { BannerErrorTechnicalDetails } from 'src/components/Banners/BannerErrorTechnicalDetails'
 
 /**
  * BannerServerErrorContent shows the banner body for API 500 errors.

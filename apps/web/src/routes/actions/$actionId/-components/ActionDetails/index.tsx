@@ -4,7 +4,7 @@ import { useParams } from '@tanstack/react-router'
 import { DEVOPNESS_API_RESPONSES } from 'src/constants/responses'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { usePrevious } from 'src/hooks/usePrevious'
-import { BannerUpgradePlanContent as BannerUpgradePlan } from 'src/routing/templates/BannerUpgradePlan'
+import { BannerUpgradePlanContent as BannerUpgradePlan } from 'src/components/Banners/BannerUpgradePlan'
 import { useAction } from 'src/services/hooks/action'
 import { joinPaths } from 'src/utils/joinPaths'
 import {
