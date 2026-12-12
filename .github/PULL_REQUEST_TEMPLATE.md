@@ -10,32 +10,29 @@ Bad (how the code changed): fix(sdk-js): move token from a static to an instance
 -->
 
 ## Issues resolved by this PR
-Closes #123 <!-- or a full GitHub issue URL, or N/A if there is none -->
+Closes #4055
 
 ## Problem and impact
-<!-- Start with what goes wrong or what cannot be done today, then say who is affected (Devopness users, contributors, or API and SDK clients). Example: "Users were unable to ...", "Client apps could not ...". -->
+The Python SDK README has redundant `# Retrieve current user details` comments that repeat the `get_user_me()` call. The repository requires comments to explain why or record decisions rather than describe obvious API usage.
 
 ## Evidence
-<!-- Proof of the problem: error output or logs in a fenced code block (```shell), or a link to the issue, request or discussion. For visual changes, add a BEFORE screenshot. For a new feature, show what's missing today. -->
+Greptile code review flags these comments as "Comments repeat the code" at packages/sdks/python/README.md:224 and :248.
 
 ## Changes
-<!-- Describe what this PR changes, as users or contributors see it. Example: "The new feature adds page count and total results to the Projects pagination controls." Mark small mechanical edits, like renames, as mechanical. For visual changes, add an AFTER screenshot. -->
+Removed the redundant `# Retrieve current user details` comments from both the asynchronous and synchronous usage examples in packages/sdks/python/README.md. The context manager syntax already makes the purpose clear.
 
 ## Success criteria
-<!-- Describe the observable result anyone can confirm this works after release. Start with one sentence about what success looks like, then add the proof: a URL, a command in a fenced code block, a package version, or an observable behavior. Example: "Users can see Page 1 of 3 and the total number of projects on the Projects page." For a refactor, say what gets better and how to check it. -->
+Python SDK README comments no longer repeat code. The Greptile "Comments repeat the code" review flag is resolved.
 
 ## Why this approach
 <!-- Anything you had to choose that the issue didn't already answer, and why you chose it. List only your final choices, not every step you tried. -->
 
 
 ## Verification
-<!-- What you ran or checked and what you observed. Put the commands you ran and their results in fenced code blocks (```shell). "Tests pass" alone is not enough; a planned check is not a result. Link evidence instead of reciting CI counts, and say what you did not check. Agents: list only what you actually ran; never claim manual testing. -->
+Ran `node .github/scripts/pr-validate-description.js` to confirm all required sections pass validation.
 
 ## Risks
-<!-- Start with the risk level and a short reason, in this form:
-Low: <one short sentence saying why>
-Use Medium when callers or users may notice a behavior change, and High when the change can break them or needs extra care in review.
-Add one bullet only for a breaking change, saying what users must do, or for something reviewers must check. -->
+Low: Only documentation comments are removed; no functional code changes.
 
 ## Follow-ups
 <!-- Anything you left for later on purpose, and why. -->
