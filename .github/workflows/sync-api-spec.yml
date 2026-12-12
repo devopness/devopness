@@ -60,8 +60,6 @@ jobs:
           fi
 
       - name: Import auto generated models
-        env:
-          API_DOCS_S3_URI: ${{ secrets.API_DOCS_S3_URI }}
         run: bash .github/scripts/sync-api-spec-import-auto-generated-models.sh
 
       - name: Detect generated changes

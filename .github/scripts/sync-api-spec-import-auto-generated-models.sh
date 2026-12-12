@@ -14,7 +14,6 @@ set -euo pipefail
 # Required environment variables after sourcing `.env`:
 #   CREDENTIAL_AWS_ACCESS_KEY_ID
 #   CREDENTIAL_AWS_SECRET_ACCESS_KEY
-#   API_DOCS_S3_URI (provided by the workflow secret, or set locally in `.env`)
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 API_DOCS_DIR="${ROOT_DIR}/apps/api-docs"
@@ -29,8 +28,7 @@ export AWS_ACCESS_KEY_ID="${CREDENTIAL_AWS_ACCESS_KEY_ID}"
 export AWS_SECRET_ACCESS_KEY="${CREDENTIAL_AWS_SECRET_ACCESS_KEY}"
 export AWS_DEFAULT_REGION=us-east-1
 
-: "${API_DOCS_S3_URI:?API_DOCS_S3_URI must be set to the generated docs zip location}"
-aws s3 cp "${API_DOCS_S3_URI}" ./docs/api-docs.zip
+aws s3 cp s3://devopness-api-docs/api-docs.zip ./docs/api-docs.zip
 rm -rf ./docs/spec/auto-generated
 unzip -o -q ./docs/api-docs.zip -d ./docs/spec
 
