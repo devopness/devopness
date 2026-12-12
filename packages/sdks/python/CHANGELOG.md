@@ -1,5 +1,20 @@
 # @devopness/sdk-python
 
+## 2.8.15
+
+### Patch Changes
+
+- [#4051](https://github.com/devopness/devopness/pull/4051) [`da61ddf`](https://github.com/devopness/devopness/commit/da61ddf7019b6afb8c882c040a40ec640b77911a) Thanks [@akysil](https://github.com/akysil)! - Python SDK contributors can find the lint, format, and unit test commands in the README's Development section without looking up the Makefile targets. For example, run `make test-unit` from `packages/sdks/python` to verify a local change.
+
+- [#4054](https://github.com/devopness/devopness/pull/4054) [`0677945`](https://github.com/devopness/devopness/commit/06779459f2e95c59041cdc4ec75416c9e58a9fbe) Thanks [@goat3101](https://github.com/goat3101)! - Support `with` on `DevopnessClient` and `async with` on `DevopnessClientAsync` so the underlying HTTP client is closed automatically when exiting the context block, including when an exception is raised.
+
+- [#4056](https://github.com/devopness/devopness/pull/4056) [`a76497a`](https://github.com/devopness/devopness/commit/a76497aa1762d779d18f567310bdf894b2755a17) Thanks [@flaviomartil](https://github.com/flaviomartil)! - Update the README examples to use `with` on `DevopnessClient` and `async with` on `DevopnessClientAsync` so the client is closed automatically when the block ends. Readers copying the examples no longer need a `try`/`finally` block with `close()` or `aclose()`. Existing code that closes the client manually continues to work, so no migration action is required.
+
+  ```py
+  with DevopnessClient(config) as devopness:
+      current_user = devopness.users.get_user_me()
+  ```
+
 ## 2.8.14
 
 ### Patch Changes
