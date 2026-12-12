@@ -8,48 +8,74 @@ const authorizeBadge = {
   backgroundColor: getColor('purple.100'),
 }
 
-type GenerateBreadcrumbProps = Parameters<BreadcrumbGenerator['generate']>[0]
-
-function generateAuthorizationBreadcrumb(
-  { staticData: data }: GenerateBreadcrumbProps,
-  subcrumbLabel: string
-) {
-  return {
-    meta: {
-      breadcrumbsStyle: data.breadcrumbsStyle,
-      breadcrumbs: [
-        ...data.sharedBreadcrumbs,
-        {
-          label: 'Authorize',
-          badge: authorizeBadge,
-          onClick: () => {},
-          list: [],
-        },
-      ],
-      subcrumbs: [
-        {
-          label: subcrumbLabel,
-          list: [],
-        },
-      ],
-    },
-  }
-}
-
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex: '/oauth/authorize[/]?$',
-    generate: (props) =>
-      generateAuthorizationBreadcrumb(props, 'OAuth Authorize'),
+    generate: ({ staticData: data }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label: 'Authorize',
+            badge: authorizeBadge,
+            onClick: () => {},
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: 'OAuth Authorize',
+            list: [],
+          },
+        ],
+      },
+    }),
   },
   {
     regex: '/oauth/authorize/completed[/]?$',
-    generate: (props) =>
-      generateAuthorizationBreadcrumb(props, 'Authorization complete'),
+    generate: ({ staticData: data }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label: 'Authorize',
+            badge: authorizeBadge,
+            onClick: () => {},
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: 'Authorization complete',
+            list: [],
+          },
+        ],
+      },
+    }),
   },
   {
     regex: '/oauth/authorize/canceled[/]?$',
-    generate: (props) =>
-      generateAuthorizationBreadcrumb(props, 'Authorization canceled'),
+    generate: ({ staticData: data }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label: 'Authorize',
+            badge: authorizeBadge,
+            onClick: () => {},
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: 'Authorization canceled',
+            list: [],
+          },
+        ],
+      },
+    }),
   },
 ]
