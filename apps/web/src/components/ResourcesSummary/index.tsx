@@ -159,6 +159,7 @@ type ResourcesSummaryProps = Partial<ResourceSummaryTableProps> & {
   onLink?: () => void
   /** Type of the primary action to be displayed in the header. */
   primaryActionType?: string
+  compact?: boolean
 }
 
 /*
@@ -776,6 +777,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     onAdd,
     onLink,
     primaryActionType,
+    compact,
     emptyPageProps,
     isLoading = false,
     pagination,
@@ -851,7 +853,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
         isLoading={isLoading}
         pageCount={pageCount}
         pagination={pagination}
-        paddingTop="40px"
+        paddingTop={compact ? '8px' : '40px'}
         onAdd={onAdd}
         onLink={onLink}
         primaryActionType={primaryActionType}
@@ -882,6 +884,15 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
       disabledDeployTooltipMessage={props.disabledDeployTooltipMessage}
       actions={props.actions}
       resourceTypeHumanReadable={props.resourceTypeHumanReadable}
+      tableProps={
+        compact
+          ? {
+              ...props.tableProps,
+              smallContainer: true,
+              padding: '0 0 4px',
+            }
+          : undefined
+      }
     />
   )
 }

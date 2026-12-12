@@ -37,12 +37,14 @@ type VariablesSummaryTableProps = Pick<
   'projectId' | 'environmentId' | 'resourceType' | 'resourceId'
 > & {
   type?: 'files' | 'variables'
+  compact?: boolean
 }
 
 function VariablesSummaryTable({
   resourceType: resourceTypePlural,
   resourceId,
   type = 'variables',
+  compact,
 }: VariablesSummaryTableProps) {
   const navigate = useNavigate()
   const currentPathname = window.location.pathname as `/${string}/${string}`
@@ -156,6 +158,7 @@ function VariablesSummaryTable({
 
     return (
       <EmptyPage
+        compact={compact}
         icon={resourceTypeToIcon[formatTextToSingular(type)]}
         title={`No ${variableTypeHumanReadable} linked to this ${resourceTypeHumanReadable} yet`}
         subtitle={emptyPageSubtitle}
@@ -174,6 +177,7 @@ function VariablesSummaryTable({
 
   return (
     <ResourcesSummary
+      compact={compact}
       data={tableData.map((data) => {
         const detailsPageUrl = isValidResourceId(data.id)
           ? (joinPaths([currentPathname, type, String(data.id) as any]) as any)

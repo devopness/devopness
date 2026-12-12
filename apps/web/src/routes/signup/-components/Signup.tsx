@@ -1,4 +1,4 @@
-import { SignUp as ClerkSignUp } from '@clerk/clerk-react'
+import { SignUp as ClerkSignUp } from '@clerk/react'
 import { Cover } from '@devopness/ui-react'
 import { getAssetURLFor } from 'src/helpers/assets'
 

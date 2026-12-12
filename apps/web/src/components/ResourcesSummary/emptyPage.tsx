@@ -145,6 +145,7 @@ const resourceTypePluralToDescription = {
 
 type EmptyTabProps = {
   icon: Icon | undefined
+  compact?: boolean
   title: string
   subtitle?: string
   description?: string
@@ -161,30 +162,37 @@ type EmptyTabProps = {
 
 function EmptyPage({
   buttonProps: { disabledTooltip, ...buttonProps },
+  compact = false,
   ...props
 }: EmptyTabProps) {
+  const Title = compact ? 'span' : 'h1'
+
   return (
     <div
       style={{
         display: 'flex',
-        justifyContent: 'center',
+        justifyContent: compact ? 'flex-start' : 'center',
         alignItems: 'center',
         fontFamily: getFont('roboto'),
         color: getColor('blue.800'),
-        height: '70vh',
-        padding: '0 16px',
+        height: compact ? 'auto' : '70vh',
+        padding: compact ? '8px 0' : '0 16px',
         boxSizing: 'border-box',
       }}
     >
       <div
         style={{
           display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'start',
-          gap: '1.875rem',
+          flexDirection: compact ? 'row' : 'column',
+          justifyContent: compact ? 'space-between' : 'start',
+          alignItems: compact ? 'center' : undefined,
+          flexWrap: compact ? 'wrap' : undefined,
+          width: compact ? '100%' : undefined,
+          gap: compact ? '12px' : '1.875rem',
         }}
       >
         <div
+          hidden={compact}
           style={{
             /**
              * TODO: Remove this filter after resolving DVN-15573
@@ -222,7 +230,7 @@ function EmptyPage({
           {isDefined(props.icon) &&
             iconLoader(props.icon, ICON_SIZE, getColor('purple.275'))}
         </div>
-        <h1
+        <Title
           style={{
             margin: '0',
             fontSize: '1rem',
@@ -231,8 +239,8 @@ function EmptyPage({
           }}
         >
           {props.title}
-        </h1>
-        {isDefined(props.subtitle || props.description) && (
+        </Title>
+        {!compact && isDefined(props.subtitle || props.description) && (
           <div
             style={{
               display: 'flex',
