@@ -203,6 +203,30 @@ class TestDevopnessClient(unittest.TestCase):
         state.close()
         self.assertIsNone(state.http_client)
 
+    @patch("httpx.Client.close")
+    def test_context_manager_closes_http_client_on_exit(
+        self,
+        mock_close: Mock,
+    ) -> None:
+        with DevopnessClient() as devopness:
+            self.assertIsNotNone(devopness._state.http_client)
+            mock_close.assert_not_called()
+
+        mock_close.assert_called_once()
+        self.assertIsNone(devopness._state.http_client)
+
+    @patch("httpx.Client.close")
+    def test_context_manager_closes_http_client_on_exception(
+        self,
+        mock_close: Mock,
+    ) -> None:
+        with self.assertRaises(RuntimeError), DevopnessClient() as devopness:
+            self.assertIsNotNone(devopness._state.http_client)
+            raise RuntimeError("boom")
+
+        mock_close.assert_called_once()
+        self.assertIsNone(devopness._state.http_client)
+
 
 class TestDevopnessClientAsync(unittest.IsolatedAsyncioTestCase):
     async def test_client_has_expected_services(self) -> None:
@@ -369,3 +393,28 @@ class TestDevopnessClientAsync(unittest.IsolatedAsyncioTestCase):
 
         await state.aclose()
         self.assertIsNone(state.http_client_async)
+
+    @patch("httpx.AsyncClient.aclose")
+    async def test_async_context_manager_closes_http_client_on_exit(
+        self,
+        mock_aclose: Mock,
+    ) -> None:
+        async with DevopnessClientAsync() as devopness:
+            self.assertIsNotNone(devopness._state.http_client_async)
+            mock_aclose.assert_not_called()
+
+        mock_aclose.assert_called_once()
+        self.assertIsNone(devopness._state.http_client_async)
+
+    @patch("httpx.AsyncClient.aclose")
+    async def test_async_context_manager_closes_http_client_on_exception(
+        self,
+        mock_aclose: Mock,
+    ) -> None:
+        with self.assertRaises(RuntimeError):
+            async with DevopnessClientAsync() as devopness:
+                self.assertIsNotNone(devopness._state.http_client_async)
+                raise RuntimeError("boom")
+
+        mock_aclose.assert_called_once()
+        self.assertIsNone(devopness._state.http_client_async)
