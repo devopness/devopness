@@ -28,6 +28,10 @@ export AWS_ACCESS_KEY_ID="${CREDENTIAL_AWS_ACCESS_KEY_ID}"
 export AWS_SECRET_ACCESS_KEY="${CREDENTIAL_AWS_SECRET_ACCESS_KEY}"
 export AWS_DEFAULT_REGION=us-east-1
 
-npm run api-docs-zip-download
-npm run api-docs-zip-extract
-npm run api-docs-make-description-files
+aws s3 cp s3://devopness-api-docs/api-docs.zip ./docs/api-docs.zip
+rm -rf ./docs/spec/auto-generated
+./node_modules/.bin/extract-zip ./docs/api-docs.zip "$(pwd)/docs/spec"
+
+for endpoint in $(find docs/spec/auto-generated/endpoints -type f); do
+  touch -a "docs/spec/descriptions/$(basename "${endpoint%.yaml}").md"
+done

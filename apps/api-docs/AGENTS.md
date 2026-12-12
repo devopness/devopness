@@ -6,10 +6,10 @@ Action-oriented guidance for AI agents and contributors working in `apps/api-doc
 
 ```bash
 npm ci
-npm run api-build-spec   # assemble and validate the spec
-npm run api-docs-serve   # serve the docs at http://localhost:9090
-npm test                 # Jest unit tests
-npm run api-test         # Dredd tests; needs a live backend and credentials
+npm run spec:build   # assemble and validate the spec
+npm run dev          # serve the docs at http://localhost:9090
+npm test             # Jest unit tests
+npm run test:api     # Dredd tests; needs a live backend and credentials
 ```
 
 ## Layout
@@ -27,7 +27,7 @@ Endpoint and model files under `docs/spec/auto-generated/` are regenerated from 
 
 ## Testing
 
-`npm run api-build-spec` checks TypeScript, tags, model references, and Swagger validation. `npm test` runs the unit tests. Dredd calls a live Devopness backend and needs the credentials listed in `.env.example`; see [automated_testing.md](automated_testing.md). Contributors without backend access can still build and validate the spec.
+`npm run spec:build` checks TypeScript, tags, model references, and Swagger validation. `npm test` runs the unit tests. Dredd calls a live Devopness backend and needs the credentials listed in `.env.example`; see [automated_testing.md](automated_testing.md). Contributors without backend access can still build and validate the spec.
 
 ## Spec conventions
 
