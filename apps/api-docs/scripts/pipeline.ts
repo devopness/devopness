@@ -149,9 +149,6 @@ function buildDreddSpec(): void {
   run("node", ["src/utils/create-dredd-compatible-openapi-v2.js"]);
 }
 
-/**
- * Renders the static documentation page from the validated spec.
- */
 function buildSite(): void {
   run("redoc-cli", [
     "build",
@@ -165,9 +162,6 @@ function buildSite(): void {
   ]);
 }
 
-/**
- * Fails the build when the generated page outgrows the size budget.
- */
 function checkSize(): void {
   const sizeMb = statSync(path.join(root, "public/index.html")).size / (1024 * 1024);
 
@@ -199,9 +193,6 @@ function syncSharedSpec(): void {
   run("node", ["src/utils/resolve-descriptions-in-json-spec.js", specJson, docsSpec]);
 }
 
-/**
- * Builds the spec and serves the documentation locally on port 9090.
- */
 function serve(): void {
   buildSpec();
 
