@@ -15,6 +15,8 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const specFile = "docs/build/api-docs-output.yaml";
 const dreddSpecFile = "docs/build/api-docs-output-v2.yaml";
+// Budget for the generated single-file site. It was 2 MB until #577 raised it
+// when the generated spec outgrew that cap; keep it explicit so a jump is reviewed.
 const maxSpecSizeMb = 15;
 
 type Stage =
@@ -86,6 +88,8 @@ function buildDreddSpec(): void {
     {
       cwd: root,
       encoding: "utf8",
+      // api-spec-converter writes the full document to stdout; the current spec
+      // is about 0.7 MB, so this leaves headroom while still bounding the buffer.
       maxBuffer: 128 * 1024 * 1024,
     },
   );

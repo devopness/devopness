@@ -5,7 +5,8 @@ const YAML = require('js-yaml');
 const fileWithDescriptions = path.join(__dirname, "./../../docs/build/api-docs-output-v2.yaml")
 const fileWithoutDescriptions = path.join(__dirname, "./../../docs/build/api-docs-output-v2-without-descriptions.yaml")
 
-// ensure old output file is removed
+// Best-effort cleanup: a fresh checkout has no output file, and reruns must not
+// keep a Dredd spec produced from an older document.
 fs.rmSync(fileWithoutDescriptions, { force: true });
 
 // TODO: Once Dredd can reliably consume OpenAPI v3 for this repo, remove this
@@ -56,6 +57,7 @@ function removeDeepObjectFilterParameters(input) {
 }
 
 var input = fs.readFileSync(fileWithDescriptions, 'utf8');
+// Description refs span multiple lines, so a line-based sed cannot match the whole block.
 var output = removeDeepObjectFilterParameters(
   input.replace(/description:\n.*\$ref: (>-\n|\s*).*\.\.\/spec\/descriptions\/.*\.md/g, '')
 );
