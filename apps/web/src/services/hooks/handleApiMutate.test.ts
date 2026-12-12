@@ -60,4 +60,27 @@ describe('useHandleApiMutate', () => {
 
     expect(isApiUnavailable()).toBe(false)
   })
+
+  it('calls the error callback instead of the 404 event when handle404Locally is set', async () => {
+    const dispatchSpy = jest.spyOn(document, 'dispatchEvent')
+    dispatchSpy.mockClear()
+    const onError = jest.fn()
+    const { result } = renderHook(() => useHandleApiMutate())
+
+    await act(async () => {
+      await result.current.apiMutate(
+        () => Promise.reject({ status: 404, message: 'Not found' }),
+        jest.fn(),
+        onError,
+        { handle404Locally: true }
+      )
+    })
+
+    expect(onError).toHaveBeenCalledWith(
+      expect.objectContaining({ status: 404 })
+    )
+    expect(dispatchSpy).not.toHaveBeenCalledWith(
+      expect.objectContaining({ type: '@devopness-404-API-Error' })
+    )
+  })
 })

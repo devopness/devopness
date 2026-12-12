@@ -55,13 +55,25 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
     }
 
     if (isPublicAccept) {
-      acceptInvitation(invitationId, token, onSuccess, (err) => {
-        setError(err.message)
-      })
+      acceptInvitation(
+        invitationId,
+        token,
+        onSuccess,
+        (err) => {
+          setError(err.message)
+        },
+        // An old invitation answers 404; show the invitation state, not the global banner.
+        { handle404Locally: true }
+      )
     } else {
-      acceptAuthenticated(invitationId, onSuccess, (err) => {
-        setError(err.message)
-      })
+      acceptAuthenticated(
+        invitationId,
+        onSuccess,
+        (err) => {
+          setError(err.message)
+        },
+        { handle404Locally: true }
+      )
     }
   }
 

@@ -106,13 +106,15 @@ const useTeam = (
         ReturnType<typeof devopnessApi.teamInvitations.acceptTeamInvitation>
       >
     ) => void,
-    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void,
+    options?: { handle404Locally?: boolean }
   ) => {
     apiMutate(
       () =>
         devopnessApi.teamInvitations.acceptTeamInvitation(invitationId, token),
       callbackSuccess,
-      callbackError
+      callbackError,
+      options
     )
   }
 
