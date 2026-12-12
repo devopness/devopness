@@ -429,19 +429,58 @@ function ProgressViewerTable({
     return <div />
   }
 
-  const [expandedRows, setExpandedRows] = useState<Record<string, boolean>>(
-    () => getInitiallyExpandedRows(progressViewerTableData)
+  const defaultExpandedRows = useMemo(
+    () => getInitiallyExpandedRows(progressViewerTableData),
+    [progressViewerTableData]
   )
 
+  const [expansion, setExpansion] = useState({
+    actionId: openedAction?.id,
+    defaultRows: defaultExpandedRows,
+    rows: defaultExpandedRows,
+  })
+
+  /**
+   * Polling can mark a step as failed or add steps after the page was opened.
+   * Adjust the expansion state while rendering so the table receives the new
+   * rows and their default expansion in the same commit, preserving manual
+   * toggles for rows that were already visible.
+   */
+  if (expansion.actionId !== openedAction?.id) {
+    setExpansion({
+      actionId: openedAction?.id,
+      defaultRows: defaultExpandedRows,
+      rows: defaultExpandedRows,
+    })
+  } else if (expansion.defaultRows !== defaultExpandedRows) {
+    const newlyExpandedRows = Object.keys(defaultExpandedRows).filter(
+      (rowId) => !expansion.defaultRows[rowId]
+    )
+
+    setExpansion({
+      ...expansion,
+      defaultRows: defaultExpandedRows,
+      rows:
+        newlyExpandedRows.length === 0
+          ? expansion.rows
+          : {
+              ...expansion.rows,
+              ...Object.fromEntries(
+                newlyExpandedRows.map((rowId) => [rowId, true])
+              ),
+            },
+    })
+  }
+
   const toggleExpandedRow = useCallback((rowId: string) => {
-    setExpandedRows((previousExpandedRows) => {
-      const nextExpandedRows = { ...previousExpandedRows }
+    setExpansion((previousExpansion) => {
+      const nextExpandedRows = { ...previousExpansion.rows }
       if (nextExpandedRows[rowId]) {
         delete nextExpandedRows[rowId]
       } else {
         nextExpandedRows[rowId] = true
       }
-      return nextExpandedRows
+      return { ...previousExpansion, rows: nextExpandedRows }
     })
   }, [])
 
@@ -678,10 +717,6 @@ function ProgressViewerTable({
       ? undefined
       : 'indented'
 
-  useEffect(() => {
-    setExpandedRows(getInitiallyExpandedRows(progressViewerTableData))
-  }, [openedAction?.id, progressViewerTableData.length])
-
   return (
     <FlexContainer>
       <DrawerContainer $active={hasRelatedActions}>
@@ -698,7 +733,7 @@ function ProgressViewerTable({
           hoverColor={currentRoute().background}
           layout={layout}
           customSubRowInjection={customSubRowInjection}
-          state={{ expanded: expandedRows }}
+          state={{ expanded: expansion.rows }}
         />
       </DrawerContainer>
       <ProgressViewerDrawer

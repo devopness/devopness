@@ -218,6 +218,117 @@ describe('ProgressViewerTable', () => {
     expect(logButton).toBeDisabled()
   })
 
+  it('shows steps added after the action page is opened', async () => {
+    const firstTarget = action.targets?.[0]
+    const firstStep = firstTarget?.steps?.[0]
+    const secondStep = firstTarget?.steps?.[1]
+    const thirdStep = action.targets?.[1]?.steps?.[1]
+    if (!firstTarget || !firstStep || !secondStep || !thirdStep) {
+      throw new Error(
+        'Expected the action fixture to include three target steps'
+      )
+    }
+
+    const pendingAction = {
+      ...action,
+      status: SdkModels.ActionStatus.Pending,
+      targets: [
+        {
+          ...firstTarget,
+          status: SdkModels.ActionStatus.Pending,
+          steps: [firstStep],
+        },
+      ],
+    } as unknown as SdkModels.Action
+
+    // The target starts collapsed and becomes expanded by default once it runs
+    mockShouldExpandLogsByDefault
+      .mockReturnValueOnce(false)
+      .mockReturnValue(true)
+
+    const { container, rerender } = render(
+      <ProgressViewerTable action={pendingAction} />
+    )
+    const body = container.querySelector('tbody') as HTMLElement
+
+    expect(within(body).getByText('server-1')).toBeInTheDocument()
+    expect(within(body).queryByText('Failed step')).toBeNull()
+
+    const multiStepAction = {
+      ...pendingAction,
+      status: SdkModels.ActionStatus.InProgress,
+      targets: [
+        {
+          ...firstTarget,
+          status: SdkModels.ActionStatus.InProgress,
+          steps: [firstStep, secondStep, thirdStep],
+        },
+      ],
+    } as unknown as SdkModels.Action
+
+    rerender(<ProgressViewerTable action={multiStepAction} />)
+
+    await waitFor(() => {
+      expect(
+        within(body).getByText(String(secondStep.name))
+      ).toBeInTheDocument()
+      expect(within(body).getByText(String(thirdStep.name))).toBeInTheDocument()
+    })
+  })
+
+  it('opens the log when a step fails after the action page is opened', async () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(true)
+    const firstTarget = action.targets?.[0]
+    const firstStep = firstTarget?.steps?.[0]
+    const secondStep = firstTarget?.steps?.[1]
+    if (!firstTarget || !firstStep || !secondStep) {
+      throw new Error('Expected the action fixture to include two target steps')
+    }
+
+    const runningAction = {
+      ...action,
+      status: SdkModels.ActionStatus.InProgress,
+      targets: [
+        {
+          ...firstTarget,
+          status: SdkModels.ActionStatus.InProgress,
+          steps: [
+            { ...firstStep, status: SdkModels.ActionStatus.InProgress },
+            secondStep,
+          ],
+        },
+      ],
+    } as unknown as SdkModels.Action
+
+    const { container, rerender } = render(
+      <ProgressViewerTable action={runningAction} />
+    )
+    const body = container.querySelector('tbody') as HTMLElement
+
+    expect(within(body).queryByTestId('action-log')).toBeNull()
+
+    const failedAction = {
+      ...runningAction,
+      status: SdkModels.ActionStatus.Failed,
+      targets: [
+        {
+          ...firstTarget,
+          status: SdkModels.ActionStatus.Failed,
+          steps: [
+            { ...firstStep, status: SdkModels.ActionStatus.Failed },
+            secondStep,
+          ],
+        },
+      ],
+    } as unknown as SdkModels.Action
+
+    rerender(<ProgressViewerTable action={failedAction} />)
+
+    await waitFor(() => {
+      expect(within(body).getByTestId('action-log')).toBeInTheDocument()
+    })
+  })
+
   it('allows toggling a single-step LOG row that is not expanded by default', async () => {
     mockShouldExpandLogsByDefault.mockReturnValue(false)
     const firstTarget = action.targets?.[0]
