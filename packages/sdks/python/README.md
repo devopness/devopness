@@ -118,21 +118,19 @@ Ensure you have a Personal Access Token from Devopness. If you don't have one, s
 import asyncio
 from devopness import DevopnessClientAsync, DevopnessClientConfig
 
-# Option 1: Pass token during initialization
-config = DevopnessClientConfig(api_token="your-personal-access-token-here")
-devopness = DevopnessClientAsync(config)
-
-# Option 2: Set token after initialization
-devopness = DevopnessClientAsync()
-devopness.api_token = "your-personal-access-token-here"
-
 
 async def main():
-    try:
+    # Option 1: Pass token during initialization
+    config = DevopnessClientConfig(api_token="your-personal-access-token-here")
+    async with DevopnessClientAsync(config) as devopness:
         current_user = await devopness.users.get_user_me()
         print(f"User ID: {current_user.data.id}")
-    finally:
-        await devopness.aclose()
+
+    # Option 2: Set token after initialization
+    async with DevopnessClientAsync() as devopness:
+        devopness.api_token = "your-personal-access-token-here"
+        current_user = await devopness.users.get_user_me()
+        print(f"User ID: {current_user.data.id}")
 
 
 if __name__ == "__main__":
@@ -144,21 +142,19 @@ if __name__ == "__main__":
 ```python
 from devopness import DevopnessClient, DevopnessClientConfig
 
-# Option 1: Pass token during initialization
-config = DevopnessClientConfig(api_token="your-personal-access-token-here")
-devopness = DevopnessClient(config)
-
-# Option 2: Set token after initialization
-devopness = DevopnessClient()
-devopness.api_token = "your-personal-access-token-here"
-
 
 def main():
-    try:
+    # Option 1: Pass token during initialization
+    config = DevopnessClientConfig(api_token="your-personal-access-token-here")
+    with DevopnessClient(config) as devopness:
         current_user = devopness.users.get_user_me()
         print(f"User ID: {current_user.data.id}")
-    finally:
-        devopness.close()
+
+    # Option 2: Set token after initialization
+    with DevopnessClient() as devopness:
+        devopness.api_token = "your-personal-access-token-here"
+        current_user = devopness.users.get_user_me()
+        print(f"User ID: {current_user.data.id}")
 
 
 if __name__ == "__main__":
@@ -175,16 +171,12 @@ Ensure you have a Project API Token from Devopness. If you don't have one, see [
 import asyncio
 from devopness import DevopnessClientAsync
 
-devopness = DevopnessClientAsync()
-devopness.api_token = "your-project-api-token-here"
-
 
 async def main():
-    try:
+    async with DevopnessClientAsync() as devopness:
+        devopness.api_token = "your-project-api-token-here"
         project = await devopness.projects.get_project(project_id=123)
         print(f"Project name: {project.data.name}")
-    finally:
-        await devopness.aclose()
 
 
 if __name__ == "__main__":
@@ -196,16 +188,12 @@ if __name__ == "__main__":
 ```python
 from devopness import DevopnessClient
 
-devopness = DevopnessClient()
-devopness.api_token = "your-project-api-token-here"
-
 
 def main():
-    try:
+    with DevopnessClient() as devopness:
+        devopness.api_token = "your-project-api-token-here"
         project = devopness.projects.get_project(project_id=123)
         print(f"Project name: {project.data.name}")
-    finally:
-        devopness.close()
 
 
 if __name__ == "__main__":
@@ -229,19 +217,16 @@ from devopness import DevopnessClientAsync, DevopnessClientConfig
 from devopness.core import DevopnessSdkError
 
 config = DevopnessClientConfig(api_token=os.getenv("DEVOPNESS_API_TOKEN"))
-devopness = DevopnessClientAsync(config)
 
 
 async def get_user_profile():
     try:
-        # Retrieve current user details
-        current_user = await devopness.users.get_user_me()
-        print(f"User ID: {current_user.data.id}")
+        async with DevopnessClientAsync(config) as devopness:
+            current_user = await devopness.users.get_user_me()
+            print(f"User ID: {current_user.data.id}")
 
     except DevopnessSdkError as error:
         print(f"Error: {error}")
-    finally:
-        await devopness.aclose()
 
 
 if __name__ == "__main__":
@@ -256,19 +241,16 @@ from devopness import DevopnessClient, DevopnessClientConfig
 from devopness.core import DevopnessSdkError
 
 config = DevopnessClientConfig(api_token=os.getenv("DEVOPNESS_API_TOKEN"))
-devopness = DevopnessClient(config)
 
 
 def get_user_profile():
     try:
-        # Retrieve current user details
-        current_user = devopness.users.get_user_me()
-        print(f"User ID: {current_user.data.id}")
+        with DevopnessClient(config) as devopness:
+            current_user = devopness.users.get_user_me()
+            print(f"User ID: {current_user.data.id}")
 
     except DevopnessSdkError as error:
         print(f"Error: {error}")
-    finally:
-        devopness.close()
 
 
 if __name__ == "__main__":
