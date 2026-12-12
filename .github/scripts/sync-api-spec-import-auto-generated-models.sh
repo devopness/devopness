@@ -30,7 +30,7 @@ export AWS_DEFAULT_REGION=us-east-1
 
 aws s3 cp s3://devopness-api-docs/api-docs.zip ./docs/api-docs.zip
 rm -rf ./docs/spec/auto-generated
-./node_modules/.bin/extract-zip ./docs/api-docs.zip "$(pwd)/docs/spec"
+unzip -o -q ./docs/api-docs.zip -d ./docs/spec
 
 for endpoint in $(find docs/spec/auto-generated/endpoints -type f); do
   touch -a "docs/spec/descriptions/$(basename "${endpoint%.yaml}").md"

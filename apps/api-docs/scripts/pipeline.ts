@@ -3,7 +3,13 @@
 // when debugging instead of guessing which npm script chains which tool.
 
 const { execFileSync, spawnSync } = require("node:child_process");
-const { copyFileSync, existsSync, statSync, writeFileSync } = require("node:fs");
+const {
+  copyFileSync,
+  existsSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
@@ -19,6 +25,7 @@ type Stage =
   | "dredd"
   | "site"
   | "size"
+  | "sync"
   | "test:api";
 
 function bin(name: string): string {
@@ -58,12 +65,12 @@ function buildSpec(): void {
 }
 
 function buildJson(): void {
-  run("yaml-convert", [
-    specFile,
-    "--pretty",
-    "--output",
-    "docs/build/spec.json",
-  ]);
+  const { load } = require("js-yaml");
+  const document = load(readFileSync(path.join(root, specFile), "utf8"));
+  writeFileSync(
+    path.join(root, "docs/build/spec.json"),
+    JSON.stringify(document, null, 2),
+  );
 }
 
 function buildDreddSpec(): void {
@@ -107,6 +114,19 @@ function checkSize(): void {
   if (sizeMb > maxSpecSizeMb) process.exit(1);
 }
 
+function syncSharedSpec(): void {
+  buildSpec();
+  buildJson();
+
+  const specJson = path.join(root, "docs/build/spec.json");
+  const sdkSpec = path.join(root, "..", "..", "packages/sdks/common/spec.json");
+  const docsSpec = path.join(root, "..", "..", "docs/openapi.json");
+
+  writeFileSync(sdkSpec, readFileSync(specJson));
+  run("node", ["src/utils/remove-descriptions-in-json-spec.js", sdkSpec]);
+  run("node", ["src/utils/resolve-descriptions-in-json-spec.js", specJson, docsSpec]);
+}
+
 function serve(): void {
   buildSpec();
   run("redoc-cli", [
@@ -139,6 +159,7 @@ const stages: Record<Stage, () => void> = {
   dredd: buildDreddSpec,
   site: buildSite,
   size: checkSize,
+  sync: syncSharedSpec,
   "test:api": testApi,
 };
 

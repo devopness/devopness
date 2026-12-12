@@ -7,12 +7,15 @@ Action-oriented guidance for AI agents and contributors working in `apps/api-doc
 ```bash
 npm ci
 npm run spec:build   # assemble and validate the spec
+npm run spec:sync    # regenerate the shared SDK and docs JSON files
 npm run dev          # serve the docs at http://localhost:9090
 npm test             # Jest unit tests
 npm run test:api     # Dredd tests; needs a live backend and credentials
 ```
 
 The pipeline is in `scripts/pipeline.ts`; every npm script above is a thin alias for one stage. Run `node scripts/pipeline.ts <stage>` to execute or debug a single stage.
+
+Run `npm run spec:sync` when spec sources change and commit both generated files. Run `npm run build` and `npm test` before opening a PR. CI runs the same stages.
 
 ## Layout
 
