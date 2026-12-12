@@ -3,8 +3,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { useAuth } from 'src/services/clerk/auth'
 import { parseRedirectUri } from 'src/utils/oauthRedirectUri'
 
+import { StatusBanner } from 'src/components/Banners/StatusBanner/StatusBanner'
+
 import { saveCompletion } from './completionStorage'
-import { StatusBanner } from './StatusBanner'
 
 type AuthorizeError =
   | 'missing_params'

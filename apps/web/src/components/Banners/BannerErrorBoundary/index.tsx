@@ -1,8 +1,8 @@
 import React from 'react'
 import type { FallbackProps } from 'react-error-boundary'
-import { Button } from '@devopness/ui-react'
-import { BannerShell } from 'src/components/BannerShell'
-import { BannerErrorTechnicalDetails } from 'src/routing/templates/BannerErrorTechnicalDetails'
+import { StatusBanner } from 'src/components/Banners/StatusBanner/StatusBanner'
+
+const SUPPORT_URL = import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_SUPPORT
 
 /**
  * BannerErrorBoundary is the visible fallback for runtime crashes.
@@ -30,47 +30,34 @@ interface BannerErrorBoundaryProps {
  * the browser error family.
  */
 function BannerErrorBoundary({ error }: BannerErrorBoundaryProps) {
+  const errorMessage = error?.message.trim()
+
   /**
    * A reload is the simplest recovery path after a runtime error.
    */
-  const handleRetry = () => {
+  const handleReload = () => {
     window.location.reload()
   }
 
-  const errorMessage = error?.message.trim()
-
   return (
-    <BannerShell>
-      <h1
-        style={{
-          margin: '0',
-          fontSize: '1.75rem',
-          lineHeight: '2.25rem',
-          fontWeight: 600,
-        }}
-      >
-        Devopness client error
-      </h1>
-      <p
-        style={{
-          margin: '0',
-        }}
-      >
-        We're sorry, something went wrong! :-(
-      </p>
-      <Button
-        style={{
-          alignSelf: 'flex-start',
-        }}
-        onClick={handleRetry}
-      >
-        Try Again
-      </Button>
-      <BannerErrorTechnicalDetails
-        errorMessage={errorMessage}
-        timestamp={new Date()}
-      />
-    </BannerShell>
+    <StatusBanner
+      tone="error"
+      icon="error"
+      title="Something went wrong"
+      description="We couldn't complete your request. Reload the page and try again. If it keeps happening, contact support with the details below."
+      primaryAction={{
+        label: 'Reload page',
+        onClick: handleReload,
+      }}
+      secondaryAction={{
+        label: 'Contact support',
+        href: SUPPORT_URL,
+      }}
+      technicalDetails={{
+        errorMessage,
+        timestamp: new Date(),
+      }}
+    />
   )
 }
 
