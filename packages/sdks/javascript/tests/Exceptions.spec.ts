@@ -77,10 +77,11 @@ test("ApiError maps each field name to its list of messages", async () => {
   });
   try {
     await apiClient.users.getUserMe();
-  } catch (e: any) {
+  } catch (e) {
     expect(e).toBeInstanceOf(ApiError);
-    // Compiles only while `errors` is a field-to-messages map.
-    const messages: Record<string, string[]> | undefined = e.errors;
+    const apiError = e as ApiError<unknown>;
+    // Compiles only while the SDK declares `errors` as the field-to-messages map.
+    const messages: Record<string, string[]> | undefined = apiError.errors;
     expect(messages?.email).toEqual(["Taken"]);
   }
 });
