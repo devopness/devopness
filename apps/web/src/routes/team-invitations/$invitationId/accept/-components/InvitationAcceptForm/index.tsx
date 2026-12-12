@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
-import { Alert, Container } from '@devopness/ui-react'
+import { Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
+import { StatusBanner } from 'src/components/Banners/StatusBanner/StatusBanner'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeam } from 'src/services/hooks/team'
 import { useTeamInvitation } from 'src/services/hooks/userTeamInvitations/userTeamInvitation'
@@ -54,14 +55,41 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
     }
 
     if (isPublicAccept) {
-      acceptInvitation(invitationId, token, onSuccess, (err) => {
-        setError(err.message)
-      })
+      acceptInvitation(
+        invitationId,
+        token,
+        onSuccess,
+        (err) => {
+          setError(err.message)
+        },
+        // An old invitation answers 404; show the invitation state, not the global banner.
+        { handle404Locally: true }
+      )
     } else {
-      acceptAuthenticated(invitationId, onSuccess, (err) => {
-        setError(err.message)
-      })
+      acceptAuthenticated(
+        invitationId,
+        onSuccess,
+        (err) => {
+          setError(err.message)
+        },
+        { handle404Locally: true }
+      )
     }
+  }
+
+  // The API error codes for expired vs already-used invitations are not
+  // distinguished, so any accept failure shows the same generic state.
+  if (error) {
+    return (
+      <StatusBanner
+        tone="error"
+        icon="info"
+        title="This invitation is no longer valid"
+        description="It may have expired or already been used. Ask the team owner to send you a new invitation."
+        detail={error}
+        primaryAction={{ label: 'Go home', href: DEVOPNESS_WEB_APP_HOMEPAGE }}
+      />
+    )
   }
 
   const steppers: StepperDataProps[] = [
@@ -79,12 +107,6 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
 
   return (
     <Container shouldRemoveTopMargin>
-      {error && (
-        <Alert
-          type="error"
-          alertDescription={error}
-        />
-      )}
       <FormProvider {...useFormMethods}>
         <MultiStepForm<AcceptInviteFormData>
           getValues={useFormMethods.getValues}
