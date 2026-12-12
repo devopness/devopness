@@ -15,7 +15,7 @@ try {
   console.error(
     "ERROR:",
     "File `" + fileName + "` not found.",
-    "Please run `npm run api-build-spec` and `npm run api-convert-spec-to-json`, then try again."
+    "Please run `npm run spec:sync`, then try again."
   );
   process.exit(1);
 }
