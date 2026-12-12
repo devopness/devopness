@@ -321,3 +321,9 @@ make build-image
 ```shell
 make build-sdk-python
 ```
+
+Run these commands from the same directory.
+
+- `make lint` checks code style and formatting with Ruff and runs type checks with mypy.
+- `make format` applies Ruff lint fixes and formats the code.
+- `make test-unit` runs the Python SDK unit tests.
