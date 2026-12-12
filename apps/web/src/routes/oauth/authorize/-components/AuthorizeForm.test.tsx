@@ -18,6 +18,7 @@ describe('AuthorizeForm', () => {
 
   beforeEach(() => {
     mockSearch = ''
+    sessionStorage.clear()
     global.URLSearchParams = jest.fn().mockImplementation(() => {
       return new OriginalURLSearchParams(mockSearch)
     }) as typeof URLSearchParams
@@ -25,6 +26,7 @@ describe('AuthorizeForm', () => {
 
   afterEach(() => {
     global.URLSearchParams = OriginalURLSearchParams
+    sessionStorage.clear()
     jest.restoreAllMocks()
   })
 
@@ -146,8 +148,8 @@ describe('AuthorizeForm', () => {
     }
     mockSearch = `?next=${encodeURIComponent(btoa(JSON.stringify(payload)))}`
 
-    // A failed response keeps the test away from window.location navigation,
-    // which jsdom does not implement. Only the outgoing URL matters here.
+    // A failed response keeps the test on the consent screen while exposing
+    // the URL that would be sent to the confirm endpoint.
     const fetchSpy = jest.spyOn(global, 'fetch').mockResolvedValue({
       ok: false,
       status: 400,
@@ -176,7 +178,7 @@ describe('AuthorizeForm', () => {
     }
     mockSearch = `?next=${encodeURIComponent(btoa(JSON.stringify(payload)))}`
 
-    // A failed response avoids the navigation that jsdom does not implement.
+    // A failed response keeps the test on the consent screen.
     const fetchSpy = jest.spyOn(global, 'fetch').mockResolvedValue({
       ok: false,
       status: 400,
@@ -191,5 +193,92 @@ describe('AuthorizeForm', () => {
 
     const requestedUrl = new URL(fetchSpy.mock.calls[0][0] as string)
     expect(requestedUrl.searchParams.has('state')).toBe(false)
+  })
+
+  it('stores the denied redirect before showing the canceled screen', async () => {
+    const next = btoa(
+      JSON.stringify({
+        redirect_uri: 'http://127.0.0.1:54321/callback',
+        state: 'state',
+        client_name: 'Cursor',
+      })
+    )
+    mockSearch = `?next=${encodeURIComponent(next)}`
+
+    const { user } = render(<AuthorizeForm />)
+    await user.click(await screen.findByRole('button', { name: 'Cancel' }))
+
+    await waitFor(() => {
+      expect(
+        sessionStorage.getItem('oauth:authorize:completion')
+      ).not.toBeNull()
+    })
+
+    const stored = JSON.parse(
+      sessionStorage.getItem('oauth:authorize:completion') as string
+    )
+    expect(stored.clientName).toBe('Cursor')
+
+    const redirectUri = new OriginalURLSearchParams(
+      new URL(stored.redirectUri).search
+    )
+    expect(redirectUri.get('error')).toBe('access_denied')
+    expect(redirectUri.get('state')).toBe('state')
+  })
+
+  it('stores the server redirect URI before showing the completed screen', async () => {
+    const next = btoa(
+      JSON.stringify({
+        redirect_uri: 'http://127.0.0.1:54321/callback',
+        client_name: 'Cursor',
+      })
+    )
+    mockSearch = `?next=${encodeURIComponent(next)}`
+
+    jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        redirect_uri: 'https://mcp.devopness.com/callback?code=abc',
+      }),
+    } as Response)
+
+    const { user } = render(<AuthorizeForm />)
+    await user.click(await screen.findByRole('button', { name: 'Confirm' }))
+
+    await waitFor(() => {
+      expect(
+        JSON.parse(
+          sessionStorage.getItem('oauth:authorize:completion') as string
+        )
+      ).toEqual({
+        clientName: 'Cursor',
+        redirectUri: 'https://mcp.devopness.com/callback?code=abc',
+      })
+    })
+  })
+
+  it('rejects a blocked redirect URI returned by the server', async () => {
+    const next = btoa(
+      JSON.stringify({
+        redirect_uri: 'http://127.0.0.1:54321/callback',
+        client_name: 'Cursor',
+      })
+    )
+    mockSearch = `?next=${encodeURIComponent(next)}`
+
+    jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({ redirect_uri: 'javascript:alert(1)' }),
+    } as Response)
+
+    const { user } = render(<AuthorizeForm />)
+    await user.click(await screen.findByRole('button', { name: 'Confirm' }))
+
+    expect(
+      await screen.findByRole('heading', {
+        name: /authorization request failed/i,
+      })
+    ).toBeInTheDocument()
+    expect(sessionStorage.getItem('oauth:authorize:completion')).toBeNull()
   })
 })
