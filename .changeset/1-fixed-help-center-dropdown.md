@@ -1,5 +1,5 @@
 ---
-"@devopness/ui-react": patch
+"devopness-web": patch
 ---
 
 Replace the help center popup with a dropdown menu in the SubMenu component.

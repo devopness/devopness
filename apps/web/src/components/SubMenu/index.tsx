@@ -755,7 +755,7 @@ function SubMenu({
   const { pathname } = useLocation()
   const isHomepage = pathname === DEVOPNESS_WEB_APP_HOMEPAGE
 
-  const helpDocUrl = helpLink.split('?')[0]
+  const helpDocUrl = helpLink
 
   const [isHelpDropdownOpen, setIsHelpDropdownOpen] = React.useState(false)
   const [anchorEl, setAnchorEl] = React.useState<HTMLDivElement | null>(null)
@@ -796,7 +796,7 @@ function SubMenu({
     },
     {
       label: 'Discord Community',
-      url: 'https://discord.gg/devopness',
+      url: import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD ?? 'https://discord.com/invite/5KphsWxHeJ',
       icon: 'discord',
       tooltip: 'Chat with the community in real time',
     },
@@ -874,7 +874,7 @@ function SubMenu({
                           fontWeight: 'normal',
                         }}
                       >
-                        ({option.tooltip})
+                        {option.tooltip}
                       </span>
                     )}
                   </span>
@@ -938,7 +938,7 @@ function SubMenu({
                           fontWeight: 'normal',
                         }}
                       >
-                        ({option.tooltip})
+                        {option.tooltip}
                       </span>
                     )}
                   </span>
