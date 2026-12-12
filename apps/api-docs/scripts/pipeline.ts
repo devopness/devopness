@@ -18,8 +18,8 @@ const dreddSpecFile = "docs/build/api-docs-output-v2.yaml";
 
 /**
  * Size budget for the generated single-file docs page.
- * The old 2 MB cap was raised in #577 when the spec outgrew it; a jump should
- * be reviewed instead of silently raising the limit again.
+ * The limit was raised when the spec outgrew the original 2 MB cap; a further
+ * jump should be reviewed before the limit is raised again.
  */
 const maxSpecSizeMb = 15;
 
