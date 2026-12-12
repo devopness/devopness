@@ -1,6 +1,8 @@
 /**
- * OAuth clients such as Cursor and Kilo register custom schemes, so this only
- * rejects protocols that could execute script instead of restricting to http(s).
+ * OAuth 2.1 section 7.12.2 leaves the trust decision for redirect URIs to the
+ * authorization server, and section 8.4.3 allows private-use schemes for native
+ * clients. Blocking script-capable schemes keeps that decision safe without
+ * rejecting the loopback and custom callbacks MCP clients rely on.
  */
 const BLOCKED_REDIRECT_URI_PROTOCOLS = new Set([
   'javascript:',

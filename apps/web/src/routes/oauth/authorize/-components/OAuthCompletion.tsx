@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { redirectToOAuthClient } from 'src/utils/oauthRedirectUri'
@@ -6,7 +6,8 @@ import { redirectToOAuthClient } from 'src/utils/oauthRedirectUri'
 import { clearCompletion, readCompletion } from './completionStorage'
 import { StatusBanner } from './StatusBanner'
 
-// Long enough to read the outcome before the client takes over the tab.
+// Five seconds is a UX choice, not a protocol value: enough time to read the
+// outcome before the client takes over the tab.
 const OAUTH_REDIRECT_DELAY_MS = 5_000
 
 const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
@@ -34,34 +35,50 @@ function OAuthCompletion({ status }: OAuthCompletionProps): ReactNode {
   const [remainingSeconds, setRemainingSeconds] = useState(
     OAUTH_REDIRECT_DELAY_MS / 1000
   )
+  const countdownTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const redirectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // A custom-scheme callback can leave this tab open, so a manual return must
+  // disarm the timer instead of letting it deliver the same callback twice.
+  const hasRedirectedRef = useRef(false)
+
+  const stopTimers = useCallback(() => {
+    if (countdownTimerRef.current) {
+      clearInterval(countdownTimerRef.current)
+      countdownTimerRef.current = null
+    }
+    if (redirectTimerRef.current) {
+      clearTimeout(redirectTimerRef.current)
+      redirectTimerRef.current = null
+    }
+  }, [])
 
   const redirect = useCallback(() => {
-    if (!completion) {
+    if (!completion || hasRedirectedRef.current) {
       return
     }
 
+    hasRedirectedRef.current = true
+    stopTimers()
     clearCompletion()
     redirectToOAuthClient(completion.redirectUri)
-  }, [completion])
+  }, [completion, stopTimers])
 
   useEffect(() => {
     if (!completion) {
       return
     }
 
+    // Derive the countdown from a deadline so a throttled tab does not drift.
     const redirectAt = Date.now() + OAUTH_REDIRECT_DELAY_MS
-    const countdown = setInterval(() => {
+    countdownTimerRef.current = setInterval(() => {
       setRemainingSeconds(
         Math.max(0, Math.ceil((redirectAt - Date.now()) / 1000))
       )
     }, 1000)
-    const timeout = setTimeout(redirect, OAUTH_REDIRECT_DELAY_MS)
+    redirectTimerRef.current = setTimeout(redirect, OAUTH_REDIRECT_DELAY_MS)
 
-    return () => {
-      clearInterval(countdown)
-      clearTimeout(timeout)
-    }
-  }, [completion, redirect])
+    return stopTimers
+  }, [completion, redirect, stopTimers])
 
   const copy = COPY[status]
 

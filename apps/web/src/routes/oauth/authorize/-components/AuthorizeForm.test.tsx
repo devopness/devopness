@@ -1,6 +1,7 @@
 import { render, screen, waitFor, within } from 'tests-utils/custom-render'
 
 import { AuthorizeForm } from './AuthorizeForm'
+import { clearCompletion } from './completionStorage'
 
 jest.mock('src/services/clerk/auth', () => ({
   useAuth: () => ({
@@ -18,6 +19,7 @@ describe('AuthorizeForm', () => {
 
   beforeEach(() => {
     mockSearch = ''
+    clearCompletion()
     sessionStorage.clear()
     global.URLSearchParams = jest.fn().mockImplementation(() => {
       return new OriginalURLSearchParams(mockSearch)
@@ -26,6 +28,7 @@ describe('AuthorizeForm', () => {
 
   afterEach(() => {
     global.URLSearchParams = OriginalURLSearchParams
+    clearCompletion()
     sessionStorage.clear()
     jest.restoreAllMocks()
   })

@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from 'tests-utils/custom-render'
 
 import * as oauthRedirectUri from 'src/utils/oauthRedirectUri'
 
-import { saveCompletion } from './completionStorage'
+import { clearCompletion, saveCompletion } from './completionStorage'
 import { OAuthCompletion, OAUTH_REDIRECT_DELAY_MS } from './OAuthCompletion'
 
 const STORAGE_KEY = 'oauth:authorize:completion'
@@ -13,6 +13,7 @@ describe('OAuthCompletion', () => {
   let redirectSpy: jest.SpyInstance
 
   beforeEach(() => {
+    clearCompletion()
     sessionStorage.clear()
     jest.useFakeTimers()
     redirectSpy = jest
@@ -23,6 +24,7 @@ describe('OAuthCompletion', () => {
   afterEach(() => {
     jest.useRealTimers()
     jest.restoreAllMocks()
+    clearCompletion()
     sessionStorage.clear()
   })
 
@@ -95,6 +97,46 @@ describe('OAuthCompletion', () => {
 
     expect(redirectSpy).toHaveBeenCalledWith(REDIRECT_URI)
     expect(redirectSpy).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not redirect twice after a manual return', () => {
+    saveCompletion({ clientName: 'Cursor', redirectUri: REDIRECT_URI })
+
+    render(<OAuthCompletion status="completed" />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Return to Cursor' }))
+
+    act(() => {
+      jest.advanceTimersByTime(OAUTH_REDIRECT_DELAY_MS)
+    })
+
+    expect(redirectSpy).toHaveBeenCalledTimes(1)
+  })
+
+  it('still redirects when session storage is unavailable', () => {
+    Object.defineProperty(sessionStorage, 'setItem', {
+      configurable: true,
+      value: () => {
+        throw new Error('storage blocked')
+      },
+    })
+
+    try {
+      saveCompletion({ clientName: 'Cursor', redirectUri: REDIRECT_URI })
+
+      render(<OAuthCompletion status="completed" />)
+
+      act(() => {
+        jest.advanceTimersByTime(OAUTH_REDIRECT_DELAY_MS)
+      })
+
+      expect(redirectSpy).toHaveBeenCalledWith(REDIRECT_URI)
+    } finally {
+      Object.defineProperty(sessionStorage, 'setItem', {
+        configurable: true,
+        value: Storage.prototype.setItem,
+      })
+    }
   })
 
   it('does not redirect when there is no stored completion', () => {

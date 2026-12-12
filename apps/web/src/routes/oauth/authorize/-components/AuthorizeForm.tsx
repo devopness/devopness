@@ -57,8 +57,9 @@ const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize/
 /**
  * Handles the outbound OAuth consent screen — a third-party client (e.g., Devopness MCP
  * server in AI code editors) asks the user to grant access TO their Devopness account.
- * Shows a consent form requiring explicit user confirmation, then shows a Devopness
- * confirmation screen before redirecting back to the client with an authorization code.
+ * Sends users through a Devopness-owned confirmation screen before handing the
+ * authorization code back to the client, so the outcome is visible even when the
+ * client has no screen of its own.
  *
  * NOTE: This route and `/profile/source-providers/add` both deal with OAuth flows but serve
  * opposite directions and should NOT be merged:
