@@ -10,8 +10,12 @@ function RedirectStep({ projectName, teamName }: RedirectStepProps) {
   return (
     <>
       <FormText
-        title={`Join the ${teamName} team`}
-        subTitle={`You've been invited to collaborate on the project ${projectName} as a member of the ${teamName} team.`}
+        title={teamName ? `Join the ${teamName} team` : 'Join the team'}
+        subTitle={
+          teamName && projectName
+            ? `You've been invited to collaborate on the project ${projectName} as a member of the ${teamName} team.`
+            : "You've been invited to join a team on Devopness."
+        }
       />
       <div
         style={{
@@ -24,8 +28,14 @@ function RedirectStep({ projectName, teamName }: RedirectStepProps) {
         }}
       >
         <p>
-          By accepting this invitation, you’ll become a member of the{' '}
-          <strong>{teamName}</strong> team
+          By accepting this invitation, you’ll become a member of{' '}
+          {teamName ? (
+            <>
+              the <strong>{teamName}</strong> team
+            </>
+          ) : (
+            'this team'
+          )}
           {projectName && (
             <>
               , gaining access to the <strong>{projectName}</strong> project
