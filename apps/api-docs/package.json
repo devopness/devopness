@@ -8,7 +8,6 @@
   },
   "scripts": {
     "build": "npm run api-docs && npm run ensure_index_file_is_on_size_limit",
-    "copy-local-docs": "cp -R ../devopness-api/docs/api-docs/auto-generated/ ./docs/spec/auto-generated/",
     "api-build-spec": "npm run update-paths-and-schemas && npm run tsc && node ./build/checkTagsUsage.js && node ./build/checkModelsReferences.js && node ./build/buildApiSpec.js && swagger-cli validate docs/build/api-docs-output.yaml",
     "api-convert-spec-to-dredd": "api-spec-converter --from=openapi_3 --to=swagger_2 --syntax=yaml --order=alpha docs/build/api-docs-output.yaml > docs/build/api-docs-output-v2.yaml",
     "api-convert-spec-to-json": "yaml-convert docs/build/api-docs-output.yaml --pretty --output docs/build/spec.json",
@@ -30,14 +29,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/devopness/api-docs"
+    "url": "https://github.com/devopness/devopness",
+    "directory": "apps/api-docs"
   },
   "author": "devopness",
-  "license": "ISC",
+  "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/devopness/api-docs/issues"
+    "url": "https://github.com/devopness/devopness/issues"
   },
-  "homepage": "https://docs.devopness.com/",
+  "homepage": "https://api-docs.devopness.com",
   "devDependencies": {
     "@types/dotenv": "^8.2.0",
     "@types/jest": "^29.5.12",

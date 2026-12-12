@@ -1,59 +1,36 @@
 # AGENTS
 
-> Quick guide for AI agents working with devopness-api-docs. Humans see [README.md](./README.md).
+Action-oriented guidance for AI agents and contributors working in `apps/api-docs`. For repository-wide rules, see the root [AGENTS.md](../../AGENTS.md).
 
-## What This Is
+## Commands
 
-OpenAPI 3.0 documentation generator for Devopness API (api-docs.devopness.com). Generates spec from auto-generated and manual endpoint definitions, validates with Dredd against live API.
-
-## Development Workflow
-
-### Docker (recommended)
 ```bash
-make build               # Build Docker image
-make dev                 # Start dev server at http://localhost:9090
-make shell               # Open shell in container
+npm ci
+npm run api-build-spec   # assemble and validate the spec
+npm run api-docs-serve   # serve the docs at http://localhost:9090
+npm test                 # Jest unit tests
+npm run api-test         # Dredd tests; needs a live backend and credentials
 ```
 
-### Without Docker
-```bash
-npm ci                   # Install dependencies
-npm run build            # Full build + validation + test
-npm run api-docs-serve   # Build spec and serve docs
-npm run api-test         # Run Dredd API tests
-npm test                 # Run Jest unit tests
+## Layout
+
+```
+docs/spec/auto-generated/   # generated endpoints and models
+docs/spec/descriptions/     # descriptions included in the published spec
+docs/spec/api-docs.yaml     # tags and tag groups
+src/                        # build scripts and Dredd hooks
 ```
 
-## Architecture Rules
+Files under `docs/spec/auto-generated/` and `docs/build/` are generated. Do not hand-edit them.
 
-**Spec Sources and Build Wiring:**
-- `docs/spec/auto-generated/` - Generated from devopness-api repo
-- The generated `docs/spec/auto-generated/paths.yaml` currently references only `./auto-generated/endpoints/*`
-- Do not assume `docs/spec/endpoints/` is applied as a manual override unless the build/spec scripts are updated to reference it explicitly
-- Update flow: `npm run copy-local-docs` from `../devopness-api/`
+Endpoint and model files under `docs/spec/auto-generated/` are regenerated from the API source. Contributors can change descriptions in `docs/spec/descriptions/` and tags in `docs/spec/api-docs.yaml`; report a missing or wrong endpoint in an issue so maintainers can regenerate the spec.
 
-**Testing Architecture:**
-- Dredd validates API against spec
-- TransactionGraph builds dependency DAG for test ordering
-- FixtureStore passes data between transactions (e.g., project_id → application creation)
-- Custom hooks in `src/hooks.ts` orchestrate test flow
+## Testing
 
-**Naming Conventions:**
-- Path parameters: `{entity_type}_id` format
-- Schema references: `#/components/schemas/{ObjectType}` (PascalCase)
-- Operation IDs: Describe action + entity (e.g., `addProject`, `updateServer`)
+`npm run api-build-spec` checks TypeScript, tags, model references, and Swagger validation. `npm test` runs the unit tests. Dredd calls a live Devopness backend and needs the credentials listed in `.env.example`; see [automated_testing.md](automated_testing.md). Contributors without backend access can still build and validate the spec.
 
-## Critical Don'ts
+## Spec conventions
 
-- ❌ Don't hand-edit `docs/spec/auto-generated/` - regenerate from API repo
-- ❌ Don't hand-edit `docs/build/` - it's generated output
-- ❌ Don't skip validation steps - they catch schema errors
-
-## Common Behavior
-
-- Keep edits focused and minimal
-- Preserve existing conventions in the touched area
-- Run validation before committing
-- Code changes MUST pass the Dredd validation before PR
-- Use Conventional Commit style when committing: `<type>: <description>`
-- Branch naming: `<type>/<descriptive-name>`
+- Path parameters use `{entity_type}_id`.
+- Schema references use `#/components/schemas/{ObjectType}` (PascalCase).
+- `operationId` names the action and entity, for example `addServerToProject`.
