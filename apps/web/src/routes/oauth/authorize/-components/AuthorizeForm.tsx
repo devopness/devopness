@@ -1,6 +1,9 @@
+import { useNavigate } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
 import { useAuth } from 'src/services/clerk/auth'
+import { parseRedirectUri } from 'src/utils/oauthRedirectUri'
 
+import { saveCompletion } from './completionStorage'
 import { StatusBanner } from './StatusBanner'
 
 type AuthorizeError =
@@ -51,23 +54,12 @@ const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
 // and the confirm step finishes the flow on /oauth/authorize/confirm.
 const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize/confirm`
 
-const BLOCKED_REDIRECT_URI_PROTOCOLS = new Set([
-  'javascript:',
-  'data:',
-  'vbscript:',
-])
-
-function redirectUriHasBlockedProtocol(redirectUri: string): boolean {
-  return BLOCKED_REDIRECT_URI_PROTOCOLS.has(
-    new URL(redirectUri).protocol.toLowerCase()
-  )
-}
-
 /**
  * Handles the outbound OAuth consent screen — a third-party client (e.g., Devopness MCP
  * server in AI code editors) asks the user to grant access TO their Devopness account.
- * Shows a consent form requiring explicit user confirmation, then redirects back to the
- * client with an authorization code.
+ * Sends users through a Devopness-owned confirmation screen before handing the
+ * authorization code back to the client, so the outcome is visible even when the
+ * client has no screen of its own.
  *
  * NOTE: This route and `/profile/source-providers/add` both deal with OAuth flows but serve
  * opposite directions and should NOT be merged:
@@ -82,6 +74,7 @@ function redirectUriHasBlockedProtocol(redirectUri: string): boolean {
  */
 function AuthorizeForm() {
   const { token, getToken } = useAuth()
+  const navigate = useNavigate()
 
   const [error, setError] = useState<AuthorizeError>(null)
 
@@ -118,30 +111,59 @@ function AuthorizeForm() {
         return
       }
 
-      if (redirectUriHasBlockedProtocol(json.redirect_uri)) {
+      if (!parseRedirectUri(json.redirect_uri)) {
         setError('invalid_params')
         return
       }
 
-      setParams({
-        redirect_uri: json.redirect_uri,
-        client_name: json.client_name,
-        ...(typeof json.state === 'string' ? { state: json.state } : {}),
-      })
+      // A malformed payload would turn state into "[object Object]" on the
+      // cancel or confirm URL, so keep it out when it is not a string.
+      if (typeof json.state !== 'string') {
+        delete json.state
+      }
+
+      // The confirm endpoint needs response_type/client_id/PKCE params that the
+      // consent screen never displays; forwarding only displayed fields breaks
+      // the OAuth flow.
+      setParams(json)
     } catch (err: unknown) {
       setErrorDetail(err instanceof Error ? err.message : String(err))
       setError('invalid_params')
     }
   }, [searchParams])
 
+  const showCompletion = (
+    status: 'completed' | 'canceled',
+    clientName: string,
+    redirectUri: string
+  ) => {
+    saveCompletion({ clientName, redirectUri })
+    // Replace the consent entry so Back from the client lands on the outcome
+    // instead of showing the "Authorize application" form again.
+    navigate({
+      to:
+        status === 'completed'
+          ? '/oauth/authorize/completed'
+          : '/oauth/authorize/canceled',
+      replace: true,
+    })
+  }
+
   const onCancel = () => {
     if (!params?.redirect_uri) {
       return
     }
-    const uri = new URL(params.redirect_uri)
+
+    const redirectUri = parseRedirectUri(params.redirect_uri)
+
+    if (!redirectUri) {
+      return
+    }
+
+    const uri = new URL(redirectUri)
     uri.searchParams.set('error', 'access_denied')
     if (params.state) uri.searchParams.set('state', params.state)
-    window.location.href = uri.toString()
+    showCompletion('canceled', params.client_name, uri.toString())
   }
 
   const onSubmit = async () => {
@@ -196,13 +218,17 @@ function AuthorizeForm() {
         return
       }
 
-      if (!data.redirect_uri) {
-        setErrorDetail('The server response did not include a redirect URI.')
+      const redirectUri = parseRedirectUri(data.redirect_uri)
+
+      if (!redirectUri) {
+        setErrorDetail(
+          'The server response did not include a valid redirect URI.'
+        )
         setError('request_failed')
         return
       }
 
-      window.location.href = data.redirect_uri
+      showCompletion('completed', params.client_name, redirectUri)
     } catch (err: unknown) {
       setErrorDetail(err instanceof Error ? err.message : String(err))
       setError('request_failed')
