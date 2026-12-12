@@ -1,11 +1,12 @@
 import { getColor, getFont } from '@devopness/ui-react'
 import styled from 'styled-components'
 
-type Tone = 'info' | 'error'
+type Tone = 'info' | 'error' | 'success'
 
 const TONE_COLORS = {
   info: { icon: 'purple.800', background: 'purple.100' },
   error: { icon: 'red.700', background: 'red.100' },
+  success: { icon: 'green.800', background: 'green.100' },
 } as const
 
 export const Page = styled.div`

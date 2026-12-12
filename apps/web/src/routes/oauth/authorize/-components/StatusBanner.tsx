@@ -21,7 +21,7 @@ type BannerAction = {
 }
 
 type StatusBannerProps = {
-  tone: 'info' | 'error'
+  tone: 'info' | 'error' | 'success'
   icon: Icon
   title: string
   description?: string
@@ -29,6 +29,7 @@ type StatusBannerProps = {
   detail?: string
   primaryAction: BannerAction
   secondaryAction?: BannerAction
+  footer?: string
 }
 
 const ICON_SIZE = 28
@@ -48,6 +49,7 @@ function StatusBanner({
   detail,
   primaryAction,
   secondaryAction,
+  footer,
 }: StatusBannerProps): ReactNode {
   const titleRef = useRef<HTMLHeadingElement>(null)
 
@@ -108,6 +110,7 @@ function StatusBanner({
             {primaryAction.label}
           </Button>
         </Actions>
+        {footer && <Detail>{footer}</Detail>}
       </Card>
     </Page>
   )
