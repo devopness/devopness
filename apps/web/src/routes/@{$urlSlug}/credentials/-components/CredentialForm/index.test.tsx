@@ -138,10 +138,8 @@ describe('CredentialForm - provider pre-selection from `?provider=` query param'
   })
 
   it.each([
-    ['provider code', 'gcp', /google cloud/i],
-    ['display-name slug', 'google-cloud', /google cloud/i],
-    ['uppercase provider code', 'AWS', /^aws$/i],
-    ['mixed-case display-name slug', 'Digital-Ocean', /digitalocean/i],
+    ['cloud provider code', 'gcp', /google cloud/i],
+    ['second cloud provider code', 'digitalocean', /digitalocean/i],
     ['source provider code', 'github', /github/i],
   ])(
     'pre-selects the matching provider when given a %s (`?provider=%s`)',
@@ -161,19 +159,26 @@ describe('CredentialForm - provider pre-selection from `?provider=` query param'
     }
   )
 
-  it('leaves every provider unselected when the `provider` param does not match any supported provider', async () => {
-    setSearch({ provider: 'not-a-real-provider' })
+  it.each([
+    ['an unknown code', 'not-a-real-provider'],
+    ['a display-name slug', 'google-cloud'],
+    ['a provider code with different casing', 'AWS'],
+  ])(
+    'leaves every provider unselected when `provider` contains %s',
+    async (_description, providerParam) => {
+      setSearch({ provider: providerParam })
 
-    renderAddForm()
+      renderAddForm()
 
-    await waitFor(() => {
-      expect(getProviderRadio(/google cloud/i)).toBeInTheDocument()
-    })
+      await waitFor(() => {
+        expect(getProviderRadio(/google cloud/i)).toBeInTheDocument()
+      })
 
-    getAllProviderRadios().forEach((radio) => {
-      expect(radio).not.toBeChecked()
-    })
-  })
+      getAllProviderRadios().forEach((radio) => {
+        expect(radio).not.toBeChecked()
+      })
+    }
+  )
 
   it.each([
     ['number', 123],
@@ -214,10 +219,8 @@ describe('CredentialForm - provider pre-selection from `?provider=` query param'
   })
 
   it('pre-selects the provider when the static provider list finishes loading after the first render (cold page load)', async () => {
-    // Regression: previously the param was only applied via `defaultValues` /
-    // a mount-only effect, so on a cold load (providers not cached yet) the
-    // selection was silently skipped.
-    setSearch({ provider: 'google-cloud' })
+    // The provider list can arrive after the first render on a cold page load.
+    setSearch({ provider: 'gcp' })
     mockUseStaticCredential.mockReturnValue(staticCredentialLoading)
 
     const { rerender } = renderAddForm()
