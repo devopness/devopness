@@ -68,3 +68,20 @@ test("request network error should reject with a NetworkError", async () => {
     expect(e).toBeInstanceOf(NetworkError);
   }
 });
+
+test("ApiError maps each field name to its list of messages", async () => {
+  expect.assertions(2);
+  reqMock.onGet("/users/me").replyOnce(422, {
+    message: "The given data was invalid.",
+    errors: { email: ["Taken"] },
+  });
+  try {
+    await apiClient.users.getUserMe();
+  } catch (e) {
+    expect(e).toBeInstanceOf(ApiError);
+    const apiError = e as ApiError<unknown>;
+    // Compiles only while the SDK declares `errors` as the field-to-messages map.
+    const messages: Record<string, string[]> | undefined = apiError.errors;
+    expect(messages?.email).toEqual(["Taken"]);
+  }
+});
