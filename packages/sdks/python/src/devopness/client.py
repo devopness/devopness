@@ -199,9 +199,6 @@ class DevopnessClient:
         self.virtual_hosts = VirtualHostService(self._state)
 
     def __enter__(self) -> Self:
-        """
-        Enter the synchronous context manager.
-        """
         return self
 
     def __exit__(
@@ -329,9 +326,6 @@ class DevopnessClientAsync:
         self.virtual_hosts = VirtualHostServiceAsync(self._state)
 
     async def __aenter__(self) -> Self:
-        """
-        Enter the asynchronous context manager.
-        """
         return self
 
     async def __aexit__(
