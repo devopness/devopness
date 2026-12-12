@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { getColor, getFont } from '@devopness/ui-react'
+import { getColor } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
+import { StatusBanner } from 'src/components/Banners/StatusBanner/StatusBanner'
 import { useEventListener } from 'src/hooks/useEventListener'
 
 const DISCORD_URL =
@@ -18,222 +19,37 @@ const GITHUB_URL =
  * BannerNotFoundContent is the private-page 404 and permission banner.
  *
  * Use this when the route is missing or the user cannot access the page.
- * The action-card layout is intentional so the 404 and permission cases feel
- * like a normal Devopness object screen instead of a raw browser error.
- *
- * Keep the wrapper separate so route visibility rules stay simple.
+ * The action-card layout is intentional so the 404 looks like a recoverable state.
  */
-function BannerNotFoundContent() {
+function BannerNotFoundContent({
+  onGoHome,
+}: {
+  onGoHome?: () => void
+} = {}) {
+  const pathname = window.location.pathname
+
   return (
-    <div
-      style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        fontFamily: getFont('roboto'),
-        height: '100%',
-        flex: '1',
-        padding: '2rem 1.5rem',
-        boxSizing: 'border-box',
-        overflowY: 'auto',
-        backgroundColor: getColor('blue.750'),
+    <StatusBanner
+      tone="info"
+      icon="info"
+      title="Page not found"
+      description="We couldn't find this page, or you may not have access to it. Check the address, or ask a project owner for access."
+      details={[['Page', pathname]]}
+      primaryAction={
+        onGoHome
+          ? { label: 'Go home', onClick: onGoHome }
+          : {
+              label: 'Go home',
+              href: DEVOPNESS_WEB_APP_HOMEPAGE,
+            }
+      }
+      secondaryAction={{
+        label: 'Go back',
+        onClick: () => window.history.back(),
       }}
-    >
-      <div
-        style={{
-          width: '100%',
-          maxWidth: '880px',
-          backgroundColor: getColor('white'),
-          border: `1px solid ${getColor('gray.300')}`,
-          borderRadius: '6px',
-          boxShadow: '0 4px 24px rgba(0, 0, 0, 0.35)',
-          overflow: 'hidden',
-        }}
-      >
-        {/* Card header: status badge + action number */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '0.875rem 1.75rem',
-            borderBottom: `1px solid ${getColor('gray.300')}`,
-            backgroundColor: getColor('gray.200'),
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              color: getColor('red.500'),
-              fontWeight: 600,
-              fontSize: '0.8125rem',
-              textTransform: 'uppercase',
-              letterSpacing: '0.06em',
-            }}
-          >
-            <span
-              style={{
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                backgroundColor: getColor('red.500'),
-                flexShrink: 0,
-              }}
-            />
-            Failed
-          </div>
-          <span
-            style={{
-              color: getColor('slate.400'),
-              fontSize: '0.8125rem',
-              fontFamily: 'ui-monospace, SFMono-Regular, monospace',
-              letterSpacing: '0.03em',
-            }}
-          >
-            ACTION #404
-          </span>
-        </div>
-
-        {/* Card body: field rows */}
-        <div
-          style={{
-            padding: '1.5rem 1.75rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.875rem',
-          }}
-        >
-          {(
-            [
-              {
-                label: 'Operation',
-                value: 'Page Access',
-              },
-              {
-                label: 'Resource',
-                value: (
-                  <code
-                    style={{
-                      fontFamily: 'ui-monospace, SFMono-Regular, monospace',
-                      fontSize: '0.875rem',
-                    }}
-                  >
-                    {window.location.pathname}
-                  </code>
-                ),
-              },
-              {
-                label: 'Status reason',
-                value:
-                  'Page not found or access denied. Check with project owner that you have required permissions.',
-              },
-            ] as { label: string; value: React.ReactNode }[]
-          ).map(({ label, value }) => (
-            <div
-              key={label}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'minmax(130px, 160px) 1fr',
-                columnGap: '1.5rem',
-                alignItems: 'baseline',
-                fontSize: '0.9375rem',
-                lineHeight: '1.5rem',
-                color: getColor('blue.800'),
-              }}
-            >
-              <span
-                style={{
-                  color: getColor('gray.600'),
-                  fontSize: '0.8125rem',
-                  fontWeight: 500,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                {label}
-              </span>
-              <span>{value}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Card footer: navigation CTAs */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.75rem',
-            padding: '0.875rem 1.75rem',
-            borderTop: `1px solid ${getColor('gray.300')}`,
-            backgroundColor: getColor('gray.200'),
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.75rem',
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => window.history.back()}
-              style={{
-                padding: '0.5rem 1rem',
-                backgroundColor: 'transparent',
-                color: getColor('blue.600'),
-                border: `1px solid ${getColor('gray.300')}`,
-                borderRadius: '4px',
-                fontSize: '0.875rem',
-                cursor: 'pointer',
-                fontFamily: getFont('roboto'),
-              }}
-            >
-              Go back
-            </button>
-            <span
-              style={{
-                fontFamily: 'ui-monospace, SFMono-Regular, monospace',
-                fontSize: '0.75rem',
-                color: getColor('slate.400'),
-              }}
-            >
-              or
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                window.location.href = DEVOPNESS_WEB_APP_HOMEPAGE
-              }}
-              style={{
-                padding: '0.5rem 1.25rem',
-                backgroundColor: getColor('blue.800'),
-                color: getColor('white'),
-                border: 'none',
-                borderRadius: '4px',
-                fontSize: '0.875rem',
-                fontWeight: 500,
-                cursor: 'pointer',
-                fontFamily: getFont('roboto'),
-              }}
-            >
-              Go home
-            </button>
-          </div>
-        </div>
-
-        {/* Support links */}
-        <div
-          style={{
-            borderTop: `1px solid ${getColor('gray.300')}`,
-            padding: '0.75rem 1.75rem',
-            fontSize: '0.8125rem',
-            color: getColor('gray.600'),
-          }}
-        >
-          Have questions or suggestions? Find us on{' '}
+      footer={
+        <>
+          Need help? Ask on{' '}
           <a
             href={DISCORD_URL}
             target="_blank"
@@ -242,7 +58,7 @@ function BannerNotFoundContent() {
           >
             Discord
           </a>{' '}
-          or{' '}
+          or open an issue on{' '}
           <a
             href={GITHUB_URL}
             target="_blank"
@@ -252,9 +68,9 @@ function BannerNotFoundContent() {
             GitHub
           </a>
           .
-        </div>
-      </div>
-    </div>
+        </>
+      }
+    />
   )
 }
 
@@ -267,23 +83,45 @@ function BannerNotFoundContent() {
 function BannerNotFound({ children }: React.PropsWithChildren) {
   const [isBannerVisible, setIsBannerVisible] = useState(false)
 
-  // Make banner visible when an event is triggered with API returning a 404
   useEventListener('@devopness-404-API-Error', () => {
     setIsBannerVisible(true)
   })
 
   const { pathname } = useLocation()
 
-  // Clear sticky banner state whenever route changes (pathname changes)
   useEffect(() => {
     setIsBannerVisible(false)
   }, [pathname])
+
+  const handleGoHome = () => {
+    const home = DEVOPNESS_WEB_APP_HOMEPAGE
+    if (!home) {
+      window.location.reload()
+      return
+    }
+
+    try {
+      const homeUrl = new URL(home, window.location.href)
+      const alreadyOnHome =
+        window.location.pathname === homeUrl.pathname &&
+        window.location.host === homeUrl.host
+
+      if (alreadyOnHome) {
+        window.location.reload()
+        return
+      }
+
+      window.location.assign(homeUrl.href)
+    } catch {
+      window.location.assign(home)
+    }
+  }
 
   if (!isBannerVisible) {
     return children
   }
 
-  return <BannerNotFoundContent />
+  return <BannerNotFoundContent onGoHome={handleGoHome} />
 }
 
 export { BannerNotFound, BannerNotFoundContent }

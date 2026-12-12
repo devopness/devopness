@@ -1,5 +1,4 @@
-import { Button } from '@devopness/ui-react'
-import { BannerShell } from 'src/components/Banners/BannerShell'
+import { StatusBanner } from 'src/components/Banners/StatusBanner/StatusBanner'
 import type { BrowserEnvIssue } from 'src/helpers/browserEnv'
 
 interface BannerStartupErrorProps {
@@ -9,59 +8,26 @@ interface BannerStartupErrorProps {
 
 /**
  * BannerStartupError shows browser-time config failures in a visible screen.
- *
- * Keep it in router/templates so it stays with the other full-page banner states.
  */
 function BannerStartupError({ issues }: BannerStartupErrorProps) {
-  /**
-   * Reloading helps after the user fixes local env values or refreshes a deployment.
-   */
-  const handleReload = () => {
-    window.location.reload()
-  }
-
   return (
-    <BannerShell
-      outerStyle={{
-        minHeight: '100vh',
+    <StatusBanner
+      tone="error"
+      icon="error"
+      title="Missing or invalid browser environment variables"
+      description="The application could not start because one or more browser-time environment variables are missing or invalid."
+      primaryAction={{
+        label: 'Reload page',
+        // Reloading helps after the user fixes local env values or refreshes a deployment.
+        onClick: () => window.location.reload(),
+      }}
+      shellStyle={{
+        outerStyle: {
+          minHeight: '100vh',
+        },
       }}
     >
-      <p
-        style={{
-          margin: '0 0 0.75rem',
-          fontSize: '0.8125rem',
-          fontWeight: 700,
-          textTransform: 'uppercase',
-          letterSpacing: '0.08em',
-        }}
-      >
-        Browser startup error
-      </p>
-      <h1
-        style={{
-          margin: '0 0 1rem',
-          fontSize: '1.75rem',
-          lineHeight: '2.25rem',
-          fontWeight: 600,
-        }}
-      >
-        Missing or invalid browser environment variables
-      </h1>
-      <p
-        style={{
-          margin: '0 0 1rem',
-          fontSize: 'inherit',
-          lineHeight: 'inherit',
-        }}
-      >
-        The application could not start because one or more browser-time
-        environment variables are missing or invalid.
-      </p>
-      <div
-        style={{
-          margin: '0 0 1.5rem',
-        }}
-      >
+      <div>
         <p
           style={{
             margin: '0 0 0.75rem',
@@ -110,8 +76,7 @@ function BannerStartupError({ issues }: BannerStartupErrorProps) {
           ))}
         </ul>
       </div>
-      <Button onClick={handleReload}>Reload page</Button>
-    </BannerShell>
+    </StatusBanner>
   )
 }
 
