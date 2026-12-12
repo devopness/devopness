@@ -21,7 +21,9 @@ cp .env.example .env
 bun run dev
 ```
 
-Runs at [http://localhost:9000](http://localhost:9000). Restart the dev server after changing `.env`.
+Open [http://localhost:9000](http://localhost:9000). The development API only allows requests from this origin, so sign-in fails on other ports or hosts such as `127.0.0.1`. If port 9000 is already in use, free it and run the server again.
+
+Restart the dev server after changing `.env`.
 
 ## Test, lint, and build
 
