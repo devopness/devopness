@@ -113,6 +113,21 @@ describe('OAuthCompletion', () => {
     expect(redirectSpy).toHaveBeenCalledTimes(1)
   })
 
+  it('allows the return button to retry after the automatic redirect', () => {
+    saveCompletion({ clientName: 'Cursor', redirectUri: REDIRECT_URI })
+
+    render(<OAuthCompletion status="completed" />)
+
+    act(() => {
+      jest.advanceTimersByTime(OAUTH_REDIRECT_DELAY_MS)
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Return to Cursor' }))
+
+    expect(redirectSpy).toHaveBeenCalledTimes(2)
+    expect(redirectSpy).toHaveBeenNthCalledWith(2, REDIRECT_URI)
+  })
+
   it('still redirects when session storage is unavailable', () => {
     Object.defineProperty(sessionStorage, 'setItem', {
       configurable: true,

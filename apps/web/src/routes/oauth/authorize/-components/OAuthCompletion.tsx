@@ -37,9 +37,9 @@ function OAuthCompletion({ status }: OAuthCompletionProps): ReactNode {
   )
   const countdownTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const redirectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  // A custom-scheme callback can leave this tab open, so a manual return must
-  // disarm the timer instead of letting it deliver the same callback twice.
-  const hasRedirectedRef = useRef(false)
+  // Only the timer is one-shot: if the browser blocks the custom-scheme
+  // redirect, the user must still be able to retry with the Return button.
+  const autoRedirectDoneRef = useRef(false)
 
   const stopTimers = useCallback(() => {
     if (countdownTimerRef.current) {
@@ -53,15 +53,23 @@ function OAuthCompletion({ status }: OAuthCompletionProps): ReactNode {
   }, [])
 
   const redirect = useCallback(() => {
-    if (!completion || hasRedirectedRef.current) {
+    if (!completion) {
       return
     }
 
-    hasRedirectedRef.current = true
     stopTimers()
     clearCompletion()
     redirectToOAuthClient(completion.redirectUri)
   }, [completion, stopTimers])
+
+  const autoRedirect = useCallback(() => {
+    if (autoRedirectDoneRef.current) {
+      return
+    }
+
+    autoRedirectDoneRef.current = true
+    redirect()
+  }, [redirect])
 
   useEffect(() => {
     if (!completion) {
@@ -75,10 +83,10 @@ function OAuthCompletion({ status }: OAuthCompletionProps): ReactNode {
         Math.max(0, Math.ceil((redirectAt - Date.now()) / 1000))
       )
     }, 1000)
-    redirectTimerRef.current = setTimeout(redirect, OAUTH_REDIRECT_DELAY_MS)
+    redirectTimerRef.current = setTimeout(autoRedirect, OAUTH_REDIRECT_DELAY_MS)
 
     return stopTimers
-  }, [completion, redirect, stopTimers])
+  }, [completion, autoRedirect, stopTimers])
 
   const copy = COPY[status]
 
