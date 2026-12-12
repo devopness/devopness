@@ -13,6 +13,8 @@ npm run spec:build   # assemble and validate the spec
 npm run dev          # serve the docs at http://localhost:9090
 ```
 
+All pipeline stages live in `scripts/pipeline.ts`; the npm scripts above are thin aliases. [AGENTS.md](AGENTS.md) lists the stages.
+
 ## Layout
 
 - `docs/spec/auto-generated/` — generated endpoint and model files.

@@ -12,6 +12,8 @@ npm test             # Jest unit tests
 npm run test:api     # Dredd tests; needs a live backend and credentials
 ```
 
+The pipeline is in `scripts/pipeline.ts`; every npm script above is a thin alias for one stage. Run `node scripts/pipeline.ts <stage>` to execute or debug a single stage.
+
 ## Layout
 
 ```

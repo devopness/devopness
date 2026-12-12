@@ -8,16 +8,16 @@
     "doc": "docs"
   },
   "scripts": {
-    "build": "npm run spec:build && npm run site:build && npm run check:size",
-    "dev": "npm run spec:build && redoc-cli serve docs/build/api-docs-output.yaml --port 9090 --title 'Devopness API Docs - Local' -t docs/template.hbs",
-    "spec:build": "cp -R ./docs/spec/auto-generated/data-models.yaml ./docs/spec/data-models.yaml && cp -R ./docs/spec/auto-generated/paths.yaml ./docs/spec/paths.yaml && npm run typecheck && node ./build/checkTagsUsage.js && node ./build/checkModelsReferences.js && node ./build/buildApiSpec.js && swagger-cli validate docs/build/api-docs-output.yaml",
-    "spec:json": "yaml-convert docs/build/api-docs-output.yaml --pretty --output docs/build/spec.json",
-    "spec:dredd": "api-spec-converter --from=openapi_3 --to=swagger_2 --syntax=yaml --order=alpha docs/build/api-docs-output.yaml > docs/build/api-docs-output-v2.yaml && node src/utils/create-dredd-compatible-openapi-v2.js",
-    "site:build": "redoc-cli build docs/build/api-docs-output.yaml --title 'Devopness API Docs' --output public/index.html -t docs/template.hbs",
-    "check:size": "SIZE=$(du -h public/index.html | grep -oE '^[0-9]+'); echo \"index.html size: ${SIZE}MB (max: 15MB)\"; [ $SIZE -le 15 ]",
-    "typecheck": "tsc",
+    "build": "node --no-warnings scripts/pipeline.ts build",
+    "dev": "node --no-warnings scripts/pipeline.ts dev",
+    "spec:build": "node --no-warnings scripts/pipeline.ts spec",
+    "spec:json": "node --no-warnings scripts/pipeline.ts json",
+    "spec:dredd": "node --no-warnings scripts/pipeline.ts dredd",
+    "site:build": "node --no-warnings scripts/pipeline.ts site",
+    "check:size": "node --no-warnings scripts/pipeline.ts size",
+    "typecheck": "tsc && tsc -p scripts/tsconfig.json",
     "test": "jest",
-    "test:api": "npm run spec:build && npm run spec:dredd && dredd"
+    "test:api": "node --no-warnings scripts/pipeline.ts test:api"
   },
   "repository": {
     "type": "git",
