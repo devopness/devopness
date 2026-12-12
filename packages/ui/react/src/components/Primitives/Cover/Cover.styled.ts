@@ -10,6 +10,8 @@ export const Container = styled.div<StyledCoverProps>`
   grid-template-columns: auto;
   grid-template-rows: 82px 1fr;
   align-items: center;
+  /* Fill the parent column so a child image narrower than the column does not shrink the cover and leave a gap beside its background. */
+  width: 100%;
   height: 100vh;
   max-width: 100%;
   background-color: ${(props) => getColor(props.$backgroundColor)};
