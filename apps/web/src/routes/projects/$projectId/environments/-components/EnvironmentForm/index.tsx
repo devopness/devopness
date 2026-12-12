@@ -13,6 +13,7 @@ import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import { useEnvironment } from 'src/services/hooks/environment'
+import { isPersistedFlagSet } from 'src/utils/persistedFlag'
 import { isDefined } from 'src/utils/typeGuards'
 
 import type { DetailsStepFormData as FormData } from './DetailsStep'
@@ -47,7 +48,7 @@ function EnvironmentForm({
   const useFormMethods = useForm<FormData>()
   const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
     usePersistedLocalStorage('@project_on_boarding', 'false')
-  const projectOnBoarding = persistedProjectOnboarding.includes('true')
+  const projectOnBoarding = isPersistedFlagSet(persistedProjectOnboarding)
 
   const isLoading = isEditRoute && isLoadingEnvironment
 
