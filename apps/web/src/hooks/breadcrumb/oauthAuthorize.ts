@@ -10,7 +10,7 @@ const authorizeBadge = {
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
-    regex: '/oauth/authorize[/]?$',
+    regex: '^/oauth/authorize[/]?$',
     generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
@@ -33,7 +33,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }),
   },
   {
-    regex: '/oauth/authorize/completed[/]?$',
+    regex: '^/oauth/authorize/completed[/]?$',
     generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
@@ -48,7 +48,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         ],
         subcrumbs: [
           {
-            label: 'Authorization complete',
+            label: 'OAuth authorization complete',
             list: [],
           },
         ],
@@ -56,7 +56,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }),
   },
   {
-    regex: '/oauth/authorize/canceled[/]?$',
+    regex: '^/oauth/authorize/canceled[/]?$',
     generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
@@ -71,7 +71,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         ],
         subcrumbs: [
           {
-            label: 'Authorization canceled',
+            label: 'OAuth authorization canceled',
             list: [],
           },
         ],
