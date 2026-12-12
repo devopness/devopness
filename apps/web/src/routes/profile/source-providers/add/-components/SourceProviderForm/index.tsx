@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { ErrorBanner, PageLoader } from '@devopness/ui-react'
+import { PageLoader } from '@devopness/ui-react'
+import { StatusBanner } from 'src/components/Banners/StatusBanner/StatusBanner'
 import { useNavigate } from '@tanstack/react-router'
 import { getAssetURLFor } from 'src/helpers/assets'
 import { useCredential } from 'src/services/hooks/credentials'
@@ -267,16 +268,22 @@ function SourceProviderForm() {
     const pathToCredentials = state?.organization_id
       ? `/@${state.organization_id}/credentials`
       : null
+    const homepage = import.meta.env.VITE_DEVOPNESS_WEB_APP_HOMEPAGE
 
     return (
-      <ErrorBanner
+      <StatusBanner
+        tone="error"
+        icon="error"
         title={title}
         description={description}
-        errorDetail={errorDetail}
-        action={
+        detail={errorDetail}
+        primaryAction={
           pathToCredentials
             ? { label: 'Go to Credentials', href: pathToCredentials }
-            : undefined
+            : { label: 'Go home', href: homepage }
+        }
+        secondaryAction={
+          pathToCredentials ? { label: 'Go home', href: homepage } : undefined
         }
       />
     )

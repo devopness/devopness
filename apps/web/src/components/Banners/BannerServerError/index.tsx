@@ -10,6 +10,8 @@ const SUPPORT_URL = import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_SUPPORT
  *
  * Use this for the visible error card. Keep the event listener and route-reset
  * logic in `BannerServerError` so the UI stays easy to reuse.
+ *
+ * The support details are shared with other error banners.
  */
 function BannerServerErrorContent({ timestamp }: { timestamp: Date }) {
   return (

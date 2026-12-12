@@ -90,6 +90,7 @@ function BannerUpgradePlan() {
     return <></>
   }
 
+  // Use focusOnMount only when div is visible on page
   return (
     <BannerUpgradePlanContent
       title="Upgrade your subscription plan"

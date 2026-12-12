@@ -19,7 +19,8 @@ const GITHUB_URL =
  * BannerNotFoundContent is the private-page 404 and permission banner.
  *
  * Use this when the route is missing or the user cannot access the page.
- * The action-card layout is intentional so the 404 looks like a recoverable state.
+ *
+ * Keep the wrapper separate so route visibility rules stay simple.
  */
 function BannerNotFoundContent({
   onGoHome,
@@ -83,12 +84,14 @@ function BannerNotFoundContent({
 function BannerNotFound({ children }: React.PropsWithChildren) {
   const [isBannerVisible, setIsBannerVisible] = useState(false)
 
+  // Make banner visible when an event is triggered with API returning a 404
   useEventListener('@devopness-404-API-Error', () => {
     setIsBannerVisible(true)
   })
 
   const { pathname } = useLocation()
 
+  // Clear sticky banner state whenever route changes (pathname changes)
   useEffect(() => {
     setIsBannerVisible(false)
   }, [pathname])

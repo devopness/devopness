@@ -31,7 +31,13 @@ type BannerAction =
     }
 
 type StatusBannerTechnicalDetails = {
+  /**
+   * Short exception message shown to the user, if available
+   */
   errorMessage?: string
+  /**
+   * DateTime of when the error happened
+   */
   timestamp: Date
 }
 
@@ -55,6 +61,23 @@ type StatusBannerProps = {
 }
 
 const ICON_SIZE = 28
+
+/**
+ * React Ref Callback function to focus on element when its mounted.
+ *
+ * @see {@link https://react.dev/reference/react-dom/components/common#ref-callback | React Ref Callback}
+ * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus | HTMLElement.focus}
+ */
+const focusOnMount = (element: HTMLElement | null) => element?.focus()
+
+/**
+ * "A negative value, usually tabindex='-1', means
+ * that the element is not reachable via sequential
+ * keyboard navigation."
+ *
+ * @see {@link https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex | tabindex}
+ */
+const TAB_INDEX_DISABLE_KEYBOARD_FOCUS = -1
 
 function isExternalHref(href: string): boolean {
   return /^https?:\/\//i.test(href) || href.startsWith('//')
@@ -147,10 +170,10 @@ function renderActionButton(
 }
 
 /**
- * Renders a single full-page banner state: title, optional description,
- * optional details box, actions, and optional metadata. The title receives
- * focus when it changes so assistive tech announces the new state; only the
- * error tone uses role="alert".
+ * Renders a single full-page banner state (including OAuth authorize flows):
+ * title, optional description, optional details box, actions, and optional
+ * metadata. The title receives focus when it changes so assistive tech
+ * announces the new state; only the error tone uses role="alert".
  */
 function StatusBanner({
   tone,
@@ -168,8 +191,9 @@ function StatusBanner({
 }: StatusBannerProps): ReactNode {
   const titleRef = useRef<HTMLHeadingElement>(null)
 
+  // Use focusOnMount only when div is visible on page
   useEffect(() => {
-    titleRef.current?.focus()
+    focusOnMount(titleRef.current)
   }, [title])
 
   const isBusy = !isHrefAction(primaryAction) && primaryAction.loading === true
@@ -186,9 +210,16 @@ function StatusBanner({
         >
           {iconLoader(icon, ICON_SIZE)}
         </IconTile>
+        {/**
+         * "The tabindex global attribute allows developers to make HTML elements focusable"
+         * "Global attributes are attributes common to all HTML elements"
+         *
+         * @see {@link https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex | tabindex}
+         * @see {@link https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes | Global attributes}
+         */}
         <Title
           ref={titleRef}
-          tabIndex={-1}
+          tabIndex={TAB_INDEX_DISABLE_KEYBOARD_FOCUS}
         >
           {title}
         </Title>
@@ -205,6 +236,9 @@ function StatusBanner({
           </Details>
         )}
         {detail && <Detail>Details: {detail}</Detail>}
+        {/* BannerErrorTechnicalDetails shows the support block under error banners.
+            Use it when the banner should show the error message and the small details
+            we need for debugging. */}
         {technicalDetails && (
           <TechnicalDetails>
             <summary>Technical details</summary>

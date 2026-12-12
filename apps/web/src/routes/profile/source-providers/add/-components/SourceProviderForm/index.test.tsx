@@ -13,6 +13,26 @@ jest.mock('@tanstack/react-router', () => ({
   useNavigate: jest.fn(),
 }))
 
+jest.mock('src/components/NavigationLink', () => ({
+  __esModule: true,
+  default: ({
+    children,
+    to,
+    target,
+  }: {
+    children: React.ReactNode
+    to: string
+    target?: string
+  }) => (
+    <a
+      href={to}
+      target={target}
+    >
+      {children || to}
+    </a>
+  ),
+}))
+
 const mockUseCredential = useCredential as jest.MockedFunction<
   typeof useCredential
 >

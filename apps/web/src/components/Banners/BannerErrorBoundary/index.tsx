@@ -24,13 +24,20 @@ interface BannerErrorBoundaryProps {
 }
 
 /**
- * BannerErrorBoundary shows the generic runtime error banner through StatusBanner.
+ * BannerErrorBoundary shows the generic runtime error banner inside BannerShell.
  *
- * Keep the shared banner defaults intact so this banner stays aligned with the rest of
+ * Keep the shell defaults intact so this banner stays aligned with the rest of
  * the browser error family.
  */
 function BannerErrorBoundary({ error }: BannerErrorBoundaryProps) {
   const errorMessage = error?.message.trim()
+
+  /**
+   * A reload is the simplest recovery path after a runtime error.
+   */
+  const handleReload = () => {
+    window.location.reload()
+  }
 
   return (
     <StatusBanner
@@ -40,8 +47,7 @@ function BannerErrorBoundary({ error }: BannerErrorBoundaryProps) {
       description="We couldn't complete your request. Reload the page and try again. If it keeps happening, contact support with the details below."
       primaryAction={{
         label: 'Reload page',
-        // A reload is the simplest recovery path after a runtime error.
-        onClick: () => window.location.reload(),
+        onClick: handleReload,
       }}
       secondaryAction={{
         label: 'Contact support',

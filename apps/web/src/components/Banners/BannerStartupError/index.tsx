@@ -10,6 +10,13 @@ interface BannerStartupErrorProps {
  * BannerStartupError shows browser-time config failures in a visible screen.
  */
 function BannerStartupError({ issues }: BannerStartupErrorProps) {
+  /**
+   * Reloading helps after the user fixes local env values or refreshes a deployment.
+   */
+  const handleReload = () => {
+    window.location.reload()
+  }
+
   return (
     <StatusBanner
       tone="error"
@@ -18,8 +25,7 @@ function BannerStartupError({ issues }: BannerStartupErrorProps) {
       description="The application could not start because one or more browser-time environment variables are missing or invalid."
       primaryAction={{
         label: 'Reload page',
-        // Reloading helps after the user fixes local env values or refreshes a deployment.
-        onClick: () => window.location.reload(),
+        onClick: handleReload,
       }}
       shellStyle={{
         outerStyle: {
