@@ -1,12 +1,10 @@
 # Devopness API Documentation
 
-![CI](https://github.com/devopness/api-docs/workflows/CI/badge.svg)
+[![CI - API Docs](https://github.com/devopness/devopness/actions/workflows/ci-app-api-docs.yml/badge.svg)](https://github.com/devopness/devopness/actions/workflows/ci-app-api-docs.yml)
 
-This is the source code for [Devopness API Documentation](https://api-docs.devopness.com).
+This is the source code for the [public Devopness API documentation](https://api-docs.devopness.com).
 
 In this file we keep internal documentation for API development team and contributors.
-For public API documentation, please visit:
-https://staging-api-docs.devopness.com/#tag/API-Reference.
 
 ## Table of Contents
 - [About Devopness](#about-devopness)
@@ -80,24 +78,9 @@ npm run api-test
 ```
 
 ## Add documentation for an API endpoint
-1. In [./docs/spec/endpoints](./docs/spec/endpoints) add a directory to the new REST API resource, ensuring each resource/entity will adhere the following directory structure:
-
-```md
-- docs
-  - spec
-    - endpoints
-      - <resource>
-        - paths
-        - schemas
-```
-
-2. In the `/paths` subdirectory, add the new operation's `yaml` file, with its name mirroring the operation.
-    - In the operation's file, set the `summary`, `operationId`, `tags`, `parameters`, `responses` and, if needed, `requestBody` fields.
-3. In the `/schemas` subdirectory, add the new object's `yaml` file with the fields `type`, `properties` and `required`.
-    - If the operation returns a list, also add a file for it with the fields `type` and `items`.
-4. In `/docs/spec/data-models.yaml`, add the reference to the new object and, if needed, the return list.
-5. In `/docs/spec/paths.yaml`, add the endpoint's path and the reference to the new operation.
-6. In `/docs/spec/api-docs.yaml`, add the new endpoint's tag to the alphabetical list in `tags`.
+1. Define the endpoint and any models in the `devopness-api` repository and regenerate its API docs files. The API spec sync workflow imports these files from S3 into `docs/spec/auto-generated/`. The endpoint YAML files live in [`docs/spec/auto-generated/endpoints/`](docs/spec/auto-generated/endpoints/).
+2. If the endpoint introduces a new tag, add it to `tags` and the appropriate group in `x-tagGroups` in [`docs/spec/api-docs.yaml`](docs/spec/api-docs.yaml).
+3. Run `npm run api-build-spec` from `apps/api-docs`. It copies the generated `paths.yaml` and `data-models.yaml` into `docs/spec/` and resolves their references from `api-docs.yaml`. The build uses the generated endpoints and ignores the manual `docs/spec/endpoints/` directory.
 
 ## Validation & testing
 The API docs are validated and tested against a live back end using [dredd](https://dredd.org) and a few custom hooks.
