@@ -1,6 +1,17 @@
+import { http, HttpResponse } from 'msw'
 import { FormProvider, useForm } from 'react-hook-form'
-import { act, fireEvent, render, screen } from 'tests-utils/custom-render'
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from 'tests-utils/custom-render'
+import { buildMockUrl } from 'tests-utils/msw/buildMockUrl'
+import { BASE_ENDPOINT_GET_PERMISSIONS } from 'tests-utils/msw/static/permissions/utils'
+import server from 'tests-utils/server'
 
+import { RoleForm } from './index'
 import { PermissionsStep } from './PermissionsStep'
 
 // Mock static permissions structure matching the real Hook
@@ -201,5 +212,165 @@ describe('PermissionsStep Component', () => {
 
     // Assert Accordion summaries do not render
     expect(screen.queryByText('Cron Job')).not.toBeInTheDocument()
+  })
+})
+
+describe('Required permissions', () => {
+  const permissions = [
+    {
+      resource_type: 'application',
+      human_readable: 'Application',
+      permissions: [
+        { name: 'read', human_readable: 'View', hint: 'View applications' },
+        {
+          name: 'update',
+          human_readable: 'Edit',
+          hint: 'Edit applications',
+          required_permissions: ['application:read', 'server:read'],
+        },
+        {
+          name: 'delete',
+          human_readable: 'Delete',
+          hint: 'Delete applications',
+          required_permissions: ['application:read', 'application:update'],
+        },
+      ],
+    },
+    {
+      resource_type: 'server',
+      human_readable: 'Server',
+      permissions: [
+        { name: 'read', human_readable: 'View', hint: 'View servers' },
+      ],
+    },
+  ]
+
+  const card = (resource: string) =>
+    within(screen.getByTestId(`accordion-${resource}`))
+
+  // React Hook Form validates field changes asynchronously.
+  const click = (element: HTMLElement) =>
+    act(async () => {
+      fireEvent.click(element)
+    })
+
+  it('checks View on both cards when Edit is checked and explains the additions', async () => {
+    render(<TestWrapper permissions={permissions} />)
+    await click(screen.getByText('Expand All'))
+    const application = card('application')
+    const serverCard = card('server')
+    const edit = application.getByRole('checkbox', { name: 'Edit' })
+
+    await click(edit)
+
+    expect(edit).toBeChecked()
+    expect(application.getByRole('checkbox', { name: 'View' })).toBeChecked()
+    expect(serverCard.getByRole('checkbox', { name: 'View' })).toBeChecked()
+    expect(application.getByText('2/3')).toBeInTheDocument()
+    expect(serverCard.getByText('1/1')).toBeInTheDocument()
+    expect(application.getByRole('status')).toHaveTextContent(
+      'Automatically added View and View (Server) as required by Edit.'
+    )
+  })
+
+  it('keeps existing and shared permissions and only reports new additions', async () => {
+    render(
+      <TestWrapper
+        isEditRoute
+        permissions={permissions}
+        defaultValues={{
+          permissions: {
+            application: {
+              resource_type: 'application',
+              human_readable: 'Application',
+              operations: [{ name: 'read', human_readable: 'View' }],
+            },
+          },
+        }}
+      />
+    )
+    await click(screen.getByText('Application'))
+    const application = card('application')
+    expect(application.queryByRole('status')).not.toBeInTheDocument()
+    await click(application.getByText('Delete'))
+
+    expect(application.getByText('3/3')).toBeInTheDocument()
+    expect(application.getByRole('status')).toHaveTextContent(
+      'Automatically added Edit and View (Server) as required by Delete.'
+    )
+
+    await click(application.getByText('Delete'))
+    expect(application.getByText('2/3')).toBeInTheDocument()
+    expect(card('server').getByText('1/1')).toBeInTheDocument()
+    expect(application.getByRole('checkbox', { name: 'View' })).toBeChecked()
+    expect(application.getByRole('checkbox', { name: 'Edit' })).toBeChecked()
+    expect(application.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('follows cycles once and skips unknown permissions', async () => {
+    const cyclicPermissions = [
+      permissions[0],
+      {
+        ...permissions[1],
+        permissions: [
+          {
+            ...permissions[1].permissions[0],
+            required_permissions: [
+              'application:update',
+              'server:read',
+              'server:unknown',
+            ],
+          },
+        ],
+      },
+    ]
+    render(<TestWrapper permissions={cyclicPermissions} />)
+    await click(screen.getByText('Expand All'))
+    await click(card('server').getByText('View'))
+
+    expect(card('server').getByText('1/1')).toBeInTheDocument()
+    expect(card('application').getByText('2/3')).toBeInTheDocument()
+    expect(card('server').getByRole('status')).toHaveTextContent(
+      'Automatically added Edit (Application) and View (Application) as required by View.'
+    )
+  })
+
+  it('shows the existing error on Next after View is unchecked', async () => {
+    server.use(
+      http.get(buildMockUrl(BASE_ENDPOINT_GET_PERMISSIONS), () =>
+        HttpResponse.json(permissions)
+      )
+    )
+    render(
+      <RoleForm
+        mode="add"
+        urlSlug="example"
+      />
+    )
+    fireEvent.change(await screen.findByPlaceholderText('Project Admin'), {
+      target: { value: 'Editor' },
+    })
+    await click(screen.getByText('Next'))
+    const expandAll = screen.getByText('Expand All')
+    expect(expandAll).toBeVisible()
+    await click(expandAll)
+    // jsdom doesn't implement the scroll to the first card with an error.
+    screen.getByTestId('accordion-application').scrollIntoView = jest.fn()
+    const application = card('application')
+    await click(application.getByText('Edit'))
+    const view = application.getByRole('checkbox', { name: 'View' })
+    expect(view).toBeChecked()
+    await click(view)
+    expect(view).not.toBeChecked()
+    expect(application.queryByRole('status')).not.toBeInTheDocument()
+    await click(screen.getByText('Next'))
+
+    expect(
+      await application.findByText("Permission 'Edit' requires: View")
+    ).toBeVisible()
+
+    await click(view)
+    await click(screen.getByText('Next'))
+    expect(await screen.findByText('Confirm')).toBeVisible()
   })
 })
