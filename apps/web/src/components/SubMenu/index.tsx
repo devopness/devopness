@@ -865,18 +865,6 @@ function SubMenu({
                   />
                   <span>
                     {option.label}
-                    {option.tooltip && (
-                      <span
-                        style={{
-                          marginLeft: '8px',
-                          fontSize: '12px',
-                          color: 'inherit',
-                          fontWeight: 'normal',
-                        }}
-                      >
-                        {option.tooltip}
-                      </span>
-                    )}
                   </span>
                   <Icon
                     name="openInNewWindow"
