@@ -15,7 +15,7 @@ try {
   console.error(
     "ERROR:",
     "File `" + fileName + "` not found.",
-    "Please run `npm run spec:build` and `npm run spec:json`, then try again."
+    "Please run `npm run spec:sync`, then try again."
   );
   process.exit(1);
 }

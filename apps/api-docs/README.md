@@ -6,6 +6,8 @@ The [public Devopness API documentation](https://api-docs.devopness.com) is gene
 
 ## Quick start
 
+Requires Node 22.18 or newer because the pipeline runs TypeScript directly. CI uses Node 24.
+
 ```bash
 npm ci
 cp .env.example .env

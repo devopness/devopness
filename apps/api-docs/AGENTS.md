@@ -4,6 +4,8 @@ Action-oriented guidance for AI agents and contributors working in `apps/api-doc
 
 ## Commands
 
+Node 22.18 or newer is required because the pipeline runs TypeScript directly; CI uses Node 24.
+
 ```bash
 npm ci
 npm run spec:build   # assemble and validate the spec
