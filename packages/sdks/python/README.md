@@ -222,7 +222,6 @@ config = DevopnessClientConfig(api_token=os.getenv("DEVOPNESS_API_TOKEN"))
 async def get_user_profile():
     try:
         async with DevopnessClientAsync(config) as devopness:
-            # Retrieve current user details
             current_user = await devopness.users.get_user_me()
             print(f"User ID: {current_user.data.id}")
 
@@ -247,7 +246,6 @@ config = DevopnessClientConfig(api_token=os.getenv("DEVOPNESS_API_TOKEN"))
 def get_user_profile():
     try:
         with DevopnessClient(config) as devopness:
-            # Retrieve current user details
             current_user = devopness.users.get_user_me()
             print(f"User ID: {current_user.data.id}")
 
