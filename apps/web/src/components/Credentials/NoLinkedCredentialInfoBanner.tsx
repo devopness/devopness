@@ -29,7 +29,7 @@ function NoLinkedCredentialInfoBanner({
   }
 
   const linkToAddCredential = `/@${organizationSlug}/credentials/add?provider=${providerCode}&returnTo=${encodeURIComponent(pathname)}`
-  const linkToLinkCredential = `/projects/${projectId}/environments/${environmentId}/credentials/link`
+  const linkToLinkCredential = `/projects/${projectId}/environments/${environmentId}/credentials/link?returnTo=${encodeURIComponent(pathname)}`
 
   const resourceAction = `create ${resourceType === 'application' ? 'an' : 'a'} ${resourceType}`
 
