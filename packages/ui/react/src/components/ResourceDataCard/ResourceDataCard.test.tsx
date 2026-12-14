@@ -71,11 +71,7 @@ describe('ResourceDataCard', () => {
     }>) => {
       receivedProps = props
 
-      return (
-        <a href={to}>
-          {children}
-        </a>
-      )
+      return <a href={to}>{children}</a>
     }
 
     render(
