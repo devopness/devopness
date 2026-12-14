@@ -23,15 +23,14 @@ function NoLinkedCredentialInfoBanner({
   shouldShow,
 }: NoLinkedCredentialInfoBannerProps) {
   const { pathname } = useLocation()
+  const returnTo = `${pathname}${window.location.search}`
 
   if (!shouldShow || !providerCode || !providerName || !organizationSlug) {
     return null
   }
 
-  const linkToAddCredential = `/@${organizationSlug}/credentials/add?provider=${providerCode}&returnTo=${encodeURIComponent(pathname)}`
-  const linkToLinkCredential = `/projects/${projectId}/environments/${environmentId}/credentials/link?returnTo=${encodeURIComponent(pathname)}`
-
-  const resourceAction = `create ${resourceType === 'application' ? 'an' : 'a'} ${resourceType}`
+  const linkToAddCredential = `/@${organizationSlug}/credentials/add?provider=${providerCode}&returnTo=${encodeURIComponent(returnTo)}`
+  const linkToLinkCredential = `/projects/${projectId}/environments/${environmentId}/credentials/link?returnTo=${encodeURIComponent(returnTo)}`
 
   return (
     <div
