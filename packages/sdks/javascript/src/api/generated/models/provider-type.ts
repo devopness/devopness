@@ -18,9 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum ProviderType {
-    CloudProvider = 'cloud_provider',
-    SourceProvider = 'source_provider'
-}
+export const ProviderType = {
+    CloudProvider: 'cloud_provider',
+    SourceProvider: 'source_provider'
+} as const;
+
+/**
+ * Values of ProviderType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ProviderType.CloudProvider
+ * and its string value both type-check.
+ */
+export type ProviderType = (typeof ProviderType)[keyof typeof ProviderType];
 
 

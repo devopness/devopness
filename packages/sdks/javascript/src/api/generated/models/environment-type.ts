@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum EnvironmentType {
-    Development = 'development',
-    Production = 'production',
-    Staging = 'staging'
-}
+export const EnvironmentType = {
+    Development: 'development',
+    Production: 'production',
+    Staging: 'staging'
+} as const;
+
+/**
+ * Values of EnvironmentType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * EnvironmentType.Development
+ * and its string value both type-check.
+ */
+export type EnvironmentType = (typeof EnvironmentType)[keyof typeof EnvironmentType];
 
 

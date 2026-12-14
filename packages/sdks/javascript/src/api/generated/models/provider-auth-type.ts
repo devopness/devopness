@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum ProviderAuthType {
-    Oauth = 'oauth',
-    Application = 'application',
-    ApiCredentials = 'api_credentials'
-}
+export const ProviderAuthType = {
+    Oauth: 'oauth',
+    Application: 'application',
+    ApiCredentials: 'api_credentials'
+} as const;
+
+/**
+ * Values of ProviderAuthType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ProviderAuthType.Oauth
+ * and its string value both type-check.
+ */
+export type ProviderAuthType = (typeof ProviderAuthType)[keyof typeof ProviderAuthType];
 
 

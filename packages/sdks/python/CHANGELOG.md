@@ -1,5 +1,58 @@
 # @devopness/sdk-python
 
+## 2.8.17
+
+### Patch Changes
+
+- [#4072](https://github.com/devopness/devopness/pull/4072) [`0850d98`](https://github.com/devopness/devopness/commit/0850d980ad453690ef532134b95d8d4b515b1016) Thanks [@devopness-automations](https://github.com/devopness-automations)! - The `status` filter on `ListActionsFilterParameter`, `ListEnvironmentActionsFilterParameter`, and `ListEnvironmentActionsByResourceTypeFilterParameter` now takes `ActionStatus` or one of its supported string values instead of any string, so unknown statuses are caught by type checkers before the request is sent. Replace arbitrary strings with `ActionStatus.QUEUED` or a supported literal such as `"queued"`.
+
+  ```py
+  from devopness.models import ActionStatus, ListActionsFilterParameter
+
+  actions = devopness.actions.list_actions(
+      filter=ListActionsFilterParameter(status=ActionStatus.QUEUED),
+  )
+  ```
+
+- [#4072](https://github.com/devopness/devopness/pull/4072) [`0850d98`](https://github.com/devopness/devopness/commit/0850d980ad453690ef532134b95d8d4b515b1016) Thanks [@devopness-automations](https://github.com/devopness-automations)! - `provider_code` and `provider_type` on `list_environment_credentials` and `list_organization_credentials` (sync and async) now take `ProviderCode`/`ProviderType` or their supported string values instead of arbitrary strings, so unsupported filters are caught by type checkers before the request is sent. Replace arbitrary strings with the matching enums or a supported literal such as `"aws"`.
+
+  ```py
+  from devopness.models import CloudProviderCode, ProviderType
+
+  credentials = devopness.credentials.list_environment_credentials(
+      environment_id,
+      provider_code=ProviderCode.AWS,
+      provider_type=ProviderType.CLOUD_PROVIDER,
+  )
+  ```
+
+- [#4072](https://github.com/devopness/devopness/pull/4072) [`0850d98`](https://github.com/devopness/devopness/commit/0850d980ad453690ef532134b95d8d4b515b1016) Thanks [@devopness-automations](https://github.com/devopness-automations)! - `filter_by` on `list_team_memberships` (sync and async) now takes `TeamMembershipFilterBy` or one of its supported string values instead of any string, so invalid link types are caught by type checkers before the request is sent. Replace arbitrary strings with `TeamMembershipFilterBy.PROJECT` or a supported literal such as `"project"`.
+
+  ```py
+  from devopness.models import TeamMembershipFilterBy
+
+  memberships = devopness.teams.list_team_memberships(
+      team_id,
+      filter_by=TeamMembershipFilterBy.PROJECT,
+  )
+  ```
+
+## 2.8.16
+
+### Patch Changes
+
+- [#4069](https://github.com/devopness/devopness/pull/4069) [`ccb70a0`](https://github.com/devopness/devopness/commit/ccb70a00a764665514c84b14e6b090e565771ff5) Thanks [@devopness-automations](https://github.com/devopness-automations)! - `resource_type` on `list_search_resources` (sync and async) now takes `SearchResourceType` or one of its supported string values instead of any string, so invalid search filters are caught by type checkers before the request is sent. Replace arbitrary strings with `SearchResourceType.PROJECT` or a supported literal such as `"project"`.
+
+  ```py
+  from devopness.models import SearchResourceType
+
+  results = devopness.search.list_search_resources(
+      organization_id,
+      "database",
+      SearchResourceType.PROJECT,
+  )
+  ```
+
 ## 2.8.15
 
 ### Patch Changes

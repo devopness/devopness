@@ -37,9 +37,19 @@ export interface CredentialProviderType {
     * @export
     * @enum {string}
     */
-export enum CredentialProviderTypeTypeEnum {
-    CloudProvider = 'cloud_provider',
-    SourceProvider = 'source_provider'
-}
+export const CredentialProviderTypeTypeEnum = {
+    CloudProvider: 'cloud_provider',
+    SourceProvider: 'source_provider'
+} as const;
+
+/**
+ * Values of CredentialProviderTypeTypeEnum.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * CredentialProviderTypeTypeEnum.CloudProvider
+ * and its string value both type-check.
+ */
+export type CredentialProviderTypeTypeEnum = (typeof CredentialProviderTypeTypeEnum)[keyof typeof CredentialProviderTypeTypeEnum];
 
 

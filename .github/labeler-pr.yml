@@ -32,3 +32,7 @@
   - changed-files:
     - any-glob-to-any-file:
       - packages/sdks/javascript/**/*
+"scope: sdk-python":
+  - changed-files:
+    - any-glob-to-any-file:
+      - packages/sdks/python/**/*

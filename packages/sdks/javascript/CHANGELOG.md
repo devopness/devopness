@@ -1,5 +1,84 @@
 # @devopness/sdk-js
 
+## 3.6.13
+
+### Patch Changes
+
+- [#4072](https://github.com/devopness/devopness/pull/4072) [`0850d98`](https://github.com/devopness/devopness/commit/0850d980ad453690ef532134b95d8d4b515b1016) Thanks [@devopness-automations](https://github.com/devopness-automations)! - The `status` filter on `ListActionsFilterParameter`, `ListEnvironmentActionsFilterParameter`, and `ListEnvironmentActionsByResourceTypeFilterParameter` now takes the `ActionStatus` enum instead of any string, so unknown statuses are caught while writing TypeScript instead of when the request fails. Replace plain strings such as `"queued"` with the matching enum value.
+
+  ```ts
+  import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";
+
+  const devopness = new DevopnessApiClient();
+
+  const actions = await devopness.actions.listActions(undefined, undefined, {
+    status: SdkModels.ActionStatus.Queued,
+  });
+  ```
+
+- [#4072](https://github.com/devopness/devopness/pull/4072) [`0850d98`](https://github.com/devopness/devopness/commit/0850d980ad453690ef532134b95d8d4b515b1016) Thanks [@devopness-automations](https://github.com/devopness-automations)! - `providerCode` and `providerType` on `listEnvironmentCredentials` and `listOrganizationCredentials` now take the `ProviderCode` and `ProviderType` enums instead of arbitrary strings, so unsupported filters are caught while writing TypeScript instead of when the request fails. Replace plain strings with the matching enum values.
+
+  ```ts
+  import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";
+
+  const devopness = new DevopnessApiClient();
+
+  const credentials = await devopness.credentials.listEnvironmentCredentials(
+    environmentId,
+    undefined,
+    undefined,
+    SdkModels.ProviderCode.Aws,
+    SdkModels.ProviderType.CloudProvider,
+  );
+  ```
+
+- [#4076](https://github.com/devopness/devopness/pull/4076) [`3ba3adf`](https://github.com/devopness/devopness/commit/3ba3adf6370670deafb817581d2e411fed4432ac) Thanks [@Diegiwg](https://github.com/Diegiwg)! - Generated enums now accept both their members and the exact string values, matching the Python SDK. A type such as `SdkModels.ActionStatus` accepts `SdkModels.ActionStatus.InProgress` and `"in-progress"`, while arbitrary strings are still rejected at compile time.
+
+  ```ts
+  import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";
+
+  const devopness = new DevopnessApiClient();
+
+  await devopness.actions.listActions(undefined, undefined, {
+    status: "in-progress",
+  });
+  ```
+
+  Migration: code that used an enum member as a type, such as `SdkModels.ActionStatus.Failed`, must use `typeof SdkModels.ActionStatus.Failed` or the enum type `SdkModels.ActionStatus`.
+
+- [#4072](https://github.com/devopness/devopness/pull/4072) [`0850d98`](https://github.com/devopness/devopness/commit/0850d980ad453690ef532134b95d8d4b515b1016) Thanks [@devopness-automations](https://github.com/devopness-automations)! - `filterBy` on `listTeamMemberships` now takes the `TeamMembershipFilterBy` enum instead of any string, so invalid link types are caught while writing TypeScript instead of when the request fails. Replace plain strings such as `"project"` with the matching enum value.
+
+  ```ts
+  import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";
+
+  const devopness = new DevopnessApiClient();
+
+  const memberships = await devopness.teams.listTeamMemberships(
+    teamId,
+    undefined,
+    undefined,
+    SdkModels.TeamMembershipFilterBy.Project,
+  );
+  ```
+
+## 3.6.12
+
+### Patch Changes
+
+- [#4069](https://github.com/devopness/devopness/pull/4069) [`ccb70a0`](https://github.com/devopness/devopness/commit/ccb70a00a764665514c84b14e6b090e565771ff5) Thanks [@devopness-automations](https://github.com/devopness-automations)! - `resourceType` on `listSearchResources` now takes the `SearchResourceType` enum instead of any string, so unsupported search filters are caught while writing TypeScript instead of when the request fails. Replace plain strings such as `"project"` with `SdkModels.SearchResourceType.Project`.
+
+  ```ts
+  import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";
+
+  const devopness = new DevopnessApiClient();
+
+  const results = await devopness.search.listSearchResources(
+    organizationId,
+    "database",
+    SdkModels.SearchResourceType.Project,
+  );
+  ```
+
 ## 3.6.11
 
 ### Patch Changes

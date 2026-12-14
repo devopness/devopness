@@ -2263,7 +2263,7 @@
           {
             "in": "query",
             "name": "filter",
-            "description": "Filter the results using the available fields.\nMultiple filters can be combined.\n\nExample: `?filter[resource_id]=321&filter[status]=queued`",
+            "description": "Filter the results using the available fields.\nMultiple filters can be combined.\n\nExample: `?filter[resource_id]=321&filter[status]=in-progress`",
             "required": false,
             "style": "deepObject",
             "explode": true,
@@ -2593,7 +2593,7 @@
             "example": "aws",
             "required": false,
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/ProviderCode"
             }
           },
           {
@@ -2603,7 +2603,7 @@
             "example": "cloud_provider",
             "required": false,
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/ProviderType"
             }
           }
         ],
@@ -5877,7 +5877,7 @@
             "example": "aws",
             "required": false,
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/ProviderCode"
             }
           },
           {
@@ -5887,7 +5887,7 @@
             "example": "cloud_provider",
             "required": false,
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/ProviderType"
             }
           }
         ],
@@ -9086,7 +9086,7 @@
             "example": "project",
             "required": true,
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/SearchResourceType"
             }
           }
         ],
@@ -12508,7 +12508,7 @@
             "example": "environment",
             "required": false,
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/TeamMembershipFilterBy"
             }
           },
           {
@@ -23657,6 +23657,29 @@
         ],
         "nullable": true
       },
+      "SearchResourceType": {
+        "type": "string",
+        "description": "Supported `resource_type` values for `GET /search`.",
+        "enum": [
+          "application",
+          "credential",
+          "cronjob",
+          "daemon",
+          "environment",
+          "network",
+          "network-rule",
+          "project",
+          "role",
+          "server",
+          "service",
+          "ssh-key",
+          "ssl-certificate",
+          "subnet",
+          "team",
+          "virtual-host"
+        ],
+        "example": "project"
+      },
       "Server": {
         "type": "object",
         "properties": {
@@ -26169,6 +26192,16 @@
           "$ref": "#/components/schemas/TeamRelation"
         }
       },
+      "TeamMembershipFilterBy": {
+        "type": "string",
+        "description": "The possible link types of a team membership.",
+        "enum": [
+          "organization",
+          "project",
+          "environment"
+        ],
+        "example": "environment"
+      },
       "TeamMembershipList": {
         "type": "array",
         "items": {
@@ -27566,9 +27599,9 @@
             "type": "integer"
           },
           "status": {
-            "description": "Action status. Supported values: pending, waiting, skipped, queued, in-progress, completed, failed.\n\nExample: `?filter[status]=queued`",
-            "example": "queued",
-            "type": "string"
+            "description": "Action status.\n\nExample: `?filter[status]=in-progress`",
+            "example": "in-progress",
+            "$ref": "#/components/schemas/ActionStatus"
           },
           "operation": {
             "description": "Action operation name.\n\nExample: `?filter[operation]=deploy`",
@@ -27591,9 +27624,9 @@
             "type": "integer"
           },
           "status": {
-            "description": "Action status. Supported values: pending, waiting, skipped, queued, in-progress, completed, failed.\n\nExample: `?filter[status]=queued`",
-            "example": "queued",
-            "type": "string"
+            "description": "Action status.\n\nExample: `?filter[status]=in-progress`",
+            "example": "in-progress",
+            "$ref": "#/components/schemas/ActionStatus"
           },
           "operation": {
             "description": "Action operation name.\n\nExample: `?filter[operation]=deploy`",
@@ -27611,9 +27644,9 @@
             "type": "integer"
           },
           "status": {
-            "description": "Action status. Supported values: pending, waiting, skipped, queued, in-progress, completed, failed.\n\nExample: `?filter[status]=queued`",
-            "example": "queued",
-            "type": "string"
+            "description": "Action status.\n\nExample: `?filter[status]=in-progress`",
+            "example": "in-progress",
+            "$ref": "#/components/schemas/ActionStatus"
           },
           "operation": {
             "description": "Action operation name.\n\nExample: `?filter[operation]=deploy`",

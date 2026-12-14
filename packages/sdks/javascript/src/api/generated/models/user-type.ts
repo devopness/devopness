@@ -18,9 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum UserType {
-    User = 'user',
-    Org = 'org'
-}
+export const UserType = {
+    User: 'user',
+    Org: 'org'
+} as const;
+
+/**
+ * Values of UserType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * UserType.User
+ * and its string value both type-check.
+ */
+export type UserType = (typeof UserType)[keyof typeof UserType];
 
 

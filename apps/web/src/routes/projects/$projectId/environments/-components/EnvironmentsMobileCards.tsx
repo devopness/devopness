@@ -5,7 +5,7 @@ import {
   ViewDetailsContent,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 
 interface EnvironmentsMobileCardsProps {
@@ -68,6 +68,7 @@ export function EnvironmentsMobileCards({
         },
       ],
       viewDetailsHref: `/projects/${projectId}/environments/${env.id}`,
+      viewDetailsLinkAs: Link,
     }
   })
 
