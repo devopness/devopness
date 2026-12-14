@@ -27,9 +27,10 @@ export const VariableType = {
 /**
  * Values of VariableType.
  *
- * This name is both an object of members and a type: pass a member such as
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
  * VariableType.File
- * or its exact string value. Both type-check; other strings are rejected.
+ * and its string value both type-check.
  */
 export type VariableType = (typeof VariableType)[keyof typeof VariableType];
 

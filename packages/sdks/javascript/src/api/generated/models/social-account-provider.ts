@@ -30,9 +30,10 @@ export const SocialAccountProvider = {
 /**
  * Values of SocialAccountProvider.
  *
- * This name is both an object of members and a type: pass a member such as
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
  * SocialAccountProvider.Bitbucket
- * or its exact string value. Both type-check; other strings are rejected.
+ * and its string value both type-check.
  */
 export type SocialAccountProvider = (typeof SocialAccountProvider)[keyof typeof SocialAccountProvider];
 
