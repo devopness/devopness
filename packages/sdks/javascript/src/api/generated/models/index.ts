@@ -228,6 +228,7 @@ export * from './role-relation';
 export * from './role-update';
 export * from './script-runner';
 export * from './search-resource-relation';
+export * from './search-resource-type';
 export * from './server';
 export * from './server-blueprint';
 export * from './server-blueprint-spec';
