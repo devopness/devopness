@@ -8,11 +8,13 @@ Note:
 
 from typing import (
     TypedDict,
+    Union,
 )
 
 from pydantic import Field, StrictInt, StrictStr
 
 from .. import DevopnessBaseModel
+from .action_status import ActionStatus, ActionStatusPlain
 
 
 class ListEnvironmentActionsByResourceTypeFilterParameter(DevopnessBaseModel):
@@ -21,7 +23,7 @@ class ListEnvironmentActionsByResourceTypeFilterParameter(DevopnessBaseModel):
 
     Attributes:
         resource_id (int, optional): Resource ID.  Example: &#x60;?filter[resource_id]&#x3D;321&#x60;
-        status (str, optional): Action status. Supported values: pending, waiting, skipped, queued, in-progress, completed, failed.  Example: &#x60;?filter[status]&#x3D;queued&#x60;
+        status (ActionStatus, optional):
         operation (str, optional): Action operation name.  Example: &#x60;?filter[operation]&#x3D;deploy&#x60;
     """
 
@@ -30,11 +32,7 @@ class ListEnvironmentActionsByResourceTypeFilterParameter(DevopnessBaseModel):
         description="Resource ID.  Example: `?filter[resource_id]=321`",
         json_schema_extra={"examples": [321]},
     )
-    status: StrictStr | None = Field(
-        default=None,
-        description="Action status. Supported values: pending, waiting, skipped, queued, in-progress, completed, failed.  Example: `?filter[status]=queued`",
-        json_schema_extra={"examples": ["queued"]},
-    )
+    status: ActionStatus | None = None
     operation: StrictStr | None = Field(
         default=None,
         description="Action operation name.  Example: `?filter[operation]=deploy`",
@@ -48,5 +46,5 @@ class ListEnvironmentActionsByResourceTypeFilterParameterPlain(TypedDict, total=
     """
 
     resource_id: int | None
-    status: str | None
+    status: Union[ActionStatus, ActionStatusPlain] | None
     operation: str | None

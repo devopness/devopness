@@ -630,6 +630,10 @@ from .team_invitation_relation import (
 )
 from .team_invitation_status import TeamInvitationStatus, TeamInvitationStatusPlain
 from .team_invitation_type import TeamInvitationType, TeamInvitationTypePlain
+from .team_membership_filter_by import (
+    TeamMembershipFilterBy,
+    TeamMembershipFilterByPlain,
+)
 from .team_membership_relation import (
     TeamMembershipRelation,
     TeamMembershipRelationPlain,
@@ -1350,6 +1354,8 @@ __all__ = [
     "TeamInvitationStatusPlain",
     "TeamInvitationType",
     "TeamInvitationTypePlain",
+    "TeamMembershipFilterBy",
+    "TeamMembershipFilterByPlain",
     "TeamMembershipRelation",
     "TeamMembershipRelationPlain",
     "TeamOrganizationCreate",
