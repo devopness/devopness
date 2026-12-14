@@ -477,6 +477,7 @@ from .search_resource_relation import (
     SearchResourceRelation,
     SearchResourceRelationPlain,
 )
+from .search_resource_type import SearchResourceType, SearchResourceTypePlain
 from .server import Server, ServerPlain
 from .server_blueprint import ServerBlueprint, ServerBlueprintPlain
 from .server_blueprint_spec import ServerBlueprintSpec, ServerBlueprintSpecPlain
@@ -1188,6 +1189,8 @@ __all__ = [
     "ScriptRunnerPlain",
     "SearchResourceRelation",
     "SearchResourceRelationPlain",
+    "SearchResourceType",
+    "SearchResourceTypePlain",
     "Server",
     "ServerBlueprint",
     "ServerBlueprintPlain",

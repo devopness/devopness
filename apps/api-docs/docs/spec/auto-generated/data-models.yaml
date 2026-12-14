@@ -581,6 +581,8 @@ SearchResourceList:
   $ref: ./auto-generated/models/search-resource-list.yaml
 SearchResourceRelation:
   $ref: ./auto-generated/models/search-resource-relation.yaml
+SearchResourceType:
+  $ref: ./auto-generated/models/search-resource-type.yaml
 Server:
   $ref: ./auto-generated/models/server.yaml
 ServerBlueprint:

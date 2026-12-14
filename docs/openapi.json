@@ -9086,7 +9086,7 @@
             "example": "project",
             "required": true,
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/SearchResourceType"
             }
           }
         ],
@@ -23656,6 +23656,29 @@
           "resource_name"
         ],
         "nullable": true
+      },
+      "SearchResourceType": {
+        "type": "string",
+        "description": "Supported `resource_type` values for `GET /search`.",
+        "enum": [
+          "application",
+          "credential",
+          "cronjob",
+          "daemon",
+          "environment",
+          "network",
+          "network-rule",
+          "project",
+          "role",
+          "server",
+          "service",
+          "ssh-key",
+          "ssl-certificate",
+          "subnet",
+          "team",
+          "virtual-host"
+        ],
+        "example": "project"
       },
       "Server": {
         "type": "object",
