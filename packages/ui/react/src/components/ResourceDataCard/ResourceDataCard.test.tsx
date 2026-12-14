@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom'
+import type { ElementType, PropsWithChildren } from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { ResourceDataCard } from './ResourceDataCard'
@@ -56,5 +57,37 @@ describe('ResourceDataCard', () => {
       'aria-expanded',
       'true'
     )
+  })
+
+  it('keeps shared footer link props off a custom link component', () => {
+    let receivedProps: Record<string, unknown> = {}
+
+    const MockRouterLink = ({
+      children,
+      to,
+      ...props
+    }: PropsWithChildren<{
+      to?: string
+    }>) => {
+      receivedProps = props
+
+      return <a href={to}>{children}</a>
+    }
+
+    render(
+      <ResourceDataCard
+        title="Test Title"
+        items={[{ label: 'Field 1', value: 'Value 1' }]}
+        viewDetailsHref="/details"
+        viewDetailsLinkAs={MockRouterLink as ElementType}
+      />
+    )
+
+    const link = screen.getByRole('link', { name: /View Details/i })
+
+    expect(link).toHaveAttribute('href', '/details')
+    expect(receivedProps).not.toHaveProperty('hideUnderline')
+    expect(receivedProps).not.toHaveProperty('hideUnderlineOnHover')
+    expect(receivedProps).not.toHaveProperty('hideExternalUrlIcon')
   })
 })
