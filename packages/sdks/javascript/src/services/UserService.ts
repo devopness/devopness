@@ -14,6 +14,9 @@ export class UserService extends UsersApiService {
 
   constructor(clientState?: ClientState) {
     if (clientState == undefined) {
+      // legacy no-argument construction: base 05ccab09 semantics (the
+      // ApiBaseService legacy path seeds shared state from the static
+      // configuration); nested services construct through the same path
       super();
       this.environments = this;
       this.passwords = new UsersPasswordsApiService();
