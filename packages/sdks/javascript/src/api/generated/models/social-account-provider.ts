@@ -16,15 +16,19 @@
 /**
  * The name of the Social Authentication provider
  * @export
- * @enum {string}
  */
-export enum SocialAccountProvider {
-    Bitbucket = 'bitbucket',
-    Clerk = 'clerk',
-    Facebook = 'facebook',
-    Github = 'github',
-    Gitlab = 'gitlab',
-    Google = 'google'
-}
+export const SocialAccountProvider = {
+    Bitbucket: 'bitbucket',
+    Clerk: 'clerk',
+    Facebook: 'facebook',
+    Github: 'github',
+    Gitlab: 'gitlab',
+    Google: 'google'
+} as const;
+
+/**
+ * The string values accepted by SocialAccountProvider.
+ */
+export type SocialAccountProvider = (typeof SocialAccountProvider)[keyof typeof SocialAccountProvider];
 
 

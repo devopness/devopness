@@ -16,12 +16,16 @@
 /**
  * A formatted version of the `provider` field value, aligned with the provider\'s name branding
  * @export
- * @enum {string}
  */
-export enum SourceProviderDisplayableName {
-    Bitbucket = 'Bitbucket',
-    GitHub = 'GitHub',
-    GitLab = 'GitLab'
-}
+export const SourceProviderDisplayableName = {
+    Bitbucket: 'Bitbucket',
+    GitHub: 'GitHub',
+    GitLab: 'GitLab'
+} as const;
+
+/**
+ * The string values accepted by SourceProviderDisplayableName.
+ */
+export type SourceProviderDisplayableName = (typeof SourceProviderDisplayableName)[keyof typeof SourceProviderDisplayableName];
 
 

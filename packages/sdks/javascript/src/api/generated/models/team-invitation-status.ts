@@ -16,14 +16,18 @@
 /**
  * The possible status of Team Invitation.
  * @export
- * @enum {string}
  */
-export enum TeamInvitationStatus {
-    Accepted = 'accepted',
-    Expired = 'expired',
-    Pending = 'pending',
-    Rejected = 'rejected',
-    Active = 'active'
-}
+export const TeamInvitationStatus = {
+    Accepted: 'accepted',
+    Expired: 'expired',
+    Pending: 'pending',
+    Rejected: 'rejected',
+    Active: 'active'
+} as const;
+
+/**
+ * The string values accepted by TeamInvitationStatus.
+ */
+export type TeamInvitationStatus = (typeof TeamInvitationStatus)[keyof typeof TeamInvitationStatus];
 
 

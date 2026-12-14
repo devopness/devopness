@@ -1,0 +1,16 @@
+/**
+ * {{{description}}}
+ * @export
+ */
+export const {{classname}} = {
+{{#allowableValues}}
+{{#enumVars}}
+    {{{name}}}: {{{value}}}{{^-last}},{{/-last}}
+{{/enumVars}}
+{{/allowableValues}}
+} as const;
+
+/**
+ * The string values accepted by {{classname}}.
+ */
+export type {{classname}} = (typeof {{classname}})[keyof typeof {{classname}}];

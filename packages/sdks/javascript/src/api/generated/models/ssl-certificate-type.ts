@@ -16,12 +16,16 @@
 /**
  * The certificate type, indicating its scope
  * @export
- * @enum {string}
  */
-export enum SslCertificateType {
-    SingleDomain = 'single-domain',
-    MultiDomain = 'multi-domain',
-    Wildcard = 'wildcard'
-}
+export const SslCertificateType = {
+    SingleDomain: 'single-domain',
+    MultiDomain: 'multi-domain',
+    Wildcard: 'wildcard'
+} as const;
+
+/**
+ * The string values accepted by SslCertificateType.
+ */
+export type SslCertificateType = (typeof SslCertificateType)[keyof typeof SslCertificateType];
 
 

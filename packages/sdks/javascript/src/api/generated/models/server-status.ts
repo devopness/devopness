@@ -16,17 +16,21 @@
 /**
  * The status of the server
  * @export
- * @enum {string}
  */
-export enum ServerStatus {
-    Configuring = 'configuring',
-    Failed = 'failed',
-    Pending = 'pending',
-    Provisioned = 'provisioned',
-    Provisioning = 'provisioning',
-    Restarting = 'restarting',
-    Running = 'running',
-    Stopped = 'stopped'
-}
+export const ServerStatus = {
+    Configuring: 'configuring',
+    Failed: 'failed',
+    Pending: 'pending',
+    Provisioned: 'provisioned',
+    Provisioning: 'provisioning',
+    Restarting: 'restarting',
+    Running: 'running',
+    Stopped: 'stopped'
+} as const;
+
+/**
+ * The string values accepted by ServerStatus.
+ */
+export type ServerStatus = (typeof ServerStatus)[keyof typeof ServerStatus];
 
 

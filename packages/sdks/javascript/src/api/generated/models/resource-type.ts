@@ -16,22 +16,26 @@
 /**
  * Type of an infrastructure resource managed through a Devopness environment.
  * @export
- * @enum {string}
  */
-export enum ResourceType {
-    Application = 'application',
-    Credential = 'credential',
-    Cronjob = 'cronjob',
-    Daemon = 'daemon',
-    Deployment = 'deployment',
-    Network = 'network',
-    NetworkRule = 'network-rule',
-    Server = 'server',
-    Service = 'service',
-    SshKey = 'ssh-key',
-    SslCertificate = 'ssl-certificate',
-    Subnet = 'subnet',
-    VirtualHost = 'virtual-host'
-}
+export const ResourceType = {
+    Application: 'application',
+    Credential: 'credential',
+    Cronjob: 'cronjob',
+    Daemon: 'daemon',
+    Deployment: 'deployment',
+    Network: 'network',
+    NetworkRule: 'network-rule',
+    Server: 'server',
+    Service: 'service',
+    SshKey: 'ssh-key',
+    SslCertificate: 'ssl-certificate',
+    Subnet: 'subnet',
+    VirtualHost: 'virtual-host'
+} as const;
+
+/**
+ * The string values accepted by ResourceType.
+ */
+export type ResourceType = (typeof ResourceType)[keyof typeof ResourceType];
 
 

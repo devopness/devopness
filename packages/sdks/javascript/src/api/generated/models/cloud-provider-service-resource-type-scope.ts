@@ -16,12 +16,16 @@
 /**
  * The resource type\'s scope
  * @export
- * @enum {string}
  */
-export enum CloudProviderServiceResourceTypeScope {
-    Global = 'global',
-    Region = 'region',
-    Zone = 'zone'
-}
+export const CloudProviderServiceResourceTypeScope = {
+    Global: 'global',
+    Region: 'region',
+    Zone: 'zone'
+} as const;
+
+/**
+ * The string values accepted by CloudProviderServiceResourceTypeScope.
+ */
+export type CloudProviderServiceResourceTypeScope = (typeof CloudProviderServiceResourceTypeScope)[keyof typeof CloudProviderServiceResourceTypeScope];
 
 

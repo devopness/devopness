@@ -16,12 +16,16 @@
 /**
  * Comparison modes allowed for incoming webhook trigger conditions.
  * @export
- * @enum {string}
  */
-export enum WebhookConditionOperator {
-    Equals = 'equals',
-    Contains = 'contains',
-    NotContains = 'not_contains'
-}
+export const WebhookConditionOperator = {
+    Equals: 'equals',
+    Contains: 'contains',
+    NotContains: 'not_contains'
+} as const;
+
+/**
+ * The string values accepted by WebhookConditionOperator.
+ */
+export type WebhookConditionOperator = (typeof WebhookConditionOperator)[keyof typeof WebhookConditionOperator];
 
 

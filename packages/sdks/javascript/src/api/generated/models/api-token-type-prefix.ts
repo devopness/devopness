@@ -16,11 +16,15 @@
 /**
  * The prefixes of API Tokens.
  * @export
- * @enum {string}
  */
-export enum ApiTokenTypePrefix {
-    Pat = 'devopness_pat',
-    Proj = 'devopness_proj'
-}
+export const ApiTokenTypePrefix = {
+    Pat: 'devopness_pat',
+    Proj: 'devopness_proj'
+} as const;
+
+/**
+ * The string values accepted by ApiTokenTypePrefix.
+ */
+export type ApiTokenTypePrefix = (typeof ApiTokenTypePrefix)[keyof typeof ApiTokenTypePrefix];
 
 

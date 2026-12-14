@@ -16,11 +16,15 @@
 /**
  * The type of hook
  * @export
- * @enum {string}
  */
-export enum HookTypeParam {
-    Incoming = 'incoming',
-    Outgoing = 'outgoing'
-}
+export const HookTypeParam = {
+    Incoming: 'incoming',
+    Outgoing: 'outgoing'
+} as const;
+
+/**
+ * The string values accepted by HookTypeParam.
+ */
+export type HookTypeParam = (typeof HookTypeParam)[keyof typeof HookTypeParam];
 
 

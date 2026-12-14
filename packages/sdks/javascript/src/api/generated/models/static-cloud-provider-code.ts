@@ -16,15 +16,19 @@
 /**
  * The code of the cloud service provider
  * @export
- * @enum {string}
  */
-export enum StaticCloudProviderCode {
-    Aws = 'aws',
-    Azure = 'azure',
-    Digitalocean = 'digitalocean',
-    Gcp = 'gcp',
-    Hetzner = 'hetzner',
-    SelfHosted = 'self-hosted'
-}
+export const StaticCloudProviderCode = {
+    Aws: 'aws',
+    Azure: 'azure',
+    Digitalocean: 'digitalocean',
+    Gcp: 'gcp',
+    Hetzner: 'hetzner',
+    SelfHosted: 'self-hosted'
+} as const;
+
+/**
+ * The string values accepted by StaticCloudProviderCode.
+ */
+export type StaticCloudProviderCode = (typeof StaticCloudProviderCode)[keyof typeof StaticCloudProviderCode];
 
 

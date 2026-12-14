@@ -16,11 +16,15 @@
 /**
  * The possible types of users.
  * @export
- * @enum {string}
  */
-export enum UserType {
-    User = 'user',
-    Org = 'org'
-}
+export const UserType = {
+    User: 'user',
+    Org: 'org'
+} as const;
+
+/**
+ * The string values accepted by UserType.
+ */
+export type UserType = (typeof UserType)[keyof typeof UserType];
 
 

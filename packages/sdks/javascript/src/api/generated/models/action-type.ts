@@ -16,21 +16,25 @@
 /**
  * 
  * @export
- * @enum {string}
  */
-export enum ActionType {
-    CheckProvisioned = 'check_provisioned',
-    Configure = 'configure',
-    Delete = 'delete',
-    Deploy = 'deploy',
-    GetStatus = 'get_status',
-    Provision = 'provision',
-    Reload = 'reload',
-    Remove = 'remove',
-    Restart = 'restart',
-    RotateKey = 'rotate_key',
-    Start = 'start',
-    Stop = 'stop'
-}
+export const ActionType = {
+    CheckProvisioned: 'check_provisioned',
+    Configure: 'configure',
+    Delete: 'delete',
+    Deploy: 'deploy',
+    GetStatus: 'get_status',
+    Provision: 'provision',
+    Reload: 'reload',
+    Remove: 'remove',
+    Restart: 'restart',
+    RotateKey: 'rotate_key',
+    Start: 'start',
+    Stop: 'stop'
+} as const;
+
+/**
+ * The string values accepted by ActionType.
+ */
+export type ActionType = (typeof ActionType)[keyof typeof ActionType];
 
 

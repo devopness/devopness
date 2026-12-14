@@ -16,25 +16,29 @@
 /**
  * Supported `resource_type` values for `GET /search`.
  * @export
- * @enum {string}
  */
-export enum SearchResourceType {
-    Application = 'application',
-    Credential = 'credential',
-    Cronjob = 'cronjob',
-    Daemon = 'daemon',
-    Environment = 'environment',
-    Network = 'network',
-    NetworkRule = 'network-rule',
-    Project = 'project',
-    Role = 'role',
-    Server = 'server',
-    Service = 'service',
-    SshKey = 'ssh-key',
-    SslCertificate = 'ssl-certificate',
-    Subnet = 'subnet',
-    Team = 'team',
-    VirtualHost = 'virtual-host'
-}
+export const SearchResourceType = {
+    Application: 'application',
+    Credential: 'credential',
+    Cronjob: 'cronjob',
+    Daemon: 'daemon',
+    Environment: 'environment',
+    Network: 'network',
+    NetworkRule: 'network-rule',
+    Project: 'project',
+    Role: 'role',
+    Server: 'server',
+    Service: 'service',
+    SshKey: 'ssh-key',
+    SslCertificate: 'ssl-certificate',
+    Subnet: 'subnet',
+    Team: 'team',
+    VirtualHost: 'virtual-host'
+} as const;
+
+/**
+ * The string values accepted by SearchResourceType.
+ */
+export type SearchResourceType = (typeof SearchResourceType)[keyof typeof SearchResourceType];
 
 
