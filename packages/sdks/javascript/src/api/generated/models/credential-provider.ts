@@ -53,11 +53,15 @@ export interface CredentialProvider {
 
 /**
     * @export
-    * @enum {string}
     */
-export enum CredentialProviderTypeEnum {
-    CloudProvider = 'cloud_provider',
-    SourceProvider = 'source_provider'
-}
+export const CredentialProviderTypeEnum = {
+    CloudProvider: 'cloud_provider',
+    SourceProvider: 'source_provider'
+} as const;
+
+/**
+ * The string values accepted by CredentialProviderTypeEnum.
+ */
+export type CredentialProviderTypeEnum = (typeof CredentialProviderTypeEnum)[keyof typeof CredentialProviderTypeEnum];
 
 
