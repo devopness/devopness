@@ -104,7 +104,7 @@
     "storybook": "11.0.2",
     "typescript": "^7.0.2",
     "unplugin-dts": "^1.1.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vite-plugin-dts": "^5.1.2",
     "vite-plus": "1.10.0",
     "vite-tsconfig-paths": "^6.1.1",
