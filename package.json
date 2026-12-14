@@ -14,7 +14,7 @@
     "format:changelogs": "vp fmt \"packages/*/*/CHANGELOG.md\""
   },
   "devDependencies": {
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.2.0",
     "vite-plus": "1.10.0"
   },
   "overrides": {
