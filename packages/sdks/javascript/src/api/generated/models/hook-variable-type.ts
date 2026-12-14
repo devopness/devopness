@@ -18,11 +18,21 @@
  * @export
  * @enum {string}
  */
-export enum HookVariableType {
-    String = 'string',
-    Integer = 'integer',
-    Array = 'array',
-    Boolean = 'boolean'
-}
+export const HookVariableType = {
+    String: 'string',
+    Integer: 'integer',
+    Array: 'array',
+    Boolean: 'boolean'
+} as const;
+
+/**
+ * Values of HookVariableType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * HookVariableType.String
+ * and its string value both type-check.
+ */
+export type HookVariableType = (typeof HookVariableType)[keyof typeof HookVariableType];
 
 

@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum WebhookConditionOperator {
-    Equals = 'equals',
-    Contains = 'contains',
-    NotContains = 'not_contains'
-}
+export const WebhookConditionOperator = {
+    Equals: 'equals',
+    Contains: 'contains',
+    NotContains: 'not_contains'
+} as const;
+
+/**
+ * Values of WebhookConditionOperator.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * WebhookConditionOperator.Equals
+ * and its string value both type-check.
+ */
+export type WebhookConditionOperator = (typeof WebhookConditionOperator)[keyof typeof WebhookConditionOperator];
 
 

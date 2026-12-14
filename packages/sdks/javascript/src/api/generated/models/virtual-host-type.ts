@@ -18,9 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum VirtualHostType {
-    IpBased = 'ip-based',
-    NameBased = 'name-based'
-}
+export const VirtualHostType = {
+    IpBased: 'ip-based',
+    NameBased: 'name-based'
+} as const;
+
+/**
+ * Values of VirtualHostType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * VirtualHostType.IpBased
+ * and its string value both type-check.
+ */
+export type VirtualHostType = (typeof VirtualHostType)[keyof typeof VirtualHostType];
 
 

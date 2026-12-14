@@ -18,9 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum Language {
-    En = 'en',
-    Pt = 'pt'
-}
+export const Language = {
+    En: 'en',
+    Pt: 'pt'
+} as const;
+
+/**
+ * Values of Language.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * Language.En
+ * and its string value both type-check.
+ */
+export type Language = (typeof Language)[keyof typeof Language];
 
 

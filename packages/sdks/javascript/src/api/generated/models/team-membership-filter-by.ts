@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum TeamMembershipFilterBy {
-    Organization = 'organization',
-    Project = 'project',
-    Environment = 'environment'
-}
+export const TeamMembershipFilterBy = {
+    Organization: 'organization',
+    Project: 'project',
+    Environment: 'environment'
+} as const;
+
+/**
+ * Values of TeamMembershipFilterBy.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * TeamMembershipFilterBy.Organization
+ * and its string value both type-check.
+ */
+export type TeamMembershipFilterBy = (typeof TeamMembershipFilterBy)[keyof typeof TeamMembershipFilterBy];
 
 

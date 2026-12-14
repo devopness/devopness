@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum CloudResourceType {
-    Network = 'network',
-    Server = 'server',
-    Subnet = 'subnet'
-}
+export const CloudResourceType = {
+    Network: 'network',
+    Server: 'server',
+    Subnet: 'subnet'
+} as const;
+
+/**
+ * Values of CloudResourceType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * CloudResourceType.Network
+ * and its string value both type-check.
+ */
+export type CloudResourceType = (typeof CloudResourceType)[keyof typeof CloudResourceType];
 
 

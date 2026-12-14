@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum VariableType {
-    File = 'file',
-    Symlink = 'symlink',
-    Variable = 'variable'
-}
+export const VariableType = {
+    File: 'file',
+    Symlink: 'symlink',
+    Variable: 'variable'
+} as const;
+
+/**
+ * Values of VariableType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * VariableType.File
+ * and its string value both type-check.
+ */
+export type VariableType = (typeof VariableType)[keyof typeof VariableType];
 
 
