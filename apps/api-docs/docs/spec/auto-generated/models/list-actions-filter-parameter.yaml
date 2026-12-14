@@ -22,9 +22,9 @@ properties:
     example: 321
     type: integer
   status:
-    description: "Action status. Supported values: pending, waiting, skipped, queued, in-progress, completed, failed.\n\nExample: `?filter[status]=queued`"
-    example: queued
-    type: string
+    description: "Action status.\n\nExample: `?filter[status]=in-progress`"
+    example: in-progress
+    $ref: '#/components/schemas/ActionStatus'
   operation:
     description: "Action operation name.\n\nExample: `?filter[operation]=deploy`"
     example: deploy
