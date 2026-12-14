@@ -5,7 +5,7 @@ import {
   ViewDetailsContent,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { joinPaths } from 'src/utils/joinPaths'
 
@@ -37,6 +37,7 @@ export function OrganizationMobileCards({
         prefixNode,
         prefixBackgroundColor,
         viewDetailsHref: `/@${organization.url_slug}`,
+        viewDetailsLinkAs: Link,
         items:
           (organization as any).resource_summary?.map((summary: any) => {
             const isTeams = summary.resource_type_plural === 'team-memberships'
