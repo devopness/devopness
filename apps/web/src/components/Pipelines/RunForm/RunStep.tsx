@@ -34,6 +34,7 @@ import {
   ContentIcon,
 } from './styled'
 import { getOperationSubtitle, getOperationWarning } from './utils'
+import { Link } from '@tanstack/react-router'
 
 type RunStepProps = {
   environmentUrl: '/projects/:projectId/environments/:environmentId'
@@ -140,6 +141,7 @@ function RunStep({
             'servers',
             String(value.id) as ':resourceId',
           ]),
+          viewDetailsLinkAs: Link,
         }
       }) ?? []
 

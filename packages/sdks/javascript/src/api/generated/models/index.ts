@@ -308,6 +308,7 @@ export * from './team-environment-link';
 export * from './team-invitation-relation';
 export * from './team-invitation-status';
 export * from './team-invitation-type';
+export * from './team-membership-filter-by';
 export * from './team-membership-relation';
 export * from './team-organization-create';
 export * from './team-organization-link';

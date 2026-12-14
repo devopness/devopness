@@ -4,7 +4,7 @@ import {
   ViewDetailsContent,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { getTextContent } from 'src/utils/getTextContent'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -49,6 +49,7 @@ export function OrganizationTeamMobileCards({
         },
       ],
       viewDetailsHref: `/@${urlSlug}/teams/${team.id}`,
+      viewDetailsLinkAs: Link,
     }
   })
 
