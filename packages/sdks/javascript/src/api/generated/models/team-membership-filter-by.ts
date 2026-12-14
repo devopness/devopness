@@ -18,10 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum TeamMembershipFilterBy {
-    Organization = 'organization',
-    Project = 'project',
-    Environment = 'environment'
-}
+export const TeamMembershipFilterBy = {
+    Organization: 'organization',
+    Project: 'project',
+    Environment: 'environment'
+} as const;
+
+/**
+ * Values of TeamMembershipFilterBy.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * TeamMembershipFilterBy.Organization
+ * or its exact string value. Both type-check; other strings are rejected.
+ */
+export type TeamMembershipFilterBy = (typeof TeamMembershipFilterBy)[keyof typeof TeamMembershipFilterBy];
 
 
