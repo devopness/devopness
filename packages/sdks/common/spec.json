@@ -2552,7 +2552,7 @@
             "example": "aws",
             "required": false,
             "schema": {
-              "$ref": "#/components/schemas/CloudProviderCode"
+              "$ref": "#/components/schemas/ProviderCode"
             }
           },
           {
@@ -5786,7 +5786,7 @@
             "example": "aws",
             "required": false,
             "schema": {
-              "$ref": "#/components/schemas/CloudProviderCode"
+              "$ref": "#/components/schemas/ProviderCode"
             }
           },
           {
