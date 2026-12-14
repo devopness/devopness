@@ -37,6 +37,8 @@ export function LinkCredentialToEnvironmentForm({
   environmentId,
 }: LinkCredentialToEnvironmentFormProps) {
   const navigate = useNavigate()
+  const returnTo = new URLSearchParams(window.location.search).get('returnTo')
+
   const { notifySuccess, notifyError } = useNotifications()
   const { link, isLinking } = useCredentialEnvironmentLink({ environmentId })
 
@@ -69,7 +71,12 @@ export function LinkCredentialToEnvironmentForm({
     [credentialsQuery.data]
   )
 
-  const navigateToEnvironmentCredentials = () => {
+  const navigateToDestination = () => {
+    if (returnTo) {
+      navigate({ to: returnTo })
+      return
+    }
+
     navigate({
       to: `/projects/${projectId}/environments/${environmentId}#credentials`,
     })
@@ -82,7 +89,7 @@ export function LinkCredentialToEnvironmentForm({
       { credentialId, environmentId },
       () => {
         notifySuccess('Credential linked to environment successfully')
-        navigateToEnvironmentCredentials()
+        navigateToDestination()
       },
       (error) => {
         notifyError(
@@ -153,7 +160,7 @@ export function LinkCredentialToEnvironmentForm({
           handleSubmit={form.handleSubmit}
           steppersData={steps}
           onSubmit={handleSubmit}
-          onCancel={navigateToEnvironmentCredentials}
+          onCancel={navigateToDestination}
           submitting={isLinking}
         />
       </FormProvider>
