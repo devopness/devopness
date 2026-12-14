@@ -15,7 +15,10 @@
     "spec:sync": "node --no-warnings scripts/pipeline.ts sync",
     "typecheck": "tsc && tsc -p scripts/tsconfig.json",
     "test": "jest",
-    "test:api": "node --no-warnings scripts/pipeline.ts test:api"
+    "test:api": "node --no-warnings scripts/pipeline.ts test:api",
+    "sync:download": "aws s3 cp s3://devopness-api-docs/api-docs.zip ./docs/api-docs.zip",
+    "sync:extract": "rm -rf ./docs/spec/auto-generated && unzip -o -q ./docs/api-docs.zip -d ./docs/spec",
+    "sync:descriptions": "for endpoint in $(find docs/spec/auto-generated/endpoints -type f); do touch -a docs/spec/descriptions/$(basename ${endpoint%%.yaml}).md; done"
   },
   "repository": {
     "type": "git",

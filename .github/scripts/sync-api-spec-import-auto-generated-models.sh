@@ -28,12 +28,10 @@ export AWS_ACCESS_KEY_ID="${CREDENTIAL_AWS_ACCESS_KEY_ID}"
 export AWS_SECRET_ACCESS_KEY="${CREDENTIAL_AWS_SECRET_ACCESS_KEY}"
 export AWS_DEFAULT_REGION=us-east-1
 
-aws s3 cp s3://devopness-api-docs/api-docs.zip ./docs/api-docs.zip
+npm run sync:download
+
 # The zip replaces the whole generated tree; keep endpoints removed from the API source out of the spec.
-rm -rf ./docs/spec/auto-generated
-unzip -o -q ./docs/api-docs.zip -d ./docs/spec
+npm run sync:extract
 
 # Generated endpoint YAMLs $ref a description file by endpoint name, so new endpoints need an empty placeholder.
-for endpoint in $(find docs/spec/auto-generated/endpoints -type f); do
-  touch -a "docs/spec/descriptions/$(basename "${endpoint%.yaml}").md"
-done
+npm run sync:descriptions

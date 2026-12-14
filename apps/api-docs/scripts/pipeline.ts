@@ -1,6 +1,5 @@
 // Single entry point for the API docs pipeline.
-// Stages are separate commands so contributors and AI agents can run one step
-// when debugging instead of guessing which npm script chains which tool.
+// Stages are separate commands so a failure can be isolated to one step.
 
 const { execFileSync, spawnSync } = require("node:child_process");
 const {
