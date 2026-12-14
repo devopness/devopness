@@ -42,7 +42,7 @@ class TestDevopnessNetworkError(unittest.IsolatedAsyncioTestCase):
         assert (
             "\nDevopness SDK Error: Network Request Failed\n\n"
             "Request: GET https://host.invalid/\n"
-            "Exception: [Errno"
+            f"Exception: {error.exception}"
         ) in string_output
 
     def test_devopness_network_error_sync(self) -> None:
@@ -60,7 +60,7 @@ class TestDevopnessNetworkError(unittest.IsolatedAsyncioTestCase):
         assert (
             "\nDevopness SDK Error: Network Request Failed\n\n"
             "Request: GET https://host.invalid/\n"
-            "Exception: [Errno"
+            f"Exception: {error.exception}"
         ) in string_output
 
 
