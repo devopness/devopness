@@ -10,8 +10,6 @@ from typing import Union
 
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
 from ..models import (
-    CloudProviderCode,
-    CloudProviderCodePlain,
     Credential,
     CredentialOrganizationCreate,
     CredentialOrganizationCreatePlain,
@@ -19,6 +17,8 @@ from ..models import (
     CredentialSetting,
     CredentialUpdate,
     CredentialUpdatePlain,
+    ProviderCode,
+    ProviderCodePlain,
     ProviderType,
     ProviderTypePlain,
 )
@@ -232,7 +232,7 @@ class CredentialsApiService(DevopnessBaseService):
         environment_id: int,
         page: int | None = None,
         per_page: int | None = None,
-        provider_code: Union[CloudProviderCode, CloudProviderCodePlain] | None = None,
+        provider_code: Union[ProviderCode, ProviderCodePlain] | None = None,
         provider_type: Union[ProviderType, ProviderTypePlain] | None = None,
     ) -> DevopnessResponse[list[CredentialRelation]]:
         """
@@ -242,7 +242,7 @@ class CredentialsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
-            provider_code (Optional[Union[CloudProviderCode,CloudProviderCodePlain,]]): Filter credentials by provider code.
+            provider_code (Optional[Union[ProviderCode,ProviderCodePlain,]]): Filter credentials by provider code.
             provider_type (Optional[Union[ProviderType,ProviderTypePlain,]]): Filter credentials by provider type.
 
         Raises:
@@ -274,7 +274,7 @@ class CredentialsApiService(DevopnessBaseService):
         organization_id: str,
         page: int | None = None,
         per_page: int | None = None,
-        provider_code: Union[CloudProviderCode, CloudProviderCodePlain] | None = None,
+        provider_code: Union[ProviderCode, ProviderCodePlain] | None = None,
         provider_type: Union[ProviderType, ProviderTypePlain] | None = None,
     ) -> DevopnessResponse[list[CredentialRelation]]:
         """
@@ -284,7 +284,7 @@ class CredentialsApiService(DevopnessBaseService):
             organization_id (str): The numeric ID or URL Slug of an organization.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
-            provider_code (Optional[Union[CloudProviderCode,CloudProviderCodePlain,]]): Filter credentials by provider code.
+            provider_code (Optional[Union[ProviderCode,ProviderCodePlain,]]): Filter credentials by provider code.
             provider_type (Optional[Union[ProviderType,ProviderTypePlain,]]): Filter credentials by provider type.
 
         Raises:
@@ -574,7 +574,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         environment_id: int,
         page: int | None = None,
         per_page: int | None = None,
-        provider_code: Union[CloudProviderCode, CloudProviderCodePlain] | None = None,
+        provider_code: Union[ProviderCode, ProviderCodePlain] | None = None,
         provider_type: Union[ProviderType, ProviderTypePlain] | None = None,
     ) -> DevopnessResponse[list[CredentialRelation]]:
         """
@@ -584,7 +584,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
-            provider_code (Optional[Union[CloudProviderCode,CloudProviderCodePlain,]]): Filter credentials by provider code.
+            provider_code (Optional[Union[ProviderCode,ProviderCodePlain,]]): Filter credentials by provider code.
             provider_type (Optional[Union[ProviderType,ProviderTypePlain,]]): Filter credentials by provider type.
 
         Raises:
@@ -616,7 +616,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         organization_id: str,
         page: int | None = None,
         per_page: int | None = None,
-        provider_code: Union[CloudProviderCode, CloudProviderCodePlain] | None = None,
+        provider_code: Union[ProviderCode, ProviderCodePlain] | None = None,
         provider_type: Union[ProviderType, ProviderTypePlain] | None = None,
     ) -> DevopnessResponse[list[CredentialRelation]]:
         """
@@ -626,7 +626,7 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
             organization_id (str): The numeric ID or URL Slug of an organization.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
-            provider_code (Optional[Union[CloudProviderCode,CloudProviderCodePlain,]]): Filter credentials by provider code.
+            provider_code (Optional[Union[ProviderCode,ProviderCodePlain,]]): Filter credentials by provider code.
             provider_type (Optional[Union[ProviderType,ProviderTypePlain,]]): Filter credentials by provider type.
 
         Raises:
