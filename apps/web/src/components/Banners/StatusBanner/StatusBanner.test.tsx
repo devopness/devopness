@@ -28,6 +28,7 @@ describe('StatusBanner', () => {
       />
     )
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByRole('status')).toBeInTheDocument()
 
     rerender(
       <StatusBanner
@@ -36,6 +37,7 @@ describe('StatusBanner', () => {
       />
     )
     expect(screen.getByRole('alert')).toBeInTheDocument()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 
   it('renders the details rows', () => {
@@ -104,5 +106,36 @@ describe('StatusBanner', () => {
     await user.click(screen.getByRole('button', { name: /confirm/i }))
 
     expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it('exposes collapsible technical details', () => {
+    render(
+      <StatusBanner
+        {...baseProps}
+        tone="error"
+        technicalDetails={{
+          errorMessage: 'Test failure',
+          timestamp: new Date('2024-01-15T12:00:00Z'),
+        }}
+      />
+    )
+
+    expect(screen.getByText('Technical details')).toBeInTheDocument()
+    expect(screen.getByText('Test failure')).toBeInTheDocument()
+  })
+
+  it('renders href-based primary actions as same-tab links', () => {
+    render(
+      <StatusBanner
+        icon="info"
+        tone="info"
+        title="Page not found"
+        primaryAction={{ label: 'Go home', href: '/' }}
+      />
+    )
+
+    const link = screen.getByText('Go home')
+    expect(link.getAttribute('href') ?? link.getAttribute('to')).toBe('/')
+    expect(link).toHaveAttribute('target', '_self')
   })
 })

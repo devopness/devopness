@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { redirectToOAuthClient } from 'src/utils/oauthRedirectUri'
 
 import { clearCompletion, readCompletion } from './completionStorage'
-import { StatusBanner } from './StatusBanner'
+import { StatusBanner } from 'src/components/Banners/StatusBanner/StatusBanner'
 
 // Five seconds is a UX choice, not a protocol value: enough time to read the
 // outcome before the client takes over the tab.
