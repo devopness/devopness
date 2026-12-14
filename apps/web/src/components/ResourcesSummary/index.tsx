@@ -6,7 +6,12 @@ import {
 } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useMediaQuery } from '@mui/material'
-import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useParams,
+} from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { DynamicActionButtons } from 'src/components/Resources/ResourceDataCard/DynamicActionButtons'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -832,6 +837,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
         prefixBackgroundColor,
         items,
         viewDetailsHref: detailsPageUrl,
+        viewDetailsLinkAs: Link,
         actions:
           row.actions ||
           (props.actions && (
