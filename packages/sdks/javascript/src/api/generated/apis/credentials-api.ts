@@ -16,11 +16,13 @@ import { ApiResponse } from "../../../common/ApiResponse";
 import { ArgumentNullException } from "../../../common/Exceptions";
 import { parseQueryString } from "../../../common/utils";
 import { ApiError } from '../../generated/models';
+import { CloudProviderCode } from '../../generated/models';
 import { Credential } from '../../generated/models';
 import { CredentialOrganizationCreate } from '../../generated/models';
 import { CredentialRelation } from '../../generated/models';
 import { CredentialSetting } from '../../generated/models';
 import { CredentialUpdate } from '../../generated/models';
+import { ProviderType } from '../../generated/models';
 
 /**
  * CredentialsApiService - Auto-generated
@@ -174,10 +176,10 @@ export class CredentialsApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
-     * @param {string} [providerCode] Filter credentials by provider code.
-     * @param {string} [providerType] Filter credentials by provider type.
+     * @param {CloudProviderCode} [providerCode] Filter credentials by provider code.
+     * @param {ProviderType} [providerType] Filter credentials by provider type.
      */
-    public async listEnvironmentCredentials(environmentId: number, page?: number, perPage?: number, providerCode?: string, providerType?: string): Promise<ApiResponse<Array<CredentialRelation>>> {
+    public async listEnvironmentCredentials(environmentId: number, page?: number, perPage?: number, providerCode?: CloudProviderCode, providerType?: ProviderType): Promise<ApiResponse<Array<CredentialRelation>>> {
         if (environmentId === null || environmentId === undefined) {
             throw new ArgumentNullException('environmentId', 'listEnvironmentCredentials');
         }
@@ -201,10 +203,10 @@ export class CredentialsApiService extends ApiBaseService {
      * @param {string} organizationId The numeric ID or URL Slug of an organization.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
-     * @param {string} [providerCode] Filter credentials by provider code.
-     * @param {string} [providerType] Filter credentials by provider type.
+     * @param {CloudProviderCode} [providerCode] Filter credentials by provider code.
+     * @param {ProviderType} [providerType] Filter credentials by provider type.
      */
-    public async listOrganizationCredentials(organizationId: string, page?: number, perPage?: number, providerCode?: string, providerType?: string): Promise<ApiResponse<Array<CredentialRelation>>> {
+    public async listOrganizationCredentials(organizationId: string, page?: number, perPage?: number, providerCode?: CloudProviderCode, providerType?: ProviderType): Promise<ApiResponse<Array<CredentialRelation>>> {
         if (organizationId === null || organizationId === undefined) {
             throw new ArgumentNullException('organizationId', 'listOrganizationCredentials');
         }
