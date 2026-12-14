@@ -16,6 +16,7 @@
 /**
  * The code of the cloud service provider
  * @export
+ * @enum {string}
  */
 export const StaticCloudProviderCode = {
     Aws: 'aws',
@@ -27,7 +28,11 @@ export const StaticCloudProviderCode = {
 } as const;
 
 /**
- * The string values accepted by StaticCloudProviderCode.
+ * Values of StaticCloudProviderCode.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * StaticCloudProviderCode.Aws
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type StaticCloudProviderCode = (typeof StaticCloudProviderCode)[keyof typeof StaticCloudProviderCode];
 

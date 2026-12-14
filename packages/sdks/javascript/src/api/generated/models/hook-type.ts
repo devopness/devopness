@@ -16,6 +16,7 @@
 /**
  * The type of hook (incoming or outgoing)
  * @export
+ * @enum {string}
  */
 export const HookType = {
     In: 'in',
@@ -23,7 +24,11 @@ export const HookType = {
 } as const;
 
 /**
- * The string values accepted by HookType.
+ * Values of HookType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * HookType.In
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type HookType = (typeof HookType)[keyof typeof HookType];
 

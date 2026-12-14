@@ -16,6 +16,7 @@
 /**
  * Name of the script runner that will run the script
  * @export
+ * @enum {string}
  */
 export const PipelineStepRunnerName = {
     Composer: 'composer',
@@ -26,7 +27,11 @@ export const PipelineStepRunnerName = {
 } as const;
 
 /**
- * The string values accepted by PipelineStepRunnerName.
+ * Values of PipelineStepRunnerName.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * PipelineStepRunnerName.Composer
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type PipelineStepRunnerName = (typeof PipelineStepRunnerName)[keyof typeof PipelineStepRunnerName];
 

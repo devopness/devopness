@@ -16,6 +16,7 @@
 /**
  * The entity or certification authority (CA) who issued the certificate
  * @export
+ * @enum {string}
  */
 export const SslCertificateIssuer = {
     Custom: 'custom',
@@ -23,7 +24,11 @@ export const SslCertificateIssuer = {
 } as const;
 
 /**
- * The string values accepted by SslCertificateIssuer.
+ * Values of SslCertificateIssuer.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * SslCertificateIssuer.Custom
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type SslCertificateIssuer = (typeof SslCertificateIssuer)[keyof typeof SslCertificateIssuer];
 

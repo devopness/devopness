@@ -16,6 +16,7 @@
 /**
  * Type of an infrastructure resource managed through a Devopness environment.
  * @export
+ * @enum {string}
  */
 export const ResourceType = {
     Application: 'application',
@@ -34,7 +35,11 @@ export const ResourceType = {
 } as const;
 
 /**
- * The string values accepted by ResourceType.
+ * Values of ResourceType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ResourceType.Application
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ResourceType = (typeof ResourceType)[keyof typeof ResourceType];
 

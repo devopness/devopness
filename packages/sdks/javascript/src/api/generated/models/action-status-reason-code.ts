@@ -16,6 +16,7 @@
 /**
  * The reason code of the action status
  * @export
+ * @enum {string}
  */
 export const ActionStatusReasonCode = {
     COMPLETED: 'COMPLETED',
@@ -30,7 +31,11 @@ export const ActionStatusReasonCode = {
 } as const;
 
 /**
- * The string values accepted by ActionStatusReasonCode.
+ * Values of ActionStatusReasonCode.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ActionStatusReasonCode.COMPLETED
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ActionStatusReasonCode = (typeof ActionStatusReasonCode)[keyof typeof ActionStatusReasonCode];
 

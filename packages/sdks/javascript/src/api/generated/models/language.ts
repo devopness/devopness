@@ -16,6 +16,7 @@
 /**
  * The language used to show text given to user
  * @export
+ * @enum {string}
  */
 export const Language = {
     En: 'en',
@@ -23,7 +24,11 @@ export const Language = {
 } as const;
 
 /**
- * The string values accepted by Language.
+ * Values of Language.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * Language.En
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type Language = (typeof Language)[keyof typeof Language];
 

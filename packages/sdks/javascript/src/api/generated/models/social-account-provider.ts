@@ -16,6 +16,7 @@
 /**
  * The name of the Social Authentication provider
  * @export
+ * @enum {string}
  */
 export const SocialAccountProvider = {
     Bitbucket: 'bitbucket',
@@ -27,7 +28,11 @@ export const SocialAccountProvider = {
 } as const;
 
 /**
- * The string values accepted by SocialAccountProvider.
+ * Values of SocialAccountProvider.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * SocialAccountProvider.Bitbucket
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type SocialAccountProvider = (typeof SocialAccountProvider)[keyof typeof SocialAccountProvider];
 

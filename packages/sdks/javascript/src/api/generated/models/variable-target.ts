@@ -16,6 +16,7 @@
 /**
  * The target defining how the variable key/value pair will be deployed
  * @export
+ * @enum {string}
  */
 export const VariableTarget = {
     MyCnf: 'my-cnf',
@@ -36,7 +37,11 @@ export const VariableTarget = {
 } as const;
 
 /**
- * The string values accepted by VariableTarget.
+ * Values of VariableTarget.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * VariableTarget.MyCnf
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type VariableTarget = (typeof VariableTarget)[keyof typeof VariableTarget];
 

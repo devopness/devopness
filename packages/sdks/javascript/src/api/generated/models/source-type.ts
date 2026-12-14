@@ -16,6 +16,7 @@
 /**
  * The \'source type\' from which the application source code will be retrieved and deployed. It can be one of `branch`, `tag` or `commit`. If not provided, the application\'s default branch will be used.
  * @export
+ * @enum {string}
  */
 export const SourceType = {
     Branch: 'branch',
@@ -24,7 +25,11 @@ export const SourceType = {
 } as const;
 
 /**
- * The string values accepted by SourceType.
+ * Values of SourceType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * SourceType.Branch
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type SourceType = (typeof SourceType)[keyof typeof SourceType];
 

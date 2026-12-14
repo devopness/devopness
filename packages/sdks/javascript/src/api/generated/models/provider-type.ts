@@ -16,6 +16,7 @@
 /**
  * The possible types of providers.
  * @export
+ * @enum {string}
  */
 export const ProviderType = {
     CloudProvider: 'cloud_provider',
@@ -23,7 +24,11 @@ export const ProviderType = {
 } as const;
 
 /**
- * The string values accepted by ProviderType.
+ * Values of ProviderType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ProviderType.CloudProvider
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ProviderType = (typeof ProviderType)[keyof typeof ProviderType];
 

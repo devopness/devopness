@@ -16,6 +16,7 @@
 /**
  * The possible types of users.
  * @export
+ * @enum {string}
  */
 export const UserType = {
     User: 'user',
@@ -23,7 +24,11 @@ export const UserType = {
 } as const;
 
 /**
- * The string values accepted by UserType.
+ * Values of UserType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * UserType.User
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type UserType = (typeof UserType)[keyof typeof UserType];
 

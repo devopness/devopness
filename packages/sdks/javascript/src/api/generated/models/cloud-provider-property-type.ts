@@ -16,6 +16,7 @@
 /**
  * 
  * @export
+ * @enum {string}
  */
 export const CloudProviderPropertyType = {
     String: 'string',
@@ -25,7 +26,11 @@ export const CloudProviderPropertyType = {
 } as const;
 
 /**
- * The string values accepted by CloudProviderPropertyType.
+ * Values of CloudProviderPropertyType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * CloudProviderPropertyType.String
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type CloudProviderPropertyType = (typeof CloudProviderPropertyType)[keyof typeof CloudProviderPropertyType];
 

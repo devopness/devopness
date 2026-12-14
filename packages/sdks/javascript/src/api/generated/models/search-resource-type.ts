@@ -16,6 +16,7 @@
 /**
  * Supported `resource_type` values for `GET /search`.
  * @export
+ * @enum {string}
  */
 export const SearchResourceType = {
     Application: 'application',
@@ -37,7 +38,11 @@ export const SearchResourceType = {
 } as const;
 
 /**
- * The string values accepted by SearchResourceType.
+ * Values of SearchResourceType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * SearchResourceType.Application
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type SearchResourceType = (typeof SearchResourceType)[keyof typeof SearchResourceType];
 

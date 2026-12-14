@@ -16,6 +16,7 @@
 /**
  *  * `hook`: the action have been triggered by an `incoming hook`. * `manual`: the action have been manually triggered. 
  * @export
+ * @enum {string}
  */
 export const ActionTriggerType = {
     Hook: 'hook',
@@ -23,7 +24,11 @@ export const ActionTriggerType = {
 } as const;
 
 /**
- * The string values accepted by ActionTriggerType.
+ * Values of ActionTriggerType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ActionTriggerType.Hook
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ActionTriggerType = (typeof ActionTriggerType)[keyof typeof ActionTriggerType];
 

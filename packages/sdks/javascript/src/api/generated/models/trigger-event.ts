@@ -16,6 +16,7 @@
 /**
  * The application deployment event to which it\'s attached
  * @export
+ * @enum {string}
  */
 export const TriggerEvent = {
     ActivateNewRelease: 'activate-new-release',
@@ -27,7 +28,11 @@ export const TriggerEvent = {
 } as const;
 
 /**
- * The string values accepted by TriggerEvent.
+ * Values of TriggerEvent.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * TriggerEvent.ActivateNewRelease
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type TriggerEvent = (typeof TriggerEvent)[keyof typeof TriggerEvent];
 

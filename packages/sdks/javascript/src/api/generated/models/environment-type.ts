@@ -16,6 +16,7 @@
 /**
  * Environment\'s type
  * @export
+ * @enum {string}
  */
 export const EnvironmentType = {
     Development: 'development',
@@ -24,7 +25,11 @@ export const EnvironmentType = {
 } as const;
 
 /**
- * The string values accepted by EnvironmentType.
+ * Values of EnvironmentType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * EnvironmentType.Development
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type EnvironmentType = (typeof EnvironmentType)[keyof typeof EnvironmentType];
 

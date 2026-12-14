@@ -16,6 +16,7 @@
 /**
  * A translation of the cron expression to a readable string indicating its execution frequency.
  * @export
+ * @enum {string}
  */
 export const CronJobPattern = {
     EveryMinute: 'Every minute',
@@ -29,7 +30,11 @@ export const CronJobPattern = {
 } as const;
 
 /**
- * The string values accepted by CronJobPattern.
+ * Values of CronJobPattern.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * CronJobPattern.EveryMinute
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type CronJobPattern = (typeof CronJobPattern)[keyof typeof CronJobPattern];
 

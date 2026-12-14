@@ -16,6 +16,7 @@
 /**
  * A formatted version of the `provider` field value, aligned with the provider\'s name branding
  * @export
+ * @enum {string}
  */
 export const SourceProviderDisplayableName = {
     Bitbucket: 'Bitbucket',
@@ -24,7 +25,11 @@ export const SourceProviderDisplayableName = {
 } as const;
 
 /**
- * The string values accepted by SourceProviderDisplayableName.
+ * Values of SourceProviderDisplayableName.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * SourceProviderDisplayableName.Bitbucket
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type SourceProviderDisplayableName = (typeof SourceProviderDisplayableName)[keyof typeof SourceProviderDisplayableName];
 

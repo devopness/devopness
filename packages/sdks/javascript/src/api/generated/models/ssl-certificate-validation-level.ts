@@ -16,6 +16,7 @@
 /**
  * The level of validation applied when issuing the certificate. This can be one out of the three validation levels conforming to public key certificates standards: `DV (Domain Validation)`, `OV (Organization validation)` or `EV (Extended Validation)`
  * @export
+ * @enum {string}
  */
 export const SslCertificateValidationLevel = {
     DV: 'DV',
@@ -24,7 +25,11 @@ export const SslCertificateValidationLevel = {
 } as const;
 
 /**
- * The string values accepted by SslCertificateValidationLevel.
+ * Values of SslCertificateValidationLevel.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * SslCertificateValidationLevel.DV
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type SslCertificateValidationLevel = (typeof SslCertificateValidationLevel)[keyof typeof SslCertificateValidationLevel];
 

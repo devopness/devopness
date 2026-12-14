@@ -22,6 +22,7 @@ export interface {{classname}} {{#parent}}extends {{{parent}}} {{/parent}}{
 {{#isEnum}}
 /**
     * @export
+    * @enum {string}
     */
 export const {{enumName}} = {
 {{#allowableValues}}
@@ -32,7 +33,11 @@ export const {{enumName}} = {
 } as const;
 
 /**
- * The string values accepted by {{enumName}}.
+ * Values of {{enumName}}.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * {{enumName}}.{{#allowableValues}}{{#enumVars}}{{#-first}}{{{name}}}{{/-first}}{{/enumVars}}{{/allowableValues}}
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type {{enumName}} = (typeof {{enumName}})[keyof typeof {{enumName}}];
 {{/isEnum}}

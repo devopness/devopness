@@ -16,6 +16,7 @@
 /**
  * The resource type\'s scope
  * @export
+ * @enum {string}
  */
 export const CloudProviderServiceResourceTypeScope = {
     Global: 'global',
@@ -24,7 +25,11 @@ export const CloudProviderServiceResourceTypeScope = {
 } as const;
 
 /**
- * The string values accepted by CloudProviderServiceResourceTypeScope.
+ * Values of CloudProviderServiceResourceTypeScope.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * CloudProviderServiceResourceTypeScope.Global
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type CloudProviderServiceResourceTypeScope = (typeof CloudProviderServiceResourceTypeScope)[keyof typeof CloudProviderServiceResourceTypeScope];
 

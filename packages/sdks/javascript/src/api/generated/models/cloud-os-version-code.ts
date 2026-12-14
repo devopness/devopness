@@ -16,6 +16,7 @@
 /**
  * The Operating System distribution and version used in the server/virtual machine instance
  * @export
+ * @enum {string}
  */
 export const CloudOsVersionCode = {
     Centos7: 'centos_7',
@@ -27,7 +28,11 @@ export const CloudOsVersionCode = {
 } as const;
 
 /**
- * The string values accepted by CloudOsVersionCode.
+ * Values of CloudOsVersionCode.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * CloudOsVersionCode.Centos7
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type CloudOsVersionCode = (typeof CloudOsVersionCode)[keyof typeof CloudOsVersionCode];
 

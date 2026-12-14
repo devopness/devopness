@@ -16,6 +16,7 @@
 /**
  * The type of hook
  * @export
+ * @enum {string}
  */
 export const HookTypeParam = {
     Incoming: 'incoming',
@@ -23,7 +24,11 @@ export const HookTypeParam = {
 } as const;
 
 /**
- * The string values accepted by HookTypeParam.
+ * Values of HookTypeParam.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * HookTypeParam.Incoming
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type HookTypeParam = (typeof HookTypeParam)[keyof typeof HookTypeParam];
 

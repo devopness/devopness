@@ -16,6 +16,7 @@
 /**
  * The name of the cloud service used to provide the cloud instance
  * @export
+ * @enum {string}
  */
 export const ServerCloudServiceCode = {
     AwsEc2: 'aws-ec2',
@@ -27,7 +28,11 @@ export const ServerCloudServiceCode = {
 } as const;
 
 /**
- * The string values accepted by ServerCloudServiceCode.
+ * Values of ServerCloudServiceCode.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ServerCloudServiceCode.AwsEc2
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ServerCloudServiceCode = (typeof ServerCloudServiceCode)[keyof typeof ServerCloudServiceCode];
 

@@ -16,6 +16,7 @@
 /**
  * The name of a cloud resource type
  * @export
+ * @enum {string}
  */
 export const CloudResourceType = {
     Network: 'network',
@@ -24,7 +25,11 @@ export const CloudResourceType = {
 } as const;
 
 /**
- * The string values accepted by CloudResourceType.
+ * Values of CloudResourceType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * CloudResourceType.Network
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type CloudResourceType = (typeof CloudResourceType)[keyof typeof CloudResourceType];
 

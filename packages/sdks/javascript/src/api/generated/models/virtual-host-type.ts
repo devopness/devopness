@@ -16,6 +16,7 @@
 /**
  * The type of Virtual Host
  * @export
+ * @enum {string}
  */
 export const VirtualHostType = {
     IpBased: 'ip-based',
@@ -23,7 +24,11 @@ export const VirtualHostType = {
 } as const;
 
 /**
- * The string values accepted by VirtualHostType.
+ * Values of VirtualHostType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * VirtualHostType.IpBased
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type VirtualHostType = (typeof VirtualHostType)[keyof typeof VirtualHostType];
 

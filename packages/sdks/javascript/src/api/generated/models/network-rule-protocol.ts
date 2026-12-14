@@ -16,6 +16,7 @@
 /**
  * The network protocol to which this rule is applied.
  * @export
+ * @enum {string}
  */
 export const NetworkRuleProtocol = {
     Any: 'any',
@@ -25,7 +26,11 @@ export const NetworkRuleProtocol = {
 } as const;
 
 /**
- * The string values accepted by NetworkRuleProtocol.
+ * Values of NetworkRuleProtocol.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * NetworkRuleProtocol.Any
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type NetworkRuleProtocol = (typeof NetworkRuleProtocol)[keyof typeof NetworkRuleProtocol];
 

@@ -16,6 +16,7 @@
 /**
  * The type of the deployment
  * @export
+ * @enum {string}
  */
 export const DeploymentType = {
     Deploy: 'deploy',
@@ -24,7 +25,11 @@ export const DeploymentType = {
 } as const;
 
 /**
- * The string values accepted by DeploymentType.
+ * Values of DeploymentType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * DeploymentType.Deploy
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type DeploymentType = (typeof DeploymentType)[keyof typeof DeploymentType];
 

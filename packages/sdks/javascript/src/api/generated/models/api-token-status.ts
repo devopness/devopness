@@ -16,6 +16,7 @@
 /**
  * The possible status of API tokens.
  * @export
+ * @enum {string}
  */
 export const ApiTokenStatus = {
     Active: 'active',
@@ -24,7 +25,11 @@ export const ApiTokenStatus = {
 } as const;
 
 /**
- * The string values accepted by ApiTokenStatus.
+ * Values of ApiTokenStatus.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ApiTokenStatus.Active
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ApiTokenStatus = (typeof ApiTokenStatus)[keyof typeof ApiTokenStatus];
 

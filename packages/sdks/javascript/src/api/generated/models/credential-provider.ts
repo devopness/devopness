@@ -53,6 +53,7 @@ export interface CredentialProvider {
 
 /**
     * @export
+    * @enum {string}
     */
 export const CredentialProviderTypeEnum = {
     CloudProvider: 'cloud_provider',
@@ -60,7 +61,11 @@ export const CredentialProviderTypeEnum = {
 } as const;
 
 /**
- * The string values accepted by CredentialProviderTypeEnum.
+ * Values of CredentialProviderTypeEnum.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * CredentialProviderTypeEnum.CloudProvider
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type CredentialProviderTypeEnum = (typeof CredentialProviderTypeEnum)[keyof typeof CredentialProviderTypeEnum];
 

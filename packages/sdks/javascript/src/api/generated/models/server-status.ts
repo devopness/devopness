@@ -16,6 +16,7 @@
 /**
  * The status of the server
  * @export
+ * @enum {string}
  */
 export const ServerStatus = {
     Configuring: 'configuring',
@@ -29,7 +30,11 @@ export const ServerStatus = {
 } as const;
 
 /**
- * The string values accepted by ServerStatus.
+ * Values of ServerStatus.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ServerStatus.Configuring
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ServerStatus = (typeof ServerStatus)[keyof typeof ServerStatus];
 

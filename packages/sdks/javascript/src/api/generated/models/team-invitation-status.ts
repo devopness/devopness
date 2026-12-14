@@ -16,6 +16,7 @@
 /**
  * The possible status of Team Invitation.
  * @export
+ * @enum {string}
  */
 export const TeamInvitationStatus = {
     Accepted: 'accepted',
@@ -26,7 +27,11 @@ export const TeamInvitationStatus = {
 } as const;
 
 /**
- * The string values accepted by TeamInvitationStatus.
+ * Values of TeamInvitationStatus.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * TeamInvitationStatus.Accepted
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type TeamInvitationStatus = (typeof TeamInvitationStatus)[keyof typeof TeamInvitationStatus];
 

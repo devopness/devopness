@@ -16,6 +16,7 @@
 /**
  * The possible status of an action.
  * @export
+ * @enum {string}
  */
 export const ActionStatus = {
     Pending: 'pending',
@@ -28,7 +29,11 @@ export const ActionStatus = {
 } as const;
 
 /**
- * The string values accepted by ActionStatus.
+ * Values of ActionStatus.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ActionStatus.Pending
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ActionStatus = (typeof ActionStatus)[keyof typeof ActionStatus];
 

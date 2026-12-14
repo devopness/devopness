@@ -16,6 +16,7 @@
 /**
  * The types of API Tokens.
  * @export
+ * @enum {string}
  */
 export const ApiTokenType = {
     PersonalAccessToken: 'personal_access_token',
@@ -23,7 +24,11 @@ export const ApiTokenType = {
 } as const;
 
 /**
- * The string values accepted by ApiTokenType.
+ * Values of ApiTokenType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ApiTokenType.PersonalAccessToken
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ApiTokenType = (typeof ApiTokenType)[keyof typeof ApiTokenType];
 

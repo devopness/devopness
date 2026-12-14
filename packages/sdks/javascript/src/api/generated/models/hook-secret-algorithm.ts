@@ -16,13 +16,18 @@
 /**
  * Supported algorithms for validating incoming hook signatures.
  * @export
+ * @enum {string}
  */
 export const HookSecretAlgorithm = {
     Sha256: 'sha256'
 } as const;
 
 /**
- * The string values accepted by HookSecretAlgorithm.
+ * Values of HookSecretAlgorithm.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * HookSecretAlgorithm.Sha256
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type HookSecretAlgorithm = (typeof HookSecretAlgorithm)[keyof typeof HookSecretAlgorithm];
 

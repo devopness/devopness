@@ -16,6 +16,7 @@
 /**
  * The variable type
  * @export
+ * @enum {string}
  */
 export const HookVariableType = {
     String: 'string',
@@ -25,7 +26,11 @@ export const HookVariableType = {
 } as const;
 
 /**
- * The string values accepted by HookVariableType.
+ * Values of HookVariableType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * HookVariableType.String
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type HookVariableType = (typeof HookVariableType)[keyof typeof HookVariableType];
 

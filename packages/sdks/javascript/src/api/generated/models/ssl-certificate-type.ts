@@ -16,6 +16,7 @@
 /**
  * The certificate type, indicating its scope
  * @export
+ * @enum {string}
  */
 export const SslCertificateType = {
     SingleDomain: 'single-domain',
@@ -24,7 +25,11 @@ export const SslCertificateType = {
 } as const;
 
 /**
- * The string values accepted by SslCertificateType.
+ * Values of SslCertificateType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * SslCertificateType.SingleDomain
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type SslCertificateType = (typeof SslCertificateType)[keyof typeof SslCertificateType];
 

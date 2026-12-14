@@ -16,6 +16,7 @@
 /**
  * The possible types of Team Invitation.
  * @export
+ * @enum {string}
  */
 export const TeamInvitationType = {
     Private: 'private',
@@ -23,7 +24,11 @@ export const TeamInvitationType = {
 } as const;
 
 /**
- * The string values accepted by TeamInvitationType.
+ * Values of TeamInvitationType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * TeamInvitationType.Private
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type TeamInvitationType = (typeof TeamInvitationType)[keyof typeof TeamInvitationType];
 

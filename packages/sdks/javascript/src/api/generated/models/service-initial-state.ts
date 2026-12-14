@@ -16,6 +16,7 @@
 /**
  * The expected initial state of the service after installed
  * @export
+ * @enum {string}
  */
 export const ServiceInitialState = {
     Started: 'started',
@@ -23,7 +24,11 @@ export const ServiceInitialState = {
 } as const;
 
 /**
- * The string values accepted by ServiceInitialState.
+ * Values of ServiceInitialState.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ServiceInitialState.Started
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ServiceInitialState = (typeof ServiceInitialState)[keyof typeof ServiceInitialState];
 

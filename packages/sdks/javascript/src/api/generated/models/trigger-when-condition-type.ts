@@ -16,13 +16,18 @@
 /**
  * The type of the condition to define where the values to be validated should be retrieved from. Example: `request_body` - Validate the condition using values of attributes sent in the request body.
  * @export
+ * @enum {string}
  */
 export const TriggerWhenConditionType = {
     RequestBody: 'request_body'
 } as const;
 
 /**
- * The string values accepted by TriggerWhenConditionType.
+ * Values of TriggerWhenConditionType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * TriggerWhenConditionType.RequestBody
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type TriggerWhenConditionType = (typeof TriggerWhenConditionType)[keyof typeof TriggerWhenConditionType];
 

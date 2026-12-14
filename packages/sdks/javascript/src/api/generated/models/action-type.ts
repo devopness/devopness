@@ -16,6 +16,7 @@
 /**
  * 
  * @export
+ * @enum {string}
  */
 export const ActionType = {
     CheckProvisioned: 'check_provisioned',
@@ -33,7 +34,11 @@ export const ActionType = {
 } as const;
 
 /**
- * The string values accepted by ActionType.
+ * Values of ActionType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ActionType.CheckProvisioned
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ActionType = (typeof ActionType)[keyof typeof ActionType];
 

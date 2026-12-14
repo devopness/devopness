@@ -16,6 +16,7 @@
 /**
  * The prefixes of API Tokens.
  * @export
+ * @enum {string}
  */
 export const ApiTokenTypePrefix = {
     Pat: 'devopness_pat',
@@ -23,7 +24,11 @@ export const ApiTokenTypePrefix = {
 } as const;
 
 /**
- * The string values accepted by ApiTokenTypePrefix.
+ * Values of ApiTokenTypePrefix.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ApiTokenTypePrefix.Pat
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ApiTokenTypePrefix = (typeof ApiTokenTypePrefix)[keyof typeof ApiTokenTypePrefix];
 

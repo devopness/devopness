@@ -16,13 +16,18 @@
 /**
  * The subnet\'s type: `public` or `private`. A `public` subnet is typically used to host resources that have a public IP address and are accessible from the public internet. `Example`: a server hosting an API or web app. A `private` subnet is typically used to host resources that should not be accessible from the public internet, such as database servers or internal applications. A server in a private subnet will not have a public IP address associated to it.
  * @export
+ * @enum {string}
  */
 export const SubnetType = {
     Public: 'public'
 } as const;
 
 /**
- * The string values accepted by SubnetType.
+ * Values of SubnetType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * SubnetType.Public
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type SubnetType = (typeof SubnetType)[keyof typeof SubnetType];
 

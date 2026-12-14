@@ -16,6 +16,7 @@
 /**
  * Comparison modes allowed for incoming webhook trigger conditions.
  * @export
+ * @enum {string}
  */
 export const WebhookConditionOperator = {
     Equals: 'equals',
@@ -24,7 +25,11 @@ export const WebhookConditionOperator = {
 } as const;
 
 /**
- * The string values accepted by WebhookConditionOperator.
+ * Values of WebhookConditionOperator.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * WebhookConditionOperator.Equals
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type WebhookConditionOperator = (typeof WebhookConditionOperator)[keyof typeof WebhookConditionOperator];
 

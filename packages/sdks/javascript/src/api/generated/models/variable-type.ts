@@ -16,6 +16,7 @@
 /**
  * The type of the key/value pair
  * @export
+ * @enum {string}
  */
 export const VariableType = {
     File: 'file',
@@ -24,7 +25,11 @@ export const VariableType = {
 } as const;
 
 /**
- * The string values accepted by VariableType.
+ * Values of VariableType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * VariableType.File
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type VariableType = (typeof VariableType)[keyof typeof VariableType];
 

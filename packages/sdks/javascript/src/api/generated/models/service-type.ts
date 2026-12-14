@@ -16,6 +16,7 @@
 /**
  * Types of OS Services supported by Devopness
  * @export
+ * @enum {string}
  */
 export const ServiceType = {
     Docker: 'docker',
@@ -30,7 +31,11 @@ export const ServiceType = {
 } as const;
 
 /**
- * The string values accepted by ServiceType.
+ * Values of ServiceType.
+ *
+ * This name is both an object of members and a type: pass a member such as
+ * ServiceType.Docker
+ * or its exact string value. Both type-check; other strings are rejected.
  */
 export type ServiceType = (typeof ServiceType)[keyof typeof ServiceType];
 
