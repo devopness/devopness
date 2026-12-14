@@ -1,5 +1,21 @@
 # @devopness/sdk-python
 
+## 2.8.16
+
+### Patch Changes
+
+- [#4069](https://github.com/devopness/devopness/pull/4069) [`ccb70a0`](https://github.com/devopness/devopness/commit/ccb70a00a764665514c84b14e6b090e565771ff5) Thanks [@devopness-automations](https://github.com/devopness-automations)! - `resource_type` on `list_search_resources` (sync and async) now takes `SearchResourceType` or one of its supported string values instead of any string, so invalid search filters are caught by type checkers before the request is sent. Replace arbitrary strings with `SearchResourceType.PROJECT` or a supported literal such as `"project"`.
+
+  ```py
+  from devopness.models import SearchResourceType
+
+  results = devopness.search.list_search_resources(
+      organization_id,
+      "database",
+      SearchResourceType.PROJECT,
+  )
+  ```
+
 ## 2.8.15
 
 ### Patch Changes

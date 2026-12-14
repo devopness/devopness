@@ -35,6 +35,7 @@ Please make sure to read and observe our [Contributor Code of Conduct](./CODE_OF
 
 1. [Report a bug 🐛 or submit new ideas 🆕 💡](https://github.com/devopness/devopness/issues/new/choose)
    - ❓ Ask questions and help other Devopness users with open [discussions](https://github.com/devopness/devopness/discussions)
+   - For SDK issues, put `sdk-js:` or `sdk-python:` in the title. The labeler also accepts `(SDK-JS)` or `(SDK-PY)` in the body.
 1. Find a [Good First Issue](https://github.com/devopness/devopness/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22)
    - **Good first issues** are a great way to start contributing to the project and get familiar with the codebase. Browse the list and choose an issue that interests you!
    - **House rule: no assignments.** We do not assign issues. If you want to work on one, leave a short comment like `I’d like to work on this` or `I’m starting on this one`, then open a PR when you have it ready.

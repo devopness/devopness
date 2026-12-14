@@ -1,5 +1,23 @@
 # @devopness/sdk-js
 
+## 3.6.12
+
+### Patch Changes
+
+- [#4069](https://github.com/devopness/devopness/pull/4069) [`ccb70a0`](https://github.com/devopness/devopness/commit/ccb70a00a764665514c84b14e6b090e565771ff5) Thanks [@devopness-automations](https://github.com/devopness-automations)! - `resourceType` on `listSearchResources` now takes the `SearchResourceType` enum instead of any string, so unsupported search filters are caught while writing TypeScript instead of when the request fails. Replace plain strings such as `"project"` with `SdkModels.SearchResourceType.Project`.
+
+  ```ts
+  import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";
+
+  const devopness = new DevopnessApiClient();
+
+  const results = await devopness.search.listSearchResources(
+    organizationId,
+    "database",
+    SdkModels.SearchResourceType.Project,
+  );
+  ```
+
 ## 3.6.11
 
 ### Patch Changes
