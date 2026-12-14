@@ -39,16 +39,4 @@ export class UsersPasswordsApiService extends ApiBaseService {
         const response = await this.post <PasswordResetResponse, PasswordUserReset>(requestUrl, passwordUserReset);
         return new ApiResponse(response);
     }
-
-    /**
-     * 
-     * @deprecated
-     * @summary Send the password reset link to user\'s email
-     */
-    public async sendResetLinkUserPassword(): Promise<ApiResponse<void>> {
-        const requestUrl = '/users/password/send-reset-link';
-
-        const response = await this.post <void>(requestUrl);
-        return new ApiResponse(response);
-    }
 }

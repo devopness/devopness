@@ -4,7 +4,7 @@ operationId: listUserProjects
 description:
   $ref: ../spec/descriptions/list-user-projects.md
 tags:
-  - 'Users - Projects'
+  - Users
 parameters:
   -
     $ref: '#/components/parameters/acceptHeader'

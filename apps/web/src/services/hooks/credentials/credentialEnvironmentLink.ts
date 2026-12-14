@@ -1,4 +1,4 @@
-import type { SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/typeGuards'
@@ -18,8 +18,8 @@ const fetcher = ([parentResourceId, page, perPage, provider, type]: [
     parentResourceId,
     page,
     perPage,
-    provider,
-    type
+    provider as SdkModels.ProviderCode | undefined,
+    type as SdkModels.ProviderType | undefined
   )
 
 interface CredentialEnvironmentLinkDataProps {

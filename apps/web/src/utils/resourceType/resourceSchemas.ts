@@ -549,6 +549,24 @@ const RESOURCE_SCHEMAS = {
       label: 'Created At',
     },
   ],
+  'connected-apps': [
+    {
+      name: 'name',
+      label: 'Name',
+    },
+    {
+      name: 'connected_at',
+      label: 'Connected At',
+    },
+    {
+      name: 'valid_tokens_count',
+      label: 'Valid Tokens',
+    },
+    {
+      name: 'scopes',
+      label: 'Scopes',
+    },
+  ],
 } as const satisfies Record<
   SchemaSupportedResourceTypes,
   NonNullable<

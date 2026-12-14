@@ -17,6 +17,7 @@ import { z } from 'zod'
 const paramsValidators = {
   actionId: z.coerce.number().int().positive(),
   applicationId: z.coerce.number().int().positive(),
+  clientId: z.uuid(),
   credentialId: z.coerce.number().int().positive(),
   cronJobId: z.coerce.number().int().positive(),
   daemonId: z.coerce.number().int().positive(),

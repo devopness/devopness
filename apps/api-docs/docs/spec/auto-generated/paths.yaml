@@ -563,6 +563,12 @@
 /users/me:
   get:
     $ref: ./auto-generated/endpoints/get-user-me.yaml
+/users/oauth/clients:
+  get:
+    $ref: ./auto-generated/endpoints/list-user-o-auth-clients.yaml
+'/users/oauth/clients/{client_id}':
+  delete:
+    $ref: ./auto-generated/endpoints/delete-user-o-auth-client.yaml
 /users/password/reset:
   post:
     $ref: ./auto-generated/endpoints/reset-user-password.yaml

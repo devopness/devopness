@@ -222,18 +222,26 @@ function Timer(
 ) {
   const { Failed, Pending, Completed, InProgress, Skipped } =
     SdkModels.ActionStatus
-  const resetTimer = [Pending].includes(actionStep.status)
-  const stopTimer = [Failed, Skipped, Completed].includes(actionStep.status)
-  const startTimer = [InProgress].includes(actionStep.status)
+  const resetTimer: SdkModels.ActionStatus[] = [Pending]
+  const stopTimerStatuses: SdkModels.ActionStatus[] = [
+    Failed,
+    Skipped,
+    Completed,
+  ]
+  const startTimerStatuses: SdkModels.ActionStatus[] = [InProgress]
+
+  const isResettingTimer = resetTimer.includes(actionStep.status)
+  const isStoppingTimer = stopTimerStatuses.includes(actionStep.status)
+  const isStartingTimer = startTimerStatuses.includes(actionStep.status)
 
   return (
     <TimerCounter
       key={`timer${actionStep.id}`}
       timerStartDate={actionStep.started_at}
       timerFinalDate={actionStep.completed_at}
-      shouldResetTimer={resetTimer}
-      shouldStopTimer={stopTimer}
-      shouldStartTimer={startTimer}
+      shouldResetTimer={isResettingTimer}
+      shouldStopTimer={isStoppingTimer}
+      shouldStartTimer={isStartingTimer}
       formatDurationTime={formatDurationTime}
       formatDateTime={formatDateTime}
     />
@@ -349,7 +357,9 @@ function ProgressViewerTable({
                     step.status_reason_human_readable ?? '',
                 },
                 subRows: [],
-                disabled: [Pending, Queued, Skipped].includes(step.status),
+                disabled: (
+                  [Pending, Queued, Skipped] as SdkModels.ActionStatus[]
+                ).includes(step.status),
                 fixedLine: {
                   activated: step.status === InProgress,
                   lineBackgroundColor: lineColorByStatus.subRow(step.status)
@@ -393,7 +403,9 @@ function ProgressViewerTable({
               subRows: subRowsTargetSteps,
               disabled:
                 !!target.status &&
-                [Pending, Queued, Skipped].includes(target.status),
+                (
+                  [Pending, Queued, Skipped] as SdkModels.ActionStatus[]
+                ).includes(target.status),
               fixedLine: {
                 activated: true,
                 lineBackgroundColor: getColor('purple.50'),

@@ -19,6 +19,9 @@
       "get": {
         "summary": "Return a list of all actions belonging to current user",
         "operationId": "listActions",
+        "description": {
+          "$ref": "../spec/descriptions/list-actions.md"
+        },
         "tags": [
           "Actions"
         ],
@@ -76,6 +79,9 @@
       "get": {
         "summary": "List actions triggered to a given action target resource",
         "operationId": "listActionsByTargetResourceType",
+        "description": {
+          "$ref": "../spec/descriptions/list-actions-by-target-resource-type.md"
+        },
         "tags": [
           "Actions"
         ],
@@ -143,6 +149,9 @@
       "get": {
         "summary": "Get an action by ID",
         "operationId": "getAction",
+        "description": {
+          "$ref": "../spec/descriptions/get-action.md"
+        },
         "tags": [
           "Actions"
         ],
@@ -199,6 +208,9 @@
       "post": {
         "summary": "Retry an action",
         "operationId": "retryAction",
+        "description": {
+          "$ref": "../spec/descriptions/retry-action.md"
+        },
         "tags": [
           "Actions"
         ],
@@ -252,6 +264,9 @@
       "get": {
         "summary": "Get action target step log",
         "operationId": "getActionLog",
+        "description": {
+          "$ref": "../spec/descriptions/get-action-log.md"
+        },
         "tags": [
           "Actions - Logs"
         ],
@@ -317,6 +332,9 @@
       "get": {
         "summary": "List resource actions of an action type",
         "operationId": "listActionsByResourceType",
+        "description": {
+          "$ref": "../spec/descriptions/list-actions-by-resource-type.md"
+        },
         "tags": [
           "Actions"
         ],
@@ -384,6 +402,9 @@
       "delete": {
         "summary": "Delete a given application",
         "operationId": "deleteApplication",
+        "description": {
+          "$ref": "../spec/descriptions/delete-application.md"
+        },
         "tags": [
           "Applications"
         ],
@@ -436,6 +457,9 @@
       "get": {
         "summary": "Get an application by ID",
         "operationId": "getApplication",
+        "description": {
+          "$ref": "../spec/descriptions/get-application.md"
+        },
         "tags": [
           "Applications"
         ],
@@ -487,6 +511,9 @@
       "put": {
         "summary": "Update an existing application",
         "operationId": "updateApplication",
+        "description": {
+          "$ref": "../spec/descriptions/update-application.md"
+        },
         "tags": [
           "Applications"
         ],
@@ -544,6 +571,9 @@
       "post": {
         "summary": "Trigger a new deployment for current application",
         "operationId": "addApplicationDeployment",
+        "description": {
+          "$ref": "../spec/descriptions/add-application-deployment.md"
+        },
         "tags": [
           "Applications"
         ],
@@ -619,6 +649,9 @@
       "get": {
         "summary": "List all hooks in an application",
         "operationId": "listApplicationHooks",
+        "description": {
+          "$ref": "../spec/descriptions/list-application-hooks.md"
+        },
         "tags": [
           "Applications - Hooks"
         ],
@@ -676,6 +709,9 @@
       "get": {
         "summary": "Return a list of variables belonging to an application",
         "operationId": "listApplicationVariables",
+        "description": {
+          "$ref": "../spec/descriptions/list-application-variables.md"
+        },
         "tags": [
           "Applications - Variables"
         ],
@@ -732,6 +768,9 @@
       "post": {
         "summary": "Create a new variable linked to an application",
         "operationId": "addApplicationVariable",
+        "description": {
+          "$ref": "../spec/descriptions/add-application-variable.md"
+        },
         "tags": [
           "Applications - Variables"
         ],
@@ -807,6 +846,9 @@
       "delete": {
         "summary": "Delete a given credential",
         "operationId": "deleteCredential",
+        "description": {
+          "$ref": "../spec/descriptions/delete-credential.md"
+        },
         "tags": [
           "Credentials"
         ],
@@ -844,6 +886,9 @@
       "get": {
         "summary": "Get a credential by ID",
         "operationId": "getCredential",
+        "description": {
+          "$ref": "../spec/descriptions/get-credential.md"
+        },
         "tags": [
           "Credentials"
         ],
@@ -888,6 +933,9 @@
       "put": {
         "summary": "Update an existing Credential",
         "operationId": "updateCredential",
+        "description": {
+          "$ref": "../spec/descriptions/update-credential.md"
+        },
         "tags": [
           "Credentials"
         ],
@@ -955,6 +1003,9 @@
       "post": {
         "summary": "Get current status of a credential on its provider",
         "operationId": "getStatusCredential",
+        "description": {
+          "$ref": "../spec/descriptions/get-status-credential.md"
+        },
         "tags": [
           "Credentials"
         ],
@@ -1022,6 +1073,9 @@
       "get": {
         "summary": "Return a list of all repositories belonging to the source provider linked to the credential",
         "operationId": "listCredentialRepositories",
+        "description": {
+          "$ref": "../spec/descriptions/list-credential-repositories.md"
+        },
         "tags": [
           "Credentials - Repositories"
         ],
@@ -1081,6 +1135,9 @@
       "get": {
         "summary": "Get details of a repository by its name",
         "operationId": "getCredentialRepository",
+        "description": {
+          "$ref": "../spec/descriptions/get-credential-repository.md"
+        },
         "tags": [
           "Credentials - Repositories"
         ],
@@ -1147,6 +1204,9 @@
       "delete": {
         "summary": "Delete a given Cron Job",
         "operationId": "deleteCronJob",
+        "description": {
+          "$ref": "../spec/descriptions/delete-cron-job.md"
+        },
         "tags": [
           "Cron Jobs"
         ],
@@ -1199,6 +1259,9 @@
       "get": {
         "summary": "Get a Cron Job by ID",
         "operationId": "getCronJob",
+        "description": {
+          "$ref": "../spec/descriptions/get-cron-job.md"
+        },
         "tags": [
           "Cron Jobs"
         ],
@@ -1250,6 +1313,9 @@
       "put": {
         "summary": "Update an existing Cron Job",
         "operationId": "updateCronJob",
+        "description": {
+          "$ref": "../spec/descriptions/update-cron-job.md"
+        },
         "tags": [
           "Cron Jobs"
         ],
@@ -1317,6 +1383,9 @@
       "post": {
         "summary": "Deploy a Cron Job",
         "operationId": "deployCronJob",
+        "description": {
+          "$ref": "../spec/descriptions/deploy-cron-job.md"
+        },
         "tags": [
           "Cron Jobs"
         ],
@@ -1395,6 +1464,9 @@
       "delete": {
         "summary": "Delete a given Daemon",
         "operationId": "deleteDaemon",
+        "description": {
+          "$ref": "../spec/descriptions/delete-daemon.md"
+        },
         "tags": [
           "Daemons"
         ],
@@ -1450,6 +1522,9 @@
       "get": {
         "summary": "Get a Daemon by ID",
         "operationId": "getDaemon",
+        "description": {
+          "$ref": "../spec/descriptions/get-daemon.md"
+        },
         "tags": [
           "Daemons"
         ],
@@ -1504,6 +1579,9 @@
       "put": {
         "summary": "Update an existing Daemon",
         "operationId": "updateDaemon",
+        "description": {
+          "$ref": "../spec/descriptions/update-daemon.md"
+        },
         "tags": [
           "Daemons"
         ],
@@ -1574,6 +1652,9 @@
       "post": {
         "summary": "Deploy a Daemon",
         "operationId": "deployDaemon",
+        "description": {
+          "$ref": "../spec/descriptions/deploy-daemon.md"
+        },
         "tags": [
           "Daemons"
         ],
@@ -1652,6 +1733,9 @@
       "post": {
         "summary": "Get current status of a daemon",
         "operationId": "getStatusDaemon",
+        "description": {
+          "$ref": "../spec/descriptions/get-status-daemon.md"
+        },
         "tags": [
           "Daemons"
         ],
@@ -1730,6 +1814,9 @@
       "post": {
         "summary": "Restart a Daemon",
         "operationId": "restartDaemon",
+        "description": {
+          "$ref": "../spec/descriptions/restart-daemon.md"
+        },
         "tags": [
           "Daemons"
         ],
@@ -1808,6 +1895,9 @@
       "post": {
         "summary": "Start a Daemon",
         "operationId": "startDaemon",
+        "description": {
+          "$ref": "../spec/descriptions/start-daemon.md"
+        },
         "tags": [
           "Daemons"
         ],
@@ -1886,6 +1976,9 @@
       "post": {
         "summary": "Stop a Daemon",
         "operationId": "stopDaemon",
+        "description": {
+          "$ref": "../spec/descriptions/stop-daemon.md"
+        },
         "tags": [
           "Daemons"
         ],
@@ -1964,6 +2057,9 @@
       "delete": {
         "summary": "Delete a given environment",
         "operationId": "deleteEnvironment",
+        "description": {
+          "$ref": "../spec/descriptions/delete-environment.md"
+        },
         "tags": [
           "Environments"
         ],
@@ -2008,6 +2104,9 @@
       "get": {
         "summary": "Get an environment by ID",
         "operationId": "getEnvironment",
+        "description": {
+          "$ref": "../spec/descriptions/get-environment.md"
+        },
         "tags": [
           "Environments"
         ],
@@ -2059,6 +2158,9 @@
       "put": {
         "summary": "Update a given environment",
         "operationId": "updateEnvironment",
+        "description": {
+          "$ref": "../spec/descriptions/update-environment.md"
+        },
         "tags": [
           "Environments"
         ],
@@ -2126,6 +2228,9 @@
       "get": {
         "summary": "List environment actions",
         "operationId": "listEnvironmentActions",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-actions.md"
+        },
         "tags": [
           "Environments - Actions"
         ],
@@ -2194,6 +2299,9 @@
       "get": {
         "summary": "List environment actions of a resource type",
         "operationId": "listEnvironmentActionsByResourceType",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-actions-by-resource-type.md"
+        },
         "tags": [
           "Environments - Actions"
         ],
@@ -2272,6 +2380,9 @@
       "get": {
         "summary": "List applications in an environment",
         "operationId": "listEnvironmentApplications",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-applications.md"
+        },
         "tags": [
           "Applications"
         ],
@@ -2338,6 +2449,9 @@
       "post": {
         "summary": "Create an application",
         "operationId": "addEnvironmentApplication",
+        "description": {
+          "$ref": "../spec/descriptions/add-environment-application.md"
+        },
         "tags": [
           "Applications"
         ],
@@ -2402,6 +2516,9 @@
       "post": {
         "summary": "Create applications from a template",
         "operationId": "applyTemplateEnvironmentApplication",
+        "description": {
+          "$ref": "../spec/descriptions/apply-template-environment-application.md"
+        },
         "tags": [
           "Applications"
         ],
@@ -2469,6 +2586,9 @@
       "post": {
         "summary": "Archive an environment",
         "operationId": "archiveEnvironment",
+        "description": {
+          "$ref": "../spec/descriptions/archive-environment.md"
+        },
         "tags": [
           "Environments"
         ],
@@ -2515,6 +2635,9 @@
       "get": {
         "summary": "Return a list of all Credentials linked to an environment",
         "operationId": "listEnvironmentCredentials",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-credentials.md"
+        },
         "tags": [
           "Credentials"
         ],
@@ -2592,6 +2715,9 @@
       "post": {
         "summary": "Link a credential to an environment",
         "operationId": "linkCredentialToEnvironment",
+        "description": {
+          "$ref": "../spec/descriptions/link-credential-to-environment.md"
+        },
         "tags": [
           "Credentials"
         ],
@@ -2659,6 +2785,9 @@
       "delete": {
         "summary": "Unlink a credential from an environment",
         "operationId": "unlinkCredentialFromEnvironment",
+        "description": {
+          "$ref": "../spec/descriptions/unlink-credential-from-environment.md"
+        },
         "tags": [
           "Credentials"
         ],
@@ -2716,6 +2845,9 @@
       "get": {
         "summary": "Return provider settings",
         "operationId": "getEnvironmentCredentialSettings",
+        "description": {
+          "$ref": "../spec/descriptions/get-environment-credential-settings.md"
+        },
         "tags": [
           "Credentials"
         ],
@@ -2792,6 +2924,9 @@
       "get": {
         "summary": "Return a list of all Cron Jobs belonging to an environment",
         "operationId": "listEnvironmentCronJobs",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-cron-jobs.md"
+        },
         "tags": [
           "Cron Jobs"
         ],
@@ -2847,6 +2982,9 @@
       "post": {
         "summary": "Add a Cron Job to the given environment",
         "operationId": "addEnvironmentCronJob",
+        "description": {
+          "$ref": "../spec/descriptions/add-environment-cron-job.md"
+        },
         "tags": [
           "Cron Jobs"
         ],
@@ -2921,6 +3059,9 @@
       "get": {
         "summary": "Return a list of all Daemons belonging to an environment",
         "operationId": "listEnvironmentDaemons",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-daemons.md"
+        },
         "tags": [
           "Daemons"
         ],
@@ -2976,6 +3117,9 @@
       "post": {
         "summary": "Add a Daemon to the given environment",
         "operationId": "addEnvironmentDaemon",
+        "description": {
+          "$ref": "../spec/descriptions/add-environment-daemon.md"
+        },
         "tags": [
           "Daemons"
         ],
@@ -3050,6 +3194,9 @@
       "get": {
         "summary": "Return a list of all Network Rules belonging to an environment",
         "operationId": "listEnvironmentNetworkRules",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-network-rules.md"
+        },
         "tags": [
           "Network Rules"
         ],
@@ -3105,6 +3252,9 @@
       "post": {
         "summary": "Add a Network Rule to the given environment",
         "operationId": "addEnvironmentNetworkRule",
+        "description": {
+          "$ref": "../spec/descriptions/add-environment-network-rule.md"
+        },
         "tags": [
           "Network Rules"
         ],
@@ -3179,6 +3329,9 @@
       "get": {
         "summary": "Return a list of all networks belonging to an environment",
         "operationId": "listEnvironmentNetworks",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-networks.md"
+        },
         "tags": [
           "Networks"
         ],
@@ -3264,6 +3417,9 @@
       "post": {
         "summary": "Create a new network for the given environment",
         "operationId": "addEnvironmentNetwork",
+        "description": {
+          "$ref": "../spec/descriptions/add-environment-network.md"
+        },
         "tags": [
           "Networks"
         ],
@@ -3346,6 +3502,9 @@
       "get": {
         "summary": "Return a list of all servers belonging to an environment",
         "operationId": "listEnvironmentServers",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-servers.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -3401,6 +3560,9 @@
       "post": {
         "summary": "Creates a server and link it to the given environment",
         "operationId": "addEnvironmentServer",
+        "description": {
+          "$ref": "../spec/descriptions/add-environment-server.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -3483,6 +3645,9 @@
       "get": {
         "summary": "Return a list of all services belonging to a environment",
         "operationId": "listEnvironmentServices",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-services.md"
+        },
         "tags": [
           "Services"
         ],
@@ -3538,6 +3703,9 @@
       "post": {
         "summary": "Add a Service to the given environment",
         "operationId": "addEnvironmentService",
+        "description": {
+          "$ref": "../spec/descriptions/add-environment-service.md"
+        },
         "tags": [
           "Services"
         ],
@@ -3612,6 +3780,9 @@
       "get": {
         "summary": "Return a list of all SSH keys added to an environment",
         "operationId": "listEnvironmentSshKeys",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-ssh-keys.md"
+        },
         "tags": [
           "SSH Keys"
         ],
@@ -3677,6 +3848,9 @@
       "post": {
         "summary": "Create an SSH key and link it to the given environment",
         "operationId": "addEnvironmentSshKey",
+        "description": {
+          "$ref": "../spec/descriptions/add-environment-ssh-key.md"
+        },
         "tags": [
           "SSH Keys"
         ],
@@ -3751,6 +3925,9 @@
       "get": {
         "summary": "Return a list of all SSL Certificates belonging to an environment",
         "operationId": "listEnvironmentSslCertificates",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-ssl-certificates.md"
+        },
         "tags": [
           "SSL Certificates"
         ],
@@ -3806,6 +3983,9 @@
       "post": {
         "summary": "Create a new ssl certificate",
         "operationId": "addEnvironmentSslCertificate",
+        "description": {
+          "$ref": "../spec/descriptions/add-environment-ssl-certificate.md"
+        },
         "tags": [
           "SSL Certificates"
         ],
@@ -3880,6 +4060,9 @@
       "get": {
         "summary": "Return a list of all subnets belonging to an environment",
         "operationId": "listEnvironmentSubnets",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-subnets.md"
+        },
         "tags": [
           "Subnets"
         ],
@@ -3937,6 +4120,9 @@
       "get": {
         "summary": "Return a list of teams with access to an environment",
         "operationId": "listEnvironmentTeamMemberships",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-team-memberships.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -3994,6 +4180,9 @@
       "post": {
         "summary": "Link the given team to an environment with a specific role",
         "operationId": "linkTeamToEnvironment",
+        "description": {
+          "$ref": "../spec/descriptions/link-team-to-environment.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -4072,6 +4261,9 @@
       "delete": {
         "summary": "Unlink the given team from an environment",
         "operationId": "unlinkTeamFromEnvironment",
+        "description": {
+          "$ref": "../spec/descriptions/unlink-team-from-environment.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -4139,6 +4331,9 @@
       "post": {
         "summary": "Unarchive an environment",
         "operationId": "unarchiveEnvironment",
+        "description": {
+          "$ref": "../spec/descriptions/unarchive-environment.md"
+        },
         "tags": [
           "Environments"
         ],
@@ -4185,6 +4380,9 @@
       "get": {
         "summary": "Return a list of all Virtual Hosts belonging to an environment",
         "operationId": "listEnvironmentVirtualHosts",
+        "description": {
+          "$ref": "../spec/descriptions/list-environment-virtual-hosts.md"
+        },
         "tags": [
           "Virtual Hosts"
         ],
@@ -4240,6 +4438,9 @@
       "post": {
         "summary": "Create a new virtual host",
         "operationId": "addEnvironmentVirtualHost",
+        "description": {
+          "$ref": "../spec/descriptions/add-environment-virtual-host.md"
+        },
         "tags": [
           "Virtual Hosts"
         ],
@@ -4314,6 +4515,9 @@
       "get": {
         "summary": "List events of a resource type",
         "operationId": "listResourceEventsByResourceType",
+        "description": {
+          "$ref": "../spec/descriptions/list-resource-events-by-resource-type.md"
+        },
         "tags": [
           "Resource Events"
         ],
@@ -4379,6 +4583,9 @@
       "post": {
         "summary": "Process event for a resource",
         "operationId": "addResourceEvent",
+        "description": {
+          "$ref": "../spec/descriptions/add-resource-event.md"
+        },
         "tags": [
           "Resource Events"
         ],
@@ -4451,6 +4658,9 @@
       "get": {
         "summary": "Get a hook request by ID",
         "operationId": "getHookRequest",
+        "description": {
+          "$ref": "../spec/descriptions/get-hook-request.md"
+        },
         "tags": [
           "Hook Requests"
         ],
@@ -4506,6 +4716,9 @@
       "post": {
         "summary": "Trigger an incoming hook associated action",
         "operationId": "triggerHook",
+        "description": {
+          "$ref": "../spec/descriptions/trigger-hook.md"
+        },
         "tags": [
           "Hooks"
         ],
@@ -4587,6 +4800,9 @@
       "delete": {
         "summary": "Delete a given hook",
         "operationId": "deleteHook",
+        "description": {
+          "$ref": "../spec/descriptions/delete-hook.md"
+        },
         "tags": [
           "Hooks"
         ],
@@ -4640,6 +4856,9 @@
       "get": {
         "summary": "Get a hook by ID",
         "operationId": "getHook",
+        "description": {
+          "$ref": "../spec/descriptions/get-hook.md"
+        },
         "tags": [
           "Hooks"
         ],
@@ -4700,6 +4919,9 @@
       "put": {
         "summary": "Update an existing hook",
         "operationId": "updateHook",
+        "description": {
+          "$ref": "../spec/descriptions/update-hook.md"
+        },
         "tags": [
           "Hooks"
         ],
@@ -4776,6 +4998,9 @@
       "get": {
         "summary": "Returns a list of all hook requests belonging to a hook",
         "operationId": "listHookRequestsByHookType",
+        "description": {
+          "$ref": "../spec/descriptions/list-hook-requests-by-hook-type.md"
+        },
         "tags": [
           "Hooks - Requests"
         ],
@@ -4842,6 +5067,9 @@
       "delete": {
         "summary": "Delete a given Network Rule",
         "operationId": "deleteNetworkRule",
+        "description": {
+          "$ref": "../spec/descriptions/delete-network-rule.md"
+        },
         "tags": [
           "Network Rules"
         ],
@@ -4894,6 +5122,9 @@
       "get": {
         "summary": "Get a Network Rule by ID",
         "operationId": "getNetworkRule",
+        "description": {
+          "$ref": "../spec/descriptions/get-network-rule.md"
+        },
         "tags": [
           "Network Rules"
         ],
@@ -4945,6 +5176,9 @@
       "put": {
         "summary": "Update an existing Network Rule",
         "operationId": "updateNetworkRule",
+        "description": {
+          "$ref": "../spec/descriptions/update-network-rule.md"
+        },
         "tags": [
           "Network Rules"
         ],
@@ -5012,6 +5246,9 @@
       "post": {
         "summary": "Deploy a Network Rule",
         "operationId": "deployNetworkRule",
+        "description": {
+          "$ref": "../spec/descriptions/deploy-network-rule.md"
+        },
         "tags": [
           "Network Rules"
         ],
@@ -5090,6 +5327,9 @@
       "delete": {
         "summary": "Delete a given network",
         "operationId": "deleteNetwork",
+        "description": {
+          "$ref": "../spec/descriptions/delete-network.md"
+        },
         "tags": [
           "Networks"
         ],
@@ -5142,6 +5382,9 @@
       "get": {
         "summary": "Get a network by ID",
         "operationId": "getNetwork",
+        "description": {
+          "$ref": "../spec/descriptions/get-network.md"
+        },
         "tags": [
           "Networks"
         ],
@@ -5193,6 +5436,9 @@
       "put": {
         "summary": "Update an existing Network",
         "operationId": "updateNetwork",
+        "description": {
+          "$ref": "../spec/descriptions/update-network.md"
+        },
         "tags": [
           "Networks"
         ],
@@ -5260,6 +5506,9 @@
       "post": {
         "summary": "Get current status of a network",
         "operationId": "getStatusNetwork",
+        "description": {
+          "$ref": "../spec/descriptions/get-status-network.md"
+        },
         "tags": [
           "Networks"
         ],
@@ -5327,6 +5576,9 @@
       "get": {
         "summary": "Return a list of all subnets belonging to a network",
         "operationId": "listNetworkSubnets",
+        "description": {
+          "$ref": "../spec/descriptions/list-network-subnets.md"
+        },
         "tags": [
           "Networks - Subnets"
         ],
@@ -5402,6 +5654,9 @@
       "post": {
         "summary": "Create a new subnet for the given network",
         "operationId": "addNetworkSubnet",
+        "description": {
+          "$ref": "../spec/descriptions/add-network-subnet.md"
+        },
         "tags": [
           "Networks - Subnets"
         ],
@@ -5484,6 +5739,9 @@
       "get": {
         "summary": "List all organizations of authenticated user",
         "operationId": "listOrganizations",
+        "description": {
+          "$ref": "../spec/descriptions/list-organizations.md"
+        },
         "tags": [
           "Organizations"
         ],
@@ -5528,6 +5786,9 @@
       "post": {
         "summary": "Create a new organization",
         "operationId": "addOrganization",
+        "description": {
+          "$ref": "../spec/descriptions/add-organization.md"
+        },
         "tags": [
           "Organizations"
         ],
@@ -5591,6 +5852,9 @@
       "delete": {
         "summary": "Delete a given organization",
         "operationId": "deleteOrganization",
+        "description": {
+          "$ref": "../spec/descriptions/delete-organization.md"
+        },
         "tags": [
           "Organizations"
         ],
@@ -5634,6 +5898,9 @@
       "get": {
         "summary": "Get an organization by ID or URL Slug",
         "operationId": "getOrganization",
+        "description": {
+          "$ref": "../spec/descriptions/get-organization.md"
+        },
         "tags": [
           "Organizations"
         ],
@@ -5684,6 +5951,9 @@
       "put": {
         "summary": "Update an existing organization",
         "operationId": "updateOrganization",
+        "description": {
+          "$ref": "../spec/descriptions/update-organization.md"
+        },
         "tags": [
           "Organizations"
         ],
@@ -5750,6 +6020,9 @@
       "get": {
         "summary": "Return a list of all Credentials belonging to an organization",
         "operationId": "listOrganizationCredentials",
+        "description": {
+          "$ref": "../spec/descriptions/list-organization-credentials.md"
+        },
         "tags": [
           "Credentials"
         ],
@@ -5824,6 +6097,9 @@
       "post": {
         "summary": "Add a Credential to the given organization",
         "operationId": "addOrganizationCredential",
+        "description": {
+          "$ref": "../spec/descriptions/add-organization-credential.md"
+        },
         "tags": [
           "Credentials"
         ],
@@ -5897,6 +6173,9 @@
       "get": {
         "summary": "Return provider settings",
         "operationId": "getOrganizationCredentialSettings",
+        "description": {
+          "$ref": "../spec/descriptions/get-organization-credential-settings.md"
+        },
         "tags": [
           "Credentials"
         ],
@@ -5972,6 +6251,9 @@
       "post": {
         "summary": "Create a project to a given organization",
         "operationId": "addOrganizationProject",
+        "description": {
+          "$ref": "../spec/descriptions/add-organization-project.md"
+        },
         "tags": [
           "Projects"
         ],
@@ -6045,6 +6327,9 @@
       "get": {
         "summary": "List all roles from a organization",
         "operationId": "listOrganizationRoles",
+        "description": {
+          "$ref": "../spec/descriptions/list-organization-roles.md"
+        },
         "tags": [
           "Roles"
         ],
@@ -6099,6 +6384,9 @@
       "post": {
         "summary": "Create a role to a given organization",
         "operationId": "addOrganizationRole",
+        "description": {
+          "$ref": "../spec/descriptions/add-organization-role.md"
+        },
         "tags": [
           "Roles"
         ],
@@ -6172,6 +6460,9 @@
       "get": {
         "summary": "Return a list of teams with access to an organization",
         "operationId": "listOrganizationTeamMemberships",
+        "description": {
+          "$ref": "../spec/descriptions/list-organization-team-memberships.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -6228,6 +6519,9 @@
       "get": {
         "summary": "Return a list of all teams belonging to an organization",
         "operationId": "listOrganizationTeams",
+        "description": {
+          "$ref": "../spec/descriptions/list-organization-teams.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -6282,6 +6576,9 @@
       "post": {
         "summary": "Add a team to the given organization",
         "operationId": "addOrganizationTeam",
+        "description": {
+          "$ref": "../spec/descriptions/add-organization-team.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -6355,6 +6652,9 @@
       "post": {
         "summary": "Link the given team to an organization with a specific role",
         "operationId": "linkTeamToOrganization",
+        "description": {
+          "$ref": "../spec/descriptions/link-team-to-organization.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -6432,6 +6732,9 @@
       "delete": {
         "summary": "Unlink the given team from an organization",
         "operationId": "unlinkTeamFromOrganization",
+        "description": {
+          "$ref": "../spec/descriptions/unlink-team-from-organization.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -6498,6 +6801,9 @@
       "delete": {
         "summary": "Delete a given Pipeline",
         "operationId": "deletePipeline",
+        "description": {
+          "$ref": "../spec/descriptions/delete-pipeline.md"
+        },
         "tags": [
           "Pipelines"
         ],
@@ -6545,6 +6851,9 @@
       "get": {
         "summary": "Get a Pipeline by ID",
         "operationId": "getPipeline",
+        "description": {
+          "$ref": "../spec/descriptions/get-pipeline.md"
+        },
         "tags": [
           "Pipelines"
         ],
@@ -6599,6 +6908,9 @@
       "put": {
         "summary": "Update an existing Pipeline",
         "operationId": "updatePipeline",
+        "description": {
+          "$ref": "../spec/descriptions/update-pipeline.md"
+        },
         "tags": [
           "Pipelines"
         ],
@@ -6669,6 +6981,9 @@
       "get": {
         "summary": "Return a list of pipeline's actions",
         "operationId": "listPipelineActions",
+        "description": {
+          "$ref": "../spec/descriptions/list-pipeline-actions.md"
+        },
         "tags": [
           "Pipelines - Actions"
         ],
@@ -6724,6 +7039,9 @@
       "post": {
         "summary": "Create an action to run a Pipeline",
         "operationId": "addPipelineAction",
+        "description": {
+          "$ref": "../spec/descriptions/add-pipeline-action.md"
+        },
         "tags": [
           "Pipelines - Actions"
         ],
@@ -6801,6 +7119,9 @@
       "get": {
         "summary": "List all hooks in a pipeline",
         "operationId": "listPipelineHooks",
+        "description": {
+          "$ref": "../spec/descriptions/list-pipeline-hooks.md"
+        },
         "tags": [
           "Pipelines - Hooks"
         ],
@@ -6868,6 +7189,9 @@
       "post": {
         "summary": "Create a hook to a specific pipeline",
         "operationId": "addPipelineHook",
+        "description": {
+          "$ref": "../spec/descriptions/add-pipeline-hook.md"
+        },
         "tags": [
           "Pipelines - Hooks"
         ],
@@ -6952,6 +7276,9 @@
       "post": {
         "summary": "Add a step to a pipeline",
         "operationId": "addPipelineStep",
+        "description": {
+          "$ref": "../spec/descriptions/add-pipeline-step.md"
+        },
         "tags": [
           "Pipelines - Steps"
         ],
@@ -7026,6 +7353,9 @@
       "put": {
         "summary": "Update an existing Pipeline Step",
         "operationId": "updatePipelineStep",
+        "description": {
+          "$ref": "../spec/descriptions/update-pipeline-step.md"
+        },
         "tags": [
           "Pipelines - Steps"
         ],
@@ -7104,6 +7434,9 @@
       "post": {
         "summary": "Link a step to a Pipeline",
         "operationId": "linkStepToPipeline",
+        "description": {
+          "$ref": "../spec/descriptions/link-step-to-pipeline.md"
+        },
         "tags": [
           "Pipelines - Steps"
         ],
@@ -7161,6 +7494,9 @@
       "delete": {
         "summary": "Unlink a step from a Pipeline",
         "operationId": "unlinkStepFromPipeline",
+        "description": {
+          "$ref": "../spec/descriptions/unlink-step-from-pipeline.md"
+        },
         "tags": [
           "Pipelines - Steps"
         ],
@@ -7218,6 +7554,9 @@
       "get": {
         "summary": "Return a list of pipelines to a resource",
         "operationId": "listPipelinesByResourceType",
+        "description": {
+          "$ref": "../spec/descriptions/list-pipelines-by-resource-type.md"
+        },
         "tags": [
           "Pipelines"
         ],
@@ -7283,6 +7622,9 @@
       "post": {
         "summary": "Add a Pipeline to a resource",
         "operationId": "addPipeline",
+        "description": {
+          "$ref": "../spec/descriptions/add-pipeline.md"
+        },
         "tags": [
           "Pipelines"
         ],
@@ -7367,6 +7709,9 @@
       "get": {
         "summary": "Return a list of projects",
         "operationId": "listProjects",
+        "description": {
+          "$ref": "../spec/descriptions/list-projects.md"
+        },
         "tags": [
           "Projects"
         ],
@@ -7421,6 +7766,9 @@
       "post": {
         "summary": "Create a project for the authenticated user",
         "operationId": "addProject",
+        "description": {
+          "$ref": "../spec/descriptions/add-project.md"
+        },
         "tags": [
           "Projects"
         ],
@@ -7474,6 +7822,9 @@
       "delete": {
         "summary": "Delete a given project",
         "operationId": "deleteProject",
+        "description": {
+          "$ref": "../spec/descriptions/delete-project.md"
+        },
         "tags": [
           "Projects"
         ],
@@ -7518,6 +7869,9 @@
       "get": {
         "summary": "Get a Project by ID",
         "operationId": "getProject",
+        "description": {
+          "$ref": "../spec/descriptions/get-project.md"
+        },
         "tags": [
           "Projects"
         ],
@@ -7569,6 +7923,9 @@
       "put": {
         "summary": "Update an existing Project",
         "operationId": "updateProject",
+        "description": {
+          "$ref": "../spec/descriptions/update-project.md"
+        },
         "tags": [
           "Projects"
         ],
@@ -7636,6 +7993,9 @@
       "get": {
         "summary": "List project actions of a resource type",
         "operationId": "listProjectActionsByResourceType",
+        "description": {
+          "$ref": "../spec/descriptions/list-project-actions-by-resource-type.md"
+        },
         "tags": [
           "Projects - Actions"
         ],
@@ -7703,6 +8063,9 @@
       "get": {
         "summary": "Return a list of all environments belonging to a project",
         "operationId": "listProjectEnvironments",
+        "description": {
+          "$ref": "../spec/descriptions/list-project-environments.md"
+        },
         "tags": [
           "Projects - Environments"
         ],
@@ -7768,6 +8131,9 @@
       "post": {
         "summary": "Create a new environment on the current project",
         "operationId": "addProjectEnvironment",
+        "description": {
+          "$ref": "../spec/descriptions/add-project-environment.md"
+        },
         "tags": [
           "Projects - Environments"
         ],
@@ -7832,6 +8198,9 @@
       "get": {
         "summary": "Return a list of all archived environments belonging to a project",
         "operationId": "listProjectArchivedEnvironments",
+        "description": {
+          "$ref": "../spec/descriptions/list-project-archived-environments.md"
+        },
         "tags": [
           "Projects - Archived Environments"
         ],
@@ -7899,6 +8268,9 @@
       "get": {
         "summary": "Return a list of teams with access to a project",
         "operationId": "listProjectTeamMemberships",
+        "description": {
+          "$ref": "../spec/descriptions/list-project-team-memberships.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -7956,6 +8328,9 @@
       "post": {
         "summary": "Link the given team to a project with a specific role",
         "operationId": "linkTeamToProject",
+        "description": {
+          "$ref": "../spec/descriptions/link-team-to-project.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -8034,6 +8409,9 @@
       "delete": {
         "summary": "Unlink the given team from a project",
         "operationId": "unlinkTeamFromProject",
+        "description": {
+          "$ref": "../spec/descriptions/unlink-team-from-project.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -8101,6 +8479,9 @@
       "get": {
         "summary": "List the API tokens of specific project.",
         "operationId": "listProjectApiTokens",
+        "description": {
+          "$ref": "../spec/descriptions/list-project-api-tokens.md"
+        },
         "tags": [
           "Projects - API Tokens"
         ],
@@ -8156,6 +8537,9 @@
       "post": {
         "summary": "Create a new API token for specific project.",
         "operationId": "addProjectApiToken",
+        "description": {
+          "$ref": "../spec/descriptions/add-project-api-token.md"
+        },
         "tags": [
           "Projects - API Tokens"
         ],
@@ -8230,6 +8614,9 @@
       "get": {
         "summary": "Get details of a specific project API token.",
         "operationId": "getProjectApiToken",
+        "description": {
+          "$ref": "../spec/descriptions/get-project-api-token.md"
+        },
         "tags": [
           "Projects - API Tokens"
         ],
@@ -8286,6 +8673,9 @@
       "delete": {
         "summary": "Revoke a specific project API token.",
         "operationId": "revokeProjectApiToken",
+        "description": {
+          "$ref": "../spec/descriptions/revoke-project-api-token.md"
+        },
         "tags": [
           "Projects - API Tokens"
         ],
@@ -8345,6 +8735,9 @@
       "post": {
         "summary": "Rotate a specific project API token.",
         "operationId": "rotateProjectApiToken",
+        "description": {
+          "$ref": "../spec/descriptions/rotate-project-api-token.md"
+        },
         "tags": [
           "Projects - API Tokens"
         ],
@@ -8422,6 +8815,9 @@
       "get": {
         "summary": "List linked resources of the given resource",
         "operationId": "listResourceLinksByResourceType",
+        "description": {
+          "$ref": "../spec/descriptions/list-resource-links-by-resource-type.md"
+        },
         "tags": [
           "Resource Links"
         ],
@@ -8489,6 +8885,9 @@
       "post": {
         "summary": "Link the given resources",
         "operationId": "linkResourceLinkToResourceLink",
+        "description": {
+          "$ref": "../spec/descriptions/link-resource-link-to-resource-link.md"
+        },
         "tags": [
           "Resource Links"
         ],
@@ -8576,6 +8975,9 @@
       "delete": {
         "summary": "Delete a given resource link",
         "operationId": "unlinkResourceLinkFromResourceLink",
+        "description": {
+          "$ref": "../spec/descriptions/unlink-resource-link-from-resource-link.md"
+        },
         "tags": [
           "Resource Links"
         ],
@@ -8653,6 +9055,9 @@
       "get": {
         "summary": "List resources linked to a base resource.",
         "operationId": "listResourceLinksByResourceTypeAndLinkType",
+        "description": {
+          "$ref": "../spec/descriptions/list-resource-links-by-resource-type-and-link-type.md"
+        },
         "tags": [
           "Resource Links"
         ],
@@ -8740,6 +9145,9 @@
       "delete": {
         "summary": "Delete a given role",
         "operationId": "deleteRole",
+        "description": {
+          "$ref": "../spec/descriptions/delete-role.md"
+        },
         "tags": [
           "Roles"
         ],
@@ -8787,6 +9195,9 @@
       "get": {
         "summary": "Get a role by ID",
         "operationId": "getRole",
+        "description": {
+          "$ref": "../spec/descriptions/get-role.md"
+        },
         "tags": [
           "Roles"
         ],
@@ -8841,6 +9252,9 @@
       "put": {
         "summary": "Update an existing role",
         "operationId": "updateRole",
+        "description": {
+          "$ref": "../spec/descriptions/update-role.md"
+        },
         "tags": [
           "Roles"
         ],
@@ -8901,6 +9315,9 @@
       "get": {
         "summary": "Search resources the user can access in Devopness.",
         "operationId": "listSearchResources",
+        "description": {
+          "$ref": "../spec/descriptions/list-search-resources.md"
+        },
         "tags": [
           "Search"
         ],
@@ -8997,6 +9414,9 @@
       "delete": {
         "summary": "Delete a given server",
         "operationId": "deleteServer",
+        "description": {
+          "$ref": "../spec/descriptions/delete-server.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -9059,6 +9479,9 @@
       "get": {
         "summary": "Get a server by ID",
         "operationId": "getServer",
+        "description": {
+          "$ref": "../spec/descriptions/get-server.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -9110,6 +9533,9 @@
       "put": {
         "summary": "Update an existing server",
         "operationId": "updateServer",
+        "description": {
+          "$ref": "../spec/descriptions/update-server.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -9177,6 +9603,9 @@
       "get": {
         "summary": "Get commands to be executed on the given server",
         "operationId": "getServerCommands",
+        "description": {
+          "$ref": "../spec/descriptions/get-server-commands.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -9230,6 +9659,9 @@
       "post": {
         "summary": "Connect a server to devopness platform",
         "operationId": "connectServer",
+        "description": {
+          "$ref": "../spec/descriptions/connect-server.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -9299,6 +9731,9 @@
       "post": {
         "summary": "Deploy a Server",
         "operationId": "deployServer",
+        "description": {
+          "$ref": "../spec/descriptions/deploy-server.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -9366,6 +9801,9 @@
       "post": {
         "summary": "Get current status of the server on the cloud provider",
         "operationId": "getStatusServer",
+        "description": {
+          "$ref": "../spec/descriptions/get-status-server.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -9420,6 +9858,9 @@
       "post": {
         "summary": "Restart a current running server",
         "operationId": "restartServer",
+        "description": {
+          "$ref": "../spec/descriptions/restart-server.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -9474,6 +9915,9 @@
       "post": {
         "summary": "Rotate the key used to access the server",
         "operationId": "rotateKeyServer",
+        "description": {
+          "$ref": "../spec/descriptions/rotate-key-server.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -9531,6 +9975,9 @@
       "post": {
         "summary": "Start a previously stopped server",
         "operationId": "startServer",
+        "description": {
+          "$ref": "../spec/descriptions/start-server.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -9585,6 +10032,9 @@
       "post": {
         "summary": "Stop a running server",
         "operationId": "stopServer",
+        "description": {
+          "$ref": "../spec/descriptions/stop-server.md"
+        },
         "tags": [
           "Servers"
         ],
@@ -9639,6 +10089,9 @@
       "delete": {
         "summary": "Delete a given service",
         "operationId": "deleteService",
+        "description": {
+          "$ref": "../spec/descriptions/delete-service.md"
+        },
         "tags": [
           "Services"
         ],
@@ -9694,6 +10147,9 @@
       "get": {
         "summary": "Get details of a single service",
         "operationId": "getService",
+        "description": {
+          "$ref": "../spec/descriptions/get-service.md"
+        },
         "tags": [
           "Services"
         ],
@@ -9748,6 +10204,9 @@
       "put": {
         "summary": "Update an existing service",
         "operationId": "updateService",
+        "description": {
+          "$ref": "../spec/descriptions/update-service.md"
+        },
         "tags": [
           "Services"
         ],
@@ -9815,6 +10274,9 @@
       "post": {
         "summary": "Deploy a Service",
         "operationId": "deployService",
+        "description": {
+          "$ref": "../spec/descriptions/deploy-service.md"
+        },
         "tags": [
           "Services"
         ],
@@ -9893,6 +10355,9 @@
       "post": {
         "summary": "Get current status of a service",
         "operationId": "getStatusService",
+        "description": {
+          "$ref": "../spec/descriptions/get-status-service.md"
+        },
         "tags": [
           "Services"
         ],
@@ -9961,6 +10426,9 @@
       "post": {
         "summary": "Reload a service",
         "operationId": "reloadService",
+        "description": {
+          "$ref": "../spec/descriptions/reload-service.md"
+        },
         "tags": [
           "Services"
         ],
@@ -10039,6 +10507,9 @@
       "post": {
         "summary": "Restart a service",
         "operationId": "restartService",
+        "description": {
+          "$ref": "../spec/descriptions/restart-service.md"
+        },
         "tags": [
           "Services"
         ],
@@ -10117,6 +10588,9 @@
       "post": {
         "summary": "Start a service",
         "operationId": "startService",
+        "description": {
+          "$ref": "../spec/descriptions/start-service.md"
+        },
         "tags": [
           "Services"
         ],
@@ -10195,6 +10669,9 @@
       "post": {
         "summary": "Stop a service",
         "operationId": "stopService",
+        "description": {
+          "$ref": "../spec/descriptions/stop-service.md"
+        },
         "tags": [
           "Services"
         ],
@@ -10273,6 +10750,9 @@
       "get": {
         "summary": "Return a list of variables belonging to a service",
         "operationId": "listServiceVariables",
+        "description": {
+          "$ref": "../spec/descriptions/list-service-variables.md"
+        },
         "tags": [
           "Services - Variables"
         ],
@@ -10329,6 +10809,9 @@
       "post": {
         "summary": "Create a new variable linked to a service",
         "operationId": "addServiceVariable",
+        "description": {
+          "$ref": "../spec/descriptions/add-service-variable.md"
+        },
         "tags": [
           "Services - Variables"
         ],
@@ -10404,6 +10887,9 @@
       "get": {
         "summary": "Return a list of all social accounts of the current user",
         "operationId": "listSocialAccounts",
+        "description": {
+          "$ref": "../spec/descriptions/list-social-accounts.md"
+        },
         "tags": [
           "Social Accounts"
         ],
@@ -10448,6 +10934,9 @@
       "post": {
         "summary": "Add a social account",
         "operationId": "addSocialAccount",
+        "description": {
+          "$ref": "../spec/descriptions/add-social-account.md"
+        },
         "tags": [
           "Social Accounts"
         ],
@@ -10501,6 +10990,9 @@
       "delete": {
         "summary": "Delete a given social account",
         "operationId": "deleteSocialAccount",
+        "description": {
+          "$ref": "../spec/descriptions/delete-social-account.md"
+        },
         "tags": [
           "Social Accounts"
         ],
@@ -10540,6 +11032,9 @@
       "get": {
         "summary": "Get a social account by provider name",
         "operationId": "getSocialAccount",
+        "description": {
+          "$ref": "../spec/descriptions/get-social-account.md"
+        },
         "tags": [
           "Social Accounts"
         ],
@@ -10585,6 +11080,9 @@
       "get": {
         "summary": "Get status of a social account",
         "operationId": "getSocialAccountStatus",
+        "description": {
+          "$ref": "../spec/descriptions/get-social-account-status.md"
+        },
         "tags": [
           "Social Accounts"
         ],
@@ -10630,6 +11128,9 @@
       "delete": {
         "summary": "Delete a given SSH key",
         "operationId": "deleteSshKey",
+        "description": {
+          "$ref": "../spec/descriptions/delete-ssh-key.md"
+        },
         "tags": [
           "SSH Keys"
         ],
@@ -10682,6 +11183,9 @@
       "get": {
         "summary": "Get a SSH key by ID",
         "operationId": "getSshKey",
+        "description": {
+          "$ref": "../spec/descriptions/get-ssh-key.md"
+        },
         "tags": [
           "SSH Keys"
         ],
@@ -10733,6 +11237,9 @@
       "put": {
         "summary": "Update an existing SSH key",
         "operationId": "updateSshKey",
+        "description": {
+          "$ref": "../spec/descriptions/update-ssh-key.md"
+        },
         "tags": [
           "SSH Keys"
         ],
@@ -10800,6 +11307,9 @@
       "post": {
         "summary": "Deploy a SSH Key",
         "operationId": "deploySshKey",
+        "description": {
+          "$ref": "../spec/descriptions/deploy-ssh-key.md"
+        },
         "tags": [
           "SSH Keys"
         ],
@@ -10878,6 +11388,9 @@
       "delete": {
         "summary": "Delete a given SSL Certificate",
         "operationId": "deleteSslCertificate",
+        "description": {
+          "$ref": "../spec/descriptions/delete-ssl-certificate.md"
+        },
         "tags": [
           "SSL Certificates"
         ],
@@ -10930,6 +11443,9 @@
       "get": {
         "summary": "Get details of a single SSL certificate",
         "operationId": "getSslCertificate",
+        "description": {
+          "$ref": "../spec/descriptions/get-ssl-certificate.md"
+        },
         "tags": [
           "SSL Certificates"
         ],
@@ -10983,6 +11499,9 @@
       "post": {
         "summary": "Deploy a SSL Certificate",
         "operationId": "deploySslCertificate",
+        "description": {
+          "$ref": "../spec/descriptions/deploy-ssl-certificate.md"
+        },
         "tags": [
           "SSL Certificates"
         ],
@@ -11061,6 +11580,9 @@
       "get": {
         "summary": "List `Application` resource options",
         "operationId": "getStaticApplicationOptions",
+        "description": {
+          "$ref": "../spec/descriptions/get-static-application-options.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11093,6 +11615,9 @@
       "get": {
         "summary": "List `Billing Plans` options",
         "operationId": "listStaticBillingPlansOptions",
+        "description": {
+          "$ref": "../spec/descriptions/list-static-billing-plans-options.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11131,6 +11656,9 @@
       "get": {
         "summary": "Get details of a single `Cloud Provider Service`",
         "operationId": "getStaticCloudProviderService",
+        "description": {
+          "$ref": "../spec/descriptions/get-static-cloud-provider-service.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11176,6 +11704,9 @@
       "get": {
         "summary": "List `Cloud Provider Service` instance types by region",
         "operationId": "listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode",
+        "description": {
+          "$ref": "../spec/descriptions/list-static-cloud-instances-by-cloud-provider-service-code-and-region-code.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11234,6 +11765,9 @@
       "get": {
         "summary": "List `Credential` resource options",
         "operationId": "getStaticCredentialOptions",
+        "description": {
+          "$ref": "../spec/descriptions/get-static-credential-options.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11266,6 +11800,9 @@
       "get": {
         "summary": "List `CronJob` resource options",
         "operationId": "getStaticCronJobOptions",
+        "description": {
+          "$ref": "../spec/descriptions/get-static-cron-job-options.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11298,6 +11835,9 @@
       "get": {
         "summary": "List `Environment` options",
         "operationId": "getStaticEnvironmentOptions",
+        "description": {
+          "$ref": "../spec/descriptions/get-static-environment-options.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11330,6 +11870,9 @@
       "get": {
         "summary": "List `Network Rule` options",
         "operationId": "getStaticNetworkRuleOptions",
+        "description": {
+          "$ref": "../spec/descriptions/get-static-network-rule-options.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11362,6 +11905,9 @@
       "get": {
         "summary": "List available `Role` permissions",
         "operationId": "listStaticPermissions",
+        "description": {
+          "$ref": "../spec/descriptions/list-static-permissions.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11400,6 +11946,9 @@
       "get": {
         "summary": "List available resource types",
         "operationId": "listStaticResourceTypes",
+        "description": {
+          "$ref": "../spec/descriptions/list-static-resource-types.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11438,6 +11987,9 @@
       "get": {
         "summary": "List `Server` options",
         "operationId": "getStaticServerOptions",
+        "description": {
+          "$ref": "../spec/descriptions/get-static-server-options.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11470,6 +12022,9 @@
       "get": {
         "summary": "List `Service` resource options",
         "operationId": "getStaticServiceOptions",
+        "description": {
+          "$ref": "../spec/descriptions/get-static-service-options.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11502,6 +12057,9 @@
       "get": {
         "summary": "List `User profile` options",
         "operationId": "getStaticUserProfileOptions",
+        "description": {
+          "$ref": "../spec/descriptions/get-static-user-profile-options.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11534,6 +12092,9 @@
       "get": {
         "summary": "List `Virtual Host` options",
         "operationId": "getStaticVirtualHostOptions",
+        "description": {
+          "$ref": "../spec/descriptions/get-static-virtual-host-options.md"
+        },
         "tags": [
           "Static Data"
         ],
@@ -11566,6 +12127,9 @@
       "delete": {
         "summary": "Delete a given subnet",
         "operationId": "deleteSubnet",
+        "description": {
+          "$ref": "../spec/descriptions/delete-subnet.md"
+        },
         "tags": [
           "Subnets"
         ],
@@ -11618,6 +12182,9 @@
       "get": {
         "summary": "Get a subnet by ID",
         "operationId": "getSubnet",
+        "description": {
+          "$ref": "../spec/descriptions/get-subnet.md"
+        },
         "tags": [
           "Subnets"
         ],
@@ -11671,6 +12238,9 @@
       "delete": {
         "summary": "Delete a pending team invitation",
         "operationId": "deleteTeamInvitation",
+        "description": {
+          "$ref": "../spec/descriptions/delete-team-invitation.md"
+        },
         "tags": [
           "Team Invitations"
         ],
@@ -11719,6 +12289,9 @@
       "post": {
         "summary": "Accept a team invitation",
         "operationId": "acceptTeamInvitation",
+        "description": {
+          "$ref": "../spec/descriptions/accept-team-invitation.md"
+        },
         "tags": [
           "Team Invitations"
         ],
@@ -11774,6 +12347,9 @@
       "post": {
         "summary": "Reject a pending private team invitation",
         "operationId": "rejectTeamInvitation",
+        "description": {
+          "$ref": "../spec/descriptions/reject-team-invitation.md"
+        },
         "tags": [
           "Team Invitations"
         ],
@@ -11822,6 +12398,9 @@
       "delete": {
         "summary": "Delete a given team",
         "operationId": "deleteTeam",
+        "description": {
+          "$ref": "../spec/descriptions/delete-team.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -11869,6 +12448,9 @@
       "get": {
         "summary": "Get a team by ID",
         "operationId": "getTeam",
+        "description": {
+          "$ref": "../spec/descriptions/get-team.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -11923,6 +12505,9 @@
       "put": {
         "summary": "Update an existing team",
         "operationId": "updateTeam",
+        "description": {
+          "$ref": "../spec/descriptions/update-team.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -11990,6 +12575,9 @@
       "get": {
         "summary": "Return a list of invitations belonging to a team",
         "operationId": "listTeamInvitations",
+        "description": {
+          "$ref": "../spec/descriptions/list-team-invitations.md"
+        },
         "tags": [
           "Teams - Invitations"
         ],
@@ -12045,6 +12633,9 @@
       "post": {
         "summary": "Create a new invitation for a team",
         "operationId": "addTeamInvitation",
+        "description": {
+          "$ref": "../spec/descriptions/add-team-invitation.md"
+        },
         "tags": [
           "Teams - Invitations"
         ],
@@ -12119,6 +12710,9 @@
       "get": {
         "summary": "Return a list of all members belonging to a team",
         "operationId": "listTeamMembers",
+        "description": {
+          "$ref": "../spec/descriptions/list-team-members.md"
+        },
         "tags": [
           "Teams - Members"
         ],
@@ -12176,6 +12770,9 @@
       "delete": {
         "summary": "Remove a member from a team",
         "operationId": "deleteTeamMember",
+        "description": {
+          "$ref": "../spec/descriptions/delete-team-member.md"
+        },
         "tags": [
           "Teams - Members"
         ],
@@ -12224,6 +12821,9 @@
       "get": {
         "summary": "Get a member of team by ID",
         "operationId": "getTeamMember",
+        "description": {
+          "$ref": "../spec/descriptions/get-team-member.md"
+        },
         "tags": [
           "Teams - Members"
         ],
@@ -12281,6 +12881,9 @@
       "get": {
         "summary": "Return a list of all memberships of a team",
         "operationId": "listTeamMemberships",
+        "description": {
+          "$ref": "../spec/descriptions/list-team-memberships.md"
+        },
         "tags": [
           "Teams"
         ],
@@ -12361,6 +12964,9 @@
       "post": {
         "summary": "Sign up/register a new user",
         "operationId": "addUser",
+        "description": {
+          "$ref": "../spec/descriptions/add-user.md"
+        },
         "tags": [
           "Users"
         ],
@@ -12394,6 +13000,9 @@
       "post": {
         "summary": "Resend the verification email",
         "operationId": "resendVerificationUser",
+        "description": {
+          "$ref": "../spec/descriptions/resend-verification-user.md"
+        },
         "tags": [
           "Users"
         ],
@@ -12440,6 +13049,9 @@
       "post": {
         "summary": "Activate the user account",
         "operationId": "verifyUser",
+        "description": {
+          "$ref": "../spec/descriptions/verify-user.md"
+        },
         "tags": [
           "Users"
         ],
@@ -12483,6 +13095,9 @@
       "get": {
         "summary": "Get current user's billing info for active subscription",
         "operationId": "getUserBilling",
+        "description": {
+          "$ref": "../spec/descriptions/get-user-billing.md"
+        },
         "tags": [
           "Users"
         ],
@@ -12515,6 +13130,9 @@
       "post": {
         "summary": "Login/create a new token for the given credentials",
         "operationId": "loginUser",
+        "description": {
+          "$ref": "../spec/descriptions/login-user.md"
+        },
         "tags": [
           "Users"
         ],
@@ -12575,6 +13193,9 @@
       "get": {
         "summary": "Logout/revoke an existing token",
         "operationId": "getUserLogout",
+        "description": {
+          "$ref": "../spec/descriptions/get-user-logout.md"
+        },
         "tags": [
           "Users"
         ],
@@ -12611,6 +13232,9 @@
       "get": {
         "summary": "Get details of the current user",
         "operationId": "getUserMe",
+        "description": {
+          "$ref": "../spec/descriptions/get-user-me.md"
+        },
         "tags": [
           "Users"
         ],
@@ -12639,10 +13263,92 @@
         }
       }
     },
+    "/users/oauth/clients": {
+      "get": {
+        "summary": "List the clients that can access the current user's account.",
+        "operationId": "listUserOAuthClients",
+        "description": {
+          "$ref": "../spec/descriptions/list-user-o-auth-clients.md"
+        },
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/acceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/authHeader"
+          },
+          {
+            "$ref": "#/components/parameters/contentTypeHeader"
+          },
+          {
+            "$ref": "#/components/parameters/pageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthClientList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/oauth/clients/{client_id}": {
+      "delete": {
+        "summary": "Disconnect an OAuth client from the current user; the operation is idempotent.",
+        "operationId": "deleteUserOAuthClient",
+        "description": {
+          "$ref": "../spec/descriptions/delete-user-o-auth-client.md"
+        },
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/acceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/authHeader"
+          },
+          {
+            "$ref": "#/components/parameters/contentTypeHeader"
+          },
+          {
+            "in": "path",
+            "name": "client_id",
+            "description": "The ID of the client.",
+            "example": "2ab973e1-9528-4d67-aff0-209d74975830",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
     "/users/password/reset": {
       "post": {
         "summary": "Reset the user password",
         "operationId": "resetUserPassword",
+        "description": {
+          "$ref": "../spec/descriptions/reset-user-password.md"
+        },
         "tags": [
           "Users - Passwords"
         ],
@@ -12694,8 +13400,11 @@
       "post": {
         "summary": "Send the password reset link to user's email",
         "operationId": "sendResetLinkUserPassword",
+        "description": {
+          "$ref": "../spec/descriptions/send-reset-link-user-password.md"
+        },
         "tags": [
-          "Users - Passwords"
+          "Users"
         ],
         "parameters": [
           {
@@ -12727,6 +13436,9 @@
       "get": {
         "summary": "List the personal access tokens of authenticated user.",
         "operationId": "listUserPersonalAccessTokens",
+        "description": {
+          "$ref": "../spec/descriptions/list-user-personal-access-tokens.md"
+        },
         "tags": [
           "Users - Personal Access Tokens"
         ],
@@ -12771,6 +13483,9 @@
       "post": {
         "summary": "Create a new personal access token for the authenticated user.",
         "operationId": "addUserPersonalAccessToken",
+        "description": {
+          "$ref": "../spec/descriptions/add-user-personal-access-token.md"
+        },
         "tags": [
           "Users - Personal Access Tokens"
         ],
@@ -12834,6 +13549,9 @@
       "get": {
         "summary": "Get details of a specific personal access token.",
         "operationId": "getUserPersonalAccessToken",
+        "description": {
+          "$ref": "../spec/descriptions/get-user-personal-access-token.md"
+        },
         "tags": [
           "Users - Personal Access Tokens"
         ],
@@ -12879,6 +13597,9 @@
       "delete": {
         "summary": "Revoke a specific personal access token.",
         "operationId": "revokeUserPersonalAccessToken",
+        "description": {
+          "$ref": "../spec/descriptions/revoke-user-personal-access-token.md"
+        },
         "tags": [
           "Users - Personal Access Tokens"
         ],
@@ -12927,6 +13648,9 @@
       "post": {
         "summary": "Rotate a specific personal access token.",
         "operationId": "rotateUserPersonalAccessToken",
+        "description": {
+          "$ref": "../spec/descriptions/rotate-user-personal-access-token.md"
+        },
         "tags": [
           "Users - Personal Access Tokens"
         ],
@@ -12993,6 +13717,9 @@
       "post": {
         "summary": "Refresh an existing user access token",
         "operationId": "refreshTokenUser",
+        "description": {
+          "$ref": "../spec/descriptions/refresh-token-user.md"
+        },
         "tags": [
           "Users"
         ],
@@ -13054,6 +13781,9 @@
       "get": {
         "summary": "Return a list of all pending team invitations for the authenticated user",
         "operationId": "listUserTeamInvitations",
+        "description": {
+          "$ref": "../spec/descriptions/list-user-team-invitations.md"
+        },
         "tags": [
           "Users - Team Invitations"
         ],
@@ -13100,6 +13830,9 @@
       "get": {
         "summary": "Get the authenticated user's URLs",
         "operationId": "getUserUrls",
+        "description": {
+          "$ref": "../spec/descriptions/get-user-urls.md"
+        },
         "tags": [
           "Users"
         ],
@@ -13132,6 +13865,9 @@
       "get": {
         "summary": "Get public details of a user",
         "operationId": "getUser",
+        "description": {
+          "$ref": "../spec/descriptions/get-user.md"
+        },
         "tags": [
           "Users"
         ],
@@ -13182,6 +13918,9 @@
       "put": {
         "summary": "Update an existing user",
         "operationId": "updateUser",
+        "description": {
+          "$ref": "../spec/descriptions/update-user.md"
+        },
         "tags": [
           "Users"
         ],
@@ -13238,6 +13977,9 @@
       "get": {
         "summary": "Get activity summary for a user",
         "operationId": "getUserActivity",
+        "description": {
+          "$ref": "../spec/descriptions/get-user-activity.md"
+        },
         "tags": [
           "Users"
         ],
@@ -13290,8 +14032,11 @@
       "get": {
         "summary": "Return a list of all environments owned by a user",
         "operationId": "listUserEnvironments",
+        "description": {
+          "$ref": "../spec/descriptions/list-user-environments.md"
+        },
         "tags": [
-          "Users - Environments"
+          "Users"
         ],
         "parameters": [
           {
@@ -13358,8 +14103,11 @@
       "get": {
         "summary": "Return a list of all projects owned by a user",
         "operationId": "listUserProjects",
+        "description": {
+          "$ref": "../spec/descriptions/list-user-projects.md"
+        },
         "tags": [
-          "Users - Projects"
+          "Users"
         ],
         "parameters": [
           {
@@ -13426,6 +14174,9 @@
       "get": {
         "summary": "Return a list of variables belonging to a resource",
         "operationId": "listVariablesByResourceType",
+        "description": {
+          "$ref": "../spec/descriptions/list-variables-by-resource-type.md"
+        },
         "tags": [
           "Variables"
         ],
@@ -13511,6 +14262,9 @@
       "post": {
         "summary": "Create a new variable linked to a resource",
         "operationId": "addVariable",
+        "description": {
+          "$ref": "../spec/descriptions/add-variable.md"
+        },
         "tags": [
           "Variables"
         ],
@@ -13595,6 +14349,9 @@
       "delete": {
         "summary": "Delete a variable by ID",
         "operationId": "deleteVariable",
+        "description": {
+          "$ref": "../spec/descriptions/delete-variable.md"
+        },
         "tags": [
           "Variables"
         ],
@@ -13639,6 +14396,9 @@
       "get": {
         "summary": "Get a variable by ID",
         "operationId": "getVariable",
+        "description": {
+          "$ref": "../spec/descriptions/get-variable.md"
+        },
         "tags": [
           "Variables"
         ],
@@ -13690,6 +14450,9 @@
       "put": {
         "summary": "Update an existing variable",
         "operationId": "updateVariable",
+        "description": {
+          "$ref": "../spec/descriptions/update-variable.md"
+        },
         "tags": [
           "Variables"
         ],
@@ -13757,6 +14520,9 @@
       "delete": {
         "summary": "Delete a given virtual host",
         "operationId": "deleteVirtualHost",
+        "description": {
+          "$ref": "../spec/descriptions/delete-virtual-host.md"
+        },
         "tags": [
           "Virtual Hosts"
         ],
@@ -13812,6 +14578,9 @@
       "get": {
         "summary": "Get a virtual host by ID",
         "operationId": "getVirtualHost",
+        "description": {
+          "$ref": "../spec/descriptions/get-virtual-host.md"
+        },
         "tags": [
           "Virtual Hosts"
         ],
@@ -13866,6 +14635,9 @@
       "put": {
         "summary": "Update an existing virtual host",
         "operationId": "updateVirtualHost",
+        "description": {
+          "$ref": "../spec/descriptions/update-virtual-host.md"
+        },
         "tags": [
           "Virtual Hosts"
         ],
@@ -13936,6 +14708,9 @@
       "post": {
         "summary": "Deploy a Virtual Host",
         "operationId": "deployVirtualHost",
+        "description": {
+          "$ref": "../spec/descriptions/deploy-virtual-host.md"
+        },
         "tags": [
           "Virtual Hosts"
         ],
@@ -14014,6 +14789,9 @@
       "post": {
         "summary": "Get current status of a virtual host",
         "operationId": "getStatusVirtualHost",
+        "description": {
+          "$ref": "../spec/descriptions/get-status-virtual-host.md"
+        },
         "tags": [
           "Virtual Hosts"
         ],
@@ -14244,13 +15022,7 @@
       "name": "Users"
     },
     {
-      "name": "Users - Environments"
-    },
-    {
       "name": "Users - Passwords"
-    },
-    {
-      "name": "Users - Projects"
     },
     {
       "name": "Users - Team Invitations"
@@ -14443,9 +15215,7 @@
       "name": "Users",
       "tags": [
         "Users",
-        "Users - Environments",
         "Users - Passwords",
-        "Users - Projects",
         "Users - Team Invitations"
       ]
     },
@@ -21115,6 +21885,58 @@
         "required": [
           "id",
           "credential_id"
+        ]
+      },
+      "OAuthClientList": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/OAuthClientRelation"
+        }
+      },
+      "OAuthClientRelation": {
+        "type": "object",
+        "properties": {
+          "client_id": {
+            "description": "Identifier of the connected client",
+            "example": "2ce16039-4db1-4862-9881-ed0b370cb51a",
+            "type": "string"
+          },
+          "name": {
+            "description": "Connected client name",
+            "example": "Devopness MCP Server",
+            "type": "string"
+          },
+          "connected_at": {
+            "description": "Start of the connection, based on the earliest token issued to this client for the user",
+            "example": "2026-07-31T10:36:57.000000Z",
+            "type": "string"
+          },
+          "valid_tokens_count": {
+            "description": "Number of token rows still granting access, including rows kept alive by a valid refresh token",
+            "example": 2,
+            "type": "integer"
+          },
+          "scopes": {
+            "$ref": "#/components/schemas/OAuthScopes"
+          }
+        },
+        "required": [
+          "client_id",
+          "name",
+          "connected_at",
+          "valid_tokens_count",
+          "scopes"
+        ],
+        "nullable": true
+      },
+      "OAuthScopes": {
+        "type": "array",
+        "description": "Scope names granted to a connected OAuth client",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "update-action"
         ]
       },
       "OperatingSystem": {

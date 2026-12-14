@@ -703,8 +703,10 @@ function DataFetchingResourcesSummary(props: ResourcesSummaryProps) {
       pattern: ResourceFrequency(fields),
       frequency: ResourceFrequency(fields),
       virtual_hosts: ResourceVirtualHosts(fields),
-      created_at: formatDateTime(fields.created_at),
-      updated_at: formatDateTime(fields.updated_at),
+      created_at:
+        'created_at' in fields ? formatDateTime(fields.created_at) : undefined,
+      updated_at:
+        'updated_at' in fields ? formatDateTime(fields.updated_at) : undefined,
       expires_at:
         'expires_at' in fields ? formatDateTime(fields.expires_at) : undefined,
     }

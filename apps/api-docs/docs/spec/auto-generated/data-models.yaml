@@ -401,6 +401,12 @@ NetworkRuleUpdate:
   $ref: ./auto-generated/models/network-rule-update.yaml
 NetworkUpdate:
   $ref: ./auto-generated/models/network-update.yaml
+OAuthClientList:
+  $ref: ./auto-generated/models/o-auth-client-list.yaml
+OAuthClientRelation:
+  $ref: ./auto-generated/models/o-auth-client-relation.yaml
+OAuthScopes:
+  $ref: ./auto-generated/models/o-auth-scopes.yaml
 OperatingSystem:
   $ref: ./auto-generated/models/operating-system.yaml
 OperatingSystemVersion:

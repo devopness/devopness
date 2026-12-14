@@ -28,7 +28,7 @@ import {
   useTeamMemberships,
   useTeams,
 } from 'src/services/hooks/teams'
-import { useUserTokens } from 'src/services/hooks/user'
+import { useUserOAuthClients, useUserTokens } from 'src/services/hooks/user'
 import { useUserTeamInvitations } from 'src/services/hooks/userTeamInvitations'
 import { useVariables } from 'src/services/hooks/variables'
 import { useVirtualHosts } from 'src/services/hooks/virtualHosts'
@@ -283,6 +283,12 @@ const useResourceList = ({
     perPage: perPage,
     options: options as Parameters<typeof useUserTokens>[0]['options'],
   })
+  const connectedAppsHook = useUserOAuthClients({
+    shouldFetch: !!checkResource(resourceType, 'connected-apps', true),
+    page: currentPage,
+    perPage: perPage,
+    options: options as Parameters<typeof useUserOAuthClients>[0]['options'],
+  })
 
   return {
     organizations: organizationsHook,
@@ -311,6 +317,7 @@ const useResourceList = ({
     credentials: credentialsHook,
     'api-tokens': projectApiTokensHook,
     'personal-access-tokens': personalApiTokensHook,
+    'connected-apps': connectedAppsHook,
   } satisfies {
     [key in UseResourceListResourceType]: ResourceHook
   }

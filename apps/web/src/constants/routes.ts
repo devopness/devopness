@@ -13,6 +13,7 @@ type Params =
   | 'childSubResourceType'
   | 'collection'
   | 'collectionId'
+  | 'clientId'
   | 'configFileId'
   | 'credentialId'
   | 'cronJobId'

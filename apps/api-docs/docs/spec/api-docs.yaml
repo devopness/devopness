@@ -263,9 +263,7 @@ tags:
   - name: Teams - Invitations
   - name: Teams - Members
   - name: Users
-  - name: Users - Environments
   - name: Users - Passwords
-  - name: Users - Projects
   - name: Users - Team Invitations
   - name: Variables
   - name: Virtual Hosts
@@ -372,9 +370,7 @@ x-tagGroups:
   - name: Users
     tags:
       - Users
-      - Users - Environments
       - Users - Passwords
-      - Users - Projects
       - Users - Team Invitations
   - name: Variables
     tags:

@@ -30,6 +30,7 @@ import {
 import { breadcrumb as actionBreadcrumbs } from 'src/hooks/breadcrumb/action'
 import { breadcrumb as apiTokensBreadcrumbs } from 'src/hooks/breadcrumb/apiTokens'
 import { breadcrumb as billingBreadcrumbs } from 'src/hooks/breadcrumb/billing'
+import { breadcrumb as connectedAppsBreadcrumbs } from 'src/hooks/breadcrumb/connectedApps'
 import { breadcrumb as credentialsBreadcrumbs } from 'src/hooks/breadcrumb/credentials'
 import { breadcrumb as deploymentBreadcrumbs } from 'src/hooks/breadcrumb/deployment'
 import { breadcrumb as environmentBreadcrumbs } from 'src/hooks/breadcrumb/environment'
@@ -79,6 +80,7 @@ const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   organizationsBreadcrumbs,
   urlSlugBreadcrumbs,
   apiTokensBreadcrumbs,
+  connectedAppsBreadcrumbs,
   actionBreadcrumbs,
   deploymentBreadcrumbs,
   environmentResourceTypePluralOptions

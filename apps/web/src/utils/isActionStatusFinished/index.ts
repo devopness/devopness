@@ -20,11 +20,14 @@ import { SdkModels } from '@devopness/sdk-js'
  */
 export function isActionStatusFinished(
   status: SdkModels.ActionStatus | undefined
-): status is SdkModels.ActionStatus.Completed | SdkModels.ActionStatus.Failed {
+): status is SdkModels.ActionStatus {
   return (
     !!status &&
-    [SdkModels.ActionStatus.Completed, SdkModels.ActionStatus.Failed].includes(
-      status
-    )
+    (
+      [
+        SdkModels.ActionStatus.Completed,
+        SdkModels.ActionStatus.Failed,
+      ] as SdkModels.ActionStatus[]
+    ).includes(status)
   )
 }

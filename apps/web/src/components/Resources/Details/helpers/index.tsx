@@ -201,6 +201,24 @@ const resourceDataToDetailsRaw = {
       value: undefined,
     }
   },
+  connected_at: (data: NonNullable<UseResourceData>) => ({
+    label: 'connected at',
+    value:
+      'connected_at' in data
+        ? formatDateTime((data as any).connected_at)
+        : undefined,
+  }),
+  valid_tokens_count: (data: NonNullable<UseResourceData>) => ({
+    label: 'valid tokens',
+    value:
+      'valid_tokens_count' in data
+        ? (data as any).valid_tokens_count
+        : undefined,
+  }),
+  scopes: (data: NonNullable<UseResourceData>) => ({
+    label: 'scopes',
+    value: 'scopes' in data ? (data as any).scopes?.join(', ') : undefined,
+  }),
   last_renewed_at: (data: NonNullable<UseResourceData>) => {
     if ('last_renewed_at' in data) {
       return {

@@ -74,8 +74,10 @@ function DeploymentsSummary() {
     const deploy = data.row.original
 
     const { Failed, Pending, Completed } = SdkModels.ActionStatus
-    const resetTimer = [Pending].includes(deploy.status)
-    const stopTimer = [Failed, Completed].includes(deploy.status)
+    const resetTimerStatuses: SdkModels.ActionStatus[] = [Pending]
+    const stopTimerStatuses: SdkModels.ActionStatus[] = [Failed, Completed]
+    const resetTimer = resetTimerStatuses.includes(deploy.status)
+    const stopTimer = stopTimerStatuses.includes(deploy.status)
 
     return (
       <TimerCounter

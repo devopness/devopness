@@ -27,7 +27,7 @@ import { useTeam } from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import { useTeamInvitation } from 'src/services/hooks/teams'
 import { useTeamMemberships } from 'src/services/hooks/teams/teamMembershipList'
-import { useUserToken } from 'src/services/hooks/user'
+import { useUserOAuthClient, useUserToken } from 'src/services/hooks/user'
 import { useVariable } from 'src/services/hooks/variables'
 import { useVirtualHost } from 'src/services/hooks/virtualHost'
 
@@ -49,6 +49,7 @@ type UseResourceProps = {
 type ResourceIdType<T extends UseResourceResourceType> = T extends
   | 'invitations'
   | 'personal-access-tokens'
+  | 'connected-apps'
   | 'api-tokens'
   ? string
   : number
@@ -181,6 +182,9 @@ const useResource = ({
   const personalApiTokenHook = useUserToken(
     checkResourceId(resourceTypePlural, 'personal-access-tokens', resourceId)
   )
+  const connectedAppHook = useUserOAuthClient(
+    checkResourceId(resourceTypePlural, 'connected-apps', resourceId)
+  )
 
   return {
     organizations: organizationsHook,
@@ -236,6 +240,7 @@ const useResource = ({
     credentials: credentialsHook,
     'api-tokens': projectApiTokenHook,
     'personal-access-tokens': personalApiTokenHook,
+    'connected-apps': connectedAppHook,
   } satisfies { [key in UseResourceResourceType]: ResourceHook }
 }
 

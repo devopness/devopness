@@ -97,6 +97,15 @@ function Avatar() {
     {
       badge: {
         icon: true,
+        name: 'link',
+        color: 'black',
+      },
+      label: 'Connected Apps',
+      onClick: () => navigate({ to: '/profile/connected-apps' }),
+    },
+    {
+      badge: {
+        icon: true,
         name: 'key',
         color: 'black',
       },

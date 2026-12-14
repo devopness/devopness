@@ -137,6 +137,10 @@ const resourceTypePluralToDescription = {
   to all your ${label.projects.toLowerCase()} and any shared ${label.projects.toLowerCase()}
   where you are a team member.
 `,
+  'connected-apps': `
+  let external apps act on your behalf through OAuth,
+  so you can review and disconnect them at any time.
+`,
   organizations: `
   group your ${label.projects} and teams in a logical and organized way,
   and manage your organization's members and permissions.

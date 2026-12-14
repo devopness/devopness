@@ -28,6 +28,7 @@ import { Route as OauthAuthorizeCompletedRouteImport } from './oauth/authorize/c
 import { Route as OrganizationsOrganizationIdIndexRouteImport } from './organizations/$organizationId/index'
 import { Route as OrganizationsAddIndexRouteImport } from './organizations/add/index'
 import { Route as ProfileBillingIndexRouteImport } from './profile/billing/index'
+import { Route as ProfileConnectedAppsIndexRouteImport } from './profile/connected-apps/index'
 import { Route as ProfilePersonalAccessTokensIndexRouteImport } from './profile/personal-access-tokens/index'
 import { Route as ProjectsProjectIdIndexRouteImport } from './projects/$projectId/index'
 import { Route as AtChar123urlSlugChar125CredentialsCredentialIdIndexRouteImport } from './@{$urlSlug}/credentials/$credentialId/index'
@@ -57,6 +58,7 @@ import { Route as AtChar123urlSlugChar125RolesRoleIdEditIndexRouteImport } from 
 import { Route as AtChar123urlSlugChar125RolesRoleIdRemoveIndexRouteImport } from './@{$urlSlug}/roles/$roleId/remove/index'
 import { Route as AtChar123urlSlugChar125TeamsTeamIdEditIndexRouteImport } from './@{$urlSlug}/teams/$teamId/edit/index'
 import { Route as AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRouteImport } from './@{$urlSlug}/teams/$teamId/remove/index'
+import { Route as ProfileConnectedAppsClientIdDisconnectIndexRouteImport } from './profile/connected-apps/$clientId/disconnect/index'
 import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRouteImport } from './profile/personal-access-tokens/$personalAccessTokenId/revoke/index'
 import { Route as ProjectsProjectIdApiTokensTokenIdIndexRouteImport } from './projects/$projectId/api-tokens/$tokenId/index'
 import { Route as ProjectsProjectIdApiTokensAddIndexRouteImport } from './projects/$projectId/api-tokens/add/index'
@@ -315,6 +317,12 @@ const ProfileBillingIndexRoute = ProfileBillingIndexRouteImport.update({
   path: '/profile/billing/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileConnectedAppsIndexRoute =
+  ProfileConnectedAppsIndexRouteImport.update({
+    id: '/profile/connected-apps/',
+    path: '/profile/connected-apps/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProfilePersonalAccessTokensIndexRoute =
   ProfilePersonalAccessTokensIndexRouteImport.update({
     id: '/profile/personal-access-tokens/',
@@ -488,6 +496,12 @@ const AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute =
   AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRouteImport.update({
     id: '/@{$urlSlug}/teams/$teamId/remove/',
     path: '/@{$urlSlug}/teams/$teamId/remove/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfileConnectedAppsClientIdDisconnectIndexRoute =
+  ProfileConnectedAppsClientIdDisconnectIndexRouteImport.update({
+    id: '/profile/connected-apps/$clientId/disconnect/',
+    path: '/profile/connected-apps/$clientId/disconnect/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute =
@@ -1677,6 +1691,7 @@ export interface FileRoutesByFullPath {
   '/organizations/$organizationId/': typeof OrganizationsOrganizationIdIndexRoute
   '/organizations/add/': typeof OrganizationsAddIndexRoute
   '/profile/billing/': typeof ProfileBillingIndexRoute
+  '/profile/connected-apps/': typeof ProfileConnectedAppsIndexRoute
   '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
   '/@{$urlSlug}/credentials/$credentialId/': typeof AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute
@@ -1706,6 +1721,7 @@ export interface FileRoutesByFullPath {
   '/@{$urlSlug}/roles/$roleId/remove/': typeof AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute
   '/@{$urlSlug}/teams/$teamId/edit/': typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
   '/@{$urlSlug}/teams/$teamId/remove/': typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
+  '/profile/connected-apps/$clientId/disconnect/': typeof ProfileConnectedAppsClientIdDisconnectIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/': typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   '/projects/$projectId/api-tokens/add/': typeof ProjectsProjectIdApiTokensAddIndexRoute
@@ -1881,6 +1897,7 @@ export interface FileRoutesByTo {
   '/organizations/$organizationId': typeof OrganizationsOrganizationIdIndexRoute
   '/organizations/add': typeof OrganizationsAddIndexRoute
   '/profile/billing': typeof ProfileBillingIndexRoute
+  '/profile/connected-apps': typeof ProfileConnectedAppsIndexRoute
   '/profile/personal-access-tokens': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId': typeof ProjectsProjectIdIndexRoute
   '/@{$urlSlug}/credentials/$credentialId': typeof AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute
@@ -1910,6 +1927,7 @@ export interface FileRoutesByTo {
   '/@{$urlSlug}/roles/$roleId/remove': typeof AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute
   '/@{$urlSlug}/teams/$teamId/edit': typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
   '/@{$urlSlug}/teams/$teamId/remove': typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
+  '/profile/connected-apps/$clientId/disconnect': typeof ProfileConnectedAppsClientIdDisconnectIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
   '/projects/$projectId/api-tokens/$tokenId': typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   '/projects/$projectId/api-tokens/add': typeof ProjectsProjectIdApiTokensAddIndexRoute
@@ -2086,6 +2104,7 @@ export interface FileRoutesById {
   '/organizations/$organizationId/': typeof OrganizationsOrganizationIdIndexRoute
   '/organizations/add/': typeof OrganizationsAddIndexRoute
   '/profile/billing/': typeof ProfileBillingIndexRoute
+  '/profile/connected-apps/': typeof ProfileConnectedAppsIndexRoute
   '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
   '/@{$urlSlug}/credentials/$credentialId/': typeof AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute
@@ -2115,6 +2134,7 @@ export interface FileRoutesById {
   '/@{$urlSlug}/roles/$roleId/remove/': typeof AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute
   '/@{$urlSlug}/teams/$teamId/edit/': typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
   '/@{$urlSlug}/teams/$teamId/remove/': typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
+  '/profile/connected-apps/$clientId/disconnect/': typeof ProfileConnectedAppsClientIdDisconnectIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/': typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   '/projects/$projectId/api-tokens/add/': typeof ProjectsProjectIdApiTokensAddIndexRoute
@@ -2292,6 +2312,7 @@ export interface FileRouteTypes {
     | '/organizations/$organizationId/'
     | '/organizations/add/'
     | '/profile/billing/'
+    | '/profile/connected-apps/'
     | '/profile/personal-access-tokens/'
     | '/projects/$projectId/'
     | '/@{$urlSlug}/credentials/$credentialId/'
@@ -2321,6 +2342,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/roles/$roleId/remove/'
     | '/@{$urlSlug}/teams/$teamId/edit/'
     | '/@{$urlSlug}/teams/$teamId/remove/'
+    | '/profile/connected-apps/$clientId/disconnect/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
     | '/projects/$projectId/api-tokens/$tokenId/'
     | '/projects/$projectId/api-tokens/add/'
@@ -2496,6 +2518,7 @@ export interface FileRouteTypes {
     | '/organizations/$organizationId'
     | '/organizations/add'
     | '/profile/billing'
+    | '/profile/connected-apps'
     | '/profile/personal-access-tokens'
     | '/projects/$projectId'
     | '/@{$urlSlug}/credentials/$credentialId'
@@ -2525,6 +2548,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/roles/$roleId/remove'
     | '/@{$urlSlug}/teams/$teamId/edit'
     | '/@{$urlSlug}/teams/$teamId/remove'
+    | '/profile/connected-apps/$clientId/disconnect'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
     | '/projects/$projectId/api-tokens/$tokenId'
     | '/projects/$projectId/api-tokens/add'
@@ -2700,6 +2724,7 @@ export interface FileRouteTypes {
     | '/organizations/$organizationId/'
     | '/organizations/add/'
     | '/profile/billing/'
+    | '/profile/connected-apps/'
     | '/profile/personal-access-tokens/'
     | '/projects/$projectId/'
     | '/@{$urlSlug}/credentials/$credentialId/'
@@ -2729,6 +2754,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/roles/$roleId/remove/'
     | '/@{$urlSlug}/teams/$teamId/edit/'
     | '/@{$urlSlug}/teams/$teamId/remove/'
+    | '/profile/connected-apps/$clientId/disconnect/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
     | '/projects/$projectId/api-tokens/$tokenId/'
     | '/projects/$projectId/api-tokens/add/'
@@ -2905,6 +2931,7 @@ export interface RootRouteChildren {
   OrganizationsOrganizationIdIndexRoute: typeof OrganizationsOrganizationIdIndexRoute
   OrganizationsAddIndexRoute: typeof OrganizationsAddIndexRoute
   ProfileBillingIndexRoute: typeof ProfileBillingIndexRoute
+  ProfileConnectedAppsIndexRoute: typeof ProfileConnectedAppsIndexRoute
   ProfilePersonalAccessTokensIndexRoute: typeof ProfilePersonalAccessTokensIndexRoute
   ProjectsProjectIdIndexRoute: typeof ProjectsProjectIdIndexRoute
   AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute: typeof AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute
@@ -2934,6 +2961,7 @@ export interface RootRouteChildren {
   AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute: typeof AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute
   AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
   AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
+  ProfileConnectedAppsClientIdDisconnectIndexRoute: typeof ProfileConnectedAppsClientIdDisconnectIndexRoute
   ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
   ProjectsProjectIdApiTokensTokenIdIndexRoute: typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   ProjectsProjectIdApiTokensAddIndexRoute: typeof ProjectsProjectIdApiTokensAddIndexRoute
@@ -3225,6 +3253,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileBillingIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile/connected-apps/': {
+      id: '/profile/connected-apps/'
+      path: '/profile/connected-apps'
+      fullPath: '/profile/connected-apps/'
+      preLoaderRoute: typeof ProfileConnectedAppsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile/personal-access-tokens/': {
       id: '/profile/personal-access-tokens/'
       path: '/profile/personal-access-tokens'
@@ -3426,6 +3461,13 @@ declare module '@tanstack/react-router' {
       path: '/@{$urlSlug}/teams/$teamId/remove'
       fullPath: '/@{$urlSlug}/teams/$teamId/remove/'
       preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile/connected-apps/$clientId/disconnect/': {
+      id: '/profile/connected-apps/$clientId/disconnect/'
+      path: '/profile/connected-apps/$clientId/disconnect'
+      fullPath: '/profile/connected-apps/$clientId/disconnect/'
+      preLoaderRoute: typeof ProfileConnectedAppsClientIdDisconnectIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': {
@@ -4534,6 +4576,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrganizationsOrganizationIdIndexRoute: OrganizationsOrganizationIdIndexRoute,
   OrganizationsAddIndexRoute: OrganizationsAddIndexRoute,
   ProfileBillingIndexRoute: ProfileBillingIndexRoute,
+  ProfileConnectedAppsIndexRoute: ProfileConnectedAppsIndexRoute,
   ProfilePersonalAccessTokensIndexRoute: ProfilePersonalAccessTokensIndexRoute,
   ProjectsProjectIdIndexRoute: ProjectsProjectIdIndexRoute,
   AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute:
@@ -4583,6 +4626,8 @@ const rootRouteChildren: RootRouteChildren = {
     AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute,
   AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute:
     AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute,
+  ProfileConnectedAppsClientIdDisconnectIndexRoute:
+    ProfileConnectedAppsClientIdDisconnectIndexRoute,
   ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute:
     ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute,
   ProjectsProjectIdApiTokensTokenIdIndexRoute:

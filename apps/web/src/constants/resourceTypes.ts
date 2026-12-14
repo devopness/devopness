@@ -43,6 +43,7 @@ type DevopnessResourceType =
   | 'child' // @see {@link https://api-docs.devopness.com/#tag/Resource-Links/operation/listResourceLinksByResourceTypeAndLinkType}
   | 'api-token'
   | 'personal-access-token'
+  | 'connected-app'
   | 'organization'
 
 /**
@@ -146,6 +147,7 @@ const resourceTypePluralToHumanReadablePlural = {
   children: 'Children',
   'api-tokens': 'API Tokens',
   'personal-access-tokens': 'Personal Access Tokens',
+  'connected-apps': 'Connected Apps',
   organizations: 'Organizations',
 } as const satisfies Record<
   ResourceTypePlural | DevopnessResourceTypePlural,
@@ -185,6 +187,7 @@ const resourceTypeToIcon = {
   child: undefined,
   'api-token': 'key',
   'personal-access-token': 'key',
+  'connected-app': 'link',
   organization: 'organization',
 } as const satisfies Record<
   ResourceType | DevopnessResourceType,
@@ -224,6 +227,7 @@ const resourceTypeToColor = {
   child: 'purple.275',
   'api-token': 'red.600',
   'personal-access-token': 'amber.500',
+  'connected-app': 'blue.600',
   organization: 'blue.750',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 
@@ -260,6 +264,7 @@ const resourceTypeToBackgroundColor = {
   child: 'white',
   'api-token': 'red.50',
   'personal-access-token': 'amber.50',
+  'connected-app': 'blue.50',
   organization: 'gray.200',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 

@@ -16,6 +16,9 @@ import { ApiResponse } from "../../../common/ApiResponse";
 import { ArgumentNullException } from "../../../common/Exceptions";
 import { parseQueryString } from "../../../common/utils";
 import { ApiError } from '../../generated/models';
+import { EnvironmentRelation } from '../../generated/models';
+import { OAuthClientRelation } from '../../generated/models';
+import { ProjectRelation } from '../../generated/models';
 import { User } from '../../generated/models';
 import { UserActivity } from '../../generated/models';
 import { UserBilling } from '../../generated/models';
@@ -39,6 +42,22 @@ export class UsersApiService extends ApiBaseService {
         const requestUrl = '/users';
 
         const response = await this.post <void>(requestUrl);
+        return new ApiResponse(response);
+    }
+
+    /**
+     * 
+     * @summary Disconnect an OAuth client from the current user; the operation is idempotent.
+     * @param {string} clientId The ID of the client.
+     */
+    public async deleteUserOAuthClient(clientId: string): Promise<ApiResponse<void>> {
+        if (clientId === null || clientId === undefined) {
+            throw new ArgumentNullException('clientId', 'deleteUserOAuthClient');
+        }
+
+        const requestUrl = '/users/oauth/clients/{client_id}';
+
+        const response = await this.delete <void>(requestUrl.replace(`{${"client_id"}}`, encodeURIComponent(String(clientId))));
         return new ApiResponse(response);
     }
 
@@ -121,6 +140,74 @@ export class UsersApiService extends ApiBaseService {
 
     /**
      * 
+     * @summary Return a list of all environments owned by a user
+     * @param {string} userId The numeric ID or URL Slug of a user.
+     * @param {number} [page] Number of the page to be retrieved
+     * @param {number} [perPage] Number of items returned per page
+     * @param {number} [subscriptionId] ID of a user subscription to calculate the amount of credits used from that subscription on each user environment. If provided, and being a valid subscription belonging to current user, the \&#39;used_credits\&#39; field will be added to the response.
+     */
+    public async listUserEnvironments(userId: string, page?: number, perPage?: number, subscriptionId?: number): Promise<ApiResponse<Array<EnvironmentRelation>>> {
+        if (userId === null || userId === undefined) {
+            throw new ArgumentNullException('userId', 'listUserEnvironments');
+        }
+
+        let queryString = parseQueryString({
+          'page': page,
+          'per_page': perPage,
+          'subscription_id': subscriptionId,
+        });
+
+        const requestUrl = '/users/{user_id}/environments' + (queryString ? `?${queryString}` : '');
+
+        const response = await this.get <Array<EnvironmentRelation>>(requestUrl.replace(`{${"user_id"}}`, encodeURIComponent(String(userId))));
+        return new ApiResponse(response);
+    }
+
+    /**
+     * 
+     * @summary List the clients that can access the current user\'s account.
+     * @param {number} [page] Number of the page to be retrieved
+     * @param {number} [perPage] Number of items returned per page
+     */
+    public async listUserOAuthClients(page?: number, perPage?: number): Promise<ApiResponse<Array<OAuthClientRelation>>> {
+        let queryString = parseQueryString({
+          'page': page,
+          'per_page': perPage,
+        });
+
+        const requestUrl = '/users/oauth/clients' + (queryString ? `?${queryString}` : '');
+
+        const response = await this.get <Array<OAuthClientRelation>>(requestUrl);
+        return new ApiResponse(response);
+    }
+
+    /**
+     * 
+     * @summary Return a list of all projects owned by a user
+     * @param {string} userId The numeric ID or URL Slug of a user.
+     * @param {number} [page] Number of the page to be retrieved
+     * @param {number} [perPage] Number of items returned per page
+     * @param {number} [subscriptionId] ID of a user subscription to calculate the amount of credits used from that subscription on each user project. If provided, and being a valid subscription belonging to current user, the \&#39;used_credits\&#39; field will be added to the response.
+     */
+    public async listUserProjects(userId: string, page?: number, perPage?: number, subscriptionId?: number): Promise<ApiResponse<Array<ProjectRelation>>> {
+        if (userId === null || userId === undefined) {
+            throw new ArgumentNullException('userId', 'listUserProjects');
+        }
+
+        let queryString = parseQueryString({
+          'page': page,
+          'per_page': perPage,
+          'subscription_id': subscriptionId,
+        });
+
+        const requestUrl = '/users/{user_id}/projects' + (queryString ? `?${queryString}` : '');
+
+        const response = await this.get <Array<ProjectRelation>>(requestUrl.replace(`{${"user_id"}}`, encodeURIComponent(String(userId))));
+        return new ApiResponse(response);
+    }
+
+    /**
+     * 
      * @deprecated
      * @summary Login/create a new token for the given credentials
      */
@@ -161,6 +248,18 @@ export class UsersApiService extends ApiBaseService {
         const requestUrl = '/users/account/resend-verification';
 
         const response = await this.post <void, UserResendVerification>(requestUrl, userResendVerification);
+        return new ApiResponse(response);
+    }
+
+    /**
+     * 
+     * @deprecated
+     * @summary Send the password reset link to user\'s email
+     */
+    public async sendResetLinkUserPassword(): Promise<ApiResponse<void>> {
+        const requestUrl = '/users/password/send-reset-link';
+
+        const response = await this.post <void>(requestUrl);
         return new ApiResponse(response);
     }
 

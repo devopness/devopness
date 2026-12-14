@@ -4,7 +4,7 @@ operationId: listUserEnvironments
 description:
   $ref: ../spec/descriptions/list-user-environments.md
 tags:
-  - 'Users - Environments'
+  - Users
 parameters:
   -
     $ref: '#/components/parameters/acceptHeader'
