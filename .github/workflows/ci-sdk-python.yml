@@ -36,7 +36,10 @@ jobs:
 
     strategy:
       matrix:
+        # Test from the requires-python floor to the newest stable release; drop versions only at upstream end of life.
         python:
+          - 3.15
+          - 3.14
           - 3.13
           - 3.12
           - 3.11
