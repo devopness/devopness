@@ -21,8 +21,7 @@ describe('NoLinkedCredentialInfoBanner', () => {
   beforeEach(() => {
     jest.clearAllMocks()
     useLocationMock.mockReturnValue({
-      pathname:
-        '/projects/1/environments/2/applications/add',
+      pathname: '/projects/1/environments/2/applications/add',
     })
 
     window.history.pushState(
