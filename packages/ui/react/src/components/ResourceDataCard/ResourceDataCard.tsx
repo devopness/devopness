@@ -45,6 +45,7 @@ type ResourceDataCardProps = {
   prefixBackgroundColor?: string
   viewDetailsHref?: string
   viewDetailsLabel?: string
+  viewDetailsLinkAs?: React.ElementType
 }
 
 const ResourceDataCard = ({
@@ -57,6 +58,7 @@ const ResourceDataCard = ({
   prefixBackgroundColor,
   viewDetailsHref,
   viewDetailsLabel = 'View Details',
+  viewDetailsLinkAs,
 }: ResourceDataCardProps) => {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded)
 
@@ -126,6 +128,7 @@ const ResourceDataCard = ({
 
       {hasFooter && (
         <CardFooter
+          as={viewDetailsLinkAs}
           to={viewDetailsHref as string}
           target="_self"
           hideUnderline={false}
