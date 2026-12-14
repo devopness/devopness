@@ -4,8 +4,6 @@ Action-oriented guidance for AI agents and contributors working in `apps/api-doc
 
 ## Commands
 
-Node 22.18 or newer is required because the pipeline runs TypeScript directly; CI uses Node 24.
-
 ```bash
 npm ci
 npm run spec:build   # assemble and validate the spec
@@ -15,9 +13,9 @@ npm test             # Jest unit tests
 npm run test:api     # Dredd tests; needs a live backend and credentials
 ```
 
-The pipeline is in `scripts/pipeline.ts`; every npm script above is a thin alias for one stage. Run `node scripts/pipeline.ts <stage>` to execute or debug a single stage.
+Commands are defined in `package.json`. Run them from this directory; CI calls the same scripts.
 
-Run `npm run spec:sync` when spec sources change and commit both generated files. Run `npm run build` and `npm test` before opening a PR. CI runs the same stages.
+Run `npm run spec:sync` when spec sources change and commit both generated files. Run `npm run build` and `npm test` before opening a PR.
 
 ## Layout
 

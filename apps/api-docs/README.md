@@ -6,8 +6,6 @@ The [public Devopness API documentation](https://api-docs.devopness.com) is gene
 
 ## Quick start
 
-Requires Node 22.18 or newer because the pipeline runs TypeScript directly. CI uses Node 24.
-
 ```bash
 npm ci
 cp .env.example .env
@@ -15,7 +13,7 @@ npm run spec:build   # assemble and validate the spec
 npm run dev          # serve the docs at http://localhost:9090
 ```
 
-All pipeline stages live in `scripts/pipeline.ts`; the npm scripts above are thin aliases. [AGENTS.md](AGENTS.md) lists the stages.
+All commands are defined in `package.json`; [AGENTS.md](AGENTS.md) lists the ones contributors use.
 
 ## Layout
 

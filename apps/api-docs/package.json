@@ -8,14 +8,17 @@
     "doc": "docs"
   },
   "scripts": {
-    "build": "node --no-warnings scripts/pipeline.ts build",
-    "dev": "node --no-warnings scripts/pipeline.ts dev",
-    "spec:build": "node --no-warnings scripts/pipeline.ts spec",
-    "spec:dredd": "node --no-warnings scripts/pipeline.ts dredd",
-    "spec:sync": "node --no-warnings scripts/pipeline.ts sync",
-    "typecheck": "tsc && tsc -p scripts/tsconfig.json",
+    "build": "npm run spec:build && npm run site:build && npm run check:size",
+    "dev": "npm run spec:build && redoc-cli serve docs/build/api-docs-output.yaml --port 9090 --title 'Devopness API Docs - Local' -t docs/template.hbs",
+    "spec:build": "cp -R ./docs/spec/auto-generated/data-models.yaml ./docs/spec/data-models.yaml && cp -R ./docs/spec/auto-generated/paths.yaml ./docs/spec/paths.yaml && npm run typecheck && node ./build/checkTagsUsage.js && node ./build/checkModelsReferences.js && node ./build/buildApiSpec.js && swagger-cli validate docs/build/api-docs-output.yaml",
+    "spec:json": "node src/utils/spec-to-json.js",
+    "spec:dredd": "api-spec-converter --from=openapi_3 --to=swagger_2 --syntax=yaml --order=alpha docs/build/api-docs-output.yaml > docs/build/api-docs-output-v2.yaml && node src/utils/create-dredd-compatible-openapi-v2.js",
+    "spec:sync": "npm run spec:build && npm run spec:json && cp docs/build/spec.json ../../packages/sdks/common/spec.json && node src/utils/remove-descriptions-in-json-spec.js ../../packages/sdks/common/spec.json && node src/utils/resolve-descriptions-in-json-spec.js docs/build/spec.json ../../docs/openapi.json",
+    "site:build": "redoc-cli build docs/build/api-docs-output.yaml --title 'Devopness API Docs' --output public/index.html -t docs/template.hbs",
+    "check:size": "SIZE=$(du -h public/index.html | grep -oE '^[0-9]+'); echo \"index.html size: ${SIZE}MB (max: 15MB)\"; [ $SIZE -le 15 ]",
+    "typecheck": "tsc",
     "test": "jest",
-    "test:api": "node --no-warnings scripts/pipeline.ts test:api",
+    "test:api": "npm run spec:build && npm run spec:dredd && dredd",
     "sync:download": "aws s3 cp s3://devopness-api-docs/api-docs.zip ./docs/api-docs.zip",
     "sync:extract": "rm -rf ./docs/spec/auto-generated && unzip -o -q ./docs/api-docs.zip -d ./docs/spec",
     "sync:descriptions": "for endpoint in $(find docs/spec/auto-generated/endpoints -type f); do touch -a docs/spec/descriptions/$(basename ${endpoint%%.yaml}).md; done"
@@ -31,9 +34,6 @@
     "url": "https://github.com/devopness/devopness/issues"
   },
   "homepage": "https://api-docs.devopness.com",
-  "engines": {
-    "node": ">=22.18"
-  },
   "devDependencies": {
     "@types/jest": "^29.5.12",
     "@types/js-yaml": "^4.0.9",
