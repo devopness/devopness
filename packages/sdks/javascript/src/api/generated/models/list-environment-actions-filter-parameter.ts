@@ -12,6 +12,7 @@
  */
 
 
+import { ActionStatus } from './action-status';
 
 /**
  * 
@@ -32,11 +33,11 @@ export interface ListEnvironmentActionsFilterParameter {
      */
     resource_id?: number;
     /**
-     * Action status. Supported values: pending, waiting, skipped, queued, in-progress, completed, failed.  Example: `?filter[status]=queued`
-     * @type {string}
+     * 
+     * @type {ActionStatus}
      * @memberof ListEnvironmentActionsFilterParameter
      */
-    status?: string;
+    status?: ActionStatus;
     /**
      * Action operation name.  Example: `?filter[operation]=deploy`
      * @type {string}
