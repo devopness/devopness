@@ -38,11 +38,11 @@ export interface OAuthClientRelation {
      */
     connected_at: string;
     /**
-     * Number of token rows still granting access, including rows kept alive by a valid refresh token
-     * @type {number}
+     * Whether the client still has a valid access or refresh token
+     * @type {boolean}
      * @memberof OAuthClientRelation
      */
-    valid_tokens_count: number;
+    connection_active: boolean;
     /**
      * Scope names granted to a connected OAuth client
      * @type {Array<string>}

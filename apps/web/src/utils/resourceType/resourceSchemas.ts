@@ -559,12 +559,8 @@ const RESOURCE_SCHEMAS = {
       label: 'Connected At',
     },
     {
-      name: 'valid_tokens_count',
-      label: 'Valid Tokens',
-    },
-    {
-      name: 'scopes',
-      label: 'Scopes',
+      name: 'connection_active',
+      label: 'Connection Active',
     },
   ],
 } as const satisfies Record<

@@ -33,7 +33,7 @@ export function ConnectedAppsMobileCards({
       items: [
         { label: 'Connected At', value: client.connected_at },
         { label: 'Valid Tokens', value: client.valid_tokens_count },
-        { label: 'Scopes', value: client.scopes },
+        { label: 'Connection', value: client.connection_active },
       ],
       actions: client.disconnect ? (
         <ActionsContainer>{client.disconnect}</ActionsContainer>

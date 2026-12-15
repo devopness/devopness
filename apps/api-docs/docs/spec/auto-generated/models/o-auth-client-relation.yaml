@@ -13,16 +13,16 @@ properties:
     description: 'Start of the connection, based on the earliest token issued to this client for the user'
     example: '2026-07-31T10:36:57.000000Z'
     type: string
-  valid_tokens_count:
-    description: 'Number of token rows still granting access, including rows kept alive by a valid refresh token'
-    example: 2
-    type: integer
+  connection_active:
+    description: 'Whether the client still has a valid access or refresh token'
+    example: true
+    type: boolean
   scopes:
     $ref: '#/components/schemas/OAuthScopes'
 required:
   - client_id
   - name
   - connected_at
-  - valid_tokens_count
+  - connection_active
   - scopes
 nullable: true

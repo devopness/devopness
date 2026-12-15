@@ -18,7 +18,7 @@ const mockClient = {
   client_id: clientId,
   name: 'Devopness MCP Server',
   connected_at: '2026-07-31T10:36:57.000000Z',
-  valid_tokens_count: 2,
+  connection_active: true,
   scopes: ['update-action'],
 }
 

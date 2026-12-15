@@ -1,5 +1,10 @@
 import { useMemo } from 'react'
-import { Button, getColor, LoadStarship } from '@devopness/ui-react'
+import {
+  Button,
+  getColor,
+  LoadStarship,
+  ViewDetailsContent,
+} from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate } from '@tanstack/react-router'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -71,7 +76,17 @@ function ConnectedAppsSummary() {
         id: client.client_id,
         namePlain: client.name,
         connected_at: formatDateTime(client.connected_at),
-        scopes: client.scopes.join(', ') || '-',
+        connection_active: (
+          <ViewDetailsContent
+            value={client.connection_active ? 'Active' : 'Inactive'}
+            icon={{
+              name: client.connection_active ? 'success' : 'warning',
+              color: getColor(
+                client.connection_active ? 'green.600' : 'orange.500'
+              ),
+            }}
+          />
+        ),
         disconnect: (
           <Button
             typeSize="medium"
@@ -94,8 +109,7 @@ function ConnectedAppsSummary() {
     () => [
       { name: 'name', header: 'Name' },
       { name: 'connected_at', header: 'Connected at' },
-      { name: 'valid_tokens_count', header: 'Valid tokens' },
-      { name: 'scopes', header: 'Scopes' },
+      { name: 'connection_active', header: 'Connection Active' },
       { name: 'disconnect', header: '' },
     ],
     []
