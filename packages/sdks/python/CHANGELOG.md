@@ -1,5 +1,11 @@
 # @devopness/sdk-python
 
+## 2.8.18
+
+### Patch Changes
+
+- [#4081](https://github.com/devopness/devopness/pull/4081) [`b70ebc7`](https://github.com/devopness/devopness/commit/b70ebc78799022452c450e88ad27786381ee49a2) Thanks [@pratik340](https://github.com/pratik340)! - The Python SDK now imports and constructs its client configuration even when installed package metadata is unavailable, using an `unknown` user-agent version fallback instead of raising.
+
 ## 2.8.17
 
 ### Patch Changes
