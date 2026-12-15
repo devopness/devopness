@@ -8,14 +8,11 @@ import useSWR from 'swr'
 import { useHandleApiMutate } from '../handleApiMutate'
 
 const fetcher = ([clientId]: [string]) =>
-  devopnessApi.users.listUserOAuthClients().then((response) => ({
-    ...response,
-    data: response.data.find((client) => client.client_id === clientId),
-  }))
+  devopnessApi.users.getUserOAuthClient(clientId)
 
 /**
- * Single-client lifecycle for a connected app. The API has no read-by-id
- * endpoint, so the client is resolved from the connected list.
+ * Single-client lifecycle for a connected app, backed by the read-by-id endpoint
+ * so the confirmation screen shows the real client name regardless of pagination.
  */
 export const useUserOAuthClient = (
   clientId?: string,

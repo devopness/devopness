@@ -168,6 +168,7 @@ export * from './network-rule-protocol';
 export * from './network-rule-relation';
 export * from './network-rule-update';
 export * from './network-update';
+export * from './oauth-client';
 export * from './oauth-client-relation';
 export * from './operating-system';
 export * from './operating-system-version';

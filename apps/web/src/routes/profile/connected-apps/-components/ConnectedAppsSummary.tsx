@@ -85,6 +85,11 @@ function ConnectedAppsSummary() {
                 client.connection_active ? 'green.600' : 'orange.500'
               ),
             }}
+            tooltip={
+              client.connection_active
+                ? 'This client still has a valid access or refresh token and can act on your behalf.'
+                : 'All tokens for this client have expired. It can no longer call the API until you authorize it again.'
+            }
           />
         ),
         disconnect: (

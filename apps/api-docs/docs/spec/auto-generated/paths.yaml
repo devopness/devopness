@@ -569,6 +569,8 @@
 '/users/oauth/clients/{client_id}':
   delete:
     $ref: ./auto-generated/endpoints/delete-user-o-auth-client.yaml
+  get:
+    $ref: ./auto-generated/endpoints/get-user-o-auth-client.yaml
 /users/password/reset:
   post:
     $ref: ./auto-generated/endpoints/reset-user-password.yaml

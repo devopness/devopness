@@ -35,12 +35,17 @@ describe('useUserOAuthClient', () => {
     })
   })
 
-  it('resolves one client from the connected list', () => {
+  it('resolves one client by id for the confirmation screen', () => {
     const { result } = renderHook(() => useUserOAuthClient(clientId), {
       wrapper: ContextProvidersWrapper,
     })
 
     expect(result.current.data?.name).toBe('Devopness MCP Server')
+    expect(useSWRMock).toHaveBeenCalledWith(
+      [clientId, `users/oauth/clients/${clientId}`],
+      expect.any(Function),
+      expect.any(Object)
+    )
   })
 
   it('disconnects the client through the users API', async () => {

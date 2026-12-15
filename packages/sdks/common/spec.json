@@ -13340,6 +13340,52 @@
             "description": "No Content"
           }
         }
+      },
+      "get": {
+        "summary": "Get one OAuth client connected to the current user.",
+        "operationId": "getUserOAuthClient",
+        "description": {
+          "$ref": "../spec/descriptions/get-user-o-auth-client.md"
+        },
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/acceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/authHeader"
+          },
+          {
+            "$ref": "#/components/parameters/contentTypeHeader"
+          },
+          {
+            "in": "path",
+            "name": "client_id",
+            "description": "The ID of the client.",
+            "example": "2ab973e1-9528-4d67-aff0-209d74975830",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthClient"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource was not found"
+          }
+        }
       }
     },
     "/users/password/reset": {
@@ -21885,6 +21931,41 @@
         "required": [
           "id",
           "credential_id"
+        ]
+      },
+      "OAuthClient": {
+        "type": "object",
+        "properties": {
+          "client_id": {
+            "description": "Identifier of the connected client",
+            "example": "2ce16039-4db1-4862-9881-ed0b370cb51a",
+            "type": "string"
+          },
+          "name": {
+            "description": "Connected client name",
+            "example": "Devopness MCP Server",
+            "type": "string"
+          },
+          "connected_at": {
+            "description": "Start of the connection, based on the earliest token issued to this client for the user",
+            "example": "2026-07-31T10:36:57.000000Z",
+            "type": "string"
+          },
+          "connection_active": {
+            "description": "Whether the client still has a valid access or refresh token",
+            "example": true,
+            "type": "boolean"
+          },
+          "scopes": {
+            "$ref": "#/components/schemas/OAuthScopes"
+          }
+        },
+        "required": [
+          "client_id",
+          "name",
+          "connected_at",
+          "connection_active",
+          "scopes"
         ]
       },
       "OAuthClientList": {

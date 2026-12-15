@@ -17,6 +17,7 @@ import { ArgumentNullException } from "../../../common/Exceptions";
 import { parseQueryString } from "../../../common/utils";
 import { ApiError } from '../../generated/models';
 import { EnvironmentRelation } from '../../generated/models';
+import { OAuthClient } from '../../generated/models';
 import { OAuthClientRelation } from '../../generated/models';
 import { ProjectRelation } from '../../generated/models';
 import { User } from '../../generated/models';
@@ -124,6 +125,22 @@ export class UsersApiService extends ApiBaseService {
         const requestUrl = '/users/me';
 
         const response = await this.get <UserMe>(requestUrl);
+        return new ApiResponse(response);
+    }
+
+    /**
+     * 
+     * @summary Get one OAuth client connected to the current user.
+     * @param {string} clientId The ID of the client.
+     */
+    public async getUserOAuthClient(clientId: string): Promise<ApiResponse<OAuthClient>> {
+        if (clientId === null || clientId === undefined) {
+            throw new ArgumentNullException('clientId', 'getUserOAuthClient');
+        }
+
+        const requestUrl = '/users/oauth/clients/{client_id}';
+
+        const response = await this.get <OAuthClient>(requestUrl.replace(`{${"client_id"}}`, encodeURIComponent(String(clientId))));
         return new ApiResponse(response);
     }
 
