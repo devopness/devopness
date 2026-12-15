@@ -4,6 +4,7 @@ import {
   ResourceDataCardList,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
+import { Link } from '@tanstack/react-router'
 import { getTextContent } from 'src/utils/getTextContent'
 
 interface ConnectedAppsMobileCardsProps {
@@ -30,6 +31,8 @@ export function ConnectedAppsMobileCards({
       title: getTextContent(client.name),
       prefixNode,
       prefixBackgroundColor,
+      viewDetailsHref: `/profile/connected-apps/${client.client_id}`,
+      viewDetailsLinkAs: Link,
       items: [
         { label: 'Connected At', value: client.connected_at },
         { label: 'Valid Tokens', value: client.valid_tokens_count },

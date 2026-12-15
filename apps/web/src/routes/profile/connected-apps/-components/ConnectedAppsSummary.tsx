@@ -6,7 +6,7 @@ import {
   ViewDetailsContent,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import {
@@ -75,6 +75,11 @@ function ConnectedAppsSummary() {
         ...client,
         id: client.client_id,
         namePlain: client.name,
+        name: (
+          <Link to={`/profile/connected-apps/${client.client_id}` as string}>
+            {client.name}
+          </Link>
+        ),
         connected_at: formatDateTime(client.connected_at),
         connection_active: (
           <ViewDetailsContent

@@ -40,6 +40,7 @@ import { Route as AtChar123urlSlugChar125TeamsTeamIdIndexRouteImport } from './@
 import { Route as AtChar123urlSlugChar125TeamsAddIndexRouteImport } from './@{$urlSlug}/teams/add/index'
 import { Route as ActionsActionIdRetryIndexRouteImport } from './actions/$actionId/retry/index'
 import { Route as ProfileBillingPlansIndexRouteImport } from './profile/billing/plans/index'
+import { Route as ProfileConnectedAppsClientIdIndexRouteImport } from './profile/connected-apps/$clientId/index'
 import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRouteImport } from './profile/personal-access-tokens/$personalAccessTokenId/index'
 import { Route as ProfilePersonalAccessTokensAddIndexRouteImport } from './profile/personal-access-tokens/add/index'
 import { Route as ProfileSourceProvidersAddIndexRouteImport } from './profile/source-providers/add/index'
@@ -386,6 +387,12 @@ const ProfileBillingPlansIndexRoute =
   ProfileBillingPlansIndexRouteImport.update({
     id: '/profile/billing/plans/',
     path: '/profile/billing/plans/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfileConnectedAppsClientIdIndexRoute =
+  ProfileConnectedAppsClientIdIndexRouteImport.update({
+    id: '/profile/connected-apps/$clientId/',
+    path: '/profile/connected-apps/$clientId/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute =
@@ -1703,6 +1710,7 @@ export interface FileRoutesByFullPath {
   '/@{$urlSlug}/teams/add/': typeof AtChar123urlSlugChar125TeamsAddIndexRoute
   '/actions/$actionId/retry/': typeof ActionsActionIdRetryIndexRoute
   '/profile/billing/plans/': typeof ProfileBillingPlansIndexRoute
+  '/profile/connected-apps/$clientId/': typeof ProfileConnectedAppsClientIdIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add/': typeof ProfilePersonalAccessTokensAddIndexRoute
   '/profile/source-providers/add/': typeof ProfileSourceProvidersAddIndexRoute
@@ -1909,6 +1917,7 @@ export interface FileRoutesByTo {
   '/@{$urlSlug}/teams/add': typeof AtChar123urlSlugChar125TeamsAddIndexRoute
   '/actions/$actionId/retry': typeof ActionsActionIdRetryIndexRoute
   '/profile/billing/plans': typeof ProfileBillingPlansIndexRoute
+  '/profile/connected-apps/$clientId': typeof ProfileConnectedAppsClientIdIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add': typeof ProfilePersonalAccessTokensAddIndexRoute
   '/profile/source-providers/add': typeof ProfileSourceProvidersAddIndexRoute
@@ -2116,6 +2125,7 @@ export interface FileRoutesById {
   '/@{$urlSlug}/teams/add/': typeof AtChar123urlSlugChar125TeamsAddIndexRoute
   '/actions/$actionId/retry/': typeof ActionsActionIdRetryIndexRoute
   '/profile/billing/plans/': typeof ProfileBillingPlansIndexRoute
+  '/profile/connected-apps/$clientId/': typeof ProfileConnectedAppsClientIdIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add/': typeof ProfilePersonalAccessTokensAddIndexRoute
   '/profile/source-providers/add/': typeof ProfileSourceProvidersAddIndexRoute
@@ -2324,6 +2334,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/teams/add/'
     | '/actions/$actionId/retry/'
     | '/profile/billing/plans/'
+    | '/profile/connected-apps/$clientId/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/'
     | '/profile/personal-access-tokens/add/'
     | '/profile/source-providers/add/'
@@ -2530,6 +2541,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/teams/add'
     | '/actions/$actionId/retry'
     | '/profile/billing/plans'
+    | '/profile/connected-apps/$clientId'
     | '/profile/personal-access-tokens/$personalAccessTokenId'
     | '/profile/personal-access-tokens/add'
     | '/profile/source-providers/add'
@@ -2736,6 +2748,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/teams/add/'
     | '/actions/$actionId/retry/'
     | '/profile/billing/plans/'
+    | '/profile/connected-apps/$clientId/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/'
     | '/profile/personal-access-tokens/add/'
     | '/profile/source-providers/add/'
@@ -2943,6 +2956,7 @@ export interface RootRouteChildren {
   AtChar123urlSlugChar125TeamsAddIndexRoute: typeof AtChar123urlSlugChar125TeamsAddIndexRoute
   ActionsActionIdRetryIndexRoute: typeof ActionsActionIdRetryIndexRoute
   ProfileBillingPlansIndexRoute: typeof ProfileBillingPlansIndexRoute
+  ProfileConnectedAppsClientIdIndexRoute: typeof ProfileConnectedAppsClientIdIndexRoute
   ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   ProfilePersonalAccessTokensAddIndexRoute: typeof ProfilePersonalAccessTokensAddIndexRoute
   ProfileSourceProvidersAddIndexRoute: typeof ProfileSourceProvidersAddIndexRoute
@@ -3335,6 +3349,13 @@ declare module '@tanstack/react-router' {
       path: '/profile/billing/plans'
       fullPath: '/profile/billing/plans/'
       preLoaderRoute: typeof ProfileBillingPlansIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile/connected-apps/$clientId/': {
+      id: '/profile/connected-apps/$clientId/'
+      path: '/profile/connected-apps/$clientId'
+      fullPath: '/profile/connected-apps/$clientId/'
+      preLoaderRoute: typeof ProfileConnectedAppsClientIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile/personal-access-tokens/$personalAccessTokenId/': {
@@ -4595,6 +4616,8 @@ const rootRouteChildren: RootRouteChildren = {
     AtChar123urlSlugChar125TeamsAddIndexRoute,
   ActionsActionIdRetryIndexRoute: ActionsActionIdRetryIndexRoute,
   ProfileBillingPlansIndexRoute: ProfileBillingPlansIndexRoute,
+  ProfileConnectedAppsClientIdIndexRoute:
+    ProfileConnectedAppsClientIdIndexRoute,
   ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute:
     ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute,
   ProfilePersonalAccessTokensAddIndexRoute:

@@ -41,6 +41,42 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }),
   },
   {
+    regex: '/profile/connected-apps/[0-9a-fA-F-]+[/]?$',
+    generate: ({ staticData: data, resourceName, navigate }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label: label.connectedApps,
+            navigationPath: '/profile/connected-apps',
+            badge: {
+              icon: true,
+              name: connectedAppIcon.name,
+              backgroundColor: connectedAppIcon.bgColor,
+            },
+            onClick: () => navigate({ to: '/profile/connected-apps' }),
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: resourceName ?? label.connectedApp,
+            list: [
+              {
+                label: `All ${label.connectedApps}`,
+                url: '/profile/connected-apps',
+              },
+            ],
+          },
+        ],
+        submenu: {
+          revoke: true,
+        },
+      },
+    }),
+  },
+  {
     regex: '/profile/connected-apps/[0-9a-fA-F-]+/disconnect[/]?$',
     generate: ({ staticData: data, navigate }) => ({
       meta: {
