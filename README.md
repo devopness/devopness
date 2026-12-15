@@ -104,7 +104,7 @@ Open source packages and documentation for [Devopness](https://devopness.com/):
 | Path                                                   | Name / ID             | Description                                                 |
 | :----------------------------------------------------- | :-------------------- | :---------------------------------------------------------- |
 | [/apps/web](apps/web/)                                 | `devopness-web`       | Devopness web app (the dashboard at app.devopness.com)    |
-| [/apps/api-docs](apps/api-docs/)                       | API docs site         | OpenAPI documentation generator                             |
+| [/apps/api-docs](apps/api-docs/)                       | API docs site         | Generator for the [public API documentation](https://api-docs.devopness.com) |
 | [/docs](docs/)                                         | Documentation         | Product docs                                                |
 | [/packages/sdks/javascript](packages/sdks/javascript/) | `@devopness/sdk-js`   | JavaScript/TypeScript API SDK                               |
 | [/packages/sdks/python](packages/sdks/python/)         | `devopness`           | Python API SDK                                              |

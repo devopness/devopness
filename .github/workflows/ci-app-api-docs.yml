@@ -72,20 +72,15 @@ jobs:
 
       - name: Build and run unit tests
         run: |
-          npm run api-build-spec
-          npm run api-convert-spec-to-json
-          npm run api-docs-export-page
-          npm run tsc
-          npm run test
-          npm run ensure_index_file_is_on_size_limit
+          npm run build
+          npm test
 
       # We skip this step for fork PRs because it needs repository secrets.
       # Forks do not have access to those secrets.
       - name: Run API Docs tests
         if: github.event.pull_request.head.repo.full_name == github.repository
         run: |
-          npm run api-convert-spec-to-dredd
-          npm run remove-descriptions
+          npm run spec:dredd
           npx dredd
 
   sync-spec:
@@ -124,26 +119,9 @@ jobs:
         working-directory: apps/api-docs
         run: npm ci
 
-      - name: Build shared API spec from source
+      - name: Build and sync shared API spec
         working-directory: apps/api-docs
-        run: |
-          npm run api-build-spec
-          npm run api-convert-spec-to-json
-          cp docs/build/spec.json "${{ runner.temp }}/api-docs-spec-base.json"
-
-      - name: Copy shared API spec into SDK files
-        working-directory: ${{ github.workspace }}
-        run: |
-          cp "${{ runner.temp }}/api-docs-spec-base.json" packages/sdks/common/spec.json
-          node apps/api-docs/src/utils/remove-descriptions-in-json-spec.js \
-            packages/sdks/common/spec.json
-
-      - name: Copy shared API spec into docs app
-        working-directory: ${{ github.workspace }}
-        run: |
-          node apps/api-docs/src/utils/resolve-descriptions-in-json-spec.js \
-            "${{ runner.temp }}/api-docs-spec-base.json" \
-            docs/openapi.json
+        run: npm run spec:sync
 
       - name: Fail if spec is out of sync on fork PRs
         if: github.event.pull_request.head.repo.full_name != github.repository
