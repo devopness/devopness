@@ -73,7 +73,7 @@ exclude = ["src/devopness/generated/.openapi-generator-ignore"]
 
 [tool.poetry.group.dev.dependencies]
 openapi-generator-cli = { version = "7.28.0", markers = "python_version < '4.0'" }
-ruff = "^0.17.6"
+ruff = "^0.17.7"
 mypy = "^2.4.1"
 
 [tool.ruff]
@@ -112,8 +112,8 @@ ignore = [
 "src/devopness/generated/**/*" = [
   "line-too-long",                 # Line too long
   "non-pep604-annotation-union",   # Use `X | Y` for type annotations (auto-generated code uses Union)
-  "builtin-argument-shadowing",    # Shadowing builtin argument
-  "replace-str-enum",              # Generated enums intentionally inherit from str and Enum
+  "builtin-parameter-shadowing",    # Shadowing builtin argument
+  "manual-str-enum",              # Generated enums intentionally inherit from str and Enum
 ]
 "src/devopness/generated/**/__init__.py" = [
   "unused-import", # Module imported but unused
