@@ -216,7 +216,9 @@ function CredentialStep({
               name={field.name}
               value={field.value?.value ?? ''}
               readOnly
+              aria-hidden="true"
             />
+            {/* Keep a named DOM field so MultiStepForm validates this step before advancing. */}
           </>
         )}
         key="credential"
