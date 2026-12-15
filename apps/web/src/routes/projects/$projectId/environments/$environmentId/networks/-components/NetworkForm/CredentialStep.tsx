@@ -203,13 +203,21 @@ function CredentialStep({
       <Controller
         control={control}
         render={({ field, fieldState }) => (
-          <Select<CredentialOptionValue>
-            options={credentialOptions}
-            error={fieldState.error}
-            isDisabled={shouldDisableCredentialSelector}
-            isClearable
-            {...field}
-          />
+          <>
+            <Select<CredentialOptionValue>
+              options={credentialOptions}
+              error={fieldState.error}
+              isDisabled={shouldDisableCredentialSelector}
+              isClearable
+              {...field}
+            />
+            <input
+              hidden
+              name={field.name}
+              value={field.value?.value ?? ''}
+              readOnly
+            />
+          </>
         )}
         key="credential"
         name="credential"
