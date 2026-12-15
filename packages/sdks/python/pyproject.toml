@@ -73,7 +73,7 @@ exclude = ["src/devopness/generated/.openapi-generator-ignore"]
 
 [tool.poetry.group.dev.dependencies]
 openapi-generator-cli = { version = "7.28.0", markers = "python_version < '4.0'" }
-ruff = "^0.17.6"
+ruff = "^0.17.7"
 mypy = "^2.4.1"
 
 [tool.ruff]
