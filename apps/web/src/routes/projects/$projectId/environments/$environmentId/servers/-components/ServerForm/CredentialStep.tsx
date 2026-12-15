@@ -52,9 +52,7 @@ type CredentialStepProps = {
   organizationSlug?: string
 }
 
-function CredentialStep({
-  organizationSlug,
-}: CredentialStepProps) {
+function CredentialStep({ organizationSlug }: CredentialStepProps) {
   const urlSearchParams = new URL(location.href).searchParams
   const credentialId = int(urlSearchParams.get('credential-id'))
   const { projectId, environmentId } = useParams({ strict: false })
@@ -276,7 +274,9 @@ function CredentialStep({
         control={control}
         render={({ field, fieldState }) => (
           <>
-            <Select<NonNullable<CredentialStepFormData['credential_id']>['value']>
+            <Select<
+              NonNullable<CredentialStepFormData['credential_id']>['value']
+            >
               options={credentialOptions}
               error={fieldState.error ?? formState.errors?.credential_id}
               isClearable

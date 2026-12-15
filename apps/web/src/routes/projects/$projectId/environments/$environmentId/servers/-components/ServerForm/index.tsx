@@ -194,9 +194,7 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
     {
       label: label.credential,
       component: (
-        <CredentialStep
-          organizationSlug={project?.organization?.url_slug}
-        />
+        <CredentialStep organizationSlug={project?.organization?.url_slug} />
       ),
       validateFields: ['credential_provider', 'credential_id'],
     },
