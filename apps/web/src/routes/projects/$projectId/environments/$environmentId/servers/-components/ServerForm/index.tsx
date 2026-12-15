@@ -43,7 +43,6 @@ interface ServerFormProps {
 function ServerForm({ projectId, environmentId }: ServerFormProps) {
   const [formError, setFormError] =
     useState<SdkExceptions.ErrorResponseData | null>(null)
-  const [isCredentialUnavailable, setIsCredentialUnavailable] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -197,7 +196,6 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
       component: (
         <CredentialStep
           organizationSlug={project?.organization?.url_slug}
-          onCredentialUnavailableChange={setIsCredentialUnavailable}
         />
       ),
       validateFields: ['credential_provider', 'credential_id'],
@@ -246,7 +244,6 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          disabledNext={isCredentialUnavailable}
           submitting={isSubmitting}
           error={formError}
         />
