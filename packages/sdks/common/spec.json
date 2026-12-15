@@ -21934,10 +21934,7 @@
         "description": "Scope names granted to a connected OAuth client",
         "items": {
           "type": "string"
-        },
-        "example": [
-          "update-action"
-        ]
+        }
       },
       "OperatingSystem": {
         "type": "object",
