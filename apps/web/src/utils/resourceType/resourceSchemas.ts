@@ -559,6 +559,10 @@ const RESOURCE_SCHEMAS = {
       label: 'Connected At',
     },
     {
+      name: 'last_connection_at',
+      label: 'Last Connection',
+    },
+    {
       name: 'connection_active',
       label: 'Connection Active',
     },

@@ -81,6 +81,9 @@ function ConnectedAppsSummary() {
           </Link>
         ),
         connected_at: formatDateTime(client.connected_at),
+        last_connection_at: client.last_connection_at
+          ? formatDateTime(client.last_connection_at)
+          : '-',
         connection_active: (
           <ViewDetailsContent
             value={client.connection_active ? 'Active' : 'Inactive'}
@@ -119,6 +122,7 @@ function ConnectedAppsSummary() {
     () => [
       { name: 'name', header: 'Name' },
       { name: 'connected_at', header: 'Connected at' },
+      { name: 'last_connection_at', header: 'Last Connection' },
       { name: 'connection_active', header: 'Connection Active' },
       { name: 'disconnect', header: '' },
     ],

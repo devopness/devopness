@@ -60,7 +60,7 @@ import { useProject } from 'src/services/hooks/project'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
-import { useUserToken } from 'src/services/hooks/user'
+import { useUserOAuthClient, useUserToken } from 'src/services/hooks/user'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
@@ -103,6 +103,8 @@ type UseBreadcrumbCoreProps = {
   project: ReturnType<typeof useProject>['data']
   projectToken: ReturnType<typeof useProjectAPIToken>['data']
   userToken: ReturnType<typeof useUserToken>['data']
+  connectedApp: ReturnType<typeof useUserOAuthClient>['data']
+  clientId: Params['clientId']
   environment: ReturnType<typeof useEnvironment>['data']
   profile: ReturnType<typeof useProfile>['data']
   action: ReturnType<typeof useAction>['data']
@@ -143,6 +145,7 @@ function useBreadcrumbCore({
   supportedOperations,
   projectToken,
   userToken,
+  connectedApp,
   // We explicitly pass `windowInstance` as a param to avoid relying on the global `window.location`,
   // which cannot be mocked in recent versions of jsdom (see: https://github.com/jsdom/jsdom/issues/3492).
   // This adjustment was necessary to ensure the hook could be reliably tested without environment hacks.
@@ -213,6 +216,8 @@ function useBreadcrumbCore({
         supportedOperations,
         projectToken,
         userToken,
+        connectedApp,
+        clientId: params?.clientId,
         project,
         navigate,
         userUrls,
@@ -388,6 +393,8 @@ function useBreadcrumb() {
 
   const { data: userToken } = useUserToken(params?.personalAccessTokenId)
 
+  const { data: connectedApp } = useUserOAuthClient(params?.clientId)
+
   const { data: environment } = useEnvironment(
     int(
       getEnvironmentIdFromParams({
@@ -507,6 +514,8 @@ function useBreadcrumb() {
     pipelineStep,
     projectToken,
     userToken,
+    connectedApp,
+    clientId: params?.clientId,
     userUrls,
     isProjectOwner,
     navigate,

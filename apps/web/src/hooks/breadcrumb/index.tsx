@@ -94,6 +94,8 @@ interface BreadcrumbGenerateProps {
   project: SdkModels.Project | undefined
   projectToken: SdkModels.ApiToken | undefined
   userToken: SdkModels.PersonalAccessToken | undefined
+  connectedApp: SdkModels.OAuthClient | undefined
+  clientId: string | undefined
   projectId: string
   projectName: string
   isEnvironmentArchived: boolean

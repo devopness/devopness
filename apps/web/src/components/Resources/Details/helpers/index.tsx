@@ -208,6 +208,13 @@ const resourceDataToDetailsRaw = {
         ? formatDateTime((data as any).connected_at)
         : undefined,
   }),
+  last_connection_at: (data: NonNullable<UseResourceData>) => ({
+    label: 'last connection at',
+    value:
+      'last_connection_at' in data && data.last_connection_at
+        ? formatDateTime((data as any).last_connection_at)
+        : undefined,
+  }),
   connection_active: (data: NonNullable<UseResourceData>) => ({
     label: 'connection active',
     value:

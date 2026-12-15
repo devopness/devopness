@@ -36,6 +36,8 @@ describe('useBreadcrumbCore', () => {
           project: undefined,
           projectToken: undefined,
           userToken: undefined,
+          connectedApp: undefined,
+          clientId: undefined,
           environment: undefined,
           profile: undefined,
           action: undefined,

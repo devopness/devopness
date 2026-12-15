@@ -35,6 +35,7 @@ export function ConnectedAppsMobileCards({
       viewDetailsLinkAs: Link,
       items: [
         { label: 'Connected At', value: client.connected_at },
+        { label: 'Last Connection', value: client.last_connection_at },
         { label: 'Valid Tokens', value: client.valid_tokens_count },
         { label: 'Connection', value: client.connection_active },
       ],

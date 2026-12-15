@@ -56,6 +56,12 @@ function ConnectedAppDetails() {
             label: 'Connected At',
             value: formatDateTime(client.connected_at),
           },
+          {
+            label: 'Last Connection',
+            value: client.last_connection_at
+              ? formatDateTime(client.last_connection_at)
+              : '-',
+          },
         ],
       },
     ]

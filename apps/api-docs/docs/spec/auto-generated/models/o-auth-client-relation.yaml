@@ -13,6 +13,11 @@ properties:
     description: 'Start of the connection, based on the earliest token issued to this client for the user'
     example: '2026-07-31T10:36:57.000000Z'
     type: string
+  last_connection_at:
+    description: 'Date of the last token issue, refresh or revocation for this client'
+    example: '2026-07-31T10:36:57.000000Z'
+    type: string
+    nullable: true
   connection_active:
     description: 'Whether the client still has a valid access or refresh token'
     example: true
@@ -23,6 +28,7 @@ required:
   - client_id
   - name
   - connected_at
+  - last_connection_at
   - connection_active
   - scopes
 nullable: true

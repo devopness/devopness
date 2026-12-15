@@ -38,6 +38,12 @@ export interface OAuthClientRelation {
      */
     connected_at: string;
     /**
+     * Date of the last token issue, refresh or revocation for this client
+     * @type {string}
+     * @memberof OAuthClientRelation
+     */
+    last_connection_at: string | null;
+    /**
      * Whether the client still has a valid access or refresh token
      * @type {boolean}
      * @memberof OAuthClientRelation
