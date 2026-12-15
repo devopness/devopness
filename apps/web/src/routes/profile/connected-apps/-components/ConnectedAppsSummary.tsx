@@ -38,7 +38,7 @@ function ConnectedAppsEmptyState() {
     <EmptyPage
       icon={resourceTypeToIcon[singularResourceType]}
       title={`No ${plural} yet`}
-      subtitle={`Apps you authorize with OAuth appear here and can be disconnected at any time.`}
+      subtitle={`Apps you authorize with OAuth appear here and can be revoked at any time.`}
       description={resourceTypePluralToDescription[resourceType]}
       buttonProps={{
         label: `learn about ${plural.toLowerCase()}`,
@@ -100,18 +100,18 @@ function ConnectedAppsSummary() {
             }
           />
         ),
-        disconnect: (
+        revoke: (
           <Button
             typeSize="medium"
             backgroundColor={getColor('red.500')}
             borderColor={getColor('red.500')}
             onClick={() =>
               navigate({
-                to: `/profile/connected-apps/${client.client_id}/disconnect`,
+                to: `/profile/connected-apps/${client.client_id}/revoke`,
               })
             }
           >
-            Disconnect
+            Revoke
           </Button>
         ),
       })),
@@ -124,7 +124,7 @@ function ConnectedAppsSummary() {
       { name: 'connected_at', header: 'Connected at' },
       { name: 'last_connection_at', header: 'Last Connection' },
       { name: 'connection_active', header: 'Connection Active' },
-      { name: 'disconnect', header: '' },
+      { name: 'revoke', header: '' },
     ],
     []
   )

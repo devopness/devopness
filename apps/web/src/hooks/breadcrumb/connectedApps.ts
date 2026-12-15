@@ -70,11 +70,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             ],
           },
         ],
+        submenu: {
+          revoke: true,
+        },
       },
     }),
   },
   {
-    regex: '/profile/connected-apps/[0-9a-fA-F-]+/disconnect[/]?$',
+    regex: '/profile/connected-apps/[0-9a-fA-F-]+/revoke[/]?$',
     generate: ({ staticData: data, connectedApp, clientId, navigate }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
@@ -106,7 +109,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             ],
           },
           {
-            label: 'Disconnect',
+            label: 'Revoke',
             list: [],
           },
         ],

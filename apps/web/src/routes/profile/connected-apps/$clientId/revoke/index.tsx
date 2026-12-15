@@ -1,23 +1,23 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { parseParams } from 'src/constants/params'
 
-import { Disconnect } from './-components/Disconnect'
+import { Revoke } from './-components/Revoke'
 
 const headMetadata = {
   meta: [
     {
-      title: 'Disconnect App - Devopness',
+      title: 'Connected App Revoke - Devopness',
       name: 'description',
-      content: 'Disconnect an app from your Devopness account.',
+      content: 'Revoke an app connected to your Devopness account.',
     },
   ],
 }
 
 export const Route = createFileRoute(
-  '/profile/connected-apps/$clientId/disconnect/'
+  '/profile/connected-apps/$clientId/revoke/'
 )({
   component: () => {
-    return <Disconnect />
+    return <Revoke />
   },
   head: () => headMetadata,
   params: {

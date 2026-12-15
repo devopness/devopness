@@ -36,11 +36,10 @@ export function ConnectedAppsMobileCards({
       items: [
         { label: 'Connected At', value: client.connected_at },
         { label: 'Last Connection', value: client.last_connection_at },
-        { label: 'Valid Tokens', value: client.valid_tokens_count },
         { label: 'Connection', value: client.connection_active },
       ],
-      actions: client.disconnect ? (
-        <ActionsContainer>{client.disconnect}</ActionsContainer>
+      actions: client.revoke ? (
+        <ActionsContainer>{client.revoke}</ActionsContainer>
       ) : undefined,
     }
   })

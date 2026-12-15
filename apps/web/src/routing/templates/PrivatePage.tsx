@@ -106,8 +106,12 @@ function checkPermission({
     return undefined
   }
 
-  // Special case: Personal access tokens are user-scoped, all users can manage their own
-  if (resourceTypePlural === 'personal-access-tokens') {
+  // Special case: user-scoped resources are managed by their owner without
+  // organization permissions (personal tokens and OAuth connected apps).
+  if (
+    resourceTypePlural === 'personal-access-tokens' ||
+    resourceTypePlural === 'connected-apps'
+  ) {
     return undefined
   }
 

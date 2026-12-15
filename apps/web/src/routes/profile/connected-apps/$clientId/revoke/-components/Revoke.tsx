@@ -2,9 +2,9 @@ import { useParams } from '@tanstack/react-router'
 import { RemoveResourceForm } from 'src/components/Resources/Remove/RemoveResourceForm'
 import { useUserOAuthClient } from 'src/services/hooks/user'
 
-function DisconnectAppForm() {
+function RevokeConnectedAppForm() {
   const { clientId } = useParams({
-    from: '/profile/connected-apps/$clientId/disconnect/',
+    from: '/profile/connected-apps/$clientId/revoke/',
   })
   const connectedApp = useUserOAuthClient(clientId)
 
@@ -16,8 +16,8 @@ function DisconnectAppForm() {
       fallbackRedirect="/profile/connected-apps"
       resourceContext={connectedApp}
       confirmationStepConfig={{
-        confirmationActionVerb: 'disconnect',
-        confirmationActionNoun: 'disconnection',
+        confirmationActionVerb: 'revoke',
+        confirmationActionNoun: 'revocation',
         confirmationFieldName: 'name',
         customDangerMessage:
           'Proceeding will revoke every access and refresh token granted to this app. This action CANNOT BE UNDONE!',
@@ -27,4 +27,4 @@ function DisconnectAppForm() {
   )
 }
 
-export { DisconnectAppForm as Disconnect }
+export { RevokeConnectedAppForm as Revoke }
