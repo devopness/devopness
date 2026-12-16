@@ -115,6 +115,56 @@ function getInitiallyExpandedRows(
   return expandedRows
 }
 
+/**
+ * Expansion state kept across polls so rows the user toggled stay that way.
+ */
+interface ExpansionState {
+  /** Action the current rows belong to; a change resets previous toggles. */
+  actionId: number | undefined
+  /** Last memoized defaults object, compared by identity to detect new polling data. */
+  defaultRows: Record<string, boolean>
+  /** Rows currently open, including manual toggles. */
+  rows: Record<string, boolean>
+}
+
+/**
+ * Resolves the next expansion state from fresh action data. Returns the same
+ * object when nothing changed so the caller can skip a render-phase update.
+ *
+ * @param expansion - Current state, including the rows the user toggled manually.
+ * @param actionId - Id of the action whose rows are displayed.
+ * @param defaultRows - Rows that should open by default for the current action data.
+ * @returns The unchanged state, or a copy with the new default rows applied.
+ */
+function resolveExpansion(
+  expansion: ExpansionState,
+  actionId: number | undefined,
+  defaultRows: Record<string, boolean>
+): ExpansionState {
+  // A different action owns different rows, so previous toggles no longer apply.
+  if (expansion.actionId !== actionId) {
+    return { actionId, defaultRows, rows: defaultRows }
+  }
+
+  // defaultRows comes from a memo keyed on the action data, so a new identity
+  // is the signal that polling produced rows with different default expansion.
+  if (expansion.defaultRows === defaultRows) {
+    return expansion
+  }
+
+  /** Copy so new defaults can be applied without losing manual toggles. */
+  const rows = { ...expansion.rows }
+
+  Object.keys(defaultRows).forEach((rowId) => {
+    // Only open rows that just became expanded; the user may have toggled the others.
+    if (!expansion.defaultRows[rowId]) {
+      rows[rowId] = true
+    }
+  })
+
+  return { ...expansion, defaultRows, rows }
+}
+
 const lineColorByStatus = {
   row: (status: SdkModels.ActionStatus) => {
     switch (status) {
@@ -429,52 +479,48 @@ function ProgressViewerTable({
     return <div />
   }
 
+  /**
+   * Default expansion for the current action data. Its identity is the signal
+   * that polling produced rows with different defaults.
+   */
   const defaultExpandedRows = useMemo(
     () => getInitiallyExpandedRows(progressViewerTableData),
     [progressViewerTableData]
   )
 
-  const [expansion, setExpansion] = useState({
+  /**
+   * Kept in state rather than derived on render so manual toggles survive polls.
+   */
+  const [expansion, setExpansion] = useState<ExpansionState>({
     actionId: openedAction?.id,
     defaultRows: defaultExpandedRows,
     rows: defaultExpandedRows,
   })
 
   /**
-   * Polling can mark a step as failed or add steps after the page was opened.
-   * Adjust the expansion state while rendering so the table receives the new
-   * rows and their default expansion in the same commit, preserving manual
-   * toggles for rows that were already visible.
+   * Expansion for this render; a different object means polling changed defaults.
    */
-  if (expansion.actionId !== openedAction?.id) {
-    setExpansion({
-      actionId: openedAction?.id,
-      defaultRows: defaultExpandedRows,
-      rows: defaultExpandedRows,
-    })
-  } else if (expansion.defaultRows !== defaultExpandedRows) {
-    const newlyExpandedRows = Object.keys(defaultExpandedRows).filter(
-      (rowId) => !expansion.defaultRows[rowId]
-    )
+  const nextExpansion = resolveExpansion(
+    expansion,
+    openedAction?.id,
+    defaultExpandedRows
+  )
 
-    setExpansion({
-      ...expansion,
-      defaultRows: defaultExpandedRows,
-      rows:
-        newlyExpandedRows.length === 0
-          ? expansion.rows
-          : {
-              ...expansion.rows,
-              ...Object.fromEntries(
-                newlyExpandedRows.map((rowId) => [rowId, true])
-              ),
-            },
-    })
+  if (nextExpansion !== expansion) {
+    // TanStack reads `expanded` during render; an effect would leave new rows
+    // collapsed until reload, so apply polling changes in the same commit.
+    setExpansion(nextExpansion)
   }
 
+  /**
+   * Toggles one row while leaving every other row's expansion untouched.
+   *
+   * @param rowId - Id of the clicked row in the table's expanded map.
+   */
   const toggleExpandedRow = useCallback((rowId: string) => {
     setExpansion((previousExpansion) => {
       const nextExpandedRows = { ...previousExpansion.rows }
+      // Only the clicked row changes, so polls cannot undo the other toggles.
       if (nextExpandedRows[rowId]) {
         delete nextExpandedRows[rowId]
       } else {
