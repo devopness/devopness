@@ -64,68 +64,8 @@ function validatePrDescription(body) {
   return { ok: true };
 }
 
-function openFence(line) {
-  const indent = /^( {0,3})/.exec(line);
-  const rest = line.slice(indent[1].length);
-  const backtickOpen = /^(`{3,})([^`]*)$/.exec(rest);
-  if (backtickOpen) return { char: "`", len: backtickOpen[1].length };
-  const tildeOpen = /^(~{3,})(.*)$/.exec(rest);
-  if (tildeOpen) return { char: "~", len: tildeOpen[1].length };
-  return null;
-}
-
-function closesFence(line, open) {
-  const indent = /^( {0,3})/.exec(line);
-  const rest = line.slice(indent[1].length);
-  const ch = open.char === "`" ? "`" : "~";
-  return new RegExp(`^${ch}{${open.len},}\\s*$`).test(rest);
-}
-
-function stripHtmlCommentMarkers(text) {
-  let stripped = text;
-  let previous;
-  do {
-    previous = stripped;
-    stripped = stripped.replace(/<!--[\s\S]*?(?:-->|--!>)/g, "");
-  } while (stripped !== previous);
-  return stripped
-    .replace(/<!--[\s\S]*$/g, "")
-    .replace(/(?:-->|--!>)/g, "");
-}
-
 function stripHtmlComments(text) {
-  const lines = text.split(/\r?\n/);
-  const output = [];
-  let fence = null;
-  let outsideFence = [];
-
-  const flushOutside = () => {
-    if (outsideFence.length === 0) return;
-    const cleaned = stripHtmlCommentMarkers(outsideFence.join("\n"));
-    output.push(...cleaned.split(/\r?\n/));
-    outsideFence = [];
-  };
-
-  for (const line of lines) {
-    if (fence) {
-      output.push(line);
-      if (closesFence(line, fence)) fence = null;
-      continue;
-    }
-
-    const opened = openFence(line);
-    if (opened) {
-      flushOutside();
-      output.push(line);
-      fence = opened;
-      continue;
-    }
-
-    outsideFence.push(line);
-  }
-
-  flushOutside();
-  return output.join("\n");
+  return text.replace(/<!--[\s\S]*?-->/g, "");
 }
 
 function parseSections(text) {
@@ -138,6 +78,23 @@ function parseSections(text) {
   const flush = () => {
     sections.set(currentHeading, buffer.join("\n").trim());
     buffer.length = 0;
+  };
+
+  const openFence = (line) => {
+    const indent = /^( {0,3})/.exec(line);
+    const rest = line.slice(indent[1].length);
+    const backtickOpen = /^(`{3,})([^`]*)$/.exec(rest);
+    if (backtickOpen) return { char: "`", len: backtickOpen[1].length };
+    const tildeOpen = /^(~{3,})(.*)$/.exec(rest);
+    if (tildeOpen) return { char: "~", len: tildeOpen[1].length };
+    return null;
+  };
+
+  const closesFence = (line, open) => {
+    const indent = /^( {0,3})/.exec(line);
+    const rest = line.slice(indent[1].length);
+    const ch = open.char === "`" ? "`" : "~";
+    return new RegExp(`^${ch}{${open.len},}\\s*$`).test(rest);
   };
 
   for (const line of lines) {
@@ -258,7 +215,7 @@ function normalizePlaceholderAnswer(text) {
   normalized = normalized.replace(/^\d+\.\s+/, "");
 
   for (let iteration = 0; iteration < 3; iteration += 1) {
-    const wrapped = /^([*_`])(.+)\1$/.exec(normalized);
+    const wrapped = /^([*_`])(.+)$/.exec(normalized);
     if (!wrapped) break;
     normalized = wrapped[2].trim();
   }
@@ -308,36 +265,11 @@ function isEffectivelyEmpty(text) {
   return stripHtmlComments(text).trim() === "";
 }
 
-/**
- * Resolve the GitHub event payload path to a file under the runner temp directory.
- *
- * @param {string} eventPath - Value of `GITHUB_EVENT_PATH`.
- * @returns {string} Absolute path safe to read.
- */
-function resolveGitHubEventPath(eventPath) {
-  const resolvedPath = path.resolve(eventPath);
-  const runnerRoot = path.resolve(
-    process.env.RUNNER_TEMP || process.env.TEMP || process.env.TMPDIR || "/tmp",
-  );
-
-  if (
-    resolvedPath !== runnerRoot &&
-    !resolvedPath.startsWith(`${runnerRoot}${path.sep}`)
-  ) {
-    throw new Error(
-      "Refusing to read GitHub event payload outside the runner temp directory",
-    );
-  }
-
-  return resolvedPath;
-}
-
 function readBodyFromEnvironment() {
   if (process.env.PR_BODY != null) return process.env.PR_BODY;
   const eventPath = process.env.GITHUB_EVENT_PATH;
   if (eventPath) {
-    const resolvedEventPath = resolveGitHubEventPath(eventPath);
-    const event = JSON.parse(fs.readFileSync(resolvedEventPath, "utf8"));
+    const event = JSON.parse(fs.readFileSync(eventPath, "utf8"));
     return event.pull_request?.body ?? null;
   }
   const localBodyPath = path.join(__dirname, "tmp-pr-description-body.txt");
@@ -356,8 +288,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {
-  validatePrDescription,
-  stripHtmlComments,
-  resolveGitHubEventPath,
-};
+module.exports = { validatePrDescription, stripHtmlComments };

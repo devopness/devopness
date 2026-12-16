@@ -14,18 +14,9 @@ import path from "node:path";
 
 import { getDocsCanonicalPrefix } from "./load-site-env.mjs";
 
-function resolvePathWithin(baseDir, ...segments) {
-  const base = path.resolve(baseDir);
-  const resolved = path.resolve(base, ...segments);
-  if (resolved !== base && !resolved.startsWith(`${base}${path.sep}`)) {
-    throw new Error(`Resolved path escapes ${base}`);
-  }
-  return resolved;
-}
-
-const buildRoot = resolvePathWithin(process.cwd(), process.env.DOCS_SMOKE_BUILD_DIR ?? "out");
-const publicRoot = resolvePathWithin(buildRoot, process.env.DOCS_SMOKE_PUBLIC_ROOT ?? "docs");
-const contentRoot = resolvePathWithin(process.cwd(), process.env.DOCS_SMOKE_CONTENT_DIR ?? "docs");
+const buildRoot = path.resolve(process.cwd(), process.env.DOCS_SMOKE_BUILD_DIR ?? "out");
+const publicRoot = path.join(buildRoot, process.env.DOCS_SMOKE_PUBLIC_ROOT ?? "docs");
+const contentRoot = path.resolve(process.cwd(), process.env.DOCS_SMOKE_CONTENT_DIR ?? "docs");
 const basePath = process.env.DOCS_SMOKE_BASE_PATH ?? "/docs";
 const seed = process.env.DOCS_SMOKE_SEED ?? process.env.GITHUB_SHA ?? "docs-smoke-v1";
 
@@ -169,27 +160,21 @@ function createStaticServer(root) {
       response.writeHead(200, { "content-type": contentType(file) });
       response.end(await readFile(file));
     } catch (error) {
-      console.error(error);
       response.writeHead(500, { "content-type": "text/plain" });
-      response.end("internal error");
+      response.end(error instanceof Error ? error.message : String(error));
     }
   });
 }
 
 async function resolveFile(root, pathname) {
   const relative = pathname.replace(/^\/+/, "");
-  const segments = relative.split("/").filter((segment) => segment.length > 0);
-  if (segments.some((segment) => segment === "." || segment === "..")) {
-    return null;
-  }
-
   const candidates = relative
     ? [
-        resolvePathWithin(root, relative),
-        resolvePathWithin(root, `${relative}.html`),
-        resolvePathWithin(root, relative, "index.html"),
+        path.join(root, relative),
+        path.join(root, `${relative}.html`),
+        path.join(root, relative, "index.html"),
       ]
-    : [resolvePathWithin(root, "index.html")];
+    : [path.join(root, "index.html")];
 
   for (const candidate of candidates) {
     try {
@@ -428,10 +413,7 @@ function visibleText(html) {
     "&#39;": "'",
   };
   return body
-    .replace(
-      /<script[\s\S]*?<\/script\b[^>]*>|<style[\s\S]*?<\/style>|<!--[\s\S]*?(?:-->|--!>)/gi,
-      " ",
-    )
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&(?:amp|lt|gt|nbsp|quot|#39);/g, (entity) => entities[entity])
     .replace(/\s+/g, " ")
