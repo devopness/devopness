@@ -30,7 +30,13 @@ const preloadActionLog = (
 ) => {
   if (!isDefined(targetId) || !isDefined(actionStepOrder)) return
 
-  preload(getActionLogKey(actionId, targetId, actionStepOrder), fetcher)
+  // A closed panel has no mounted useLog to receive a failed preload, so the
+  // rejection needs a handler here. Opening the panel still fetches and reports
+  // the error through useLog.
+  return preload(
+    getActionLogKey(actionId, targetId, actionStepOrder),
+    fetcher
+  ).catch(() => undefined)
 }
 
 const useLog = (
