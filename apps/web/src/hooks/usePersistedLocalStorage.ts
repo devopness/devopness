@@ -11,7 +11,12 @@ function usePersistedLocalStorage<T>(
     const storageValue = localStorage.getItem(key)
 
     if (storageValue) {
-      return JSON.parse(storageValue)
+      try {
+        return JSON.parse(storageValue)
+      } catch {
+        // A corrupted or foreign value must not stop the page from rendering
+        return initialValue
+      }
     }
     return initialValue
   })
