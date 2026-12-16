@@ -6,8 +6,11 @@ import { ProgressViewerTable } from '.'
 
 const mockShouldExpandLogsByDefault = jest.fn()
 
+const mockUseLog = jest.fn((..._args: unknown[]) => ({ data: undefined }))
+
 jest.mock('src/services/hooks/log', () => ({
-  useLog: () => ({ data: undefined }),
+  useLog: (...args: unknown[]) => mockUseLog(...args),
+  preloadActionLog: jest.fn(),
 }))
 
 jest.mock('./ProgressViewerDrawer', () => ({
@@ -104,6 +107,10 @@ const action = {
 } as unknown as SdkModels.Action
 
 describe('ProgressViewerTable', () => {
+  beforeEach(() => {
+    jest.clearAllMocks()
+  })
+
   it('initially expands every target row and disables its STEPS control', async () => {
     mockShouldExpandLogsByDefault.mockReturnValue(true)
     const { container } = render(<ProgressViewerTable action={action} />)
@@ -425,6 +432,24 @@ describe('ProgressViewerTable', () => {
     await waitFor(() => {
       expect(within(body).getByText('Second target step')).toBeInTheDocument()
       expect(within(body).queryByText('Failed step')).toBeNull()
+    })
+  })
+
+  it('loads each open LOG panel independently', async () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(false)
+    const { container } = render(<ProgressViewerTable action={action} />)
+    const body = container.querySelector('tbody') as HTMLElement
+
+    within(body)
+      .getAllByRole('button', { name: /STEPS/ })
+      .forEach((stepsButton) => fireEvent.click(stepsButton))
+
+    fireEvent.click(within(body).getAllByRole('button', { name: /LOG/ })[0])
+    fireEvent.click(within(body).getAllByRole('button', { name: /LOG/ })[1])
+
+    await waitFor(() => {
+      expect(mockUseLog).toHaveBeenCalledWith(1, 10, 1)
+      expect(mockUseLog).toHaveBeenCalledWith(1, 10, 2)
     })
   })
 })
