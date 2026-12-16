@@ -333,7 +333,7 @@ export const SidebarNavText = styled.span`
 export const SidebarRecentPlaceList = styled.nav`
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 0;
   min-width: 0;
   flex: 1;
 `
@@ -349,6 +349,7 @@ export const SidebarRecentPlaceRow = styled.div<{ $active: boolean }>`
   background: ${({ $active }) => ($active ? getColor('slate.300') : 'transparent')};
   cursor: pointer;
   box-sizing: border-box;
+  margin-bottom: 3px;
 
   &:hover {
     background: ${getColor('slate.300')};
