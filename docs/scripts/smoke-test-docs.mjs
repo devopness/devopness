@@ -428,7 +428,10 @@ function visibleText(html) {
     "&#39;": "'",
   };
   return body
-    .replace(/<script[\s\S]*?<\/script\b[^>]*>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, " ")
+    .replace(
+      /<script[\s\S]*?<\/script\b[^>]*>|<style[\s\S]*?<\/style>|<!--[\s\S]*?(?:-->|--!>)/gi,
+      " ",
+    )
     .replace(/<[^>]+>/g, " ")
     .replace(/&(?:amp|lt|gt|nbsp|quot|#39);/g, (entity) => entities[entity])
     .replace(/\s+/g, " ")

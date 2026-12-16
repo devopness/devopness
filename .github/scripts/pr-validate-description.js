@@ -69,9 +69,11 @@ function stripHtmlComments(text) {
   let previous;
   do {
     previous = stripped;
-    stripped = stripped.replace(/<!--[\s\S]*?-->/g, "");
+    stripped = stripped.replace(/<!--[\s\S]*?(?:-->|--!>)/g, "");
   } while (stripped !== previous);
-  return stripped.replace(/<!--[\s\S]*$/g, "").replace(/-->/g, "");
+  return stripped
+    .replace(/<!--[\s\S]*$/g, "")
+    .replace(/(?:-->|--!>)/g, "");
 }
 
 function parseSections(text) {
