@@ -111,7 +111,13 @@
     "vite-plus": "^1.9.0"
   },
   "resolutions": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8",
     "styled-components": "^6.1.19"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   },
   "alias": {
     "app": "./src/app",
