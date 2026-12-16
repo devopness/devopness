@@ -25,14 +25,29 @@ const ISSUE_URL_PATTERN =
   /https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/issues\/\d+/i;
 const ISSUE_REF_PATTERN = /#(\d+)/g;
 
+const FIX_DESCRIPTION_HINT =
+  "Edit the pull request description on GitHub; this check re-runs automatically when you save it (you do not need an empty commit).";
+
+/**
+ * @param {string | null | undefined} body Pull request description markdown.
+ * @returns {{ ok: true } | { ok: false, problems: Array<{ field: string, message: string }>, field: string, message: string }}
+ */
 function validatePrDescription(body) {
+  const problems = [];
+
+  const recordFailure = (result) => {
+    if (!result.ok) {
+      problems.push({ field: result.field, message: result.message });
+    }
+  };
+
   if (body == null || String(body).trim() === "") {
-    return {
-      ok: false,
+    problems.push({
       field: "PR description",
       message:
         "Pull request description is missing or empty. Fill in the template in `.github/PULL_REQUEST_TEMPLATE.md`.",
-    };
+    });
+    return finalizeProblems(problems);
   }
 
   const visible = stripHtmlComments(String(body));
@@ -44,24 +59,67 @@ function validatePrDescription(body) {
         ? validateProblemSection(sections)
         : name === "Evidence"
           ? validateEvidenceSection(sections)
-          : validateRequiredSection(sections, name);
-    if (!sectionResult.ok) return sectionResult;
+          : name === "Success criteria"
+            ? validateSuccessCriteriaPresence(sections)
+            : validateRequiredSection(sections, name);
+    recordFailure(sectionResult);
     if (name === ISSUES_RESOLVED_SECTION) {
-      const issueResult = validateIssuesResolvedSection(sections);
-      if (!issueResult.ok) return issueResult;
+      recordFailure(validateIssuesResolvedSection(sections));
     }
     if (name === "Success criteria") {
-      const successCriteriaResult = validateSuccessCriteriaSection(sections);
-      if (!successCriteriaResult.ok) return successCriteriaResult;
+      recordFailure(validateSuccessCriteriaContent(sections));
     }
   }
 
   for (const name of OPTIONAL_SECTIONS) {
-    const optionalResult = validateOptionalSection(sections, name);
-    if (!optionalResult.ok) return optionalResult;
+    recordFailure(validateOptionalSection(sections, name));
   }
 
-  return { ok: true };
+  return finalizeProblems(problems);
+}
+
+/**
+ * @param {Array<{ field: string, message: string }>} problems
+ * @returns {{ errorAnnotations: string[], fixHint: string, stepSummaryMarkdown: string }}
+ */
+function formatValidationFailureOutput(problems) {
+  const errorAnnotations = problems.map(
+    (p) =>
+      `::error title=PR description::${escapeWorkflowCommandMessage(p.message)}`,
+  );
+  const bulletList = problems
+    .map((p) => `- **${p.field}**: ${p.message}`)
+    .join("\n");
+  const stepSummaryMarkdown = [
+    "## PR description validation failed",
+    "",
+    FIX_DESCRIPTION_HINT,
+    "",
+    bulletList,
+    "",
+  ].join("\n");
+  return {
+    errorAnnotations,
+    fixHint: FIX_DESCRIPTION_HINT,
+    stepSummaryMarkdown,
+  };
+}
+
+function escapeWorkflowCommandMessage(text) {
+  return String(text)
+    .replace(/%/g, "%25")
+    .replace(/\r/g, "%0D")
+    .replace(/\n/g, "%0A");
+}
+
+function finalizeProblems(problems) {
+  if (problems.length === 0) return { ok: true };
+  return {
+    ok: false,
+    problems,
+    field: problems[0].field,
+    message: problems[0].message,
+  };
 }
 
 function stripHtmlComments(text) {
@@ -209,13 +267,24 @@ function validateRequiredSection(sections, sectionName) {
   return { ok: true };
 }
 
+function validateSuccessCriteriaPresence(sections) {
+  if (!sections.has("Success criteria")) {
+    return {
+      ok: false,
+      field: "## Success criteria",
+      message: "Missing required section `## Success criteria`.",
+    };
+  }
+  return { ok: true };
+}
+
 function normalizePlaceholderAnswer(text) {
   let normalized = String(text).trim();
   normalized = normalized.replace(/^[-*+]\s+/, "");
   normalized = normalized.replace(/^\d+\.\s+/, "");
 
   for (let iteration = 0; iteration < 3; iteration += 1) {
-    const wrapped = /^([*_`])(.+)$/.exec(normalized);
+    const wrapped = /^([*_`])(.+)\1$/.exec(normalized);
     if (!wrapped) break;
     normalized = wrapped[2].trim();
   }
@@ -230,7 +299,17 @@ function isDisallowedPlaceholderAnswer(text) {
   return normalized === "none" || normalized === "n/a";
 }
 
-function validateSuccessCriteriaSection(sections) {
+function disallowedPlaceholderLabel(text) {
+  const normalized = normalizePlaceholderAnswer(text);
+  if (normalized === "n/a") return "`N/A`";
+  if (normalized === "none") return "`None`";
+  return "a placeholder";
+}
+
+function validateSuccessCriteriaContent(sections) {
+  if (!sections.has("Success criteria")) {
+    return { ok: true };
+  }
   const section = sections.get("Success criteria") ?? "";
   const content = stripHtmlComments(section).trim();
   if (content === "") {
@@ -242,11 +321,11 @@ function validateSuccessCriteriaSection(sections) {
     };
   }
   if (isDisallowedPlaceholderAnswer(content)) {
+    const label = disallowedPlaceholderLabel(content);
     return {
       ok: false,
       field: "## Success criteria",
-      message:
-        'In `## Success criteria`, write one sentence about what success looks like, then add a URL, command, package version, or observable behavior.',
+      message: `In \`## Success criteria\`, ${label} is not accepted. Write one sentence about what success looks like, then add a URL, command, package version, or observable behavior.`,
     };
   }
   return { ok: true };
@@ -280,12 +359,23 @@ function readBodyFromEnvironment() {
 function main() {
   const result = validatePrDescription(readBodyFromEnvironment());
   if (!result.ok) {
-    console.error(result.message);
-    console.error(`Problem field: ${result.field}`);
+    const output = formatValidationFailureOutput(result.problems);
+    for (const line of output.errorAnnotations) {
+      console.error(line);
+    }
+    console.error(output.fixHint);
+    const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+    if (summaryPath) {
+      fs.appendFileSync(summaryPath, output.stepSummaryMarkdown);
+    }
     process.exit(1);
   }
 }
 
 if (require.main === module) main();
 
-module.exports = { validatePrDescription, stripHtmlComments };
+module.exports = {
+  validatePrDescription,
+  stripHtmlComments,
+  formatValidationFailureOutput,
+};

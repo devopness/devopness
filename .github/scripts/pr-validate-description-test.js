@@ -14,6 +14,7 @@ const path = require("path");
 const {
   validatePrDescription,
   stripHtmlComments,
+  formatValidationFailureOutput,
 } = require("./pr-validate-description.js");
 
 const TEMPLATE_PATH = path.join(
@@ -223,6 +224,122 @@ test("empty body fails", () => {
   const result = validatePrDescription(fixture.emptyBody);
   assert.strictEqual(result.ok, false);
   assert.strictEqual(result.field, "PR description");
+});
+
+test("multiple validation failures reported at once", () => {
+  const body = [
+    "## Issues resolved by this PR",
+    "N/A",
+    "",
+    "## Problem and impact",
+    "",
+    "",
+    "## Evidence",
+    "Logs show the failure.",
+    "",
+    "## Changes",
+    "",
+    "",
+    "## Success criteria",
+    "Users see the fix.",
+    "",
+    "## Verification",
+    "Ran tests.",
+    "",
+    "## Risks",
+    "Low.",
+    "",
+  ].join("\n");
+  const result = validatePrDescription(body);
+  assert.strictEqual(result.ok, false);
+  assert.ok(Array.isArray(result.problems));
+  assert.ok(result.problems.length >= 2, "expected at least two problems");
+  const fields = result.problems.map((p) => p.field);
+  assert.ok(fields.includes("## Problem and impact"));
+  assert.ok(fields.includes("## Changes"));
+});
+
+test("Success criteria N/A message is distinct from empty section", () => {
+  const emptyResult = validatePrDescription(fixture.emptySuccessCriteria);
+  const naResult = validatePrDescription(fixture.successCriteriaNA);
+  assert.strictEqual(emptyResult.ok, false);
+  assert.strictEqual(naResult.ok, false);
+  const emptyMsg = emptyResult.problems
+    ? emptyResult.problems.find((p) => p.field === "## Success criteria").message
+    : emptyResult.message;
+  const naMsg = naResult.problems
+    ? naResult.problems.find((p) => p.field === "## Success criteria").message
+    : naResult.message;
+  assert.notStrictEqual(emptyMsg, naMsg);
+  assert.match(naMsg, /N\/A/i);
+  assert.doesNotMatch(emptyMsg, /not allowed|not accepted/i);
+});
+
+test("formatValidationFailureOutput emits one Actions error annotation per problem", () => {
+  const problems = [
+    { field: "## Changes", message: "In `## Changes`, add real content." },
+    { field: "## Verification", message: "In `## Verification`, add real content." },
+  ];
+  const output = formatValidationFailureOutput(problems);
+  assert.strictEqual(output.errorAnnotations.length, 2);
+  for (const line of output.errorAnnotations) {
+    assert.match(line, /^::error title=PR description::/);
+  }
+  const joined = output.errorAnnotations.join("\n");
+  assert.ok(joined.includes("Changes"));
+  assert.ok(joined.includes("Verification"));
+  assert.match(output.fixHint, /edit the pull request description/i);
+  assert.match(output.fixHint, /re-runs automatically/i);
+  assert.strictEqual(
+    (output.fixHint.match(/re-runs automatically/gi) || []).length,
+    1,
+  );
+  for (const p of problems) {
+    assert.doesNotMatch(p.message, /re-runs automatically/i);
+  }
+});
+
+test("formatValidationFailureOutput builds step summary markdown list", () => {
+  const problems = [
+    { field: "## Changes", message: "In `## Changes`, add real content." },
+  ];
+  const output = formatValidationFailureOutput(problems);
+  assert.match(output.stepSummaryMarkdown, /^## PR description validation failed/);
+  assert.match(output.stepSummaryMarkdown, /edit the pull request description/i);
+  assert.match(output.stepSummaryMarkdown, /\*\*## Changes\*\*/);
+  assert.match(output.stepSummaryMarkdown, /add real content/);
+});
+
+test("main writes step summary file when GITHUB_STEP_SUMMARY is set", () => {
+  const summaryPath = path.join(
+    __dirname,
+    "tmp-pr-validate-step-summary-test.md",
+  );
+  try {
+    if (fs.existsSync(summaryPath)) fs.unlinkSync(summaryPath);
+    const { spawnSync } = require("child_process");
+    const scriptPath = path.join(__dirname, "pr-validate-description.js");
+    const run = spawnSync(
+      process.execPath,
+      [scriptPath],
+      {
+        env: {
+          ...process.env,
+          PR_BODY: fixture.emptyChanges,
+          GITHUB_STEP_SUMMARY: summaryPath,
+        },
+        encoding: "utf8",
+      },
+    );
+    assert.notStrictEqual(run.status, 0);
+    assert.ok(fs.existsSync(summaryPath));
+    const summary = fs.readFileSync(summaryPath, "utf8");
+    assert.match(summary, /PR description validation failed/);
+    assert.match(summary, /## Changes/);
+    assert.match(run.stderr, /^::error title=PR description::/m);
+  } finally {
+    if (fs.existsSync(summaryPath)) fs.unlinkSync(summaryPath);
+  }
 });
 
 console.log("");
