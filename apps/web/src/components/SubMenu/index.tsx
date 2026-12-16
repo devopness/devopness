@@ -18,7 +18,7 @@ import { useLocation, type NavigateFn } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
-import { getColor } from 'src/helpers/theme'
+import { getColor, getFont } from 'src/helpers/theme'
 import type { ValidPathSegment } from 'src/utils/joinPaths'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/typeGuards'
@@ -796,7 +796,9 @@ function SubMenu({
     },
     {
       label: 'Discord Community',
-      url: import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD ?? 'https://discord.com/invite/5KphsWxHeJ',
+      url:
+        import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD ??
+        'https://discord.com/invite/5KphsWxHeJ',
       icon: 'discord',
       tooltip: 'Chat with the community in real time',
     },
@@ -826,6 +828,7 @@ function SubMenu({
           <span
             style={{
               fontWeight: 500,
+              fontFamily: getFont('roboto'),
               color: 'blue.800',
               fontSize: '14px',
               marginBottom: '8px',
@@ -844,7 +847,7 @@ function SubMenu({
                 isExternalUrl
                 target="_blank"
                 rel="noopener noreferrer"
-                hideExternalUrlIcon={false}
+                hideExternalUrlIcon
                 style={{
                   display: 'block',
                   marginRight: 'auto',
@@ -858,14 +861,7 @@ function SubMenu({
                     gap: '8px',
                   }}
                 >
-                  <Icon
-                    name={option.icon}
-                    size={13}
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {option.label}
-                  </span>
+                  <span>{option.label}</span>
                   <Icon
                     name="openInNewWindow"
                     aria-hidden="true"
@@ -877,6 +873,7 @@ function SubMenu({
           <span
             style={{
               fontWeight: 500,
+              fontFamily: getFont('roboto'),
               color: 'blue.800',
               fontSize: '14px',
               marginTop: '16px',
@@ -896,7 +893,7 @@ function SubMenu({
                 isExternalUrl
                 target="_blank"
                 rel="noopener noreferrer"
-                hideExternalUrlIcon={false}
+                hideExternalUrlIcon
                 style={{
                   display: 'block',
                   marginRight: 'auto',
@@ -915,25 +912,20 @@ function SubMenu({
                     size={13}
                     aria-hidden="true"
                   />
-                  <span>
-                    {option.label}
-                    {option.tooltip && (
-                      <span
-                        style={{
-                          marginLeft: '8px',
-                          fontSize: '12px',
-                          color: 'inherit',
-                          fontWeight: 'normal',
-                        }}
-                      >
-                        {option.tooltip}
-                      </span>
-                    )}
-                  </span>
+                  <span>{option.label}</span>
                   <Icon
                     name="openInNewWindow"
                     aria-hidden="true"
                   />
+                </div>
+                <div
+                  style={{
+                    marginLeft: '21px',
+                    fontSize: '12px',
+                    fontWeight: 'normal',
+                  }}
+                >
+                  {option.tooltip}
                 </div>
               </NavigationLink>
             </Tooltip>
