@@ -385,6 +385,7 @@ function ProgressViewerTable({
               return {
                 ...targetRow,
                 subRows: [],
+                actionTargetId: subRowsTargetSteps[0].actionTargetId,
                 resource_id: subRowsTargetSteps[0].resource_id,
                 order: subRowsTargetSteps[0].order,
               }
@@ -398,12 +399,12 @@ function ProgressViewerTable({
     }, [openedAction])
 
   const customSubRowInjection = (row: TableRow<ProgressViewerTableData>) => {
-    const { resource_id, order } = row.original
-    if (resource_id && order) {
+    const { actionTargetId, order } = row.original
+    if (actionTargetId && order) {
       return (
         <ActionLogViewer
           actionId={openedAction?.id}
-          targetId={resource_id}
+          targetId={actionTargetId}
           order={order}
         />
       )

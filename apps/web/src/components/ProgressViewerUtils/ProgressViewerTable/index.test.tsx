@@ -6,7 +6,13 @@ import { ProgressViewerTable } from '.'
 
 const mockShouldExpandLogsByDefault = jest.fn()
 
-const mockUseLog = jest.fn((..._args: unknown[]) => ({ data: undefined }))
+interface MockLogData {
+  data?: { step?: { output?: string } }
+}
+
+const mockUseLog = jest.fn((..._args: unknown[]): MockLogData => ({
+  data: undefined,
+}))
 
 jest.mock('src/services/hooks/log', () => ({
   useLog: (...args: unknown[]) => mockUseLog(...args),
@@ -20,7 +26,9 @@ jest.mock('./ProgressViewerDrawer', () => ({
 
 jest.mock('src/utils/LoggerUtils', () => ({
   __esModule: true,
-  default: () => <div data-testid="action-log" />,
+  default: ({ text }: { text?: string }) => (
+    <div data-testid="action-log">{text}</div>
+  ),
 }))
 
 jest.mock('src/utils/shouldExpandActionLogsByDefault', () => ({
@@ -437,6 +445,11 @@ describe('ProgressViewerTable', () => {
 
   it('loads each open LOG panel independently', async () => {
     mockShouldExpandLogsByDefault.mockReturnValue(false)
+    mockUseLog.mockImplementation(
+      (_actionId: unknown, targetId: unknown, order: unknown) => ({
+        data: { step: { output: `log ${targetId}-${order}` } },
+      })
+    )
     const { container } = render(<ProgressViewerTable action={action} />)
     const body = container.querySelector('tbody') as HTMLElement
 
@@ -448,8 +461,8 @@ describe('ProgressViewerTable', () => {
     fireEvent.click(within(body).getAllByRole('button', { name: /LOG/ })[1])
 
     await waitFor(() => {
-      expect(mockUseLog).toHaveBeenCalledWith(1, 10, 1)
-      expect(mockUseLog).toHaveBeenCalledWith(1, 10, 2)
+      expect(within(body).getByText('log 10-1')).toBeInTheDocument()
+      expect(within(body).getByText('log 10-2')).toBeInTheDocument()
     })
   })
 })
