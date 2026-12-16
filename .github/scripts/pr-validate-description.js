@@ -64,7 +64,24 @@ function validatePrDescription(body) {
   return { ok: true };
 }
 
-function stripHtmlComments(text) {
+function openFence(line) {
+  const indent = /^( {0,3})/.exec(line);
+  const rest = line.slice(indent[1].length);
+  const backtickOpen = /^(`{3,})([^`]*)$/.exec(rest);
+  if (backtickOpen) return { char: "`", len: backtickOpen[1].length };
+  const tildeOpen = /^(~{3,})(.*)$/.exec(rest);
+  if (tildeOpen) return { char: "~", len: tildeOpen[1].length };
+  return null;
+}
+
+function closesFence(line, open) {
+  const indent = /^( {0,3})/.exec(line);
+  const rest = line.slice(indent[1].length);
+  const ch = open.char === "`" ? "`" : "~";
+  return new RegExp(`^${ch}{${open.len},}\\s*$`).test(rest);
+}
+
+function stripHtmlCommentMarkers(text) {
   let stripped = text;
   let previous;
   do {
@@ -74,6 +91,41 @@ function stripHtmlComments(text) {
   return stripped
     .replace(/<!--[\s\S]*$/g, "")
     .replace(/(?:-->|--!>)/g, "");
+}
+
+function stripHtmlComments(text) {
+  const lines = text.split(/\r?\n/);
+  const output = [];
+  let fence = null;
+  let outsideFence = [];
+
+  const flushOutside = () => {
+    if (outsideFence.length === 0) return;
+    const cleaned = stripHtmlCommentMarkers(outsideFence.join("\n"));
+    output.push(...cleaned.split(/\r?\n/));
+    outsideFence = [];
+  };
+
+  for (const line of lines) {
+    if (fence) {
+      output.push(line);
+      if (closesFence(line, fence)) fence = null;
+      continue;
+    }
+
+    const opened = openFence(line);
+    if (opened) {
+      flushOutside();
+      output.push(line);
+      fence = opened;
+      continue;
+    }
+
+    outsideFence.push(line);
+  }
+
+  flushOutside();
+  return output.join("\n");
 }
 
 function parseSections(text) {
@@ -86,23 +138,6 @@ function parseSections(text) {
   const flush = () => {
     sections.set(currentHeading, buffer.join("\n").trim());
     buffer.length = 0;
-  };
-
-  const openFence = (line) => {
-    const indent = /^( {0,3})/.exec(line);
-    const rest = line.slice(indent[1].length);
-    const backtickOpen = /^(`{3,})([^`]*)$/.exec(rest);
-    if (backtickOpen) return { char: "`", len: backtickOpen[1].length };
-    const tildeOpen = /^(~{3,})(.*)$/.exec(rest);
-    if (tildeOpen) return { char: "~", len: tildeOpen[1].length };
-    return null;
-  };
-
-  const closesFence = (line, open) => {
-    const indent = /^( {0,3})/.exec(line);
-    const rest = line.slice(indent[1].length);
-    const ch = open.char === "`" ? "`" : "~";
-    return new RegExp(`^${ch}{${open.len},}\\s*$`).test(rest);
   };
 
   for (const line of lines) {

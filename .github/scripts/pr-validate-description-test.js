@@ -55,6 +55,13 @@ test("stripHtmlComments clears markers a single pass can leave behind", () => {
   assert.ok(visible.includes("a") && visible.includes("b"));
 });
 
+test("stripHtmlComments keeps fenced commands that mention comment syntax", () => {
+  const input = ["```shell", "grep -F '<!--' page.html", "```", "## Risks"].join("\n");
+  const visible = stripHtmlComments(input);
+  assert.ok(visible.includes("grep -F '<!--' page.html"));
+  assert.ok(visible.includes("## Risks"));
+});
+
 test("valid full body passes", () => {
   const result = validatePrDescription(fixture.validFull);
   assert.strictEqual(result.ok, true);
