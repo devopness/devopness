@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum ApiTokenStatus {
-    Active = 'active',
-    Expired = 'expired',
-    Revoked = 'revoked'
-}
+export const ApiTokenStatus = {
+    Active: 'active',
+    Expired: 'expired',
+    Revoked: 'revoked'
+} as const;
+
+/**
+ * Values of ApiTokenStatus.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ApiTokenStatus.Active
+ * and its string value both type-check.
+ */
+export type ApiTokenStatus = (typeof ApiTokenStatus)[keyof typeof ApiTokenStatus];
 
 

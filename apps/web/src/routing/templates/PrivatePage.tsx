@@ -55,11 +55,11 @@ import getBreadCrumbTooltipTitle from 'src/utils/getBreadCrumbTooltipTitle'
 
 import Header from '../../components/Header'
 import Avatar from '../wrappers/RouterNavigate/Avatar'
-import { BannerErrorBoundaryFallback } from './BannerErrorBoundary'
-import { BannerNotFound } from './BannerNotFound'
-import { BannerServerError } from './BannerServerError'
+import { BannerErrorBoundaryFallback } from 'src/components/Banners/BannerErrorBoundary'
+import { BannerNotFound } from 'src/components/Banners/BannerNotFound'
+import { BannerServerError } from 'src/components/Banners/BannerServerError'
 import { BannerServiceUnavailable } from './BannerServiceUnavailable'
-import { BannerUpgradePlan } from './BannerUpgradePlan'
+import { BannerUpgradePlan } from 'src/components/Banners/BannerUpgradePlan'
 import {
   AppTopBar,
   AppTopBarBrandSlot,

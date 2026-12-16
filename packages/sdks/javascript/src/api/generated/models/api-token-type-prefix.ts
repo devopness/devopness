@@ -18,9 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum ApiTokenTypePrefix {
-    Pat = 'devopness_pat',
-    Proj = 'devopness_proj'
-}
+export const ApiTokenTypePrefix = {
+    Pat: 'devopness_pat',
+    Proj: 'devopness_proj'
+} as const;
+
+/**
+ * Values of ApiTokenTypePrefix.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ApiTokenTypePrefix.Pat
+ * and its string value both type-check.
+ */
+export type ApiTokenTypePrefix = (typeof ApiTokenTypePrefix)[keyof typeof ApiTokenTypePrefix];
 
 

@@ -120,11 +120,12 @@ function BuildingStep({
             name="pattern"
             rules={{ required: true }}
             defaultValue=""
-            render={({ field }) => (
+            render={({ field, fieldState }) => (
               <CronExpressionEditor
                 value={field.value || ''}
                 options={frequencyOptions}
                 setInputValue={field.onChange}
+                fieldError={fieldState.error}
                 controllerProps={{
                   name: field.name,
                   onBlur: field.onBlur,

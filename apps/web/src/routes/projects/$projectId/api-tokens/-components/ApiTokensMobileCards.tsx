@@ -8,7 +8,7 @@ import {
   TokenStatus,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -98,6 +98,7 @@ export function ApiTokensMobileCards({
         },
       ],
       viewDetailsHref: `/projects/${projectId}/api-tokens/${token.id}`,
+      viewDetailsLinkAs: Link,
       actions:
         token.status !== 'revoked' ? (
           <Button

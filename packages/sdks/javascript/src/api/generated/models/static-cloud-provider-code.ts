@@ -18,13 +18,23 @@
  * @export
  * @enum {string}
  */
-export enum StaticCloudProviderCode {
-    Aws = 'aws',
-    Azure = 'azure',
-    Digitalocean = 'digitalocean',
-    Gcp = 'gcp',
-    Hetzner = 'hetzner',
-    SelfHosted = 'self-hosted'
-}
+export const StaticCloudProviderCode = {
+    Aws: 'aws',
+    Azure: 'azure',
+    Digitalocean: 'digitalocean',
+    Gcp: 'gcp',
+    Hetzner: 'hetzner',
+    SelfHosted: 'self-hosted'
+} as const;
+
+/**
+ * Values of StaticCloudProviderCode.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * StaticCloudProviderCode.Aws
+ * and its string value both type-check.
+ */
+export type StaticCloudProviderCode = (typeof StaticCloudProviderCode)[keyof typeof StaticCloudProviderCode];
 
 

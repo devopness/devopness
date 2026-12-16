@@ -18,8 +18,18 @@
  * @export
  * @enum {string}
  */
-export enum SubnetType {
-    Public = 'public'
-}
+export const SubnetType = {
+    Public: 'public'
+} as const;
+
+/**
+ * Values of SubnetType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * SubnetType.Public
+ * and its string value both type-check.
+ */
+export type SubnetType = (typeof SubnetType)[keyof typeof SubnetType];
 
 

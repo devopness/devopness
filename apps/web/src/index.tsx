@@ -8,7 +8,7 @@ import 'normalize.css'
 import { RouterProvider } from '@tanstack/react-router'
 import { ContextProviders } from 'src/context'
 import iconLoader from 'src/helpers/iconLoader'
-import { BannerErrorBoundaryFallback } from 'src/routing/templates/BannerErrorBoundary'
+import { BannerErrorBoundaryFallback } from 'src/components/Banners/BannerErrorBoundary'
 import { router } from 'src/tanstack-router'
 import styled from 'styled-components'
 

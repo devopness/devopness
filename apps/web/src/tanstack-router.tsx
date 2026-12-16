@@ -1,6 +1,6 @@
 import { createRouter } from '@tanstack/react-router'
 import { routeTree } from 'src/routes/-routeTree.gen'
-import { BannerNotFoundContent as BannerNotFound } from 'src/routing/templates/BannerNotFound'
+import { BannerNotFoundContent as BannerNotFound } from 'src/components/Banners/BannerNotFound'
 
 /**
  * We instantiate and export the `router` as a singleton in a dedicated file

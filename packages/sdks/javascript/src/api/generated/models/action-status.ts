@@ -18,14 +18,24 @@
  * @export
  * @enum {string}
  */
-export enum ActionStatus {
-    Pending = 'pending',
-    Waiting = 'waiting',
-    Skipped = 'skipped',
-    Queued = 'queued',
-    InProgress = 'in-progress',
-    Completed = 'completed',
-    Failed = 'failed'
-}
+export const ActionStatus = {
+    Pending: 'pending',
+    Waiting: 'waiting',
+    Skipped: 'skipped',
+    Queued: 'queued',
+    InProgress: 'in-progress',
+    Completed: 'completed',
+    Failed: 'failed'
+} as const;
+
+/**
+ * Values of ActionStatus.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ActionStatus.Pending
+ * and its string value both type-check.
+ */
+export type ActionStatus = (typeof ActionStatus)[keyof typeof ActionStatus];
 
 

@@ -18,8 +18,18 @@
  * @export
  * @enum {string}
  */
-export enum HookSecretAlgorithm {
-    Sha256 = 'sha256'
-}
+export const HookSecretAlgorithm = {
+    Sha256: 'sha256'
+} as const;
+
+/**
+ * Values of HookSecretAlgorithm.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * HookSecretAlgorithm.Sha256
+ * and its string value both type-check.
+ */
+export type HookSecretAlgorithm = (typeof HookSecretAlgorithm)[keyof typeof HookSecretAlgorithm];
 
 

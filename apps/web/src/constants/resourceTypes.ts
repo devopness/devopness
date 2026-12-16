@@ -286,10 +286,7 @@ function formatResourceTypePluralToGetEnvironmentResponse(
  *
  * @see src/utils/resourceType/index.ts:isResourceTypePlural
  */
-const resourceTypePluralOptions = [
-  ...Object.values(SdkModels.ResourceType),
-  'credential',
-]
+const resourceTypePluralOptions = Object.values(SdkModels.ResourceType)
   .map((resourceType) =>
     resourceType !== 'deployment' ? `${resourceType}s` : undefined
   )

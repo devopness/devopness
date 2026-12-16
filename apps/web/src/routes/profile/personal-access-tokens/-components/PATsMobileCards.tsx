@@ -4,6 +4,7 @@ import {
   ResourceDataCardList,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
+import { Link } from '@tanstack/react-router'
 import { getTextContent } from 'src/utils/getTextContent'
 
 interface PersonalAccessTokensMobileCardsProps {
@@ -40,6 +41,7 @@ export function PersonalAccessTokensMobileCards({
         { label: 'Created At', value: token.created_at },
       ],
       viewDetailsHref: `/profile/personal-access-tokens/${token.id}`,
+      viewDetailsLinkAs: Link,
       actions: token.revoke ? (
         <ActionsContainer>{token.revoke}</ActionsContainer>
       ) : undefined,
