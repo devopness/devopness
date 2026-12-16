@@ -14,8 +14,8 @@ jobs:
     name: Import auto generated models
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v7
         with:

@@ -169,8 +169,9 @@ function createStaticServer(root) {
       response.writeHead(200, { "content-type": contentType(file) });
       response.end(await readFile(file));
     } catch (error) {
+      console.error(error);
       response.writeHead(500, { "content-type": "text/plain" });
-      response.end(error instanceof Error ? error.message : String(error));
+      response.end("internal error");
     }
   });
 }
@@ -427,7 +428,7 @@ function visibleText(html) {
     "&#39;": "'",
   };
   return body
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, " ")
+    .replace(/<script[\s\S]*?<\/script\b[^>]*>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&(?:amp|lt|gt|nbsp|quot|#39);/g, (entity) => entities[entity])
     .replace(/\s+/g, " ")

@@ -48,6 +48,13 @@ console.log("pr-validate-description tests");
 console.log("─".repeat(50));
 console.log("");
 
+test("stripHtmlComments clears markers a single pass can leave behind", () => {
+  const visible = stripHtmlComments("a <!-- <!-- --> --> b");
+  assert.ok(!visible.includes("<!--"));
+  assert.ok(!visible.includes("-->"));
+  assert.ok(visible.includes("a") && visible.includes("b"));
+});
+
 test("valid full body passes", () => {
   const result = validatePrDescription(fixture.validFull);
   assert.strictEqual(result.ok, true);

@@ -11,6 +11,7 @@ jobs:
   triage:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
     steps:
       - uses: github/issue-labeler@v3.5 #May not be the latest version
