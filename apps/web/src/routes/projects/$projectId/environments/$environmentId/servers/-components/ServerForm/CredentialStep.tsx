@@ -50,13 +50,9 @@ type CredentialStepFormData = {
 
 type CredentialStepProps = {
   organizationSlug?: string
-  onCredentialUnavailableChange: (isUnavailable: boolean) => void
 }
 
-function CredentialStep({
-  organizationSlug,
-  onCredentialUnavailableChange,
-}: CredentialStepProps) {
+function CredentialStep({ organizationSlug }: CredentialStepProps) {
   const urlSearchParams = new URL(location.href).searchParams
   const credentialId = int(urlSearchParams.get('credential-id'))
   const { projectId, environmentId } = useParams({ strict: false })
@@ -209,10 +205,6 @@ function CredentialStep({
   const shouldDisableCredentialSelector =
     !shouldEnableCredentialInput || shouldShowNoLinkedCredentialBanner
 
-  useEffect(() => {
-    onCredentialUnavailableChange(shouldShowNoLinkedCredentialBanner)
-  }, [onCredentialUnavailableChange, shouldShowNoLinkedCredentialBanner])
-
   if (credential_id?.value === 'add-credential') {
     return (
       <Redirect
@@ -281,15 +273,27 @@ function CredentialStep({
       <Controller
         control={control}
         render={({ field, fieldState }) => (
-          <Select<NonNullable<CredentialStepFormData['credential_id']>['value']>
-            options={credentialOptions}
-            error={fieldState.error ?? formState.errors?.credential_id}
-            isClearable
-            isReadOnly={isDefined(credential)}
-            isDisabled={shouldDisableCredentialSelector}
-            shouldAutoSelectSingleOption={shouldEnableCredentialInput}
-            {...field}
-          />
+          <>
+            <Select<
+              NonNullable<CredentialStepFormData['credential_id']>['value']
+            >
+              options={credentialOptions}
+              error={fieldState.error ?? formState.errors?.credential_id}
+              isClearable
+              isReadOnly={isDefined(credential)}
+              isDisabled={shouldDisableCredentialSelector}
+              shouldAutoSelectSingleOption={shouldEnableCredentialInput}
+              {...field}
+            />
+            <input
+              hidden
+              name={field.name}
+              value={field.value?.value ?? ''}
+              readOnly
+              aria-hidden="true"
+            />
+            {/* Keep a named DOM field so MultiStepForm validates this step before advancing. */}
+          </>
         )}
         key="credential_id"
         name="credential_id"

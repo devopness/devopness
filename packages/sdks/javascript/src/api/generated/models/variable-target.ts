@@ -18,22 +18,32 @@
  * @export
  * @enum {string}
  */
-export enum VariableTarget {
-    MyCnf = 'my-cnf',
-    NewrelicInfraYml = 'newrelic-infra-yml',
-    NginxHttpServer = 'nginx-http-server',
-    NginxHttp = 'nginx-http',
-    NginxMain = 'nginx-main',
-    OsEnvVar = 'os-env-var',
-    PhpCliPhpIni = 'php-cli_php-ini',
-    PhpFpmPhpFpmConf = 'php-fpm_php-fpm-conf',
-    PhpFpmPhpIni = 'php-fpm_php-ini',
-    PhpFpmPoolDWwwConf = 'php-fpm_pool-d-www-conf',
-    RedisConf = 'redis-conf',
-    ResourceConfigFile = 'resource-config-file',
-    ResourceSymlink = 'resource-symlink',
-    SupervisordConf = 'supervisord-conf',
-    SysctlConf = 'sysctl-conf'
-}
+export const VariableTarget = {
+    MyCnf: 'my-cnf',
+    NewrelicInfraYml: 'newrelic-infra-yml',
+    NginxHttpServer: 'nginx-http-server',
+    NginxHttp: 'nginx-http',
+    NginxMain: 'nginx-main',
+    OsEnvVar: 'os-env-var',
+    PhpCliPhpIni: 'php-cli_php-ini',
+    PhpFpmPhpFpmConf: 'php-fpm_php-fpm-conf',
+    PhpFpmPhpIni: 'php-fpm_php-ini',
+    PhpFpmPoolDWwwConf: 'php-fpm_pool-d-www-conf',
+    RedisConf: 'redis-conf',
+    ResourceConfigFile: 'resource-config-file',
+    ResourceSymlink: 'resource-symlink',
+    SupervisordConf: 'supervisord-conf',
+    SysctlConf: 'sysctl-conf'
+} as const;
+
+/**
+ * Values of VariableTarget.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * VariableTarget.MyCnf
+ * and its string value both type-check.
+ */
+export type VariableTarget = (typeof VariableTarget)[keyof typeof VariableTarget];
 
 

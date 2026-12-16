@@ -6,6 +6,24 @@ import {
   sidebarWidthCSSValue,
 } from '../../constants/sidebar'
 import { getColor, getFont } from '../../helpers/theme'
+import { Link } from '@tanstack/react-router'
+
+export const SidebarNavLabelLink = styled(Link)`
+  padding: 0 10px;
+  min-height: 30px;
+  gap: 5px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  outline: none;
+  background: none;
+  border: none;
+
+  &:focus-visible {
+    outline: 2px solid ${getColor('blue.500')};
+    outline-offset: 2px;
+  }
+`
 
 export const SidebarArea = styled.aside<{
   $collapsed: boolean
@@ -164,7 +182,7 @@ export const SidebarSectionLabel = styled.span<{ $collapsed: boolean }>`
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: ${getColor('slate.450')};
-  margin: 10px 8px 4px;
+  margin: 10px 8px 8px;
   padding-left: 0;
   visibility: ${({ $collapsed }) => ($collapsed ? 'hidden' : 'visible')};
   user-select: ${({ $collapsed }) => ($collapsed ? 'none' : 'auto')};
@@ -174,10 +192,6 @@ export const SidebarNavList = styled.nav`
   display: flex;
   flex-direction: column;
   gap: 0;
-
-  & + & {
-    margin-top: 6px;
-  }
 
   & > * {
     display: flex;
@@ -228,6 +242,7 @@ export const SidebarNavLink = styled.div<{
   cursor: pointer;
   text-decoration: none;
   box-sizing: border-box;
+  margin-bottom: 3px;
 
   &:hover {
     background: ${getColor('slate.300')};
@@ -330,6 +345,7 @@ export const SidebarRecentPlaceRow = styled.div<{ $active: boolean }>`
   background: ${({ $active }) => ($active ? getColor('slate.300') : 'transparent')};
   cursor: pointer;
   box-sizing: border-box;
+  margin-bottom: 3px;
 
   &:hover {
     background: ${getColor('slate.300')};

@@ -18,9 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum ActionTriggerType {
-    Hook = 'hook',
-    Manual = 'manual'
-}
+export const ActionTriggerType = {
+    Hook: 'hook',
+    Manual: 'manual'
+} as const;
+
+/**
+ * Values of ActionTriggerType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ActionTriggerType.Hook
+ * and its string value both type-check.
+ */
+export type ActionTriggerType = (typeof ActionTriggerType)[keyof typeof ActionTriggerType];
 
 

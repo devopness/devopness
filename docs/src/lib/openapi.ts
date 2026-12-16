@@ -8,7 +8,7 @@ import {
   openapiPlugin,
   openapiSource,
 } from "fumadocs-openapi/server";
-import { apiRefCollection } from "fumadocs-mdx:collections/server";
+import { apiRefCollection } from "@/lib/collections";
 
 import { acronymSpacingPlugin } from "@/lib/page-tree";
 

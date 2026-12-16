@@ -18,12 +18,22 @@
  * @export
  * @enum {string}
  */
-export enum PipelineStepRunnerName {
-    Composer = 'composer',
-    Custom = 'custom',
-    Npm = 'npm',
-    Pip = 'pip',
-    Yarn = 'yarn'
-}
+export const PipelineStepRunnerName = {
+    Composer: 'composer',
+    Custom: 'custom',
+    Npm: 'npm',
+    Pip: 'pip',
+    Yarn: 'yarn'
+} as const;
+
+/**
+ * Values of PipelineStepRunnerName.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * PipelineStepRunnerName.Composer
+ * and its string value both type-check.
+ */
+export type PipelineStepRunnerName = (typeof PipelineStepRunnerName)[keyof typeof PipelineStepRunnerName];
 
 

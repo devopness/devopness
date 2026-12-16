@@ -18,20 +18,30 @@
  * @export
  * @enum {string}
  */
-export enum ResourceType {
-    Application = 'application',
-    Credential = 'credential',
-    Cronjob = 'cronjob',
-    Daemon = 'daemon',
-    Deployment = 'deployment',
-    Network = 'network',
-    NetworkRule = 'network-rule',
-    Server = 'server',
-    Service = 'service',
-    SshKey = 'ssh-key',
-    SslCertificate = 'ssl-certificate',
-    Subnet = 'subnet',
-    VirtualHost = 'virtual-host'
-}
+export const ResourceType = {
+    Application: 'application',
+    Credential: 'credential',
+    Cronjob: 'cronjob',
+    Daemon: 'daemon',
+    Deployment: 'deployment',
+    Network: 'network',
+    NetworkRule: 'network-rule',
+    Server: 'server',
+    Service: 'service',
+    SshKey: 'ssh-key',
+    SslCertificate: 'ssl-certificate',
+    Subnet: 'subnet',
+    VirtualHost: 'virtual-host'
+} as const;
+
+/**
+ * Values of ResourceType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ResourceType.Application
+ * and its string value both type-check.
+ */
+export type ResourceType = (typeof ResourceType)[keyof typeof ResourceType];
 
 

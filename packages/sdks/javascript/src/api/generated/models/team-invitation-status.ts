@@ -18,12 +18,22 @@
  * @export
  * @enum {string}
  */
-export enum TeamInvitationStatus {
-    Accepted = 'accepted',
-    Expired = 'expired',
-    Pending = 'pending',
-    Rejected = 'rejected',
-    Active = 'active'
-}
+export const TeamInvitationStatus = {
+    Accepted: 'accepted',
+    Expired: 'expired',
+    Pending: 'pending',
+    Rejected: 'rejected',
+    Active: 'active'
+} as const;
+
+/**
+ * Values of TeamInvitationStatus.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * TeamInvitationStatus.Accepted
+ * and its string value both type-check.
+ */
+export type TeamInvitationStatus = (typeof TeamInvitationStatus)[keyof typeof TeamInvitationStatus];
 
 

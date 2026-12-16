@@ -18,19 +18,29 @@
  * @export
  * @enum {string}
  */
-export enum ActionType {
-    CheckProvisioned = 'check_provisioned',
-    Configure = 'configure',
-    Delete = 'delete',
-    Deploy = 'deploy',
-    GetStatus = 'get_status',
-    Provision = 'provision',
-    Reload = 'reload',
-    Remove = 'remove',
-    Restart = 'restart',
-    RotateKey = 'rotate_key',
-    Start = 'start',
-    Stop = 'stop'
-}
+export const ActionType = {
+    CheckProvisioned: 'check_provisioned',
+    Configure: 'configure',
+    Delete: 'delete',
+    Deploy: 'deploy',
+    GetStatus: 'get_status',
+    Provision: 'provision',
+    Reload: 'reload',
+    Remove: 'remove',
+    Restart: 'restart',
+    RotateKey: 'rotate_key',
+    Start: 'start',
+    Stop: 'stop'
+} as const;
+
+/**
+ * Values of ActionType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ActionType.CheckProvisioned
+ * and its string value both type-check.
+ */
+export type ActionType = (typeof ActionType)[keyof typeof ActionType];
 
 

@@ -2,9 +2,15 @@
 Tests for the DevopnessClientConfig class
 """
 
+import subprocess  # ruff:ignore[suspicious-subprocess-import]
+import sys
+import textwrap
 import unittest
+from importlib.metadata import PackageNotFoundError, version
+from unittest import mock
 
 from devopness import DevopnessClientConfig
+from devopness.client_config import get_user_agent
 from devopness.core.sdk_error import DevopnessSdkError
 
 
@@ -72,10 +78,64 @@ class TestDevopnessClientConfig(unittest.TestCase):
             "\nHint: Make sure the 'base_url' includes the correct protocol, e.g., 'https://api.devopness.com'.",
         )
 
+    def test_get_user_agent_uses_installed_package_version(self) -> None:
+        user_agent = get_user_agent()
+
+        installed_version = version("devopness")
+        self.assertIn(
+            f"devopness-sdk-python/{installed_version}",
+            user_agent,
+        )
+
+    def test_get_user_agent_falls_back_without_package_metadata(self) -> None:
+        with mock.patch(
+            "devopness.client_config.version",
+            side_effect=PackageNotFoundError("devopness"),
+        ):
+            user_agent = get_user_agent()
+
+        self.assertIn("devopness-sdk-python/unknown", user_agent)
+
+    def test_sdk_imports_and_constructs_without_package_metadata(self) -> None:
+        """
+        Simulates a source checkout where the 'devopness' distribution
+        metadata is unavailable: the SDK must still import and construct
+        its client configuration instead of raising at import time.
+        """
+
+        script = textwrap.dedent(
+            """
+            from unittest import mock
+            from importlib.metadata import PackageNotFoundError
+
+            with mock.patch(
+                "importlib.metadata.version",
+                side_effect=PackageNotFoundError("devopness"),
+            ):
+                import devopness
+
+                config = devopness.DevopnessClientConfig()
+                assert "devopness-sdk-python/unknown" in config.headers["User-Agent"]
+            """
+        )
+
+        result = subprocess.run(  # ruff:ignore[subprocess-without-shell-equals-true]
+            [sys.executable, "-c", script],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(
+            result.returncode,
+            0,
+            f"SDK failed to import without package metadata:\n{result.stderr}",
+        )
+
     def test_use_of_api_token_should_disable_auto_refresh_token(self) -> None:
         with self.assertWarns(UserWarning) as cm:
             config = DevopnessClientConfig(
-                api_token="devopness_api_token",  # ruff:ignore[hardcoded-password-func-arg]
+                api_token="devopness_api_token",  # ruff:ignore[hardcoded-password-argument]
                 auto_refresh_token=True,
             )
 

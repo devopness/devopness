@@ -7,7 +7,7 @@ import {
   ViewDetailsContent,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 
 interface TeamMembershipsMobileCardsProps {
@@ -93,6 +93,7 @@ export function TeamMembershipsMobileCards({
       prefixBackgroundColor,
       items,
       viewDetailsHref: `/@${orgUrlSlug}/teams/${teamKey}`,
+      viewDetailsLinkAs: Link,
       actions: (
         <Button
           icon="unlink"

@@ -24,14 +24,13 @@ import type { Icon } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
 import type { useAction } from 'src/services/hooks/action'
-import { useLog } from 'src/services/hooks/log'
+import { preloadActionLog } from 'src/services/hooks/log'
 import { isActionStatusFinished } from 'src/utils/isActionStatusFinished'
-import { joinPaths } from 'src/utils/joinPaths'
-import LoggerUtils from 'src/utils/LoggerUtils'
 import { shouldExpandLogsByDefault } from 'src/utils/shouldExpandActionLogsByDefault'
 import { formatDateTime, formatDurationTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/typeGuards'
 
+import { ActionLogViewer } from './ActionLogViewer'
 import ProgressViewerDrawer from './ProgressViewerDrawer'
 import { DrawerContainer, FlexContainer } from './styled'
 
@@ -46,11 +45,6 @@ interface ProgressViewerTableProps {
 enum RowTypes {
   Row = 'row',
   SubRow = 'subrow',
-}
-
-interface LogReference {
-  targetId: number
-  order: number
 }
 
 interface ProgressViewerTableData {
@@ -87,13 +81,6 @@ interface ProgressViewerTableData {
   tableId?: string
 }
 
-interface ActionLog {
-  actionLogActionId: number
-  actionTargetId: number
-  actionStepOrder: number
-  actionLogOutput: string
-}
-
 function getInitiallyExpandedRows(
   rows: readonly ProgressViewerTableData[]
 ): Record<string, boolean> {
@@ -113,6 +100,56 @@ function getInitiallyExpandedRows(
 
   visitRows(rows)
   return expandedRows
+}
+
+/**
+ * Expansion state kept across polls so rows the user toggled stay that way.
+ */
+interface ExpansionState {
+  /** Action the current rows belong to; a change resets previous toggles. */
+  actionId: number | undefined
+  /** Last memoized defaults object, compared by identity to detect new polling data. */
+  defaultRows: Record<string, boolean>
+  /** Open rows are kept here so a poll cannot overwrite a manual toggle. */
+  rows: Record<string, boolean>
+}
+
+/**
+ * Resolves the next expansion state from fresh action data. Returns the same
+ * object when nothing changed so the caller can skip a render-phase update.
+ *
+ * @param expansion - Current state, including the rows the user toggled manually.
+ * @param actionId - Id of the action whose rows are displayed.
+ * @param defaultRows - Rows that should open by default for the current action data.
+ * @returns The unchanged state, or a copy with the new default rows applied.
+ */
+function resolveExpansion(
+  expansion: ExpansionState,
+  actionId: number | undefined,
+  defaultRows: Record<string, boolean>
+): ExpansionState {
+  // A different action owns different rows, so previous toggles no longer apply.
+  if (expansion.actionId !== actionId) {
+    return { actionId, defaultRows, rows: defaultRows }
+  }
+
+  // defaultRows comes from a memo keyed on the action data, so a new identity
+  // is the signal that polling produced rows with different default expansion.
+  if (expansion.defaultRows === defaultRows) {
+    return expansion
+  }
+
+  /** Work on a copy so React's current state object is never mutated during render. */
+  const rows = { ...expansion.rows }
+
+  Object.keys(defaultRows).forEach((rowId) => {
+    // Only open rows that just became expanded; the user may have toggled the others.
+    if (!expansion.defaultRows[rowId]) {
+      rows[rowId] = true
+    }
+  })
+
+  return { ...expansion, defaultRows, rows }
 }
 
 const lineColorByStatus = {
@@ -243,70 +280,10 @@ function Timer(
 function ProgressViewerTable({
   action: openedAction,
 }: ProgressViewerTableProps) {
-  const [actionLogStorage, setActionLogStorage] = useState<ActionLog[]>([])
   const [actionStatus, setActionStatus] = useState<SdkModels.ActionStatus>()
-
-  const [selectedLog, setSelectedLog] = useState<LogReference | null>(null)
 
   const hasRelatedActions =
     !!openedAction?.parent || (openedAction?.children.length ?? 0) > 0
-
-  const { data: openedActionStepLog } = useLog(
-    openedAction?.id,
-    selectedLog?.targetId,
-    selectedLog?.order
-  )
-
-  const findActionLogStep = useCallback(
-    (targetId: number, stepOrder: number): ActionLog | null => {
-      const actionLog = actionLogStorage.find(
-        ({ actionTargetId, actionStepOrder, actionLogActionId }) =>
-          actionTargetId === targetId &&
-          actionStepOrder === stepOrder &&
-          actionLogActionId === openedAction?.id
-      )
-
-      return actionLog || null
-    },
-    [actionLogStorage, openedAction]
-  )
-
-  const handleFetchActionStepLog = (
-    targetId: number,
-    actionStepOrder: number
-  ): void => {
-    const actionLogStep: ActionLog | null = findActionLogStep(
-      targetId,
-      actionStepOrder
-    )
-    if (actionLogStep === null) {
-      setSelectedLog({
-        targetId,
-        order: actionStepOrder,
-      })
-    }
-  }
-
-  const handleActionLogStorage = () => {
-    if (openedActionStepLog) {
-      const { target, step } = openedActionStepLog
-
-      setActionLogStorage((actionLogStorage: ActionLog[]) => {
-        if (target?.id && step?.order) {
-          return [
-            ...actionLogStorage,
-            {
-              actionLogActionId: Number(openedAction?.id),
-              actionTargetId: target.id,
-              actionStepOrder: step.order,
-              actionLogOutput: step?.output || '',
-            },
-          ]
-        }
-        return actionLogStorage
-      })
-    }
-  }
 
   const progressViewerTableData: ProgressViewerTableData[] | undefined =
     useMemo(() => {
@@ -408,6 +385,7 @@ function ProgressViewerTable({
               return {
                 ...targetRow,
                 subRows: [],
+                actionTargetId: subRowsTargetSteps[0].actionTargetId,
                 resource_id: subRowsTargetSteps[0].resource_id,
                 order: subRowsTargetSteps[0].order,
               }
@@ -421,27 +399,66 @@ function ProgressViewerTable({
     }, [openedAction])
 
   const customSubRowInjection = (row: TableRow<ProgressViewerTableData>) => {
-    const { resource_id, order } = row.original
-    if (resource_id && order) {
-      const stepLog = findActionLogStep(resource_id, order)
-      return <LoggerUtils text={stepLog?.actionLogOutput} />
+    const { actionTargetId, order } = row.original
+    if (actionTargetId && order) {
+      return (
+        <ActionLogViewer
+          actionId={openedAction?.id}
+          targetId={actionTargetId}
+          order={order}
+        />
+      )
     }
     return <div />
   }
 
-  const [expandedRows, setExpandedRows] = useState<Record<string, boolean>>(
-    () => getInitiallyExpandedRows(progressViewerTableData)
+  /**
+   * Default expansion for the current action data. Its identity is the signal
+   * that polling produced rows with different defaults.
+   */
+  const defaultExpandedRows = useMemo(
+    () => getInitiallyExpandedRows(progressViewerTableData),
+    [progressViewerTableData]
   )
 
+  /**
+   * Kept in state rather than derived on render so manual toggles survive polls.
+   */
+  const [expansion, setExpansion] = useState<ExpansionState>({
+    actionId: openedAction?.id,
+    defaultRows: defaultExpandedRows,
+    rows: defaultExpandedRows,
+  })
+
+  /**
+   * Expansion for this render; a different object means polling changed defaults.
+   */
+  const nextExpansion = resolveExpansion(
+    expansion,
+    openedAction?.id,
+    defaultExpandedRows
+  )
+
+  if (nextExpansion !== expansion) {
+    // TanStack reads `expanded` during render; an effect would leave new rows
+    // collapsed until reload, so apply polling changes in the same commit.
+    setExpansion(nextExpansion)
+  }
+
+  /**
+   * Keeps a user's choice stable across polls by changing only the clicked row.
+   *
+   * @param rowId - Id of the clicked row in the table's expanded map.
+   */
   const toggleExpandedRow = useCallback((rowId: string) => {
-    setExpandedRows((previousExpandedRows) => {
-      const nextExpandedRows = { ...previousExpandedRows }
+    setExpansion((previousExpansion) => {
+      const nextExpandedRows = { ...previousExpansion.rows }
       if (nextExpandedRows[rowId]) {
         delete nextExpandedRows[rowId]
       } else {
         nextExpandedRows[rowId] = true
       }
-      return nextExpandedRows
+      return { ...previousExpansion, rows: nextExpandedRows }
     })
   }, [])
 
@@ -569,7 +586,6 @@ function ProgressViewerTable({
           const targetWithoutSubRows = rowType === Row && subRows.length === 0
           const showLogButton = targetWithoutSubRows || rowType === SubRow
           const rowIsExpandedDefault = data.row.original.expanded
-          const actionTargetId = data.row.original.actionTargetId
 
           if (rowType === Row && (targetIsWaiting || data.row.getCanExpand())) {
             return (
@@ -597,9 +613,6 @@ function ProgressViewerTable({
                 icon={data.row.getIsExpanded() ? 'arrowUp' : 'arrowDown'}
                 onClick={(event) => {
                   event.stopPropagation()
-                  if (actionTargetId && order) {
-                    handleFetchActionStepLog(actionTargetId, order)
-                  }
                   toggleExpandedRow(data.row.id)
                 }}
                 disabled={
@@ -625,18 +638,12 @@ function ProgressViewerTable({
     }
   }, [setActionStatus, actionStatus, openedAction?.status])
 
-  useEffect(() => {
-    if (openedActionStepLog !== null) {
-      handleActionLogStorage()
-    }
-  }, [openedActionStepLog])
-
   /**
    * "Wow Effect"
    * > "The logs were loaded so fast, it's like they were already there"
    *
-   * This useEffect is used to fetch the logs for the target step of finished actions
-   * or for the failed steps from all targets.
+   * This effect preloads the logs for the target step of finished actions
+   * or for the failed steps from all targets, so opening a panel is instant.
    *
    * It's called only when the action is finished.
    */
@@ -669,7 +676,7 @@ function ProgressViewerTable({
       })
       .filter(isDefined)
       .forEach((step) => {
-        handleFetchActionStepLog(step.action_target_id, step.order)
+        preloadActionLog(openedAction.id, step.action_target_id, step.order)
       })
   }, [openedAction])
 
@@ -677,10 +684,6 @@ function ProgressViewerTable({
     progressViewerTableData && progressViewerTableData[0]?.subRows?.length === 0
       ? undefined
       : 'indented'
-
-  useEffect(() => {
-    setExpandedRows(getInitiallyExpandedRows(progressViewerTableData))
-  }, [openedAction?.id, progressViewerTableData.length])
 
   return (
     <FlexContainer>
@@ -698,7 +701,7 @@ function ProgressViewerTable({
           hoverColor={currentRoute().background}
           layout={layout}
           customSubRowInjection={customSubRowInjection}
-          state={{ expanded: expandedRows }}
+          state={{ expanded: expansion.rows }}
         />
       </DrawerContainer>
       <ProgressViewerDrawer

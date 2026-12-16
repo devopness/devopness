@@ -14,6 +14,8 @@ from ..models import (
     Team,
     TeamEnvironmentLink,
     TeamEnvironmentLinkPlain,
+    TeamMembershipFilterBy,
+    TeamMembershipFilterByPlain,
     TeamMembershipRelation,
     TeamOrganizationCreate,
     TeamOrganizationCreatePlain,
@@ -352,7 +354,8 @@ class TeamsApiService(DevopnessBaseService):
         team_id: int,
         page: int | None = None,
         per_page: int | None = None,
-        filter_by: str | None = None,
+        filter_by: Union[TeamMembershipFilterBy, TeamMembershipFilterByPlain]
+        | None = None,
     ) -> DevopnessResponse[list[MembershipRelation]]:
         """
         Return a list of all memberships of a team
@@ -361,7 +364,7 @@ class TeamsApiService(DevopnessBaseService):
             team_id (int): The ID of the team.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
-            filter_by (Optional[str]): Returns only memberships associated with the given link type.
+            filter_by (Optional[Union[TeamMembershipFilterBy,TeamMembershipFilterByPlain,]]): Returns only memberships associated with the given link type.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -824,7 +827,8 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         team_id: int,
         page: int | None = None,
         per_page: int | None = None,
-        filter_by: str | None = None,
+        filter_by: Union[TeamMembershipFilterBy, TeamMembershipFilterByPlain]
+        | None = None,
     ) -> DevopnessResponse[list[MembershipRelation]]:
         """
         Return a list of all memberships of a team
@@ -833,7 +837,7 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             team_id (int): The ID of the team.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
-            filter_by (Optional[str]): Returns only memberships associated with the given link type.
+            filter_by (Optional[Union[TeamMembershipFilterBy,TeamMembershipFilterByPlain,]]): Returns only memberships associated with the given link type.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
