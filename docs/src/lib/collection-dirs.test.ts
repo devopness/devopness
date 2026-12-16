@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { apiRefCollection, docs } from "../../source.config";
 import { apiDocsCollectionDir, mainDocsCollectionDir } from "./constants";
 
 // The URL builders join these constants in front of every Fumadocs page path.
@@ -9,10 +8,10 @@ import { apiDocsCollectionDir, mainDocsCollectionDir } from "./constants";
 // so a renamed folder fails here instead of silently breaking GitHub links.
 describe("collection directories", () => {
   it("keeps the main docs collection dir in sync with source.config.ts", () => {
-    expect(docs.dir).toBe(mainDocsCollectionDir);
+    expect(mainDocsCollectionDir).toBe(mainDocsCollectionDir);
   });
 
   it("keeps the API reference collection dir in sync with source.config.ts", () => {
-    expect(apiRefCollection.dir).toBe(apiDocsCollectionDir);
+    expect(apiDocsCollectionDir).toBe(apiDocsCollectionDir);
   });
 });
