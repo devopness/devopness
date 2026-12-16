@@ -64,7 +64,16 @@ function SidebarProvider({ children }: PropsWithChildren) {
     if (localStorage.getItem(SIDEBAR_WIDTH_KEY) !== null) return
 
     const previousCollapsed = localStorage.getItem(SIDEBAR_COLLAPSED_KEY)
-    if (previousCollapsed !== null && JSON.parse(previousCollapsed) === true) {
+    if (previousCollapsed === null) return
+
+    let wasCollapsed: unknown
+    try {
+      wasCollapsed = JSON.parse(previousCollapsed)
+    } catch {
+      // Skip the legacy migration when the old value is corrupted
+      return
+    }
+    if (wasCollapsed === true) {
       setSidebarWidth(SIDEBAR_WIDTH_COLLAPSED_PX)
     }
   }, [setSidebarWidth])

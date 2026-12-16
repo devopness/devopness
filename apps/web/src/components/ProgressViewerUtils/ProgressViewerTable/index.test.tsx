@@ -6,8 +6,17 @@ import { ProgressViewerTable } from '.'
 
 const mockShouldExpandLogsByDefault = jest.fn()
 
+interface MockLogData {
+  data?: { step?: { output?: string } }
+}
+
+const mockUseLog = jest.fn((..._args: unknown[]): MockLogData => ({
+  data: undefined,
+}))
+
 jest.mock('src/services/hooks/log', () => ({
-  useLog: () => ({ data: undefined }),
+  useLog: (...args: unknown[]) => mockUseLog(...args),
+  preloadActionLog: jest.fn(),
 }))
 
 jest.mock('./ProgressViewerDrawer', () => ({
@@ -17,7 +26,9 @@ jest.mock('./ProgressViewerDrawer', () => ({
 
 jest.mock('src/utils/LoggerUtils', () => ({
   __esModule: true,
-  default: () => <div data-testid="action-log" />,
+  default: ({ text }: { text?: string }) => (
+    <div data-testid="action-log">{text}</div>
+  ),
 }))
 
 jest.mock('src/utils/shouldExpandActionLogsByDefault', () => ({
@@ -104,6 +115,10 @@ const action = {
 } as unknown as SdkModels.Action
 
 describe('ProgressViewerTable', () => {
+  beforeEach(() => {
+    jest.clearAllMocks()
+  })
+
   it('initially expands every target row and disables its STEPS control', async () => {
     mockShouldExpandLogsByDefault.mockReturnValue(true)
     const { container } = render(<ProgressViewerTable action={action} />)
@@ -426,5 +441,41 @@ describe('ProgressViewerTable', () => {
       expect(within(body).getByText('Second target step')).toBeInTheDocument()
       expect(within(body).queryByText('Failed step')).toBeNull()
     })
+  })
+
+  it('loads each open LOG panel independently', async () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(false)
+    const logResponses = new Map<string, MockLogData>()
+    mockUseLog.mockImplementation(
+      (_actionId: unknown, targetId: unknown, order: unknown) =>
+        logResponses.get(`${targetId}-${order}`) ?? { data: undefined }
+    )
+    const { container, rerender } = render(
+      <ProgressViewerTable action={action} />
+    )
+    const body = container.querySelector('tbody') as HTMLElement
+
+    within(body)
+      .getAllByRole('button', { name: /STEPS/ })
+      .forEach((stepsButton) => fireEvent.click(stepsButton))
+
+    fireEvent.click(within(body).getAllByRole('button', { name: /LOG/ })[0])
+    fireEvent.click(within(body).getAllByRole('button', { name: /LOG/ })[1])
+
+    logResponses.set('10-1', {
+      data: { step: { output: 'first panel log' } },
+    })
+    rerender(<ProgressViewerTable action={action} />)
+
+    expect(within(body).getByText('first panel log')).toBeInTheDocument()
+    expect(within(body).queryByText('second panel log')).toBeNull()
+
+    logResponses.set('10-2', {
+      data: { step: { output: 'second panel log' } },
+    })
+    rerender(<ProgressViewerTable action={action} />)
+
+    expect(within(body).getByText('first panel log')).toBeInTheDocument()
+    expect(within(body).getByText('second panel log')).toBeInTheDocument()
   })
 })
