@@ -25,7 +25,7 @@ export const Route = createFileRoute(
   },
 })
 
-function RouteComponent() {
+export function RouteComponent() {
   const { isLoaded } = useAuth()
   const { projectId } = Route.useParams()
   const { data: project, isLoading: isProjectLoading } = useProject(projectId)

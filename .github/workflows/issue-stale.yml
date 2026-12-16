@@ -5,9 +5,16 @@ on:
   schedule:
     - cron: '0 15 * * *' # daily, at 3pm UTC
 
+permissions:
+  contents: read
+
 jobs:
   stale:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
     steps:
       - uses: actions/stale@v11
         with:
