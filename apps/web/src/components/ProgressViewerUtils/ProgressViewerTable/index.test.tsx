@@ -445,12 +445,14 @@ describe('ProgressViewerTable', () => {
 
   it('loads each open LOG panel independently', async () => {
     mockShouldExpandLogsByDefault.mockReturnValue(false)
+    const logResponses = new Map<string, MockLogData>()
     mockUseLog.mockImplementation(
-      (_actionId: unknown, targetId: unknown, order: unknown) => ({
-        data: { step: { output: `log ${targetId}-${order}` } },
-      })
+      (_actionId: unknown, targetId: unknown, order: unknown) =>
+        logResponses.get(`${targetId}-${order}`) ?? { data: undefined }
     )
-    const { container } = render(<ProgressViewerTable action={action} />)
+    const { container, rerender } = render(
+      <ProgressViewerTable action={action} />
+    )
     const body = container.querySelector('tbody') as HTMLElement
 
     within(body)
@@ -460,9 +462,20 @@ describe('ProgressViewerTable', () => {
     fireEvent.click(within(body).getAllByRole('button', { name: /LOG/ })[0])
     fireEvent.click(within(body).getAllByRole('button', { name: /LOG/ })[1])
 
-    await waitFor(() => {
-      expect(within(body).getByText('log 10-1')).toBeInTheDocument()
-      expect(within(body).getByText('log 10-2')).toBeInTheDocument()
+    logResponses.set('10-1', {
+      data: { step: { output: 'first panel log' } },
     })
+    rerender(<ProgressViewerTable action={action} />)
+
+    expect(within(body).getByText('first panel log')).toBeInTheDocument()
+    expect(within(body).queryByText('second panel log')).toBeNull()
+
+    logResponses.set('10-2', {
+      data: { step: { output: 'second panel log' } },
+    })
+    rerender(<ProgressViewerTable action={action} />)
+
+    expect(within(body).getByText('first panel log')).toBeInTheDocument()
+    expect(within(body).getByText('second panel log')).toBeInTheDocument()
   })
 })
