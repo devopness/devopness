@@ -5,6 +5,9 @@ on:
       - opened
       - synchronize
 
+permissions:
+  contents: read
+
 defaults:
   run:
     working-directory: packages/sdks/python
@@ -33,6 +36,8 @@ jobs:
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.changes == 'true' }}
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
 
     strategy:
       matrix:
