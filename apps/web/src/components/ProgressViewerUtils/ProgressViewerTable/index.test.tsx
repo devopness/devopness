@@ -1,14 +1,10 @@
-import '@testing-library/jest-dom'
 import { SdkModels } from '@devopness/sdk-js'
-import { fireEvent, render, within, waitFor } from 'tests-utils/custom-render'
+import { useLog } from 'src/services/hooks/log'
+import { render, screen, within } from 'tests-utils/custom-render'
 
 import { ProgressViewerTable } from '.'
 
-const mockShouldExpandLogsByDefault = jest.fn()
-
-jest.mock('src/services/hooks/log', () => ({
-  useLog: () => ({ data: undefined }),
-}))
+jest.mock('src/services/hooks/log')
 
 jest.mock('./ProgressViewerDrawer', () => ({
   __esModule: true,
@@ -17,241 +13,229 @@ jest.mock('./ProgressViewerDrawer', () => ({
 
 jest.mock('src/utils/LoggerUtils', () => ({
   __esModule: true,
-  default: () => <div data-testid="action-log" />,
+  default: ({ text }: { text?: string }) => <pre>{text ?? 'Loading...'}</pre>,
 }))
 
-jest.mock('src/utils/shouldExpandActionLogsByDefault', () => ({
-  shouldExpandLogsByDefault: (...args: unknown[]) =>
-    mockShouldExpandLogsByDefault(...args),
-}))
+const { Completed, Failed, InProgress, Skipped } = SdkModels.ActionStatus
+const timestamp = '2026-12-09T18:17:00Z'
 
-const action = {
-  id: 1,
-  status: SdkModels.ActionStatus.Completed,
-  resource: { id: 10 },
-  children: [],
-  parent: null,
-  targets: [
-    {
-      resource_type: 'server',
-      resource_id: 10,
-      resource_data: { hostname: 'server-1' },
-      total_steps: 2,
-      status: SdkModels.ActionStatus.Completed,
-      status_human_readable: 'Completed',
-      steps: [
-        {
-          id: 1,
-          action_target_id: 10,
-          order: 1,
-          name: 'Failed step',
-          status: SdkModels.ActionStatus.Failed,
-          status_human_readable: 'Failed',
-          started_at: null,
-          completed_at: null,
-          created_at: '',
-          updated_at: '',
-        },
-        {
-          id: 2,
-          action_target_id: 10,
-          order: 2,
-          name: 'Completed step',
-          status: SdkModels.ActionStatus.Completed,
-          status_human_readable: 'Completed',
-          started_at: null,
-          completed_at: null,
-          created_at: '',
-          updated_at: '',
-        },
-      ],
-    },
-    {
-      resource_type: 'server',
-      resource_id: 11,
-      resource_data: { hostname: 'server-2' },
-      total_steps: 2,
-      status: SdkModels.ActionStatus.Completed,
-      status_human_readable: 'Completed',
-      steps: [
-        {
-          id: 3,
-          action_target_id: 11,
-          order: 1,
-          name: 'Second target step',
-          status: SdkModels.ActionStatus.Completed,
-          status_human_readable: 'Completed',
-          started_at: null,
-          completed_at: null,
-          created_at: '',
-          updated_at: '',
-        },
-        {
-          id: 4,
-          action_target_id: 11,
-          order: 2,
-          name: 'Another second target step',
-          status: SdkModels.ActionStatus.Completed,
-          status_human_readable: 'Completed',
-          started_at: null,
-          completed_at: null,
-          created_at: '',
-          updated_at: '',
-        },
-      ],
-    },
-  ],
-} as unknown as SdkModels.Action
+const makeStep = (
+  targetId: number,
+  order: number,
+  name: string,
+  status: SdkModels.ActionStatus = Completed
+) => ({
+  id: order,
+  action_target_id: targetId,
+  order,
+  name,
+  status,
+  status_human_readable: status === Failed ? 'Failed' : 'Completed',
+  started_at: timestamp,
+  completed_at: '2026-12-09T18:18:00Z',
+})
+
+const makeTarget = (id: number, ...steps: ReturnType<typeof makeStep>[]) => ({
+  id,
+  resource_type: 'server',
+  resource_id: id + 100,
+  resource_data: { hostname: `server-${id}` },
+  status: Completed,
+  status_human_readable: 'Completed',
+  total_steps: steps.length,
+  steps,
+})
+
+const makeAction = (...targets: ReturnType<typeof makeTarget>[]) =>
+  ({
+    id: 1,
+    status: Completed,
+    resource: { id: 110 },
+    project: { id: 1 },
+    children: [],
+    parent: null,
+    targets,
+  }) as unknown as SdkModels.Action
+
+const mockUseLog = jest.mocked(useLog)
 
 describe('ProgressViewerTable', () => {
-  it('initially expands every target row and disables its STEPS control', async () => {
-    mockShouldExpandLogsByDefault.mockReturnValue(true)
-    const { container } = render(<ProgressViewerTable action={action} />)
+  beforeEach(() => {
+    mockUseLog.mockClear()
+    mockUseLog.mockImplementation(
+      (_actionId, targetId, order) =>
+        ({
+          data: {
+            step: { output: `Output for target ${targetId}, step ${order}` },
+          },
+          isLoading: false,
+        }) as ReturnType<typeof useLog>
+    )
+  })
 
-    await waitFor(() => {
-      const body = container.querySelector('tbody')
-      expect(body).toBeInTheDocument()
-    })
+  it('shows the timestamp, title, status and duration of a single-step event', () => {
+    render(
+      <ProgressViewerTable
+        action={makeAction(makeTarget(10, makeStep(10, 1, 'Deploy')))}
+      />
+    )
 
-    const body = container.querySelector('tbody')
-
-    const firstTargetRow = within(body as HTMLElement)
-      .getByText('server-1')
-      .closest('tr') as HTMLElement
-    const firstStepsButton = within(firstTargetRow).getByRole('button', {
-      name: /STEPS/,
-    })
-    expect(firstStepsButton).toBeInTheDocument()
-    expect(firstStepsButton).toHaveAccessibleName(/arrowUp icon STEPS/)
-    expect(firstStepsButton).toBeDisabled()
+    const row = screen.getByRole('row', { name: /Deploy.*Completed/ })
     expect(
-      within(body as HTMLElement).getByText('Failed step')
-    ).toBeInTheDocument()
+      within(row)
+        .getAllByRole('cell')
+        .map((cell) => cell.textContent)
+    ).toEqual([
+      'December 09, 2026, 18:17:00',
+      'Deploy · server-10',
+      'Completed',
+      '01:00',
+      '',
+    ])
+  })
 
-    const secondTargetRow = within(body as HTMLElement)
-      .getByText('server-2')
-      .closest('tr') as HTMLElement
-    const secondStepsButton = within(secondTargetRow).getByRole('button', {
-      name: /STEPS/,
+  it('lets users close and reopen a log that was expanded by default', async () => {
+    const { user } = render(
+      <ProgressViewerTable
+        action={makeAction(makeTarget(10, makeStep(10, 1, 'Deploy')))}
+      />
+    )
+    const toggle = screen.getByRole('button', {
+      name: 'Toggle logs for Deploy',
     })
-    expect(secondStepsButton).toBeInTheDocument()
-    expect(secondStepsButton).toBeDisabled()
+    const row = toggle.closest('tr')
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(row?.nextElementSibling).toHaveTextContent(
+      'Output for target 10, step 1'
+    )
+    expect(mockUseLog).toHaveBeenCalledWith(1, 10, 1)
+
+    toggle.focus()
+    await user.keyboard('{Enter}')
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByText('Output for target 10, step 1')).toBeNull()
+
+    await user.keyboard(' ')
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('Output for target 10, step 1')).toBeVisible()
+  })
+
+  it('keeps open logs independent across steps and targets', async () => {
+    const { user } = render(
+      <ProgressViewerTable
+        action={makeAction(
+          makeTarget(10, makeStep(10, 1, 'Prepare'), makeStep(10, 2, 'Deploy')),
+          makeTarget(20, makeStep(20, 1, 'Verify'))
+        )}
+      />
+    )
+
+    expect(screen.queryByRole('button', { name: /STEPS/ })).toBeNull()
+    expect(screen.getAllByRole('row')).toHaveLength(4)
+    await user.click(screen.getByText('server-20'))
+    const prepare = screen.getByRole('button', {
+      name: 'Toggle logs for Prepare',
+    })
+    const deploy = screen.getByRole('button', {
+      name: 'Toggle logs for Deploy',
+    })
+    const verify = screen.getByRole('button', {
+      name: 'Toggle logs for Verify',
+    })
+    expect(mockUseLog).not.toHaveBeenCalled()
+
+    await user.click(prepare)
+    await user.click(deploy)
+    await user.click(verify)
+
+    expect(prepare.closest('tr')?.nextElementSibling).toHaveTextContent(
+      'Output for target 10, step 1'
+    )
+    expect(deploy.closest('tr')?.nextElementSibling).toHaveTextContent(
+      'Output for target 10, step 2'
+    )
+    expect(verify.closest('tr')?.nextElementSibling).toHaveTextContent(
+      'Output for target 20, step 1'
+    )
+
+    await user.click(prepare)
+    expect(screen.queryByText('Output for target 10, step 1')).toBeNull()
+    expect(screen.getByText('Output for target 10, step 2')).toBeVisible()
+    expect(screen.getByText('Output for target 20, step 1')).toBeVisible()
+
+    await user.click(screen.getByText('Output for target 20, step 1'))
+    expect(screen.getByText('Output for target 20, step 1')).toBeVisible()
+  })
+
+  it('shows each server event directly and toggles its log from the row', async () => {
+    const { user } = render(
+      <ProgressViewerTable
+        action={makeAction(
+          makeTarget(10, makeStep(10, 1, 'Prepare'), makeStep(10, 2, 'Deploy'))
+        )}
+      />
+    )
+
+    expect(screen.getAllByRole('row')).toHaveLength(3)
+    expect(screen.queryByText('server-10')).toBeNull()
+    const row = screen.getByRole('row', { name: /Prepare/ })
+    const toggle = within(row).getByRole('button')
+    await user.click(within(row).getByText('Prepare'))
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('Output for target 10, step 1')).toBeVisible()
+
+    await user.click(row)
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByText('Output for target 10, step 1')).toBeNull()
+  })
+
+  it('initially opens a failed step log for a single target', () => {
+    render(
+      <ProgressViewerTable
+        action={makeAction(
+          makeTarget(
+            10,
+            makeStep(10, 1, 'Prepare'),
+            makeStep(10, 2, 'Deploy', Failed)
+          )
+        )}
+      />
+    )
+
     expect(
-      within(body as HTMLElement).getByText('Second target step')
-    ).toBeInTheDocument()
+      screen.getByRole('button', { name: 'Toggle logs for Prepare' })
+    ).toHaveAttribute('aria-expanded', 'false')
+    expect(
+      screen.getByRole('button', { name: 'Toggle logs for Deploy' })
+    ).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('Output for target 10, step 2')).toBeVisible()
   })
 
-  it('allows toggling a target row that is not expanded by default', async () => {
-    mockShouldExpandLogsByDefault.mockReturnValue(false)
-    const { container } = render(<ProgressViewerTable action={action} />)
+  it.each([InProgress, Skipped])(
+    'keeps the log control disabled for a %s step',
+    async (status) => {
+      const { user } = render(
+        <ProgressViewerTable
+          action={makeAction(makeTarget(10, makeStep(10, 1, 'Deploy', status)))}
+        />
+      )
 
-    const body = container.querySelector('tbody') as HTMLElement
-    const firstTargetRow = within(body)
-      .getByText('server-1')
-      .closest('tr') as HTMLElement
-    const stepsButton = within(firstTargetRow).getByRole('button', {
-      name: /STEPS/,
-    })
-
-    expect(stepsButton).not.toBeDisabled()
-    expect(within(body).queryByText('Failed step')).toBeNull()
-
-    fireEvent.click(stepsButton)
-    await waitFor(() => {
-      expect(within(body).getByText('Failed step')).toBeInTheDocument()
-    })
-
-    fireEvent.click(
-      within(firstTargetRow).getByRole('button', { name: /STEPS/ })
-    )
-    await waitFor(() => {
-      expect(within(body).queryByText('Failed step')).toBeNull()
-    })
-  })
-
-  it('does not expand a target row when clicking the row itself', () => {
-    mockShouldExpandLogsByDefault.mockReturnValue(false)
-    const { container } = render(<ProgressViewerTable action={action} />)
-
-    const body = container.querySelector('tbody') as HTMLElement
-    const firstTargetRow = within(body)
-      .getByText('server-1')
-      .closest('tr') as HTMLElement
-
-    fireEvent.click(firstTargetRow)
-
-    expect(within(body).queryByText('Failed step')).toBeNull()
-  })
-
-  it('initially expands a single-step LOG row and disables its control', async () => {
-    mockShouldExpandLogsByDefault.mockReturnValue(true)
-    const firstTarget = action.targets?.[0]
-    const firstStep = firstTarget?.steps?.[0]
-    if (!firstTarget || !firstStep) {
-      throw new Error('Expected the action fixture to include a target step')
+      const toggle = screen.getByRole('button', {
+        name: 'Toggle logs for Deploy',
+      })
+      expect(toggle).toBeDisabled()
+      if (status === InProgress)
+        await user.click(screen.getByRole('row', { name: /Deploy/ }))
+      expect(toggle).toHaveAttribute('aria-expanded', 'false')
+      expect(mockUseLog).not.toHaveBeenCalled()
     }
+  )
 
-    const singleTargetAction = {
-      ...action,
-      targets: [
-        {
-          ...firstTarget,
-          steps: [firstStep],
-        },
-      ],
-    } as unknown as SdkModels.Action
-    const { container } = render(
-      <ProgressViewerTable action={singleTargetAction} />
-    )
+  it('omits the log control for a target without steps', () => {
+    render(<ProgressViewerTable action={makeAction(makeTarget(10))} />)
 
-    await waitFor(() => {
-      expect(
-        within(container.querySelector('tbody') as HTMLElement).getByTestId(
-          'action-log'
-        )
-      ).toBeInTheDocument()
-    })
-
-    const body = container.querySelector('tbody') as HTMLElement
-    const logButton = within(body).getByRole('button', { name: /LOG/ })
-
-    expect(logButton).toBeDisabled()
-  })
-
-  it('allows toggling a single-step LOG row that is not expanded by default', async () => {
-    mockShouldExpandLogsByDefault.mockReturnValue(false)
-    const firstTarget = action.targets?.[0]
-    const firstStep = firstTarget?.steps?.[0]
-    if (!firstTarget || !firstStep) {
-      throw new Error('Expected the action fixture to include a target step')
-    }
-
-    const singleTargetAction = {
-      ...action,
-      targets: [
-        {
-          ...firstTarget,
-          steps: [firstStep],
-        },
-      ],
-    } as unknown as SdkModels.Action
-    const { container } = render(
-      <ProgressViewerTable action={singleTargetAction} />
-    )
-    const body = container.querySelector('tbody') as HTMLElement
-    const logButton = within(body).getByRole('button', { name: /LOG/ })
-
-    expect(within(body).queryByTestId('action-log')).toBeNull()
-    expect(logButton).not.toBeDisabled()
-
-    fireEvent.click(logButton)
-    await waitFor(() => {
-      expect(within(body).getByTestId('action-log')).toBeInTheDocument()
-    })
-
-    fireEvent.click(within(body).getByRole('button', { name: /LOG/ }))
-    await waitFor(() => {
-      expect(within(body).queryByTestId('action-log')).toBeNull()
-    })
+    expect(screen.queryByRole('button', { name: /Toggle logs/ })).toBeNull()
+    expect(mockUseLog).not.toHaveBeenCalled()
   })
 })

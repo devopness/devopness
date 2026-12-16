@@ -95,15 +95,19 @@ const loadingTableCells = {
   ],
   progress_viewer_table: [
     {
-      name: 'Servers',
-      rowVariation: TableLoadingRowVariation.CHECKBOX_EFFECT_WITH_BAR,
+      name: 'Timestamp',
+      rowVariation: TableLoadingRowVariation.BAR_EFFECT,
     },
     {
-      name: 'Duration',
-      rowVariation: TableLoadingRowVariation.ONE_BUTTON_EFFECT,
+      name: 'Event',
+      rowVariation: TableLoadingRowVariation.BAR_EFFECT,
     },
     {
       name: 'Status',
+      rowVariation: TableLoadingRowVariation.BAR_EFFECT,
+    },
+    {
+      name: 'Duration',
       rowVariation: TableLoadingRowVariation.BAR_EFFECT,
     },
     {
