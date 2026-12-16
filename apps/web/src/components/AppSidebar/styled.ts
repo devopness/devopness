@@ -193,10 +193,6 @@ export const SidebarNavList = styled.nav`
   flex-direction: column;
   gap: 0;
 
-  & + & {
-    margin-top: 6px;
-  }
-
   & > * {
     display: flex;
     width: 100%;
