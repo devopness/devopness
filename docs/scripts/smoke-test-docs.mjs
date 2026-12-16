@@ -14,9 +14,18 @@ import path from "node:path";
 
 import { getDocsCanonicalPrefix } from "./load-site-env.mjs";
 
-const buildRoot = path.resolve(process.cwd(), process.env.DOCS_SMOKE_BUILD_DIR ?? "out");
-const publicRoot = path.join(buildRoot, process.env.DOCS_SMOKE_PUBLIC_ROOT ?? "docs");
-const contentRoot = path.resolve(process.cwd(), process.env.DOCS_SMOKE_CONTENT_DIR ?? "docs");
+function resolvePathWithin(baseDir, ...segments) {
+  const base = path.resolve(baseDir);
+  const resolved = path.resolve(base, ...segments);
+  if (resolved !== base && !resolved.startsWith(`${base}${path.sep}`)) {
+    throw new Error(`Resolved path escapes ${base}`);
+  }
+  return resolved;
+}
+
+const buildRoot = resolvePathWithin(process.cwd(), process.env.DOCS_SMOKE_BUILD_DIR ?? "out");
+const publicRoot = resolvePathWithin(buildRoot, process.env.DOCS_SMOKE_PUBLIC_ROOT ?? "docs");
+const contentRoot = resolvePathWithin(process.cwd(), process.env.DOCS_SMOKE_CONTENT_DIR ?? "docs");
 const basePath = process.env.DOCS_SMOKE_BASE_PATH ?? "/docs";
 const seed = process.env.DOCS_SMOKE_SEED ?? process.env.GITHUB_SHA ?? "docs-smoke-v1";
 
@@ -168,13 +177,18 @@ function createStaticServer(root) {
 
 async function resolveFile(root, pathname) {
   const relative = pathname.replace(/^\/+/, "");
+  const segments = relative.split("/").filter((segment) => segment.length > 0);
+  if (segments.some((segment) => segment === "." || segment === "..")) {
+    return null;
+  }
+
   const candidates = relative
     ? [
-        path.join(root, relative),
-        path.join(root, `${relative}.html`),
-        path.join(root, relative, "index.html"),
+        resolvePathWithin(root, relative),
+        resolvePathWithin(root, `${relative}.html`),
+        resolvePathWithin(root, relative, "index.html"),
       ]
-    : [path.join(root, "index.html")];
+    : [resolvePathWithin(root, "index.html")];
 
   for (const candidate of candidates) {
     try {

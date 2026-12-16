@@ -17,6 +17,7 @@
  */
 const BRANCH_NAME = "feat/update-auto-generated-models";
 const PR_BASE_BRANCH = "main";
+const REPOSITORY_COMPONENT_PATTERN = /^[a-zA-Z0-9._-]+$/;
 // The generated diff cannot tell which SDK surfaces changed, so the PR asks
 // explicitly for a changeset instead of implying that one is unnecessary.
 const PR_BODY = [
@@ -56,6 +57,14 @@ function parseRepository() {
   }
 
   const [owner, repo] = repository.split("/", 2);
+
+  if (
+    !REPOSITORY_COMPONENT_PATTERN.test(owner) ||
+    !REPOSITORY_COMPONENT_PATTERN.test(repo)
+  ) {
+    throw new Error("GITHUB_REPOSITORY contains invalid owner or repo characters");
+  }
+
   return { owner, repo };
 }
 

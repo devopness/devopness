@@ -5,12 +5,13 @@ on:
     types: [opened, edited]
 
 permissions:
-  issues: write
   contents: read
 
 jobs:
   triage:
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
     steps:
       - uses: github/issue-labeler@v3.5 #May not be the latest version
         with:

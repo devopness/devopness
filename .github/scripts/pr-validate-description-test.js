@@ -14,6 +14,7 @@ const path = require("path");
 const {
   validatePrDescription,
   stripHtmlComments,
+  resolveGitHubEventPath,
 } = require("./pr-validate-description.js");
 
 const TEMPLATE_PATH = path.join(
@@ -223,6 +224,42 @@ test("empty body fails", () => {
   const result = validatePrDescription(fixture.emptyBody);
   assert.strictEqual(result.ok, false);
   assert.strictEqual(result.field, "PR description");
+});
+
+test("event path outside runner temp is rejected", () => {
+  const previousRunnerTemp = process.env.RUNNER_TEMP;
+  process.env.RUNNER_TEMP = path.join(__dirname, "runner-temp");
+  try {
+    assert.throws(
+      () => resolveGitHubEventPath("/etc/passwd"),
+      /outside the runner temp directory/,
+    );
+  } finally {
+    if (previousRunnerTemp === undefined) {
+      delete process.env.RUNNER_TEMP;
+    } else {
+      process.env.RUNNER_TEMP = previousRunnerTemp;
+    }
+  }
+});
+
+test("event path inside runner temp resolves", () => {
+  const runnerTemp = path.join(__dirname, "runner-temp-event");
+  const eventFile = path.join(runnerTemp, "event.json");
+  const previousRunnerTemp = process.env.RUNNER_TEMP;
+  fs.mkdirSync(runnerTemp, { recursive: true });
+  fs.writeFileSync(eventFile, "{}");
+  process.env.RUNNER_TEMP = runnerTemp;
+  try {
+    assert.strictEqual(resolveGitHubEventPath(eventFile), path.resolve(eventFile));
+  } finally {
+    fs.rmSync(runnerTemp, { recursive: true, force: true });
+    if (previousRunnerTemp === undefined) {
+      delete process.env.RUNNER_TEMP;
+    } else {
+      process.env.RUNNER_TEMP = previousRunnerTemp;
+    }
+  }
 });
 
 console.log("");

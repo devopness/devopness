@@ -215,7 +215,7 @@ function normalizePlaceholderAnswer(text) {
   normalized = normalized.replace(/^\d+\.\s+/, "");
 
   for (let iteration = 0; iteration < 3; iteration += 1) {
-    const wrapped = /^([*_`])(.+)$/.exec(normalized);
+    const wrapped = /^([*_`])(.+)\1$/.exec(normalized);
     if (!wrapped) break;
     normalized = wrapped[2].trim();
   }
@@ -265,11 +265,36 @@ function isEffectivelyEmpty(text) {
   return stripHtmlComments(text).trim() === "";
 }
 
+/**
+ * Resolve the GitHub event payload path to a file under the runner temp directory.
+ *
+ * @param {string} eventPath - Value of `GITHUB_EVENT_PATH`.
+ * @returns {string} Absolute path safe to read.
+ */
+function resolveGitHubEventPath(eventPath) {
+  const resolvedPath = path.resolve(eventPath);
+  const runnerRoot = path.resolve(
+    process.env.RUNNER_TEMP || process.env.TEMP || process.env.TMPDIR || "/tmp",
+  );
+
+  if (
+    resolvedPath !== runnerRoot &&
+    !resolvedPath.startsWith(`${runnerRoot}${path.sep}`)
+  ) {
+    throw new Error(
+      "Refusing to read GitHub event payload outside the runner temp directory",
+    );
+  }
+
+  return resolvedPath;
+}
+
 function readBodyFromEnvironment() {
   if (process.env.PR_BODY != null) return process.env.PR_BODY;
   const eventPath = process.env.GITHUB_EVENT_PATH;
   if (eventPath) {
-    const event = JSON.parse(fs.readFileSync(eventPath, "utf8"));
+    const resolvedEventPath = resolveGitHubEventPath(eventPath);
+    const event = JSON.parse(fs.readFileSync(resolvedEventPath, "utf8"));
     return event.pull_request?.body ?? null;
   }
   const localBodyPath = path.join(__dirname, "tmp-pr-description-body.txt");
@@ -288,4 +313,8 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { validatePrDescription, stripHtmlComments };
+module.exports = {
+  validatePrDescription,
+  stripHtmlComments,
+  resolveGitHubEventPath,
+};

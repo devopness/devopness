@@ -5,6 +5,9 @@ on:
       - opened
       - synchronize
 
+permissions:
+  contents: read
+
 defaults:
   run:
     working-directory: packages/sdks/javascript
