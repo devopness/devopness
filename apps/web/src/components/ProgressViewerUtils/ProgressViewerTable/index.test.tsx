@@ -365,4 +365,66 @@ describe('ProgressViewerTable', () => {
       expect(within(body).queryByTestId('action-log')).toBeNull()
     })
   })
+
+  it('keeps a manual row choice when polling adds a default elsewhere', async () => {
+    mockShouldExpandLogsByDefault.mockImplementation(
+      ({ targetStatus }: { targetStatus?: SdkModels.ActionStatus }) =>
+        targetStatus === SdkModels.ActionStatus.InProgress
+    )
+
+    const firstTarget = action.targets?.[0]
+    const secondTarget = action.targets?.[1]
+    if (!firstTarget || !secondTarget) {
+      throw new Error('Expected the action fixture to include two targets')
+    }
+
+    const pendingAction = {
+      ...action,
+      status: SdkModels.ActionStatus.Pending,
+      targets: [
+        { ...firstTarget, status: SdkModels.ActionStatus.Waiting },
+        { ...secondTarget, status: SdkModels.ActionStatus.Pending },
+      ],
+    } as unknown as SdkModels.Action
+
+    const { container, rerender } = render(
+      <ProgressViewerTable action={pendingAction} />
+    )
+    const body = container.querySelector('tbody') as HTMLElement
+    const firstTargetRow = within(body)
+      .getByText('server-1')
+      .closest('tr') as HTMLElement
+
+    fireEvent.click(
+      within(firstTargetRow).getByRole('button', { name: /STEPS/ })
+    )
+    await waitFor(() => {
+      expect(within(body).getByText('Failed step')).toBeInTheDocument()
+    })
+
+    const expandedTargetRow = within(body)
+      .getByText('server-1')
+      .closest('tr') as HTMLElement
+    fireEvent.click(
+      within(expandedTargetRow).getByRole('button', { name: /STEPS/ })
+    )
+    await waitFor(() => {
+      expect(within(body).queryByText('Failed step')).toBeNull()
+    })
+
+    const polledAction = {
+      ...pendingAction,
+      targets: [
+        { ...firstTarget, status: SdkModels.ActionStatus.Waiting },
+        { ...secondTarget, status: SdkModels.ActionStatus.InProgress },
+      ],
+    } as unknown as SdkModels.Action
+
+    rerender(<ProgressViewerTable action={polledAction} />)
+
+    await waitFor(() => {
+      expect(within(body).getByText('Second target step')).toBeInTheDocument()
+      expect(within(body).queryByText('Failed step')).toBeNull()
+    })
+  })
 })

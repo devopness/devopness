@@ -123,7 +123,7 @@ interface ExpansionState {
   actionId: number | undefined
   /** Last memoized defaults object, compared by identity to detect new polling data. */
   defaultRows: Record<string, boolean>
-  /** Rows currently open, including manual toggles. */
+  /** Open rows are kept here so a poll cannot overwrite a manual toggle. */
   rows: Record<string, boolean>
 }
 
@@ -152,7 +152,7 @@ function resolveExpansion(
     return expansion
   }
 
-  /** Copy so new defaults can be applied without losing manual toggles. */
+  /** Work on a copy so React's current state object is never mutated during render. */
   const rows = { ...expansion.rows }
 
   Object.keys(defaultRows).forEach((rowId) => {
@@ -513,14 +513,13 @@ function ProgressViewerTable({
   }
 
   /**
-   * Toggles one row while leaving every other row's expansion untouched.
+   * Keeps a user's choice stable across polls by changing only the clicked row.
    *
    * @param rowId - Id of the clicked row in the table's expanded map.
    */
   const toggleExpandedRow = useCallback((rowId: string) => {
     setExpansion((previousExpansion) => {
       const nextExpandedRows = { ...previousExpansion.rows }
-      // Only the clicked row changes, so polls cannot undo the other toggles.
       if (nextExpandedRows[rowId]) {
         delete nextExpandedRows[rowId]
       } else {
