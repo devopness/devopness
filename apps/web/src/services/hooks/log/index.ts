@@ -1,1 +1,1 @@
-export { useLog } from './log'
+export { preloadActionLog, useLog } from './log'
