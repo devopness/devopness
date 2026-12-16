@@ -1,7 +1,6 @@
 import { defineDocs } from "fumadocs-mdx/macro";
 import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
 import { z } from "zod";
-import { apiDocsCollectionDir, mainDocsCollectionDir } from "./collection-dirs";
 
 const docsSchema = pageSchema.extend({
   intro: z.string().nullable().optional(),
@@ -23,7 +22,7 @@ const docsSchema = pageSchema.extend({
 });
 
 export const docs = defineDocs({
-  dir: mainDocsCollectionDir,
+  dir: "docs",
   docs: {
     files: ["**/*.md", "**/*.mdx", "!**/README.md", "!api/**"],
     schema: docsSchema,
@@ -37,7 +36,7 @@ export const docs = defineDocs({
 });
 
 export const apiRefCollection = defineDocs({
-  dir: apiDocsCollectionDir,
+  dir: "docs/api",
   docs: {
     files: ["**/*.md", "**/*.mdx"],
     schema: docsSchema,
