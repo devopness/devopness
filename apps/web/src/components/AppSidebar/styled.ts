@@ -18,6 +18,11 @@ export const SidebarNavLabelLink = styled(Link)`
   outline: none;
   background: none;
   border: none;
+
+  &:focus-visible {
+    outline: 2px solid ${getColor('blue.500')};
+    outline-offset: 2px;
+  }
 `
 
 export const SidebarArea = styled.aside<{

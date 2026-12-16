@@ -230,7 +230,10 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
     }
 
     return (
-      <SidebarNavLabelLink to={targetRoute}>
+      <SidebarNavLabelLink
+        to={targetRoute}
+        aria-label={label}
+      >
         <IconComponent
           name="arrowLeft"
           size={16}
