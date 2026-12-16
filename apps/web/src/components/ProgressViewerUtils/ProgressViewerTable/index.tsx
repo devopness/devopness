@@ -115,6 +115,56 @@ function getInitiallyExpandedRows(
   return expandedRows
 }
 
+/**
+ * Expansion state kept across polls so rows the user toggled stay that way.
+ */
+interface ExpansionState {
+  /** Action the current rows belong to; a change resets previous toggles. */
+  actionId: number | undefined
+  /** Last memoized defaults object, compared by identity to detect new polling data. */
+  defaultRows: Record<string, boolean>
+  /** Open rows are kept here so a poll cannot overwrite a manual toggle. */
+  rows: Record<string, boolean>
+}
+
+/**
+ * Resolves the next expansion state from fresh action data. Returns the same
+ * object when nothing changed so the caller can skip a render-phase update.
+ *
+ * @param expansion - Current state, including the rows the user toggled manually.
+ * @param actionId - Id of the action whose rows are displayed.
+ * @param defaultRows - Rows that should open by default for the current action data.
+ * @returns The unchanged state, or a copy with the new default rows applied.
+ */
+function resolveExpansion(
+  expansion: ExpansionState,
+  actionId: number | undefined,
+  defaultRows: Record<string, boolean>
+): ExpansionState {
+  // A different action owns different rows, so previous toggles no longer apply.
+  if (expansion.actionId !== actionId) {
+    return { actionId, defaultRows, rows: defaultRows }
+  }
+
+  // defaultRows comes from a memo keyed on the action data, so a new identity
+  // is the signal that polling produced rows with different default expansion.
+  if (expansion.defaultRows === defaultRows) {
+    return expansion
+  }
+
+  /** Work on a copy so React's current state object is never mutated during render. */
+  const rows = { ...expansion.rows }
+
+  Object.keys(defaultRows).forEach((rowId) => {
+    // Only open rows that just became expanded; the user may have toggled the others.
+    if (!expansion.defaultRows[rowId]) {
+      rows[rowId] = true
+    }
+  })
+
+  return { ...expansion, defaultRows, rows }
+}
+
 const lineColorByStatus = {
   row: (status: SdkModels.ActionStatus) => {
     switch (status) {
@@ -429,19 +479,53 @@ function ProgressViewerTable({
     return <div />
   }
 
-  const [expandedRows, setExpandedRows] = useState<Record<string, boolean>>(
-    () => getInitiallyExpandedRows(progressViewerTableData)
+  /**
+   * Default expansion for the current action data. Its identity is the signal
+   * that polling produced rows with different defaults.
+   */
+  const defaultExpandedRows = useMemo(
+    () => getInitiallyExpandedRows(progressViewerTableData),
+    [progressViewerTableData]
   )
 
+  /**
+   * Kept in state rather than derived on render so manual toggles survive polls.
+   */
+  const [expansion, setExpansion] = useState<ExpansionState>({
+    actionId: openedAction?.id,
+    defaultRows: defaultExpandedRows,
+    rows: defaultExpandedRows,
+  })
+
+  /**
+   * Expansion for this render; a different object means polling changed defaults.
+   */
+  const nextExpansion = resolveExpansion(
+    expansion,
+    openedAction?.id,
+    defaultExpandedRows
+  )
+
+  if (nextExpansion !== expansion) {
+    // TanStack reads `expanded` during render; an effect would leave new rows
+    // collapsed until reload, so apply polling changes in the same commit.
+    setExpansion(nextExpansion)
+  }
+
+  /**
+   * Keeps a user's choice stable across polls by changing only the clicked row.
+   *
+   * @param rowId - Id of the clicked row in the table's expanded map.
+   */
   const toggleExpandedRow = useCallback((rowId: string) => {
-    setExpandedRows((previousExpandedRows) => {
-      const nextExpandedRows = { ...previousExpandedRows }
+    setExpansion((previousExpansion) => {
+      const nextExpandedRows = { ...previousExpansion.rows }
       if (nextExpandedRows[rowId]) {
         delete nextExpandedRows[rowId]
       } else {
         nextExpandedRows[rowId] = true
       }
-      return nextExpandedRows
+      return { ...previousExpansion, rows: nextExpandedRows }
     })
   }, [])
 
@@ -678,10 +762,6 @@ function ProgressViewerTable({
       ? undefined
       : 'indented'
 
-  useEffect(() => {
-    setExpandedRows(getInitiallyExpandedRows(progressViewerTableData))
-  }, [openedAction?.id, progressViewerTableData.length])
-
   return (
     <FlexContainer>
       <DrawerContainer $active={hasRelatedActions}>
@@ -698,7 +778,7 @@ function ProgressViewerTable({
           hoverColor={currentRoute().background}
           layout={layout}
           customSubRowInjection={customSubRowInjection}
-          state={{ expanded: expandedRows }}
+          state={{ expanded: expansion.rows }}
         />
       </DrawerContainer>
       <ProgressViewerDrawer
