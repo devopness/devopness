@@ -1,4 +1,4 @@
-import { useMemo, useState, type MouseEvent } from 'react'
+import { useEffect, useMemo, useState, type MouseEvent } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import {
   IconButton,
@@ -15,12 +15,12 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import currentRoute from 'src/helpers/currentRoute'
 import { getColor } from 'src/helpers/theme'
 import type { useAction } from 'src/services/hooks/action'
-import { useLog } from 'src/services/hooks/log'
+import { preloadActionLog } from 'src/services/hooks/log'
 import { isActionStatusFinished } from 'src/utils/isActionStatusFinished'
-import LoggerUtils from 'src/utils/LoggerUtils'
 import { shouldExpandLogsByDefault } from 'src/utils/shouldExpandActionLogsByDefault'
 import { formatDateTime, formatDurationTime } from 'src/utils/timeFormatters'
 
+import { ActionLogViewer } from './ActionLogViewer'
 import ProgressViewerDrawer from './ProgressViewerDrawer'
 import { DrawerContainer, FlexContainer } from './styled'
 
@@ -83,7 +83,7 @@ function getEventRows(action: ProgressViewerTableProps['action']): EventRow[] {
         fixedLine: {
           activated: status === InProgress,
           lineBackgroundColor: getColor('blue.100'),
-          lineHoverColor: color
+          lineHoverColor: color,
         },
       }
     })
@@ -159,24 +159,6 @@ function Timer(
   )
 }
 
-function ActionStepLog({
-  actionId,
-  step,
-}: {
-  readonly actionId: number
-  readonly step: SdkModels.ActionStep
-}) {
-  const { data, isLoading } = useLog(
-    actionId,
-    step.action_target_id,
-    step.order
-  )
-
-  return (
-    <LoggerUtils text={isLoading ? undefined : (data?.step?.output ?? '')} />
-  )
-}
-
 function ProgressViewerTable({
   action: openedAction,
 }: ProgressViewerTableProps) {
@@ -184,6 +166,20 @@ function ProgressViewerTable({
     !!openedAction?.parent || (openedAction?.children.length ?? 0) > 0
 
   const events = useMemo(() => getEventRows(openedAction), [openedAction])
+  useEffect(() => {
+    if (!openedAction || !isActionStatusFinished(openedAction.status)) return
+
+    for (const { target, step, expanded } of events) {
+      if (!step || expanded || !isActionStatusFinished(step.status)) continue
+      if (
+        target.total_steps === 1 ||
+        step.status === SdkModels.ActionStatus.Failed
+      ) {
+        preloadActionLog(openedAction.id, step.action_target_id, step.order)
+      }
+    }
+  }, [openedAction, events])
+
   const [overrides, setOverrides] = useState<Record<string, boolean>>({})
   const expanded = Object.fromEntries(
     events.map((event) => [event.id, overrides[event.id] ?? event.expanded])
@@ -228,7 +224,7 @@ function ProgressViewerTable({
           } else {
             name = target.resource_type
           }
-          
+
           return (
             <TableCellWrapper
               value={
@@ -320,9 +316,10 @@ function ProgressViewerTable({
           hoverColor={currentRoute().background}
           customSubRowInjection={({ original: { step } }) =>
             openedAction && step && isActionStatusFinished(step.status) ? (
-              <ActionStepLog
+              <ActionLogViewer
                 actionId={openedAction.id}
-                step={step}
+                targetId={step.action_target_id}
+                order={step.order}
               />
             ) : null
           }

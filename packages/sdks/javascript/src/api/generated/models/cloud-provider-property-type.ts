@@ -18,11 +18,21 @@
  * @export
  * @enum {string}
  */
-export enum CloudProviderPropertyType {
-    String = 'string',
-    Text = 'text',
-    Integer = 'integer',
-    Boolean = 'boolean'
-}
+export const CloudProviderPropertyType = {
+    String: 'string',
+    Text: 'text',
+    Integer: 'integer',
+    Boolean: 'boolean'
+} as const;
+
+/**
+ * Values of CloudProviderPropertyType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * CloudProviderPropertyType.String
+ * and its string value both type-check.
+ */
+export type CloudProviderPropertyType = (typeof CloudProviderPropertyType)[keyof typeof CloudProviderPropertyType];
 
 

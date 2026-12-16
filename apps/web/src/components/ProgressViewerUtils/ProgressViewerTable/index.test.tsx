@@ -1,5 +1,5 @@
 import { SdkModels } from '@devopness/sdk-js'
-import { useLog } from 'src/services/hooks/log'
+import { preloadActionLog, useLog } from 'src/services/hooks/log'
 import { render, screen, within } from 'tests-utils/custom-render'
 
 import { ProgressViewerTable } from '.'
@@ -61,7 +61,7 @@ const mockUseLog = jest.mocked(useLog)
 
 describe('ProgressViewerTable', () => {
   beforeEach(() => {
-    mockUseLog.mockClear()
+    jest.clearAllMocks()
     mockUseLog.mockImplementation(
       (_actionId, targetId, order) =>
         ({
@@ -188,6 +188,53 @@ describe('ProgressViewerTable', () => {
     await user.click(row)
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByText('Output for target 10, step 1')).toBeNull()
+  })
+
+  it('shows new steps and opens failed logs without resetting manual toggles on polling', async () => {
+    const prepare = makeStep(10, 1, 'Prepare')
+    const running = makeStep(10, 2, 'Deploy', InProgress)
+    const { user, rerender } = render(
+      <ProgressViewerTable
+        action={makeAction(makeTarget(10, prepare, running))}
+      />
+    )
+    await user.click(screen.getByText('Prepare'))
+    expect(screen.queryByText('Output for target 10, step 2')).toBeNull()
+
+    const updated = makeTarget(
+      10,
+      prepare,
+      makeStep(10, 2, 'Deploy', Failed),
+      makeStep(10, 3, 'Cleanup')
+    )
+    rerender(<ProgressViewerTable action={makeAction(updated)} />)
+    expect(screen.getByText('Cleanup')).toBeVisible()
+    expect(screen.getByText('Output for target 10, step 1')).toBeVisible()
+    expect(screen.getByText('Output for target 10, step 2')).toBeVisible()
+
+    await user.click(screen.getByText('Deploy'))
+    rerender(<ProgressViewerTable action={makeAction(updated)} />)
+    expect(screen.queryByText('Output for target 10, step 2')).toBeNull()
+  })
+
+  it('preloads closed single-step and failed logs when the action finishes', () => {
+    const action = makeAction(
+      makeTarget(
+        10,
+        makeStep(10, 1, 'Prepare'),
+        makeStep(10, 2, 'Deploy', Failed)
+      ),
+      makeTarget(20, makeStep(20, 1, 'Verify'))
+    )
+    const { rerender } = render(
+      <ProgressViewerTable action={{ ...action, status: InProgress }} />
+    )
+    expect(preloadActionLog).not.toHaveBeenCalled()
+    rerender(<ProgressViewerTable action={action} />)
+    expect(preloadActionLog).toHaveBeenCalledTimes(2)
+    expect(preloadActionLog).toHaveBeenCalledWith(1, 10, 2)
+    expect(preloadActionLog).toHaveBeenCalledWith(1, 20, 1)
+    expect(mockUseLog).not.toHaveBeenCalled()
   })
 
   it('initially opens a failed step log for a single target', () => {

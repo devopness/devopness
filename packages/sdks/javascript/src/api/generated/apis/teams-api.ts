@@ -19,6 +19,7 @@ import { ApiError } from '../../generated/models';
 import { MembershipRelation } from '../../generated/models';
 import { Team } from '../../generated/models';
 import { TeamEnvironmentLink } from '../../generated/models';
+import { TeamMembershipFilterBy } from '../../generated/models';
 import { TeamMembershipRelation } from '../../generated/models';
 import { TeamOrganizationCreate } from '../../generated/models';
 import { TeamOrganizationLink } from '../../generated/models';
@@ -259,9 +260,9 @@ export class TeamsApiService extends ApiBaseService {
      * @param {number} teamId The ID of the team.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
-     * @param {string} [filterBy] Returns only memberships associated with the given link type.
+     * @param {TeamMembershipFilterBy} [filterBy] Returns only memberships associated with the given link type.
      */
-    public async listTeamMemberships(teamId: number, page?: number, perPage?: number, filterBy?: string): Promise<ApiResponse<Array<MembershipRelation>>> {
+    public async listTeamMemberships(teamId: number, page?: number, perPage?: number, filterBy?: TeamMembershipFilterBy): Promise<ApiResponse<Array<MembershipRelation>>> {
         if (teamId === null || teamId === undefined) {
             throw new ArgumentNullException('teamId', 'listTeamMemberships');
         }

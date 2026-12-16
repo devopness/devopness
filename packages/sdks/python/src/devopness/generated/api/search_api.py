@@ -6,8 +6,10 @@ Note:
     https://openapi-generator.tech
 """
 
+from typing import Union
+
 from .. import DevopnessBaseService, DevopnessBaseServiceAsync, DevopnessResponse
-from ..models import SearchResourceRelation
+from ..models import SearchResourceRelation, SearchResourceType, SearchResourceTypePlain
 from ..utils import parse_query_string
 
 
@@ -20,7 +22,10 @@ class SearchApiService(DevopnessBaseService):
         self,
         organization_id: str,
         q: str,
-        resource_type: str,
+        resource_type: Union[
+            SearchResourceType,
+            SearchResourceTypePlain,
+        ],
         page: int | None = None,
         per_page: int | None = None,
     ) -> DevopnessResponse[list[SearchResourceRelation]]:
@@ -30,7 +35,7 @@ class SearchApiService(DevopnessBaseService):
         Attributes:
             organization_id (str): The organization ID or URL Slug to search within.
             q (str): The search expression used to match resources. Must be at least 2 characters. Must not be greater than 255 characters.
-            resource_type (str): The resource family to search.
+            resource_type (Union[SearchResourceType,SearchResourceTypePlain,]): The resource family to search.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
@@ -69,7 +74,10 @@ class SearchApiServiceAsync(DevopnessBaseServiceAsync):
         self,
         organization_id: str,
         q: str,
-        resource_type: str,
+        resource_type: Union[
+            SearchResourceType,
+            SearchResourceTypePlain,
+        ],
         page: int | None = None,
         per_page: int | None = None,
     ) -> DevopnessResponse[list[SearchResourceRelation]]:
@@ -79,7 +87,7 @@ class SearchApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             organization_id (str): The organization ID or URL Slug to search within.
             q (str): The search expression used to match resources. Must be at least 2 characters. Must not be greater than 255 characters.
-            resource_type (str): The resource family to search.
+            resource_type (Union[SearchResourceType,SearchResourceTypePlain,]): The resource family to search.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 

@@ -23,7 +23,7 @@ parameters:
     example: environment
     required: false
     schema:
-      type: string
+      $ref: '#/components/schemas/TeamMembershipFilterBy'
   -
     in: path
     name: team_id

@@ -4,8 +4,14 @@
   - '(Documentation)'
 "scope: sdks":
   - 'SDK-'
+  - 'sdk-js:'
+  - 'sdk-python:'
 "scope: sdk-javascript":
   - '(SDK-JS)'
+  - 'sdk-js:'
+"scope: sdk-python":
+  - '(SDK-PY)'
+  - 'sdk-python:'
 "scope: web-app":
   - '(Devopness web app)'
 "scope: website":

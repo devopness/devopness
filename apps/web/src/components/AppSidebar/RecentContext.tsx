@@ -65,7 +65,7 @@ function RecentContext({
         route: `/projects/${project.id}`,
       }))
 
-  if (collapsed) return null
+  if (collapsed || recentPlaces.length === 0) return null
 
   return (
     <SidebarBody $collapsed={collapsed}>

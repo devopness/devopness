@@ -18,11 +18,21 @@
  * @export
  * @enum {string}
  */
-export enum NetworkRuleProtocol {
-    Any = 'any',
-    Icmp = 'icmp',
-    Tcp = 'tcp',
-    Udp = 'udp'
-}
+export const NetworkRuleProtocol = {
+    Any: 'any',
+    Icmp: 'icmp',
+    Tcp: 'tcp',
+    Udp: 'udp'
+} as const;
+
+/**
+ * Values of NetworkRuleProtocol.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * NetworkRuleProtocol.Any
+ * and its string value both type-check.
+ */
+export type NetworkRuleProtocol = (typeof NetworkRuleProtocol)[keyof typeof NetworkRuleProtocol];
 
 

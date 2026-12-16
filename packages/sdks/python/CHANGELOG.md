@@ -1,5 +1,81 @@
 # @devopness/sdk-python
 
+## 2.8.18
+
+### Patch Changes
+
+- [#4081](https://github.com/devopness/devopness/pull/4081) [`b70ebc7`](https://github.com/devopness/devopness/commit/b70ebc78799022452c450e88ad27786381ee49a2) Thanks [@pratik340](https://github.com/pratik340)! - The Python SDK now imports and constructs its client configuration even when installed package metadata is unavailable, using an `unknown` user-agent version fallback instead of raising.
+
+## 2.8.17
+
+### Patch Changes
+
+- [#4072](https://github.com/devopness/devopness/pull/4072) [`0850d98`](https://github.com/devopness/devopness/commit/0850d980ad453690ef532134b95d8d4b515b1016) Thanks [@devopness-automations](https://github.com/devopness-automations)! - The `status` filter on `ListActionsFilterParameter`, `ListEnvironmentActionsFilterParameter`, and `ListEnvironmentActionsByResourceTypeFilterParameter` now takes `ActionStatus` or one of its supported string values instead of any string, so unknown statuses are caught by type checkers before the request is sent. Replace arbitrary strings with `ActionStatus.QUEUED` or a supported literal such as `"queued"`.
+
+  ```py
+  from devopness.models import ActionStatus, ListActionsFilterParameter
+
+  actions = devopness.actions.list_actions(
+      filter=ListActionsFilterParameter(status=ActionStatus.QUEUED),
+  )
+  ```
+
+- [#4072](https://github.com/devopness/devopness/pull/4072) [`0850d98`](https://github.com/devopness/devopness/commit/0850d980ad453690ef532134b95d8d4b515b1016) Thanks [@devopness-automations](https://github.com/devopness-automations)! - `provider_code` and `provider_type` on `list_environment_credentials` and `list_organization_credentials` (sync and async) now take `ProviderCode`/`ProviderType` or their supported string values instead of arbitrary strings, so unsupported filters are caught by type checkers before the request is sent. Replace arbitrary strings with the matching enums or a supported literal such as `"aws"`.
+
+  ```py
+  from devopness.models import CloudProviderCode, ProviderType
+
+  credentials = devopness.credentials.list_environment_credentials(
+      environment_id,
+      provider_code=ProviderCode.AWS,
+      provider_type=ProviderType.CLOUD_PROVIDER,
+  )
+  ```
+
+- [#4072](https://github.com/devopness/devopness/pull/4072) [`0850d98`](https://github.com/devopness/devopness/commit/0850d980ad453690ef532134b95d8d4b515b1016) Thanks [@devopness-automations](https://github.com/devopness-automations)! - `filter_by` on `list_team_memberships` (sync and async) now takes `TeamMembershipFilterBy` or one of its supported string values instead of any string, so invalid link types are caught by type checkers before the request is sent. Replace arbitrary strings with `TeamMembershipFilterBy.PROJECT` or a supported literal such as `"project"`.
+
+  ```py
+  from devopness.models import TeamMembershipFilterBy
+
+  memberships = devopness.teams.list_team_memberships(
+      team_id,
+      filter_by=TeamMembershipFilterBy.PROJECT,
+  )
+  ```
+
+## 2.8.16
+
+### Patch Changes
+
+- [#4069](https://github.com/devopness/devopness/pull/4069) [`ccb70a0`](https://github.com/devopness/devopness/commit/ccb70a00a764665514c84b14e6b090e565771ff5) Thanks [@devopness-automations](https://github.com/devopness-automations)! - `resource_type` on `list_search_resources` (sync and async) now takes `SearchResourceType` or one of its supported string values instead of any string, so invalid search filters are caught by type checkers before the request is sent. Replace arbitrary strings with `SearchResourceType.PROJECT` or a supported literal such as `"project"`.
+
+  ```py
+  from devopness.models import SearchResourceType
+
+  results = devopness.search.list_search_resources(
+      organization_id,
+      "database",
+      SearchResourceType.PROJECT,
+  )
+  ```
+
+## 2.8.15
+
+### Patch Changes
+
+- [#4051](https://github.com/devopness/devopness/pull/4051) [`da61ddf`](https://github.com/devopness/devopness/commit/da61ddf7019b6afb8c882c040a40ec640b77911a) Thanks [@akysil](https://github.com/akysil)! - Python SDK contributors can find the lint, format, and unit test commands in the README's Development section without looking up the Makefile targets. For example, run `make test-unit` from `packages/sdks/python` to verify a local change.
+
+- [#4054](https://github.com/devopness/devopness/pull/4054) [`0677945`](https://github.com/devopness/devopness/commit/06779459f2e95c59041cdc4ec75416c9e58a9fbe) Thanks [@goat3101](https://github.com/goat3101)! - Support `with` on `DevopnessClient` and `async with` on `DevopnessClientAsync` so the underlying HTTP client is closed automatically when exiting the context block, including when an exception is raised.
+
+- [#4056](https://github.com/devopness/devopness/pull/4056) [`a76497a`](https://github.com/devopness/devopness/commit/a76497aa1762d779d18f567310bdf894b2755a17) Thanks [@flaviomartil](https://github.com/flaviomartil)! - Update the README examples to use `with` on `DevopnessClient` and `async with` on `DevopnessClientAsync` so the client is closed automatically when the block ends. Readers copying the examples no longer need a `try`/`finally` block with `close()` or `aclose()`. Existing code that closes the client manually continues to work, so no migration action is required.
+
+  ```py
+  with DevopnessClient(config) as devopness:
+      current_user = devopness.users.get_user_me()
+  ```
+
+- [#4067](https://github.com/devopness/devopness/pull/4067) [`0754c53`](https://github.com/devopness/devopness/commit/0754c534706d7680ccff6d26da22c9464610de47) Thanks [@shahmirerror](https://github.com/shahmirerror)! - PyPI users can now see Python 3.14 and 3.15 in the supported version list and open the SDK documentation, issues, and changelog from the project links. For example, select Documentation on the `devopness` PyPI page to read the Python SDK usage guide. No application changes are required.
+
 ## 2.8.14
 
 ### Patch Changes

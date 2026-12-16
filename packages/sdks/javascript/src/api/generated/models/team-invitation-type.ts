@@ -18,9 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum TeamInvitationType {
-    Private = 'private',
-    Public = 'public'
-}
+export const TeamInvitationType = {
+    Private: 'private',
+    Public: 'public'
+} as const;
+
+/**
+ * Values of TeamInvitationType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * TeamInvitationType.Private
+ * and its string value both type-check.
+ */
+export type TeamInvitationType = (typeof TeamInvitationType)[keyof typeof TeamInvitationType];
 
 
