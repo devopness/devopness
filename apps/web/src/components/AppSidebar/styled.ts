@@ -191,7 +191,6 @@ export const SidebarSectionLabel = styled.span<{ $collapsed: boolean }>`
 export const SidebarNavList = styled.nav`
   display: flex;
   flex-direction: column;
-  gap: 3px;
 
   & + & {
     margin-top: 6px;
@@ -246,6 +245,7 @@ export const SidebarNavLink = styled.div<{
   cursor: pointer;
   text-decoration: none;
   box-sizing: border-box;
+  margin-bottom: 3px;
 
   &:hover {
     background: ${getColor('slate.300')};
