@@ -47,7 +47,7 @@ function EnvironmentForm({
   const useFormMethods = useForm<FormData>()
   const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
     usePersistedLocalStorage('@project_on_boarding', 'false')
-  const projectOnBoarding = String(persistedProjectOnboarding).includes('true')
+  const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
   const isLoading = isEditRoute && isLoadingEnvironment
 

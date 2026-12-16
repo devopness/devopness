@@ -12,11 +12,15 @@ function usePersistedLocalStorage<T>(
 
     if (storageValue) {
       try {
-        return JSON.parse(storageValue)
+        const parsed: unknown = JSON.parse(storageValue)
+        // Valid JSON of another type (null, a string, an object) is as unusable as invalid JSON
+        if (parsed !== null && typeof parsed === typeof initialValue) {
+          return parsed as T
+        }
       } catch {
         // A corrupted or foreign value must not stop the page from rendering
-        return initialValue
       }
+      return initialValue
     }
     return initialValue
   })
