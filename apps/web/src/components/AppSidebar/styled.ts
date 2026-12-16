@@ -191,6 +191,7 @@ export const SidebarSectionLabel = styled.span<{ $collapsed: boolean }>`
 export const SidebarNavList = styled.nav`
   display: flex;
   flex-direction: column;
+  gap: 0;
 
   & + & {
     margin-top: 6px;
