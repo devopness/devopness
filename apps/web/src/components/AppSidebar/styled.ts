@@ -6,6 +6,19 @@ import {
   sidebarWidthCSSValue,
 } from '../../constants/sidebar'
 import { getColor, getFont } from '../../helpers/theme'
+import { Link } from '@tanstack/react-router'
+
+export const SidebarNavLabelLink = styled(Link)`
+  padding: 0 10px;
+  min-height: 30px;
+  gap: 5px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  outline: none;
+  background: none;
+  border: none;
+`
 
 export const SidebarArea = styled.aside<{
   $collapsed: boolean
@@ -164,7 +177,7 @@ export const SidebarSectionLabel = styled.span<{ $collapsed: boolean }>`
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: ${getColor('slate.450')};
-  margin: 10px 8px 4px;
+  margin: 10px 8px 8px;
   padding-left: 0;
   visibility: ${({ $collapsed }) => ($collapsed ? 'hidden' : 'visible')};
   user-select: ${({ $collapsed }) => ($collapsed ? 'none' : 'auto')};
@@ -173,7 +186,7 @@ export const SidebarSectionLabel = styled.span<{ $collapsed: boolean }>`
 export const SidebarNavList = styled.nav`
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 3px;
 
   & + & {
     margin-top: 6px;
@@ -314,7 +327,7 @@ export const SidebarNavText = styled.span`
 export const SidebarRecentPlaceList = styled.nav`
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 3px;
   min-width: 0;
   flex: 1;
 `

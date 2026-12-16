@@ -1,7 +1,12 @@
 import { Fragment } from 'react'
 import { IconComponent, Tooltip } from '@devopness/ui-react'
 import type { Icon as ValidIcon } from '@devopness/ui-react'
-import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useParams,
+} from '@tanstack/react-router'
 import { resourceTypeToIcon } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import {
@@ -17,6 +22,8 @@ import {
   SidebarNavLabel,
   SidebarNavLink,
   SidebarNavList,
+  SidebarSectionLabel,
+  SidebarNavLabelLink,
 } from './styled'
 
 type SidebarNavProps = {
@@ -205,48 +212,38 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
   if (!urlSlug && !isProjectRoute && !isEnvironmentRoute) return null
 
   const renderBackLink = () => {
-    if (!isProjectRoute && !isEnvironmentRoute) return null
-
     const targetRoute = isEnvironmentRoute
       ? `/projects/${projectId}`
       : `/@${urlSlug}`
 
     const label = isEnvironmentRoute ? 'Project' : 'Organization'
 
+    if (!isProjectRoute && !isEnvironmentRoute) {
+      return (
+        <SidebarSectionLabel
+          $collapsed={collapsed}
+          aria-hidden={collapsed}
+        >
+          {label}
+        </SidebarSectionLabel>
+      )
+    }
+
     return (
-      <SidebarNavLink
-        $active={false}
-        $collapsed={collapsed}
-        role="button"
-        tabIndex={0}
-        onClick={() => navigate({ to: targetRoute })}
-        // Keep keyboard parity with the button role so the parent link works with Enter and Space.
-        onKeyDown={(event) => {
-          if (event.key !== 'Enter' && event.key !== ' ') return
-          event.preventDefault()
-          event.currentTarget.click()
-        }}
-        aria-label={label}
-        style={collapsed ? { display: 'none' } : undefined}
-      >
-        <SidebarNavContent>
-          <SidebarNavLeadingSlot
-            $collapsed={collapsed}
-            aria-hidden={collapsed}
-          >
-            <IconComponent
-              name="arrowLeft"
-              size={18}
-            />
-          </SidebarNavLeadingSlot>
-          <SidebarNavLabel
-            $collapsed={collapsed}
-            style={{ display: collapsed ? 'none' : undefined }}
-          >
-            {label}
-          </SidebarNavLabel>
-        </SidebarNavContent>
-      </SidebarNavLink>
+      <SidebarNavLabelLink to={targetRoute}>
+        <IconComponent
+          name="arrowLeft"
+          size={16}
+        />
+
+        <SidebarSectionLabel
+          $collapsed={collapsed}
+          aria-hidden={collapsed}
+          style={{ margin: 0 }}
+        >
+          {label}
+        </SidebarSectionLabel>
+      </SidebarNavLabelLink>
     )
   }
 
@@ -406,7 +403,7 @@ function SidebarNav({ collapsed, urlSlug }: SidebarNavProps) {
 
   return (
     <SidebarBody $collapsed={collapsed}>
-      <div style={{ minHeight: '42px' }}>{renderBackLink()}</div>
+      {renderBackLink()}
       {isEnvironmentRoute
         ? renderEnvironmentNav()
         : isProjectRoute
