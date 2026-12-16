@@ -20,17 +20,4 @@ export default defineConfig({
       [remarkMentionLink, { docsRoot: docsContentDir }],
     ],
   },
-  plugins: [
-    {
-      name: "intro-to-description",
-      doc: {
-        frontmatter: (data: Record<string, unknown>) => {
-          if (data.intro && !data.description) {
-            data.description = data.intro;
-          }
-          return data;
-        },
-      },
-    },
-  ],
 });
