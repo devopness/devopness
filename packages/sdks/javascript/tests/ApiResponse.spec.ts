@@ -91,12 +91,30 @@ const buildResponse = (link?: string, perPage?: number): AxiosResponse<null> =>
 
 const pageLink = (page: number) => `https://test.com/path?page=${page}`;
 
+test("ApiResponse reads per_page from the request URL", () => {
+  const axiosResponse = {
+    data: null,
+    status: 200,
+    statusText: "OK",
+    config: {
+      url: "https://test.com/path?page=2&per_page=20",
+    } as AxiosRequestConfig,
+    headers: {
+      link: `<${pageLink(1)}>; rel="first", <${pageLink(1)}>; rel="prev", <${pageLink(3)}>; rel="next", <${pageLink(5)}>; rel="last"`,
+    },
+  } as AxiosResponse<null>;
+
+  const response = new ApiResponse<null>(axiosResponse);
+
+  expect(response.pagination.perPage).toBe(20);
+});
+
 test("ApiResponse exposes pagination on the first page", () => {
   const response = new ApiResponse<null>(
     buildResponse(
       `<${pageLink(1)}>; rel="first", <${pageLink(2)}>; rel="next", <${pageLink(5)}>; rel="last"`,
-      15
-    )
+      15,
+    ),
   );
 
   expect(response.pageCount).toBe(5);
@@ -111,8 +129,8 @@ test("ApiResponse exposes pagination on the first page", () => {
 test("ApiResponse exposes pagination on a middle page", () => {
   const response = new ApiResponse<null>(
     buildResponse(
-      `<${pageLink(1)}>; rel="first", <${pageLink(1)}>; rel="prev", <${pageLink(3)}>; rel="next", <${pageLink(5)}>; rel="last"`
-    )
+      `<${pageLink(1)}>; rel="first", <${pageLink(1)}>; rel="prev", <${pageLink(3)}>; rel="next", <${pageLink(5)}>; rel="last"`,
+    ),
   );
 
   expect(response.pagination).toEqual({
@@ -126,8 +144,8 @@ test("ApiResponse exposes pagination on a middle page", () => {
 test("ApiResponse exposes pagination on the last page", () => {
   const response = new ApiResponse<null>(
     buildResponse(
-      `<${pageLink(1)}>; rel="first", <${pageLink(4)}>; rel="prev", <${pageLink(5)}>; rel="last"`
-    )
+      `<${pageLink(1)}>; rel="first", <${pageLink(4)}>; rel="prev", <${pageLink(5)}>; rel="last"`,
+    ),
   );
 
   expect(response.pagination).toEqual({
@@ -140,7 +158,7 @@ test("ApiResponse exposes pagination on the last page", () => {
 
 test("ApiResponse exposes pagination on a single page", () => {
   const response = new ApiResponse<null>(
-    buildResponse(`<${pageLink(1)}>; rel="first", <${pageLink(1)}>; rel="last"`)
+    buildResponse(`<${pageLink(1)}>; rel="first", <${pageLink(1)}>; rel="last"`),
   );
 
   expect(response.pagination).toEqual({

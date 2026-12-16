@@ -39,7 +39,13 @@ export class ApiResponse<T> {
     const nextPage = Number(linkHeader?.next?.page) || undefined;
     const prevPage = Number(linkHeader?.prev?.page) || undefined;
     const requestParams = axiosResp.config?.params as { per_page?: number } | undefined;
-    const perPage = Number(requestParams?.per_page) || null;
+    const requestUrl = axiosResp.config?.url;
+    const perPageFromUrl = requestUrl
+      ? Number(new URL(requestUrl, "http://localhost").searchParams.get("per_page"))
+      : NaN;
+    // Generated services pass per_page in the request URL query, but custom
+    // callers may pass it in config.params: accept both.
+    const perPage = Number(requestParams?.per_page) || perPageFromUrl || null;
 
     let currentPage = lastPage;
     if (nextPage) {
