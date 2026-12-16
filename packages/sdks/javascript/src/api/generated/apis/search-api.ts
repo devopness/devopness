@@ -17,6 +17,7 @@ import { ArgumentNullException } from "../../../common/Exceptions";
 import { parseQueryString } from "../../../common/utils";
 import { ApiError } from '../../generated/models';
 import { SearchResourceRelation } from '../../generated/models';
+import { SearchResourceType } from '../../generated/models';
 
 /**
  * SearchApiService - Auto-generated
@@ -27,11 +28,11 @@ export class SearchApiService extends ApiBaseService {
      * @summary Search resources the user can access in Devopness.
      * @param {string} organizationId The organization ID or URL Slug to search within.
      * @param {string} q The search expression used to match resources. Must be at least 2 characters. Must not be greater than 255 characters.
-     * @param {string} resourceType The resource family to search.
+     * @param {SearchResourceType} resourceType The resource family to search.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
      */
-    public async listSearchResources(organizationId: string, q: string, resourceType: string, page?: number, perPage?: number): Promise<ApiResponse<Array<SearchResourceRelation>>> {
+    public async listSearchResources(organizationId: string, q: string, resourceType: SearchResourceType, page?: number, perPage?: number): Promise<ApiResponse<Array<SearchResourceRelation>>> {
         if (organizationId === null || organizationId === undefined) {
             throw new ArgumentNullException('organizationId', 'listSearchResources');
         }

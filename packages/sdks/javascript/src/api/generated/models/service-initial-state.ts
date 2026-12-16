@@ -18,9 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum ServiceInitialState {
-    Started = 'started',
-    Stopped = 'stopped'
-}
+export const ServiceInitialState = {
+    Started: 'started',
+    Stopped: 'stopped'
+} as const;
+
+/**
+ * Values of ServiceInitialState.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ServiceInitialState.Started
+ * and its string value both type-check.
+ */
+export type ServiceInitialState = (typeof ServiceInitialState)[keyof typeof ServiceInitialState];
 
 

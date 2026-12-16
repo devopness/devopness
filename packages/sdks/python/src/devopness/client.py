@@ -2,6 +2,9 @@
 Devopness API Python SDK - Painless essential DevOps to everyone
 """
 
+from types import TracebackType
+from typing import Self
+
 from .base import DevopnessClientState
 from .client_config import (
     DevopnessClientConfig,
@@ -195,6 +198,20 @@ class DevopnessClient:
         self.variables = VariableService(self._state)
         self.virtual_hosts = VirtualHostService(self._state)
 
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
+        """
+        Exit the synchronous context manager and close the HTTP client.
+        """
+        self.close()
+
     def close(self) -> None:
         """
         Close the underlying HTTP client.
@@ -307,6 +324,20 @@ class DevopnessClientAsync:
         self.users = UserServiceAsync(self._state)
         self.variables = VariableServiceAsync(self._state)
         self.virtual_hosts = VirtualHostServiceAsync(self._state)
+
+    async def __aenter__(self) -> Self:
+        return self
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
+        """
+        Exit the asynchronous context manager and close the HTTP client.
+        """
+        await self.aclose()
 
     async def aclose(self) -> None:
         """

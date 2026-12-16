@@ -18,15 +18,25 @@
  * @export
  * @enum {string}
  */
-export enum CronJobPattern {
-    EveryMinute = 'Every minute',
-    Hourly = 'Hourly',
-    Daily = 'Daily',
-    TwiceADay = 'Twice a day',
-    Weekly = 'Weekly',
-    Monthly = 'Monthly',
-    Yearly = 'Yearly',
-    Custom = 'Custom'
-}
+export const CronJobPattern = {
+    EveryMinute: 'Every minute',
+    Hourly: 'Hourly',
+    Daily: 'Daily',
+    TwiceADay: 'Twice a day',
+    Weekly: 'Weekly',
+    Monthly: 'Monthly',
+    Yearly: 'Yearly',
+    Custom: 'Custom'
+} as const;
+
+/**
+ * Values of CronJobPattern.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * CronJobPattern.EveryMinute
+ * and its string value both type-check.
+ */
+export type CronJobPattern = (typeof CronJobPattern)[keyof typeof CronJobPattern];
 
 

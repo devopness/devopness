@@ -1,16 +1,11 @@
+import { useNavigate } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
-import {
-  ErrorBanner,
-  Container,
-  MultiStepForm,
-  type StepperDataProps,
-} from '@devopness/ui-react'
-import { FormProvider, useForm } from 'react-hook-form'
 import { useAuth } from 'src/services/clerk/auth'
+import { parseRedirectUri } from 'src/utils/oauthRedirectUri'
 
-import { RedirectStep } from './RedirectStep'
+import { StatusBanner } from 'src/components/Banners/StatusBanner/StatusBanner'
 
-type OauthAuthorizeFormData = {}
+import { saveCompletion } from './completionStorage'
 
 type AuthorizeError =
   | 'missing_params'
@@ -27,17 +22,17 @@ const ERROR_MESSAGES: Record<
   missing_params: {
     title: 'Missing authorization parameters',
     description:
-      'This page requires a valid authorization request. The required "next" query parameter was not provided in the URL. Please ensure you are accessing this page through an OAuth client application.',
+      'This link does not include the authorization request from the app. Go back to the app that sent you here and try again.',
   },
   invalid_params: {
     title: 'Invalid authorization request',
     description:
-      'The authorization parameters could not be decoded. The "next" query parameter contains malformed data. Please go back to the application that sent you here and try again.',
+      'The authorization parameters could not be decoded. Go back to the app that sent you here and try again.',
   },
   incomplete_params: {
     title: 'Incomplete authorization request',
     description:
-      'The authorization request is missing required fields (redirect_uri, client_name). Please go back to the application that sent you here and try again.',
+      'The request does not include the app name or the address to return to. Go back to the app that sent you here and try again.',
   },
   auth_failed: {
     title: 'Authentication failed',
@@ -47,11 +42,14 @@ const ERROR_MESSAGES: Record<
   request_failed: {
     title: 'Authorization request failed',
     description:
-      'The authorization server returned an error. Please go back to the application that sent you here and try again. If the problem persists, contact support.',
+      'The authorization could not be completed, so nothing was authorized. Try again, or go back to the app and start over. If it keeps failing, contact support.',
   },
 }
 
 const DEVOPNESS_URL_API = import.meta.env.VITE_DEVOPNESS_URL_API
+
+const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
+  .VITE_DEVOPNESS_WEB_APP_HOMEPAGE
 
 // The API starts the OAuth flow at /oauth/authorize, this web screen collects consent,
 // and the confirm step finishes the flow on /oauth/authorize/confirm.
@@ -60,8 +58,9 @@ const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize/
 /**
  * Handles the outbound OAuth consent screen — a third-party client (e.g., Devopness MCP
  * server in AI code editors) asks the user to grant access TO their Devopness account.
- * Shows a consent form requiring explicit user confirmation, then redirects back to the
- * client with an authorization code.
+ * Sends users through a Devopness-owned confirmation screen before handing the
+ * authorization code back to the client, so the outcome is visible even when the
+ * client has no screen of its own.
  *
  * NOTE: This route and `/profile/source-providers/add` both deal with OAuth flows but serve
  * opposite directions and should NOT be merged:
@@ -75,10 +74,8 @@ const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize/
  *   source credential. No user interaction — auto-processes and redirects.
  */
 function AuthorizeForm() {
-  const { token } = useAuth()
-  const useFormMethods = useForm<OauthAuthorizeFormData>({
-    mode: 'onBlur',
-  })
+  const { token, getToken } = useAuth()
+  const navigate = useNavigate()
 
   const [error, setError] = useState<AuthorizeError>(null)
 
@@ -105,10 +102,30 @@ function AuthorizeForm() {
       const decoded = atob(nextEncoded)
       const json = JSON.parse(decoded)
 
-      if (!json.redirect_uri || !json.client_name) {
+      if (
+        typeof json.redirect_uri !== 'string' ||
+        typeof json.client_name !== 'string' ||
+        !json.redirect_uri.trim() ||
+        !json.client_name.trim()
+      ) {
         setError('incomplete_params')
+        return
       }
 
+      if (!parseRedirectUri(json.redirect_uri)) {
+        setError('invalid_params')
+        return
+      }
+
+      // A malformed payload would turn state into "[object Object]" on the
+      // cancel or confirm URL, so keep it out when it is not a string.
+      if (typeof json.state !== 'string') {
+        delete json.state
+      }
+
+      // The confirm endpoint needs response_type/client_id/PKCE params that the
+      // consent screen never displays; forwarding only displayed fields breaks
+      // the OAuth flow.
       setParams(json)
     } catch (err: unknown) {
       setErrorDetail(err instanceof Error ? err.message : String(err))
@@ -116,22 +133,38 @@ function AuthorizeForm() {
     }
   }, [searchParams])
 
-  const steppersData: StepperDataProps[] = [
-    {
-      label: 'Authentication',
-      component: <RedirectStep clientName={params?.client_name as string} />,
-      validateFields: [],
-    },
-  ]
+  const showCompletion = (
+    status: 'completed' | 'canceled',
+    clientName: string,
+    redirectUri: string
+  ) => {
+    saveCompletion({ clientName, redirectUri })
+    // Replace the consent entry so Back from the client lands on the outcome
+    // instead of showing the "Authorize application" form again.
+    navigate({
+      to:
+        status === 'completed'
+          ? '/oauth/authorize/completed'
+          : '/oauth/authorize/canceled',
+      replace: true,
+    })
+  }
 
   const onCancel = () => {
     if (!params?.redirect_uri) {
       return
     }
-    const uri = new URL(params.redirect_uri)
+
+    const redirectUri = parseRedirectUri(params.redirect_uri)
+
+    if (!redirectUri) {
+      return
+    }
+
+    const uri = new URL(redirectUri)
     uri.searchParams.set('error', 'access_denied')
     if (params.state) uri.searchParams.set('state', params.state)
-    window.location.href = uri.toString()
+    showCompletion('canceled', params.client_name, uri.toString())
   }
 
   const onSubmit = async () => {
@@ -144,7 +177,7 @@ function AuthorizeForm() {
       // In case the token is not yet set in the devopnessApi service,
       // try to get it the auth source again
       if (!currentToken) {
-        currentToken = await useAuth().getToken()
+        currentToken = await getToken()
       }
 
       if (!currentToken) {
@@ -186,13 +219,17 @@ function AuthorizeForm() {
         return
       }
 
-      if (!data.redirect_uri) {
-        setErrorDetail('The server response did not include a redirect URI.')
+      const redirectUri = parseRedirectUri(data.redirect_uri)
+
+      if (!redirectUri) {
+        setErrorDetail(
+          'The server response did not include a valid redirect URI.'
+        )
         setError('request_failed')
         return
       }
 
-      window.location.href = data.redirect_uri
+      showCompletion('completed', params.client_name, redirectUri)
     } catch (err: unknown) {
       setErrorDetail(err instanceof Error ? err.message : String(err))
       setError('request_failed')
@@ -203,34 +240,67 @@ function AuthorizeForm() {
 
   if (error) {
     const { title, description } = ERROR_MESSAGES[error]
+    const canRetry = error === 'request_failed' || error === 'auth_failed'
+    const primaryAction =
+      error === 'auth_failed'
+        ? {
+            label: 'Reload page',
+            onClick: () => window.location.reload(),
+          }
+        : canRetry
+          ? {
+              label: 'Try again',
+              onClick: () => {
+                setError(null)
+                setErrorDetail(undefined)
+              },
+            }
+          : {
+              label: 'Go home',
+              onClick: () => window.location.assign(DEVOPNESS_WEB_APP_HOMEPAGE),
+            }
 
     return (
-      <ErrorBanner
+      <StatusBanner
+        tone="error"
+        icon="error"
         title={title}
         description={description}
-        errorDetail={errorDetail}
+        detail={error === 'request_failed' ? errorDetail : undefined}
+        primaryAction={primaryAction}
+        secondaryAction={
+          canRetry && params
+            ? {
+                label: `Return to ${params.client_name}`,
+                onClick: onCancel,
+              }
+            : undefined
+        }
       />
     )
   }
 
+  if (!params) {
+    return null
+  }
+
   return (
-    <Container shouldRemoveTopMargin>
-      <FormProvider {...useFormMethods}>
-        <MultiStepForm
-          getValues={useFormMethods.getValues}
-          trigger={useFormMethods.trigger}
-          setError={useFormMethods.setError}
-          errors={useFormMethods.formState.errors}
-          clearErrors={useFormMethods.clearErrors}
-          handleSubmit={useFormMethods.handleSubmit}
-          steppersData={steppersData}
-          onSubmit={onSubmit}
-          onCancel={onCancel}
-          error={null}
-          submitting={isLoading}
-        />
-      </FormProvider>
-    </Container>
+    <StatusBanner
+      tone="info"
+      icon="key"
+      title="Authorize application"
+      details={[
+        ['Name', params.client_name],
+        ['Returns to', new URL(params.redirect_uri).host],
+        ['Access', 'Full account: provisioning, deploying, CI/CD'],
+      ]}
+      primaryAction={{
+        label: 'Confirm',
+        onClick: onSubmit,
+        loading: isLoading,
+      }}
+      secondaryAction={{ label: 'Cancel', onClick: onCancel }}
+    />
   )
 }
 

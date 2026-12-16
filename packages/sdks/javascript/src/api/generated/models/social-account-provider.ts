@@ -18,13 +18,23 @@
  * @export
  * @enum {string}
  */
-export enum SocialAccountProvider {
-    Bitbucket = 'bitbucket',
-    Clerk = 'clerk',
-    Facebook = 'facebook',
-    Github = 'github',
-    Gitlab = 'gitlab',
-    Google = 'google'
-}
+export const SocialAccountProvider = {
+    Bitbucket: 'bitbucket',
+    Clerk: 'clerk',
+    Facebook: 'facebook',
+    Github: 'github',
+    Gitlab: 'gitlab',
+    Google: 'google'
+} as const;
+
+/**
+ * Values of SocialAccountProvider.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * SocialAccountProvider.Bitbucket
+ * and its string value both type-check.
+ */
+export type SocialAccountProvider = (typeof SocialAccountProvider)[keyof typeof SocialAccountProvider];
 
 

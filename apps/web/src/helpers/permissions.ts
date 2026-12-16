@@ -155,6 +155,39 @@ function buildPermissionMaps(
   return { requirements, humanReadable, resourceTypeHumanReadable }
 }
 
+export const getMissingRequiredPermissions = (
+  permission: string,
+  selectedPermissions: SelectedPermissions,
+  staticPermissions: SdkModels.PermissionRelation[]
+) => {
+  const selected = buildPermissionSet(selectedPermissions)
+  const { requirements, humanReadable, resourceTypeHumanReadable } =
+    buildPermissionMaps(staticPermissions)
+  const visited = new Set([permission])
+  const dependencies = []
+
+  // A Set visits newly added keys once, even for shared or circular requirements.
+  for (const key of visited) {
+    for (const required of requirements.get(key) ?? []) {
+      const label = humanReadable.get(required)
+      if (visited.has(required) || label === undefined) continue
+
+      visited.add(required)
+      if (selected.has(required)) continue
+
+      const { resourceType, operation } = parsePermissionKey(required)
+      dependencies.push({
+        resourceType,
+        resourceName:
+          resourceTypeHumanReadable.get(resourceType) ?? resourceType,
+        operation: { name: operation, human_readable: label },
+      })
+    }
+  }
+
+  return dependencies
+}
+
 interface PermissionError {
   permission: string
   missingRequired: string[]
