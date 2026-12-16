@@ -60,14 +60,11 @@ function validatePrDescription(body) {
         : name === "Evidence"
           ? validateEvidenceSection(sections)
           : name === "Success criteria"
-            ? validateSuccessCriteriaPresence(sections)
+            ? validateSuccessCriteriaSection(sections)
             : validateRequiredSection(sections, name);
     recordFailure(sectionResult);
     if (name === ISSUES_RESOLVED_SECTION) {
       recordFailure(validateIssuesResolvedSection(sections));
-    }
-    if (name === "Success criteria") {
-      recordFailure(validateSuccessCriteriaContent(sections));
     }
   }
 
@@ -87,9 +84,7 @@ function formatValidationFailureOutput(problems) {
     (p) =>
       `::error title=PR description::${escapeWorkflowCommandMessage(p.message)}`,
   );
-  const bulletList = problems
-    .map((p) => `- **${p.field}**: ${p.message}`)
-    .join("\n");
+  const bulletList = problems.map((p) => `- ${p.message}`).join("\n");
   const stepSummaryMarkdown = [
     "## PR description validation failed",
     "",
@@ -182,9 +177,15 @@ function parseSections(text) {
 }
 
 function validateIssuesResolvedSection(sections) {
+  if (!sections.has(ISSUES_RESOLVED_SECTION)) {
+    return { ok: true };
+  }
   const searchText = stripHtmlComments(
     sections.get(ISSUES_RESOLVED_SECTION) ?? "",
   ).trim();
+  if (searchText === "") {
+    return { ok: true };
+  }
   const refs = [...searchText.matchAll(ISSUE_REF_PATTERN)].map((m) => Number(m[1]));
 
   if (refs.includes(TEMPLATE_PLACEHOLDER_ISSUE_NUM)) {
@@ -267,24 +268,13 @@ function validateRequiredSection(sections, sectionName) {
   return { ok: true };
 }
 
-function validateSuccessCriteriaPresence(sections) {
-  if (!sections.has("Success criteria")) {
-    return {
-      ok: false,
-      field: "## Success criteria",
-      message: "Missing required section `## Success criteria`.",
-    };
-  }
-  return { ok: true };
-}
-
 function normalizePlaceholderAnswer(text) {
   let normalized = String(text).trim();
   normalized = normalized.replace(/^[-*+]\s+/, "");
   normalized = normalized.replace(/^\d+\.\s+/, "");
 
   for (let iteration = 0; iteration < 3; iteration += 1) {
-    const wrapped = /^([*_`])(.+)\1$/.exec(normalized);
+    const wrapped = /^([*_`])(.+)$/.exec(normalized);
     if (!wrapped) break;
     normalized = wrapped[2].trim();
   }
@@ -299,16 +289,13 @@ function isDisallowedPlaceholderAnswer(text) {
   return normalized === "none" || normalized === "n/a";
 }
 
-function disallowedPlaceholderLabel(text) {
-  const normalized = normalizePlaceholderAnswer(text);
-  if (normalized === "n/a") return "`N/A`";
-  if (normalized === "none") return "`None`";
-  return "a placeholder";
-}
-
-function validateSuccessCriteriaContent(sections) {
+function validateSuccessCriteriaSection(sections) {
   if (!sections.has("Success criteria")) {
-    return { ok: true };
+    return {
+      ok: false,
+      field: "## Success criteria",
+      message: "Missing required section `## Success criteria`.",
+    };
   }
   const section = sections.get("Success criteria") ?? "";
   const content = stripHtmlComments(section).trim();
@@ -321,7 +308,8 @@ function validateSuccessCriteriaContent(sections) {
     };
   }
   if (isDisallowedPlaceholderAnswer(content)) {
-    const label = disallowedPlaceholderLabel(content);
+    const normalized = normalizePlaceholderAnswer(content);
+    const label = normalized === "n/a" ? "`N/A`" : "`None`";
     return {
       ok: false,
       field: "## Success criteria",
@@ -366,7 +354,11 @@ function main() {
     console.error(output.fixHint);
     const summaryPath = process.env.GITHUB_STEP_SUMMARY;
     if (summaryPath) {
-      fs.appendFileSync(summaryPath, output.stepSummaryMarkdown);
+      try {
+        fs.appendFileSync(summaryPath, output.stepSummaryMarkdown);
+      } catch {
+        // Step summary is optional; annotations already tell the contributor what to fix.
+      }
     }
     process.exit(1);
   }
@@ -378,4 +370,5 @@ module.exports = {
   validatePrDescription,
   stripHtmlComments,
   formatValidationFailureOutput,
+  escapeWorkflowCommandMessage,
 };

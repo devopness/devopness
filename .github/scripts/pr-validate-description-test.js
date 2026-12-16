@@ -15,7 +15,18 @@ const {
   validatePrDescription,
   stripHtmlComments,
   formatValidationFailureOutput,
+  escapeWorkflowCommandMessage,
 } = require("./pr-validate-description.js");
+
+const { spawnSync } = require("child_process");
+const SCRIPT_PATH = path.join(__dirname, "pr-validate-description.js");
+
+function runValidatorCli(envOverrides) {
+  return spawnSync(process.execPath, [SCRIPT_PATH], {
+    env: { ...process.env, ...envOverrides },
+    encoding: "utf8",
+  });
+}
 
 const TEMPLATE_PATH = path.join(
   __dirname,
@@ -73,6 +84,7 @@ test("empty Issues resolved section fails", () => {
   const result = validatePrDescription(fixture.emptyIssue);
   assert.strictEqual(result.ok, false);
   assert.strictEqual(result.field, "## Issues resolved by this PR");
+  assert.strictEqual(result.problems.length, 1);
 });
 
 test("issue reference only inside HTML comment fails", () => {
@@ -229,34 +241,57 @@ test("empty body fails", () => {
 test("multiple validation failures reported at once", () => {
   const body = [
     "## Issues resolved by this PR",
-    "N/A",
     "",
     "## Problem and impact",
     "",
-    "",
     "## Evidence",
-    "Logs show the failure.",
     "",
     "## Changes",
     "",
-    "",
     "## Success criteria",
-    "Users see the fix.",
     "",
     "## Verification",
-    "Ran tests.",
     "",
     "## Risks",
-    "Low.",
     "",
   ].join("\n");
   const result = validatePrDescription(body);
   assert.strictEqual(result.ok, false);
-  assert.ok(Array.isArray(result.problems));
-  assert.ok(result.problems.length >= 2, "expected at least two problems");
-  const fields = result.problems.map((p) => p.field);
-  assert.ok(fields.includes("## Problem and impact"));
-  assert.ok(fields.includes("## Changes"));
+  const expected = [
+    {
+      field: "## Issues resolved by this PR",
+      message:
+        "In `## Issues resolved by this PR`, add real content.",
+    },
+    {
+      field: "## Problem and impact",
+      message:
+        "In `## Problem and impact`, explain who is affected and what they cannot do today or what breaks for them.",
+    },
+    {
+      field: "## Evidence",
+      message:
+        "In `## Evidence`, add proof of the problem: logs, error output, a link, or a screenshot.",
+    },
+    {
+      field: "## Changes",
+      message: "In `## Changes`, add real content.",
+    },
+    {
+      field: "## Success criteria",
+      message:
+        "In `## Success criteria`, write one sentence about what success looks like, then add a URL, command, package version, or observable behavior.",
+    },
+    {
+      field: "## Verification",
+      message: "In `## Verification`, add real content.",
+    },
+    {
+      field: "## Risks",
+      message: "In `## Risks`, add real content.",
+    },
+  ];
+  assert.deepStrictEqual(result.problems, expected);
 });
 
 test("Success criteria N/A message is distinct from empty section", () => {
@@ -264,12 +299,12 @@ test("Success criteria N/A message is distinct from empty section", () => {
   const naResult = validatePrDescription(fixture.successCriteriaNA);
   assert.strictEqual(emptyResult.ok, false);
   assert.strictEqual(naResult.ok, false);
-  const emptyMsg = emptyResult.problems
-    ? emptyResult.problems.find((p) => p.field === "## Success criteria").message
-    : emptyResult.message;
-  const naMsg = naResult.problems
-    ? naResult.problems.find((p) => p.field === "## Success criteria").message
-    : naResult.message;
+  const emptyMsg = emptyResult.problems.find(
+    (p) => p.field === "## Success criteria",
+  ).message;
+  const naMsg = naResult.problems.find(
+    (p) => p.field === "## Success criteria",
+  ).message;
   assert.notStrictEqual(emptyMsg, naMsg);
   assert.match(naMsg, /N\/A/i);
   assert.doesNotMatch(emptyMsg, /not allowed|not accepted/i);
@@ -306,8 +341,28 @@ test("formatValidationFailureOutput builds step summary markdown list", () => {
   const output = formatValidationFailureOutput(problems);
   assert.match(output.stepSummaryMarkdown, /^## PR description validation failed/);
   assert.match(output.stepSummaryMarkdown, /edit the pull request description/i);
-  assert.match(output.stepSummaryMarkdown, /\*\*## Changes\*\*/);
-  assert.match(output.stepSummaryMarkdown, /add real content/);
+  assert.doesNotMatch(output.stepSummaryMarkdown, /\*\*## Changes\*\*/);
+  assert.match(output.stepSummaryMarkdown, /- In `## Changes`, add real content\./);
+});
+
+test("escapeWorkflowCommandMessage encodes percent and line breaks for Actions", () => {
+  assert.strictEqual(
+    escapeWorkflowCommandMessage("100% on\r\none line"),
+    "100%25 on%0D%0Aone line",
+  );
+});
+
+test("formatValidationFailureOutput escapes annotation message", () => {
+  const problems = [
+    {
+      field: "## Evidence",
+      message: "Line1\nLine2% done",
+    },
+  ];
+  const output = formatValidationFailureOutput(problems);
+  assert.strictEqual(output.errorAnnotations.length, 1);
+  assert.match(output.errorAnnotations[0], /%0A/);
+  assert.match(output.errorAnnotations[0], /%25/);
 });
 
 test("main writes step summary file when GITHUB_STEP_SUMMARY is set", () => {
@@ -317,28 +372,43 @@ test("main writes step summary file when GITHUB_STEP_SUMMARY is set", () => {
   );
   try {
     if (fs.existsSync(summaryPath)) fs.unlinkSync(summaryPath);
-    const { spawnSync } = require("child_process");
-    const scriptPath = path.join(__dirname, "pr-validate-description.js");
-    const run = spawnSync(
-      process.execPath,
-      [scriptPath],
-      {
-        env: {
-          ...process.env,
-          PR_BODY: fixture.emptyChanges,
-          GITHUB_STEP_SUMMARY: summaryPath,
-        },
-        encoding: "utf8",
-      },
-    );
+    const run = runValidatorCli({
+      PR_BODY: fixture.emptyChanges,
+      GITHUB_STEP_SUMMARY: summaryPath,
+    });
     assert.notStrictEqual(run.status, 0);
     assert.ok(fs.existsSync(summaryPath));
     const summary = fs.readFileSync(summaryPath, "utf8");
     assert.match(summary, /PR description validation failed/);
-    assert.match(summary, /## Changes/);
+    assert.match(summary, /add real content/);
     assert.match(run.stderr, /^::error title=PR description::/m);
   } finally {
     if (fs.existsSync(summaryPath)) fs.unlinkSync(summaryPath);
+  }
+});
+
+test("main prints annotations and exits 1 when GITHUB_STEP_SUMMARY is unset", () => {
+  const run = runValidatorCli({
+    PR_BODY: fixture.emptyChanges,
+    GITHUB_STEP_SUMMARY: "",
+  });
+  assert.strictEqual(run.status, 1);
+  assert.match(run.stderr, /^::error title=PR description::/m);
+  assert.match(run.stderr, /re-runs automatically/i);
+});
+
+test("main still prints annotations when step summary path is not writable", () => {
+  const dirPath = path.join(__dirname, "tmp-pr-validate-step-summary-dir");
+  fs.mkdirSync(dirPath, { recursive: true });
+  try {
+    const run = runValidatorCli({
+      PR_BODY: fixture.emptyChanges,
+      GITHUB_STEP_SUMMARY: dirPath,
+    });
+    assert.strictEqual(run.status, 1);
+    assert.match(run.stderr, /^::error title=PR description::/m);
+  } finally {
+    fs.rmdirSync(dirPath);
   }
 });
 
