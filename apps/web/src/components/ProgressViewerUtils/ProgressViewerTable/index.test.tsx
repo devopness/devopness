@@ -90,7 +90,7 @@ describe('ProgressViewerTable', () => {
       'Deploy · server-10',
       'Completed',
       '01:00',
-      '',
+      'LOG',
     ])
   })
 
@@ -181,7 +181,9 @@ describe('ProgressViewerTable', () => {
     expect(screen.queryByText('server-10')).toBeNull()
     const row = screen.getByRole('row', { name: /Prepare/ })
     const toggle = within(row).getByRole('button')
+    expect(within(toggle).getByLabelText('arrowDown icon')).toBeInTheDocument()
     await user.click(within(row).getByText('Prepare'))
+    expect(within(toggle).getByLabelText('arrowUp icon')).toBeInTheDocument()
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
     expect(screen.getByText('Output for target 10, step 1')).toBeVisible()
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import {
-  IconButton,
+  Button,
   Status,
   TimerCounter,
   Table,
@@ -277,11 +277,12 @@ function ProgressViewerTable({
 
           const isExpanded = row.getIsExpanded()
           return (
-            <IconButton
+            <Button
               data-log-toggle
-              variant="ghost"
-              name={isExpanded ? 'arrowUp' : 'arrowDown'}
-              size={16}
+              type="button"
+              typeSize="medium"
+              icon={isExpanded ? 'arrowUp' : 'arrowDown'}
+              revertOrientation
               aria-label={`Toggle logs for ${step.name || 'step'}`}
               aria-expanded={isExpanded}
               onClick={() =>
@@ -291,7 +292,9 @@ function ProgressViewerTable({
                 }))
               }
               disabled={!isActionStatusFinished(step.status)}
-            />
+            >
+              LOG
+            </Button>
           )
         },
       },
