@@ -26,8 +26,7 @@ on:
       - 'changeset-release/*'
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
 
@@ -83,6 +82,8 @@ jobs:
 
   sync-pypi-package-versions:
     name: Sync pyproject.toml
+    permissions:
+      contents: read
     needs: [detect-changes, load-pypi-projects]
     # Skip fork PRs: GITHUB_TOKEN cannot push to a fork's branch, so these sync jobs would always fail
     if: >
@@ -159,6 +160,8 @@ jobs:
 
   sync-main-lockfile:
     name: Sync the package-lock.json
+    permissions:
+      contents: read
     # Runs after sync-pypi-package-versions to avoid parallel push races on the same branch
     needs: [detect-changes, sync-pypi-package-versions]
     # Skip fork PRs: GITHUB_TOKEN cannot push to a fork's branch, so these sync jobs would always fail

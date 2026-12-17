@@ -12,9 +12,7 @@ on:
       - '*.x' # maintenance releases
 
 permissions:
-  contents: write
-  id-token: write # Required for OIDC with trusted publishers. See https://docs.pypi.org/trusted-publishers/
-  pull-requests: write
+  contents: read
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
@@ -36,6 +34,9 @@ jobs:
   release-npm-packages:
     name: Release NPM Packages
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
 
     steps:
       - name: Checkout repository
@@ -79,6 +80,9 @@ jobs:
     name: Release PyPI Packages
     needs: load-pypi-projects
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write # Required for OIDC with trusted publishers. See https://docs.pypi.org/trusted-publishers/
+      contents: read
 
     strategy:
       fail-fast: false
