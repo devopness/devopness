@@ -1,8 +1,11 @@
 import { AxiosResponse } from "axios";
 import parseLinkHeader from "parse-link-header";
 
+// Only a syntactic base so new URL() can parse relative request URLs; it is not a real endpoint.
+const URL_PARSE_BASE = "http://localhost";
+
 interface ApiLink {
-  page: number;
+  page?: string;
 }
 
 interface ApiLinks {
@@ -41,12 +44,14 @@ export class ApiResponse<T> {
     const requestParams = axiosResp.config?.params as { per_page?: number } | undefined;
     const requestUrl = axiosResp.config?.url;
     const perPageFromUrl = requestUrl
-      ? Number(new URL(requestUrl, "http://localhost").searchParams.get("per_page"))
+      ? Number(new URL(requestUrl, URL_PARSE_BASE).searchParams.get("per_page"))
       : NaN;
     // Generated services pass per_page in the request URL query, but custom
     // callers may pass it in config.params: accept both.
     const perPage = Number(requestParams?.per_page) || perPageFromUrl || null;
 
+    // Link relations are the source of truth here: next/prev bracket the current
+    // page, and a response without either is the last (or only) page.
     let currentPage = lastPage;
     if (nextPage) {
       currentPage = nextPage - 1;

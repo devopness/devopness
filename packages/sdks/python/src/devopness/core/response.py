@@ -164,6 +164,7 @@ class DevopnessResponse(Generic[T]):
         try:
             request = response.request
         except RuntimeError:
+            # httpx has no request attached to responses built outside the client.
             return None
 
         per_page_values = parse_qs(urlparse(str(request.url)).query).get("per_page")
@@ -191,6 +192,8 @@ class DevopnessResponse(Generic[T]):
         next_page = links.get("next")
         prev_page = links.get("prev")
 
+        # Link relations are the source of truth here: next/prev bracket the
+        # current page, and a response without either is the last (or only) page.
         if next_page is not None:
             current_page = next_page - 1
         elif prev_page is not None:
