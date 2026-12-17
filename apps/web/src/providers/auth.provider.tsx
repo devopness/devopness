@@ -37,6 +37,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
               formFieldLabel: 'formFieldLabel',
               formButtonPrimary: 'formButtonPrimary',
               socialButtonsIconButton: 'socialButtons',
+              socialButtonsBlockButton: 'socialButtons',
               footerActionLink: 'footerPagesLink',
               alternativeMethodsBlockButton: 'alternativeMethodsBlockButton',
               formFieldInputShowPasswordButton:
@@ -46,6 +47,21 @@ export default function AuthProvider({ children }: AuthProviderProps) {
             },
             layout: {
               socialButtonsVariant: 'blockButton',
+            },
+          }}
+          localization={{
+            socialButtonsBlockButton: 'Continue with {{provider|titleize}}',
+            socialButtonsBlockButtonManyInView:
+              'Continue with {{provider|titleize}}',
+            formFieldInputPlaceholder__username: 'your-name',
+            formFieldInputPlaceholder__emailAddress: 'you@company.com',
+            formFieldInputPlaceholder__password: '',
+            signIn: {
+              start: {
+                subtitle: 'Welcome back.',
+                actionText: 'New to Devopness?',
+                actionLink: 'Create an account',
+              },
             },
           }}
           publishableKey={PUBLISHABLE_KEY}
