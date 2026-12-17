@@ -114,7 +114,12 @@ function EnvironmentForm({
   const steppers: StepperDataProps[] = [
     {
       label: 'Details',
-      component: <DetailsStep environment={environment} />,
+      component: (
+        <DetailsStep
+          isEditRoute={isEditRoute}
+          environment={environment}
+        />
+      ),
       validateFields: ['type', 'name'],
     },
   ]
