@@ -7,7 +7,8 @@ import { ProgressViewerTable } from '.'
 const mockShouldExpandLogsByDefault = jest.fn()
 
 interface MockLogData {
-  data?: { step?: { output?: string } }
+  data?: { step?: { output?: string | null } }
+  isLoading?: boolean
 }
 
 const mockUseLog = jest.fn((..._args: unknown[]): MockLogData => ({
@@ -27,7 +28,7 @@ jest.mock('./ProgressViewerDrawer', () => ({
 jest.mock('src/utils/LoggerUtils', () => ({
   __esModule: true,
   default: ({ text }: { text?: string }) => (
-    <div data-testid="action-log">{text}</div>
+    <div data-testid="action-log">{text ?? 'Loading...'}</div>
   ),
 }))
 
@@ -47,6 +48,8 @@ const action = {
       resource_type: 'server',
       resource_id: 10,
       resource_data: { hostname: 'server-1' },
+      started_at: '2026-12-09T18:17:00Z',
+      created_at: '2026-12-09T18:16:00Z',
       total_steps: 2,
       status: SdkModels.ActionStatus.Completed,
       status_human_readable: 'Completed',
@@ -60,7 +63,7 @@ const action = {
           status_human_readable: 'Failed',
           started_at: null,
           completed_at: null,
-          created_at: '',
+          created_at: '2026-12-09T18:18:00Z',
           updated_at: '',
         },
         {
@@ -117,6 +120,38 @@ const action = {
 describe('ProgressViewerTable', () => {
   beforeEach(() => {
     jest.clearAllMocks()
+    mockUseLog.mockReturnValue({ data: undefined })
+  })
+
+  it('shows target and step timestamps in the last column, falling back to creation time', () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(true)
+    const { getAllByRole, getByRole } = render(
+      <ProgressViewerTable action={action} />
+    )
+
+    expect(getAllByRole('columnheader').at(-1)).toHaveTextContent('Timestamp')
+    expect(
+      getByRole('row', { name: /server-1/ }).lastElementChild
+    ).toHaveTextContent('December 09, 2026, 18:17:00')
+    expect(
+      getByRole('row', { name: /Failed step/ }).lastElementChild
+    ).toHaveTextContent('December 09, 2026, 18:18:00')
+  })
+
+  it('stops showing loading when the log request finishes with no output', () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(true)
+    mockUseLog.mockReturnValue({ isLoading: true })
+    const { getByTestId, rerender } = render(
+      <ProgressViewerTable action={action} />
+    )
+    expect(getByTestId('action-log')).toHaveTextContent('Loading...')
+
+    mockUseLog.mockReturnValue({
+      isLoading: false,
+      data: { step: { output: null } },
+    })
+    rerender(<ProgressViewerTable action={action} />)
+    expect(getByTestId('action-log')).toBeEmptyDOMElement()
   })
 
   it('initially expands every target row and disables its STEPS control', async () => {
