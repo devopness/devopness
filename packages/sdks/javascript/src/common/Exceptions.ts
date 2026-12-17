@@ -17,7 +17,7 @@ export class ArgumentNullException extends SdkError {
 
 export interface ErrorResponseData {
   message: string | undefined;
-  errors?: Array<Record<string, string>>;
+  errors?: Record<string, string[]>;
 }
 
 export class NetworkError extends SdkError {
@@ -27,7 +27,7 @@ export class NetworkError extends SdkError {
 }
 
 export class ApiError<T> extends SdkError {
-  errors?: Array<Record<string, string>>;
+  errors?: Record<string, string[]>;
   response?: AxiosResponse<T>;
   status: number;
 

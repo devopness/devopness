@@ -1,5 +1,25 @@
 # @devopness/sdk-js
 
+## 3.6.15
+
+### Patch Changes
+
+- [#4109](https://github.com/devopness/devopness/pull/4109) [`c42957e`](https://github.com/devopness/devopness/commit/c42957e733aec4afcbaabcbeee1769dcaec0366c) Thanks [@shahmirerror](https://github.com/shahmirerror)! - Validation errors in `ErrorResponseData.errors` and `ApiError.errors` now use `Record<string, string[]>` instead of `Array<Record<string, string>>`, matching the API's field-to-messages map. SDK consumers should replace array traversal with field access, for example `error.errors?.email` returns `["Taken"]` for an email validation error. Update any error fixtures and type annotations to use objects whose values are message arrays.
+
+## 3.6.14
+
+### Patch Changes
+
+- [#4017](https://github.com/devopness/devopness/pull/4017) [`27b94c7`](https://github.com/devopness/devopness/commit/27b94c70c6cfcd94d7cd0e7a4a69a033e289533f) Thanks [@Asif12as](https://github.com/Asif12as)! - `pageCount` is deprecated in favor of `pagination.pageCount`. Its value and behavior are unchanged, so no code changes are required.
+
+  List responses now tell you which page you just read, how many pages exist, and whether more items follow. Callers building list UIs or agents can keep advancing while `pagination.hasMoreItems` is true instead of parsing the `Link` header themselves. `perPage` is the requested `per_page` and is `null` when the request did not set one; a response without a `Link` header reports page 1 of 1 with `hasMoreItems: false`.
+
+  ```ts
+  const response = await devopness.applications.listEnvironmentApplications(2, 1, 15);
+
+  response.pagination; // { currentPage: 1, perPage: 15, pageCount: 5, hasMoreItems: true }
+  ```
+
 ## 3.6.13
 
 ### Patch Changes

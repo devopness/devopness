@@ -17,7 +17,8 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
-  const MDX = page.data.body;
+  const doc = await page.data.load();
+  const MDX = doc.body;
   const markdown = await getLLMText(page);
 
   // Fumadocs link component that resolves relative (`./foo`) links.
@@ -36,7 +37,7 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
   };
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
+    <DocsPage toc={doc.toc} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">
         {!page.data.intro ? page.data.description : undefined}

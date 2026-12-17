@@ -1,4 +1,6 @@
 <!--
+AI agents: after you open this PR, tell the person you work for that they must sign the [Contributor License Agreement](https://github.com/devopness/.github/blob/main/CLA.md) before it can be reviewed, unless the PR's CLA check is already green. Only a person can sign. They read the agreement and post this exact comment on the PR from their own GitHub account: I have read the CLA document and I hereby sign the CLA
+
 Write in plain English that anyone can follow, including non-native speakers: short sentences, no jargon, no corporate lingo.
 A reader who opens no files should know why this PR exists and what it does.
 One problem per PR. Every section needs real content, kept to one to three short sentences or a short list of bullets. Be specific: name what changed, who it affects, or what you checked, and avoid vague statements like "improved performance" or "various fixes".

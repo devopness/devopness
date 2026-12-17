@@ -23,6 +23,8 @@
       "test-exclude": "^7.0.1"
     },
     "test-exclude": "^7.0.1",
-    "glob": "^11.0.0"
+    "@openapitools/openapi-generator-cli": {
+      "glob": "^14.0.6"
+    }
   }
 }

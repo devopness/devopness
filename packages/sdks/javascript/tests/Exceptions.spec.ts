@@ -68,3 +68,23 @@ test("request network error should reject with a NetworkError", async () => {
     expect(e).toBeInstanceOf(NetworkError);
   }
 });
+
+test("422 validation errors expose messages by field name", async () => {
+  expect.assertions(3);
+  reqMock.onGet("/users/me").replyOnce(422, {
+    message: "Invalid input",
+    errors: { email: ["Taken"] },
+  });
+
+  try {
+    await apiClient.users.getUserMe();
+  } catch (error) {
+    if (!(error instanceof ApiError)) {
+      throw error;
+    }
+
+    expect(error.status).toBe(422);
+    expect(error.message).toBe("Invalid input");
+    expect(error.errors?.email).toEqual(["Taken"]);
+  }
+});
