@@ -22,7 +22,6 @@ jobs:
       contents: read
       issues: write
       pull-requests: write
-      # The action needs this to re-run the CLA check.
       actions: write
     steps:
       - name: 'Ensure PR author has signed CLA'
