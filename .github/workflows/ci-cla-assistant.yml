@@ -22,6 +22,8 @@ jobs:
       contents: read
       issues: write
       pull-requests: write
+      # The CLA action reads workflow runs and re-runs the CLA check after a signature is added.
+      actions: write
     steps:
       - name: 'Ensure PR author has signed CLA'
         if: >
