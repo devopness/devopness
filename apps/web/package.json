@@ -111,22 +111,9 @@
     "vite-plus": "^1.9.0"
   },
   "resolutions": {
+    "glob": "14.0.9",
+    "minimatch": "11.0.10",
     "styled-components": "^6.1.19"
-  },
-  "overrides": {
-    "@jest/reporters": {
-      "glob": "^14.0.6"
-    },
-    "jest-config": {
-      "glob": "^14.0.6"
-    },
-    "jest-runtime": {
-      "glob": "^14.0.6"
-    },
-    "test-exclude": {
-      "glob": "^14.0.6",
-      "minimatch": "^11.0.8"
-    }
   },
   "alias": {
     "app": "./src/app",
