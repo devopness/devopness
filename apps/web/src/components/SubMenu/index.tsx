@@ -838,6 +838,7 @@ function SubMenu({
           </span>
           {helpOptions.slice(0, 2).map((option, index) => (
             <Tooltip
+              placement="left"
               title={option.tooltip}
               key={index}
             >
@@ -884,6 +885,7 @@ function SubMenu({
           </span>
           {helpOptions.slice(2).map((option, index) => (
             <Tooltip
+              placement="left"
               title={option.tooltip}
               key={index + 2}
             >
