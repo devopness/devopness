@@ -118,6 +118,8 @@ TypeScript versions `>= 4.4` are supported.
 
 To build and test the SDK locally, [**fork this repository**](https://github.com/devopness/devopness/fork) and follow these steps:
 
+The test command runs two checks: `vp test` for runtime behavior and `tsc -p tsconfig.tests.json --noEmit` for compile-time behavior. The assertions in `tests/typecheck/` verify that generated enums accept both their members and their exact string values while rejecting arbitrary strings. They use a separate TypeScript config because the build config compiles only `src/` into `dist` and excludes `tests/`.
+
 ### With Docker
 
 #### Pre-requisites

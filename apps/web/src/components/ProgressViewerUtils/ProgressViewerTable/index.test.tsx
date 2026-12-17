@@ -6,8 +6,17 @@ import { ProgressViewerTable } from '.'
 
 const mockShouldExpandLogsByDefault = jest.fn()
 
+interface MockLogData {
+  data?: { step?: { output?: string } }
+}
+
+const mockUseLog = jest.fn((..._args: unknown[]): MockLogData => ({
+  data: undefined,
+}))
+
 jest.mock('src/services/hooks/log', () => ({
-  useLog: () => ({ data: undefined }),
+  useLog: (...args: unknown[]) => mockUseLog(...args),
+  preloadActionLog: jest.fn(),
 }))
 
 jest.mock('./ProgressViewerDrawer', () => ({
@@ -17,7 +26,9 @@ jest.mock('./ProgressViewerDrawer', () => ({
 
 jest.mock('src/utils/LoggerUtils', () => ({
   __esModule: true,
-  default: () => <div data-testid="action-log" />,
+  default: ({ text }: { text?: string }) => (
+    <div data-testid="action-log">{text}</div>
+  ),
 }))
 
 jest.mock('src/utils/shouldExpandActionLogsByDefault', () => ({
@@ -104,6 +115,10 @@ const action = {
 } as unknown as SdkModels.Action
 
 describe('ProgressViewerTable', () => {
+  beforeEach(() => {
+    jest.clearAllMocks()
+  })
+
   it('initially expands every target row and disables its STEPS control', async () => {
     mockShouldExpandLogsByDefault.mockReturnValue(true)
     const { container } = render(<ProgressViewerTable action={action} />)
@@ -218,6 +233,117 @@ describe('ProgressViewerTable', () => {
     expect(logButton).toBeDisabled()
   })
 
+  it('shows steps added after the action page is opened', async () => {
+    const firstTarget = action.targets?.[0]
+    const firstStep = firstTarget?.steps?.[0]
+    const secondStep = firstTarget?.steps?.[1]
+    const thirdStep = action.targets?.[1]?.steps?.[1]
+    if (!firstTarget || !firstStep || !secondStep || !thirdStep) {
+      throw new Error(
+        'Expected the action fixture to include three target steps'
+      )
+    }
+
+    const pendingAction = {
+      ...action,
+      status: SdkModels.ActionStatus.Pending,
+      targets: [
+        {
+          ...firstTarget,
+          status: SdkModels.ActionStatus.Pending,
+          steps: [firstStep],
+        },
+      ],
+    } as unknown as SdkModels.Action
+
+    // The target starts collapsed and becomes expanded by default once it runs
+    mockShouldExpandLogsByDefault
+      .mockReturnValueOnce(false)
+      .mockReturnValue(true)
+
+    const { container, rerender } = render(
+      <ProgressViewerTable action={pendingAction} />
+    )
+    const body = container.querySelector('tbody') as HTMLElement
+
+    expect(within(body).getByText('server-1')).toBeInTheDocument()
+    expect(within(body).queryByText('Failed step')).toBeNull()
+
+    const multiStepAction = {
+      ...pendingAction,
+      status: SdkModels.ActionStatus.InProgress,
+      targets: [
+        {
+          ...firstTarget,
+          status: SdkModels.ActionStatus.InProgress,
+          steps: [firstStep, secondStep, thirdStep],
+        },
+      ],
+    } as unknown as SdkModels.Action
+
+    rerender(<ProgressViewerTable action={multiStepAction} />)
+
+    await waitFor(() => {
+      expect(
+        within(body).getByText(String(secondStep.name))
+      ).toBeInTheDocument()
+      expect(within(body).getByText(String(thirdStep.name))).toBeInTheDocument()
+    })
+  })
+
+  it('opens the log when a step fails after the action page is opened', async () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(true)
+    const firstTarget = action.targets?.[0]
+    const firstStep = firstTarget?.steps?.[0]
+    const secondStep = firstTarget?.steps?.[1]
+    if (!firstTarget || !firstStep || !secondStep) {
+      throw new Error('Expected the action fixture to include two target steps')
+    }
+
+    const runningAction = {
+      ...action,
+      status: SdkModels.ActionStatus.InProgress,
+      targets: [
+        {
+          ...firstTarget,
+          status: SdkModels.ActionStatus.InProgress,
+          steps: [
+            { ...firstStep, status: SdkModels.ActionStatus.InProgress },
+            secondStep,
+          ],
+        },
+      ],
+    } as unknown as SdkModels.Action
+
+    const { container, rerender } = render(
+      <ProgressViewerTable action={runningAction} />
+    )
+    const body = container.querySelector('tbody') as HTMLElement
+
+    expect(within(body).queryByTestId('action-log')).toBeNull()
+
+    const failedAction = {
+      ...runningAction,
+      status: SdkModels.ActionStatus.Failed,
+      targets: [
+        {
+          ...firstTarget,
+          status: SdkModels.ActionStatus.Failed,
+          steps: [
+            { ...firstStep, status: SdkModels.ActionStatus.Failed },
+            secondStep,
+          ],
+        },
+      ],
+    } as unknown as SdkModels.Action
+
+    rerender(<ProgressViewerTable action={failedAction} />)
+
+    await waitFor(() => {
+      expect(within(body).getByTestId('action-log')).toBeInTheDocument()
+    })
+  })
+
   it('allows toggling a single-step LOG row that is not expanded by default', async () => {
     mockShouldExpandLogsByDefault.mockReturnValue(false)
     const firstTarget = action.targets?.[0]
@@ -253,5 +379,103 @@ describe('ProgressViewerTable', () => {
     await waitFor(() => {
       expect(within(body).queryByTestId('action-log')).toBeNull()
     })
+  })
+
+  it('keeps a manual row choice when polling adds a default elsewhere', async () => {
+    mockShouldExpandLogsByDefault.mockImplementation(
+      ({ targetStatus }: { targetStatus?: SdkModels.ActionStatus }) =>
+        targetStatus === SdkModels.ActionStatus.InProgress
+    )
+
+    const firstTarget = action.targets?.[0]
+    const secondTarget = action.targets?.[1]
+    if (!firstTarget || !secondTarget) {
+      throw new Error('Expected the action fixture to include two targets')
+    }
+
+    const pendingAction = {
+      ...action,
+      status: SdkModels.ActionStatus.Pending,
+      targets: [
+        { ...firstTarget, status: SdkModels.ActionStatus.Waiting },
+        { ...secondTarget, status: SdkModels.ActionStatus.Pending },
+      ],
+    } as unknown as SdkModels.Action
+
+    const { container, rerender } = render(
+      <ProgressViewerTable action={pendingAction} />
+    )
+    const body = container.querySelector('tbody') as HTMLElement
+    const firstTargetRow = within(body)
+      .getByText('server-1')
+      .closest('tr') as HTMLElement
+
+    fireEvent.click(
+      within(firstTargetRow).getByRole('button', { name: /STEPS/ })
+    )
+    await waitFor(() => {
+      expect(within(body).getByText('Failed step')).toBeInTheDocument()
+    })
+
+    const expandedTargetRow = within(body)
+      .getByText('server-1')
+      .closest('tr') as HTMLElement
+    fireEvent.click(
+      within(expandedTargetRow).getByRole('button', { name: /STEPS/ })
+    )
+    await waitFor(() => {
+      expect(within(body).queryByText('Failed step')).toBeNull()
+    })
+
+    const polledAction = {
+      ...pendingAction,
+      targets: [
+        { ...firstTarget, status: SdkModels.ActionStatus.Waiting },
+        { ...secondTarget, status: SdkModels.ActionStatus.InProgress },
+      ],
+    } as unknown as SdkModels.Action
+
+    rerender(<ProgressViewerTable action={polledAction} />)
+
+    await waitFor(() => {
+      expect(within(body).getByText('Second target step')).toBeInTheDocument()
+      expect(within(body).queryByText('Failed step')).toBeNull()
+    })
+  })
+
+  it('loads each open LOG panel independently', async () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(false)
+    const logResponses = new Map<string, MockLogData>()
+    mockUseLog.mockImplementation(
+      (_actionId: unknown, targetId: unknown, order: unknown) =>
+        logResponses.get(`${targetId}-${order}`) ?? { data: undefined }
+    )
+    const { container, rerender } = render(
+      <ProgressViewerTable action={action} />
+    )
+    const body = container.querySelector('tbody') as HTMLElement
+
+    within(body)
+      .getAllByRole('button', { name: /STEPS/ })
+      .forEach((stepsButton) => fireEvent.click(stepsButton))
+
+    fireEvent.click(within(body).getAllByRole('button', { name: /LOG/ })[0])
+    fireEvent.click(within(body).getAllByRole('button', { name: /LOG/ })[1])
+
+    logResponses.set('10-1', {
+      data: { step: { output: 'first panel log' } },
+    })
+    rerender(<ProgressViewerTable action={action} />)
+
+    expect(within(body).getByText('first panel log')).toBeInTheDocument()
+    expect(within(body).queryByText('second panel log')).toBeNull()
+
+    logResponses.set('10-2', {
+      data: { step: { output: 'second panel log' } },
+    })
+    rerender(<ProgressViewerTable action={action} />)
+
+    expect(within(body).getByText('first panel log')).toBeInTheDocument()
+    expect(within(body).getByText('second panel log')).toBeInTheDocument()
   })
 })

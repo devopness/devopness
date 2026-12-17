@@ -6,7 +6,12 @@ import {
 } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useMediaQuery } from '@mui/material'
-import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useParams,
+} from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { DynamicActionButtons } from 'src/components/Resources/ResourceDataCard/DynamicActionButtons'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -29,7 +34,7 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceList } from 'src/hooks/useResourceList'
-import { BannerNotFoundContent as NotFound } from 'src/routing/templates/BannerNotFound'
+import { BannerNotFoundContent as NotFound } from 'src/components/Banners/BannerNotFound'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName } from 'src/utils/resourceType'
@@ -832,6 +837,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
         prefixBackgroundColor,
         items,
         viewDetailsHref: detailsPageUrl,
+        viewDetailsLinkAs: Link,
         actions:
           row.actions ||
           (props.actions && (

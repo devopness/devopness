@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum SourceType {
-    Branch = 'branch',
-    Commit = 'commit',
-    Tag = 'tag'
-}
+export const SourceType = {
+    Branch: 'branch',
+    Commit: 'commit',
+    Tag: 'tag'
+} as const;
+
+/**
+ * Values of SourceType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * SourceType.Branch
+ * and its string value both type-check.
+ */
+export type SourceType = (typeof SourceType)[keyof typeof SourceType];
 
 

@@ -203,13 +203,23 @@ function CredentialStep({
       <Controller
         control={control}
         render={({ field, fieldState }) => (
-          <Select<CredentialOptionValue>
-            options={credentialOptions}
-            error={fieldState.error}
-            isDisabled={shouldDisableCredentialSelector}
-            isClearable
-            {...field}
-          />
+          <>
+            <Select<CredentialOptionValue>
+              options={credentialOptions}
+              error={fieldState.error}
+              isDisabled={shouldDisableCredentialSelector}
+              isClearable
+              {...field}
+            />
+            <input
+              hidden
+              name={field.name}
+              value={field.value?.value ?? ''}
+              readOnly
+              aria-hidden="true"
+            />
+            {/* Keep a named DOM field so MultiStepForm validates this step before advancing. */}
+          </>
         )}
         key="credential"
         name="credential"

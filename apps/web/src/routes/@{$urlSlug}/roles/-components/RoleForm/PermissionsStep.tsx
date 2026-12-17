@@ -11,6 +11,10 @@ import {
   clearNestedPermissionError,
   extractNestedPermissionError,
 } from 'src/helpers/form-errors'
+import {
+  buildPermissionKey,
+  getMissingRequiredPermissions,
+} from 'src/helpers/permissions'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useStaticPermissions } from 'src/services/hooks/static'
@@ -18,6 +22,7 @@ import { isDefined } from 'src/utils/typeGuards'
 
 import {
   AccordionWrapper,
+  AutomaticPermissionNote,
   Container,
   ControlBar,
   CounterChip,
@@ -66,6 +71,11 @@ function PermissionsStep({
 
   const { permissions: selectedPermissions } =
     useFormValues<PermissionsStepFormData>()
+
+  const [notice, setNotice] = useState<{
+    resourceType: string
+    message: string
+  }>()
 
   const [expandedAccordions, setExpandedAccordions] = useState<
     Record<string, boolean>
@@ -117,43 +127,67 @@ function PermissionsStep({
     operationName: string,
     operationHumanReadable: string
   ) => {
-    const currentResource = selectedPermissions?.[resourceType] || {
-      human_readable: humanReadable,
-      resource_type: resourceType,
-      operations: [],
+    const nextPermissions: PermissionsStepFormData['permissions'] = {
+      ...selectedPermissions,
     }
-
-    let nextOperations = [...currentResource.operations]
 
     if (isChecked) {
-      if (!nextOperations.some((op: any) => op.name === operationName)) {
-        nextOperations.push({
+      const required = getMissingRequiredPermissions(
+        buildPermissionKey(resourceType, operationName),
+        nextPermissions,
+        staticPermissions
+      )
+      const selected = {
+        resourceType,
+        resourceName: humanReadable,
+        operation: {
           name: operationName,
           human_readable: operationHumanReadable,
-        })
+        },
       }
-    } else {
-      nextOperations = nextOperations.filter(
-        (op: any) => op.name !== operationName
+
+      for (const { resourceType: type, resourceName, operation } of [
+        selected,
+        ...required,
+      ]) {
+        const operations = nextPermissions[type]?.operations ?? []
+        nextPermissions[type] = {
+          resource_type: type,
+          human_readable: resourceName,
+          operations: [...operations, operation],
+        }
+        clearNestedPermissionError(clearErrors, type)
+      }
+
+      const added = required.map(
+        ({ resourceType: type, resourceName, operation }) =>
+          type === resourceType
+            ? operation.human_readable
+            : `${operation.human_readable} (${resourceName})`
       )
-    }
-
-    clearNestedPermissionError(clearErrors, resourceType)
-
-    const nextPermissionsContext = { ...selectedPermissions }
-
-    if (nextOperations.length === 0) {
-      delete nextPermissionsContext[resourceType]
+      setNotice(
+        added.length
+          ? {
+              resourceType,
+              message: `Automatically added ${new Intl.ListFormat('en').format(added)} as required by ${operationHumanReadable}.`,
+            }
+          : undefined
+      )
     } else {
-      nextPermissionsContext[resourceType] = {
-        ...currentResource,
-        operations: nextOperations,
+      const resource = nextPermissions[resourceType]
+      const operations = resource.operations.filter(
+        ({ name }) => name !== operationName
+      )
+      if (operations.length) {
+        nextPermissions[resourceType] = { ...resource, operations }
+      } else {
+        delete nextPermissions[resourceType]
       }
+      clearNestedPermissionError(clearErrors, resourceType)
+      setNotice(undefined)
     }
 
-    setValue('permissions', nextPermissionsContext as any, {
-      shouldValidate: true,
-    })
+    setValue('permissions', nextPermissions, { shouldValidate: true })
   }
 
   const resourceTypeToPermissionOptionsList = staticPermissions.reduce(
@@ -300,6 +334,11 @@ function PermissionsStep({
                           )
                         })}
                       </PermissionChipsContainer>
+                      {notice?.resourceType === resource_type && (
+                        <AutomaticPermissionNote role="status">
+                          {notice.message}
+                        </AutomaticPermissionNote>
+                      )}
                     </StyledAccordionDetails>
                     {errorMessages.length > 0 && (
                       <ErrorMessageContainer>

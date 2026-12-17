@@ -581,6 +581,8 @@ SearchResourceList:
   $ref: ./auto-generated/models/search-resource-list.yaml
 SearchResourceRelation:
   $ref: ./auto-generated/models/search-resource-relation.yaml
+SearchResourceType:
+  $ref: ./auto-generated/models/search-resource-type.yaml
 Server:
   $ref: ./auto-generated/models/server.yaml
 ServerBlueprint:
@@ -779,6 +781,8 @@ TeamInvitationType:
   $ref: ./auto-generated/models/team-invitation-type.yaml
 TeamList:
   $ref: ./auto-generated/models/team-list.yaml
+TeamMembershipFilterBy:
+  $ref: ./auto-generated/models/team-membership-filter-by.yaml
 TeamMembershipList:
   $ref: ./auto-generated/models/team-membership-list.yaml
 TeamMembershipRelation:

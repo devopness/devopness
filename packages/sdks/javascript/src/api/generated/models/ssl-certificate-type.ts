@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum SslCertificateType {
-    SingleDomain = 'single-domain',
-    MultiDomain = 'multi-domain',
-    Wildcard = 'wildcard'
-}
+export const SslCertificateType = {
+    SingleDomain: 'single-domain',
+    MultiDomain: 'multi-domain',
+    Wildcard: 'wildcard'
+} as const;
+
+/**
+ * Values of SslCertificateType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * SslCertificateType.SingleDomain
+ * and its string value both type-check.
+ */
+export type SslCertificateType = (typeof SslCertificateType)[keyof typeof SslCertificateType];
 
 

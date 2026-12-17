@@ -11,10 +11,18 @@ on:
       - synchronize
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   check_cla_signatures:
     name: Check CLA signatures
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+      issues: write
+      pull-requests: write
     steps:
       - name: 'Ensure PR author has signed CLA'
         if: >

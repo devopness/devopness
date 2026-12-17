@@ -18,15 +18,25 @@
  * @export
  * @enum {string}
  */
-export enum ServerStatus {
-    Configuring = 'configuring',
-    Failed = 'failed',
-    Pending = 'pending',
-    Provisioned = 'provisioned',
-    Provisioning = 'provisioning',
-    Restarting = 'restarting',
-    Running = 'running',
-    Stopped = 'stopped'
-}
+export const ServerStatus = {
+    Configuring: 'configuring',
+    Failed: 'failed',
+    Pending: 'pending',
+    Provisioned: 'provisioned',
+    Provisioning: 'provisioning',
+    Restarting: 'restarting',
+    Running: 'running',
+    Stopped: 'stopped'
+} as const;
+
+/**
+ * Values of ServerStatus.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ServerStatus.Configuring
+ * and its string value both type-check.
+ */
+export type ServerStatus = (typeof ServerStatus)[keyof typeof ServerStatus];
 
 

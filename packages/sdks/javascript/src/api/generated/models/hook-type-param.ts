@@ -18,9 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum HookTypeParam {
-    Incoming = 'incoming',
-    Outgoing = 'outgoing'
-}
+export const HookTypeParam = {
+    Incoming: 'incoming',
+    Outgoing: 'outgoing'
+} as const;
+
+/**
+ * Values of HookTypeParam.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * HookTypeParam.Incoming
+ * and its string value both type-check.
+ */
+export type HookTypeParam = (typeof HookTypeParam)[keyof typeof HookTypeParam];
 
 

@@ -23,6 +23,8 @@ import { Route as AtChar123urlSlugChar125TeamsIndexRouteImport } from './@{$urlS
 import { Route as ActionsActionIdIndexRouteImport } from './actions/$actionId/index'
 import { Route as OauthAuthorizeIndexRouteImport } from './oauth/authorize/index'
 import { Route as OauthAuthorizeSplatRouteImport } from './oauth/authorize/$'
+import { Route as OauthAuthorizeCanceledRouteImport } from './oauth/authorize/canceled'
+import { Route as OauthAuthorizeCompletedRouteImport } from './oauth/authorize/completed'
 import { Route as OrganizationsOrganizationIdIndexRouteImport } from './organizations/$organizationId/index'
 import { Route as OrganizationsAddIndexRouteImport } from './organizations/add/index'
 import { Route as ProfileBillingIndexRouteImport } from './profile/billing/index'
@@ -285,6 +287,16 @@ const OauthAuthorizeIndexRoute = OauthAuthorizeIndexRouteImport.update({
 const OauthAuthorizeSplatRoute = OauthAuthorizeSplatRouteImport.update({
   id: '/oauth/authorize/$',
   path: '/oauth/authorize/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OauthAuthorizeCanceledRoute = OauthAuthorizeCanceledRouteImport.update({
+  id: '/oauth/authorize/canceled',
+  path: '/oauth/authorize/canceled',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OauthAuthorizeCompletedRoute = OauthAuthorizeCompletedRouteImport.update({
+  id: '/oauth/authorize/completed',
+  path: '/oauth/authorize/completed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrganizationsOrganizationIdIndexRoute =
@@ -1652,6 +1664,8 @@ export interface FileRoutesByFullPath {
   '/signin/': typeof SigninIndexRoute
   '/signup/': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
+  '/oauth/authorize/canceled': typeof OauthAuthorizeCanceledRoute
+  '/oauth/authorize/completed': typeof OauthAuthorizeCompletedRoute
   '/@{$urlSlug}/credentials/': typeof AtChar123urlSlugChar125CredentialsIndexRoute
   '/@{$urlSlug}/edit/': typeof AtChar123urlSlugChar125EditIndexRoute
   '/@{$urlSlug}/projects/': typeof AtChar123urlSlugChar125ProjectsIndexRoute
@@ -1854,6 +1868,8 @@ export interface FileRoutesByTo {
   '/signin': typeof SigninIndexRoute
   '/signup': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
+  '/oauth/authorize/canceled': typeof OauthAuthorizeCanceledRoute
+  '/oauth/authorize/completed': typeof OauthAuthorizeCompletedRoute
   '/@{$urlSlug}/credentials': typeof AtChar123urlSlugChar125CredentialsIndexRoute
   '/@{$urlSlug}/edit': typeof AtChar123urlSlugChar125EditIndexRoute
   '/@{$urlSlug}/projects': typeof AtChar123urlSlugChar125ProjectsIndexRoute
@@ -2057,6 +2073,8 @@ export interface FileRoutesById {
   '/signin/': typeof SigninIndexRoute
   '/signup/': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
+  '/oauth/authorize/canceled': typeof OauthAuthorizeCanceledRoute
+  '/oauth/authorize/completed': typeof OauthAuthorizeCompletedRoute
   '/@{$urlSlug}/credentials/': typeof AtChar123urlSlugChar125CredentialsIndexRoute
   '/@{$urlSlug}/edit/': typeof AtChar123urlSlugChar125EditIndexRoute
   '/@{$urlSlug}/projects/': typeof AtChar123urlSlugChar125ProjectsIndexRoute
@@ -2261,6 +2279,8 @@ export interface FileRouteTypes {
     | '/signin/'
     | '/signup/'
     | '/oauth/authorize/$'
+    | '/oauth/authorize/canceled'
+    | '/oauth/authorize/completed'
     | '/@{$urlSlug}/credentials/'
     | '/@{$urlSlug}/edit/'
     | '/@{$urlSlug}/projects/'
@@ -2463,6 +2483,8 @@ export interface FileRouteTypes {
     | '/signin'
     | '/signup'
     | '/oauth/authorize/$'
+    | '/oauth/authorize/canceled'
+    | '/oauth/authorize/completed'
     | '/@{$urlSlug}/credentials'
     | '/@{$urlSlug}/edit'
     | '/@{$urlSlug}/projects'
@@ -2665,6 +2687,8 @@ export interface FileRouteTypes {
     | '/signin/'
     | '/signup/'
     | '/oauth/authorize/$'
+    | '/oauth/authorize/canceled'
+    | '/oauth/authorize/completed'
     | '/@{$urlSlug}/credentials/'
     | '/@{$urlSlug}/edit/'
     | '/@{$urlSlug}/projects/'
@@ -2868,6 +2892,8 @@ export interface RootRouteChildren {
   SigninIndexRoute: typeof SigninIndexRoute
   SignupIndexRoute: typeof SignupIndexRoute
   OauthAuthorizeSplatRoute: typeof OauthAuthorizeSplatRoute
+  OauthAuthorizeCanceledRoute: typeof OauthAuthorizeCanceledRoute
+  OauthAuthorizeCompletedRoute: typeof OauthAuthorizeCompletedRoute
   AtChar123urlSlugChar125CredentialsIndexRoute: typeof AtChar123urlSlugChar125CredentialsIndexRoute
   AtChar123urlSlugChar125EditIndexRoute: typeof AtChar123urlSlugChar125EditIndexRoute
   AtChar123urlSlugChar125ProjectsIndexRoute: typeof AtChar123urlSlugChar125ProjectsIndexRoute
@@ -3162,6 +3188,20 @@ declare module '@tanstack/react-router' {
       path: '/oauth/authorize/$'
       fullPath: '/oauth/authorize/$'
       preLoaderRoute: typeof OauthAuthorizeSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/authorize/canceled': {
+      id: '/oauth/authorize/canceled'
+      path: '/oauth/authorize/canceled'
+      fullPath: '/oauth/authorize/canceled'
+      preLoaderRoute: typeof OauthAuthorizeCanceledRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/authorize/completed': {
+      id: '/oauth/authorize/completed'
+      path: '/oauth/authorize/completed'
+      fullPath: '/oauth/authorize/completed'
+      preLoaderRoute: typeof OauthAuthorizeCompletedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/organizations/$organizationId/': {
@@ -4476,6 +4516,8 @@ const rootRouteChildren: RootRouteChildren = {
   SigninIndexRoute: SigninIndexRoute,
   SignupIndexRoute: SignupIndexRoute,
   OauthAuthorizeSplatRoute: OauthAuthorizeSplatRoute,
+  OauthAuthorizeCanceledRoute: OauthAuthorizeCanceledRoute,
+  OauthAuthorizeCompletedRoute: OauthAuthorizeCompletedRoute,
   AtChar123urlSlugChar125CredentialsIndexRoute:
     AtChar123urlSlugChar125CredentialsIndexRoute,
   AtChar123urlSlugChar125EditIndexRoute: AtChar123urlSlugChar125EditIndexRoute,

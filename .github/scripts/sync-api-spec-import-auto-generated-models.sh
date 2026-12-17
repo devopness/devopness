@@ -28,6 +28,10 @@ export AWS_ACCESS_KEY_ID="${CREDENTIAL_AWS_ACCESS_KEY_ID}"
 export AWS_SECRET_ACCESS_KEY="${CREDENTIAL_AWS_SECRET_ACCESS_KEY}"
 export AWS_DEFAULT_REGION=us-east-1
 
-npm run api-docs-zip-download
-npm run api-docs-zip-extract
-npm run api-docs-make-description-files
+npm run sync:download
+
+# The zip replaces the whole generated tree; keep endpoints removed from the API source out of the spec.
+npm run sync:extract
+
+# Generated endpoint YAMLs $ref a description file by endpoint name, so new endpoints need an empty placeholder.
+npm run sync:descriptions

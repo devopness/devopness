@@ -56,7 +56,7 @@ class DevopnessNetworkError(DevopnessSdkError):
         )
 
 
-def handle_network_errors(func: Callable):  # type: ignore[no-untyped-def, type-arg]  # ruff:ignore[missing-return-type-public-function]
+def handle_network_errors(func: Callable):  # type: ignore[no-untyped-def, type-arg]  # ruff:ignore[missing-return-annotation-for-public-function]
     """
     Async decorator to catch and re-raise network-related exceptions
     as `DevopnessNetworkError`.
@@ -72,7 +72,7 @@ def handle_network_errors(func: Callable):  # type: ignore[no-untyped-def, type-
     """
 
     @functools.wraps(func)
-    async def wrapper(*args, **kwargs):  # type: ignore[no-untyped-def]  # ruff:ignore[missing-type-args, missing-type-kwargs, missing-return-type-private-function]
+    async def wrapper(*args, **kwargs):  # type: ignore[no-untyped-def]  # ruff:ignore[unannotated-args, unannotated-kwargs, missing-return-annotation-for-private-function]
         try:
             return await func(*args, **kwargs)
 
@@ -84,7 +84,7 @@ def handle_network_errors(func: Callable):  # type: ignore[no-untyped-def, type-
     return wrapper
 
 
-def handle_network_errors_sync(func: Callable):  # type: ignore[no-untyped-def, type-arg]  # ruff:ignore[missing-return-type-public-function]
+def handle_network_errors_sync(func: Callable):  # type: ignore[no-untyped-def, type-arg]  # ruff:ignore[missing-return-annotation-for-public-function]
     """
     Decorator to catch and re-raise network-related exceptions
     as `DevopnessNetworkError`.
@@ -100,7 +100,7 @@ def handle_network_errors_sync(func: Callable):  # type: ignore[no-untyped-def, 
     """
 
     @functools.wraps(func)
-    def wrapper(*args, **kwargs):  # type: ignore[no-untyped-def]  # ruff:ignore[missing-type-args, missing-type-kwargs, missing-return-type-private-function]
+    def wrapper(*args, **kwargs):  # type: ignore[no-untyped-def]  # ruff:ignore[unannotated-args, unannotated-kwargs, missing-return-annotation-for-private-function]
         try:
             return func(*args, **kwargs)
 

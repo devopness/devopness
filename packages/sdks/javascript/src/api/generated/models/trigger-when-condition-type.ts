@@ -18,8 +18,18 @@
  * @export
  * @enum {string}
  */
-export enum TriggerWhenConditionType {
-    RequestBody = 'request_body'
-}
+export const TriggerWhenConditionType = {
+    RequestBody: 'request_body'
+} as const;
+
+/**
+ * Values of TriggerWhenConditionType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * TriggerWhenConditionType.RequestBody
+ * and its string value both type-check.
+ */
+export type TriggerWhenConditionType = (typeof TriggerWhenConditionType)[keyof typeof TriggerWhenConditionType];
 
 

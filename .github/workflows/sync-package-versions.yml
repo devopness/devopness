@@ -26,8 +26,7 @@ on:
       - 'changeset-release/*'
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
 
@@ -83,6 +82,8 @@ jobs:
 
   sync-pypi-package-versions:
     name: Sync pyproject.toml
+    permissions:
+      contents: read
     needs: [detect-changes, load-pypi-projects]
     # Skip fork PRs: GITHUB_TOKEN cannot push to a fork's branch, so these sync jobs would always fail
     if: >
@@ -150,7 +151,7 @@ jobs:
         # We do this before the commit so the sync PR does not fail later on package lint.
         run: npm run lint:fix
 
-      - uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
+      - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
         with:
           commit_message: "chore: sync '${{ matrix.name }}' version"
           file_pattern: '${{ matrix.path }}/pyproject.toml ${{ matrix.path }}/*.lock packages/**/CHANGELOG.md'
@@ -159,6 +160,8 @@ jobs:
 
   sync-main-lockfile:
     name: Sync the package-lock.json
+    permissions:
+      contents: read
     # Runs after sync-pypi-package-versions to avoid parallel push races on the same branch
     needs: [detect-changes, sync-pypi-package-versions]
     # Skip fork PRs: GITHUB_TOKEN cannot push to a fork's branch, so these sync jobs would always fail
@@ -209,7 +212,7 @@ jobs:
             git stash pop
           fi
 
-      - uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
+      - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
         with:
           commit_message: 'chore: update package-lock.json'
           file_pattern: 'package-lock.json'

@@ -1,13 +1,14 @@
 import '@testing-library/jest-dom'
 
 import { renderHook } from '@testing-library/react'
-import useSWR from 'swr'
+import useSWR, { preload } from 'swr'
 
-import { useLog } from './log'
+import { preloadActionLog, useLog } from './log'
 
 jest.mock('swr')
 
 const useSWRMock = useSWR as jest.MockedFunction<typeof useSWR>
+const preloadMock = preload as jest.MockedFunction<typeof preload>
 
 describe('useLog', () => {
   const mockLogData = {
@@ -111,5 +112,15 @@ describe('useLog', () => {
     expect(result.current.data).toEqual([])
     expect(result.current.isLoading).toBeFalsy()
     expect(result.current.isError).toBeFalsy()
+  })
+
+  it('handles a failed background preload', async () => {
+    preloadMock.mockReturnValue(
+      Promise.reject(new Error('log unavailable')) as never
+    )
+
+    await expect(
+      preloadActionLog(mockActionId, mockTargetId, mockActionStepOrder)
+    ).resolves.toBeUndefined()
   })
 })

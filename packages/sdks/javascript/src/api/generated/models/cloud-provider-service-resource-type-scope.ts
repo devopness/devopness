@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum CloudProviderServiceResourceTypeScope {
-    Global = 'global',
-    Region = 'region',
-    Zone = 'zone'
-}
+export const CloudProviderServiceResourceTypeScope = {
+    Global: 'global',
+    Region: 'region',
+    Zone: 'zone'
+} as const;
+
+/**
+ * Values of CloudProviderServiceResourceTypeScope.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * CloudProviderServiceResourceTypeScope.Global
+ * and its string value both type-check.
+ */
+export type CloudProviderServiceResourceTypeScope = (typeof CloudProviderServiceResourceTypeScope)[keyof typeof CloudProviderServiceResourceTypeScope];
 
 

@@ -18,13 +18,23 @@
  * @export
  * @enum {string}
  */
-export enum TriggerEvent {
-    ActivateNewRelease = 'activate-new-release',
-    BuildApplication = 'build-application',
-    CheckAppEnvironment = 'check-app-environment',
-    GetNewRelease = 'get-new-release',
-    InstallDependencies = 'install-dependencies',
-    RemoveOldReleases = 'remove-old-releases'
-}
+export const TriggerEvent = {
+    ActivateNewRelease: 'activate-new-release',
+    BuildApplication: 'build-application',
+    CheckAppEnvironment: 'check-app-environment',
+    GetNewRelease: 'get-new-release',
+    InstallDependencies: 'install-dependencies',
+    RemoveOldReleases: 'remove-old-releases'
+} as const;
+
+/**
+ * Values of TriggerEvent.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * TriggerEvent.ActivateNewRelease
+ * and its string value both type-check.
+ */
+export type TriggerEvent = (typeof TriggerEvent)[keyof typeof TriggerEvent];
 
 

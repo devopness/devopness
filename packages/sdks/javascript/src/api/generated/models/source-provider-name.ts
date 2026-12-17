@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum SourceProviderName {
-    Bitbucket = 'bitbucket',
-    Github = 'github',
-    Gitlab = 'gitlab'
-}
+export const SourceProviderName = {
+    Bitbucket: 'bitbucket',
+    Github: 'github',
+    Gitlab: 'gitlab'
+} as const;
+
+/**
+ * Values of SourceProviderName.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * SourceProviderName.Bitbucket
+ * and its string value both type-check.
+ */
+export type SourceProviderName = (typeof SourceProviderName)[keyof typeof SourceProviderName];
 
 

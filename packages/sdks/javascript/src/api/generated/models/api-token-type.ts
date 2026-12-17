@@ -18,9 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum ApiTokenType {
-    PersonalAccessToken = 'personal_access_token',
-    ProjectApiToken = 'project_api_token'
-}
+export const ApiTokenType = {
+    PersonalAccessToken: 'personal_access_token',
+    ProjectApiToken: 'project_api_token'
+} as const;
+
+/**
+ * Values of ApiTokenType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ApiTokenType.PersonalAccessToken
+ * and its string value both type-check.
+ */
+export type ApiTokenType = (typeof ApiTokenType)[keyof typeof ApiTokenType];
 
 

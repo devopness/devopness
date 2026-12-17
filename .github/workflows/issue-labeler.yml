@@ -5,18 +5,21 @@ on:
     types: [opened, edited]
 
 permissions:
-  issues: write
   contents: read
 
 jobs:
   triage:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: github/issue-labeler@v3.5 #May not be the latest version
         with:
           configuration-path: .github/labeler-issue.yml
           not-before: 2023-11-25T00:00:00Z
           enable-versioned-regex: 0
-          include-title: 0
+          # SDK scope markers are written in issue titles, so match the title too.
+          include-title: 1
           include-body: 1
           repo-token: ${{ github.token }}

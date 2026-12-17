@@ -18,16 +18,26 @@
  * @export
  * @enum {string}
  */
-export enum ServiceType {
-    Docker = 'docker',
-    Mysql = 'mysql',
-    NewrelicInfra = 'newrelic-infra',
-    Nginx = 'nginx',
-    Php = 'php',
-    Postgresql = 'postgresql',
-    Redis = 'redis',
-    Supervisor = 'supervisor',
-    Ufw = 'ufw'
-}
+export const ServiceType = {
+    Docker: 'docker',
+    Mysql: 'mysql',
+    NewrelicInfra: 'newrelic-infra',
+    Nginx: 'nginx',
+    Php: 'php',
+    Postgresql: 'postgresql',
+    Redis: 'redis',
+    Supervisor: 'supervisor',
+    Ufw: 'ufw'
+} as const;
+
+/**
+ * Values of ServiceType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ServiceType.Docker
+ * and its string value both type-check.
+ */
+export type ServiceType = (typeof ServiceType)[keyof typeof ServiceType];
 
 

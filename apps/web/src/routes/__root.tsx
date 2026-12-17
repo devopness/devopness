@@ -11,7 +11,7 @@ import {
 } from '@tanstack/react-router'
 import { setRedirectPathCookie } from 'src/helpers/redirectPath'
 import SWRConfigProvider from 'src/providers/swrConfig.provider'
-import { BannerNotFoundContent } from 'src/routing/templates/BannerNotFound'
+import { BannerNotFoundContent } from 'src/components/Banners/BannerNotFound'
 import PrivatePage from 'src/routing/templates/PrivatePage'
 import { useAuth } from 'src/services/clerk/auth'
 
