@@ -40,4 +40,19 @@ export const DrawerContainer = styled.main<{
   width: 100%;
   box-sizing: border-box;
   cursor: ${({ $active }) => ($active ? 'auto' : 'not-allowed')};
+
+  table th:first-child,
+  td.normal-td:first-child,
+  tr.indented td.normal-td:nth-child(2) {
+    padding-left: 16px;
+  }
+
+  table th:last-child,
+  td.normal-td:last-child {
+    padding-right: 16px;
+  }
+
+  tr:has(button[data-log-toggle]:enabled) {
+    cursor: pointer;
+  }
 `
