@@ -11,6 +11,7 @@ enum:
   - remove
   - restart
   - rotate_key
+  - run_command
   - start
   - stop
 example: deploy
