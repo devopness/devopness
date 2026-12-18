@@ -51,7 +51,8 @@ export const useHandleApiMutate = () => {
       ) => void | Promise<void> = callbackSuccessDefault,
       callbackError: (
         response: SdkExceptions.ApiError<any>
-      ) => void = callbackErrorDefault
+      ) => void = callbackErrorDefault,
+      options: { handle404Locally?: boolean } = {}
     ) => {
       try {
         setIsMutating(true)
@@ -79,6 +80,7 @@ export const useHandleApiMutate = () => {
             dispatchEventUnauthorized()
             break
           case 404:
+            if (options.handle404Locally) break
             return dispatchEventNotFound()
           case 500:
             return dispatchEventServerError()
