@@ -29,6 +29,7 @@ export const ActionType = {
     Remove: 'remove',
     Restart: 'restart',
     RotateKey: 'rotate_key',
+    RunCommand: 'run_command',
     Start: 'start',
     Stop: 'stop'
 } as const;
