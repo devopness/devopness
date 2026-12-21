@@ -106,7 +106,7 @@
     "unplugin-dts": "^1.1.2",
     "vite": "^8.4.2",
     "vite-plugin-dts": "^5.1.2",
-    "vite-plus": "1.10.0",
+    "vite-plus": "1.11.0",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.2"
   },
