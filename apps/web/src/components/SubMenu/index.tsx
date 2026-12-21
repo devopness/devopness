@@ -8,17 +8,18 @@ import {
   Button,
   Dropdown,
   IconComponent as Icon,
-  Popover,
+  IconButton,
   Tooltip,
   NavigationLink as Link,
 } from '@devopness/ui-react'
+import Popover from '@mui/material/Popover'
 import { Link as RouterLink } from '@tanstack/react-router'
 import { useMediaQuery } from '@mui/material'
 import { useLocation, type NavigateFn } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
-import { getColor, getFont } from 'src/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 import type { ValidPathSegment } from 'src/utils/joinPaths'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/typeGuards'
@@ -31,6 +32,22 @@ import {
   Container,
   ContainerIcon,
   DropdownSubmenuActions,
+  HelpHeader,
+  HelpHeaderContent,
+  HelpItem,
+  HelpItemContent,
+  HelpItemDescription,
+  HelpItemExternalIcon,
+  HelpItemIcon,
+  HelpItemLink,
+  HelpItemTitle,
+  HelpPanel,
+  HelpPopoverPaper,
+  HelpSection,
+  HelpSectionList,
+  HelpSectionTitle,
+  HelpSubtitle,
+  HelpTitle,
   NavigateWrapper,
   WrapperDiv,
 } from './styled'
@@ -775,39 +792,94 @@ function SubMenu({
     tooltip: string
   }
 
-  const helpOptions: HelpOption[] = [
+  const helpSections: { title: string; items: HelpOption[] }[] = [
     {
-      label: 'Documentation',
-      url: helpDocUrl,
-      icon: 'openInNewWindow',
-      tooltip: '(opens in a new tab)',
+      title: 'Resources',
+      items: [
+        {
+          label: 'Documentation',
+          url: helpDocUrl,
+          icon: 'description',
+          tooltip: 'Browse guides and product documentation.',
+        },
+        {
+          label: 'Changelog',
+          url: 'https://devopness.com/changelog',
+          icon: 'pending',
+          tooltip: 'See product improvements and bug fixes.',
+        },
+      ],
     },
     {
-      label: 'Changelog',
-      url: 'https://devopness.com/changelog',
-      icon: 'openInNewWindow',
-      tooltip: '(opens in a new tab)',
-    },
-    {
-      label: 'GitHub Discussions',
-      url: 'https://github.com/devopness/devopness/discussions',
-      icon: 'github',
-      tooltip: 'Ask questions and share ideas',
-    },
-    {
-      label: 'Discord Community',
-      url:
-        import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD ??
-        'https://discord.com/invite/5KphsWxHeJ',
-      icon: 'discord',
-      tooltip: 'Chat with the community in real time',
+      title: 'Support & community',
+      items: [
+        {
+          label: 'GitHub Discussions',
+          url: 'https://github.com/devopness/devopness/discussions',
+          icon: 'github',
+          tooltip: 'Ask a question or share feedback with the team.',
+        },
+        {
+          label: 'Discord Community',
+          url:
+            import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD ??
+            'https://discord.com/invite/5KphsWxHeJ',
+          icon: 'discord',
+          tooltip:
+            'Connect with the Devopness developers and other users around the world.',
+        },
+      ],
     },
   ]
+
+  const renderHelpItem = (option: HelpOption) => (
+    <HelpItemLink key={option.label}>
+      <Tooltip
+        placement="left"
+        title={option.tooltip}
+      >
+        <NavigationLink
+          to={option.url}
+          hideUnderline
+          hideUnderlineOnHover
+          isExternalUrl
+          target="_blank"
+          rel="noopener noreferrer"
+          hideExternalUrlIcon
+          style={{
+            display: 'block',
+            width: '100%',
+            color: 'inherit',
+          }}
+        >
+          <HelpItem>
+            <HelpItemIcon>
+              <Icon
+                name={option.icon}
+                size={20}
+                aria-hidden="true"
+              />
+            </HelpItemIcon>
+            <HelpItemContent>
+              <HelpItemTitle>{option.label}</HelpItemTitle>
+              <HelpItemDescription>{option.tooltip}</HelpItemDescription>
+            </HelpItemContent>
+            <HelpItemExternalIcon>
+              <Icon
+                name="openInNewWindow"
+                size={18}
+                aria-hidden="true"
+              />
+            </HelpItemExternalIcon>
+          </HelpItem>
+        </NavigationLink>
+      </Tooltip>
+    </HelpItemLink>
+  )
 
   return (
     <Container>
       <Popover
-        title="Help"
         anchorEl={anchorEl}
         onClose={() => {
           setAnchorEl(null)
@@ -815,124 +887,56 @@ function SubMenu({
         }}
         open={isHelpDropdownOpen}
         disableAutoFocus
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right',
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right',
+        }}
+        slotProps={{
+          paper: {
+            sx: {
+              marginTop: '12px',
+              backgroundColor: 'transparent',
+              boxShadow: 'none',
+              overflow: 'visible',
+            },
+          },
+        }}
       >
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            minHeight: '200px',
-            padding: '15px',
-            boxSizing: 'border-box',
-          }}
-        >
-          <span
-            style={{
-              fontWeight: 500,
-              fontFamily: getFont('roboto'),
-              color: 'blue.800',
-              fontSize: '14px',
-              marginBottom: '8px',
-            }}
-          >
-            Resources
-          </span>
-          {helpOptions.slice(0, 2).map((option, index) => (
-            <Tooltip
-              placement="left"
-              title={option.tooltip}
-              key={index}
-            >
-              <NavigationLink
-                to={option.url}
-                hideUnderline
-                isExternalUrl
-                target="_blank"
-                rel="noopener noreferrer"
-                hideExternalUrlIcon
-                style={{
-                  display: 'block',
-                  marginRight: 'auto',
-                  marginBottom: '8px',
+        <HelpPopoverPaper>
+          <HelpPanel>
+            <HelpHeader>
+              <HelpHeaderContent>
+                <HelpTitle>Help &amp; Support</HelpTitle>
+                <HelpSubtitle>
+                  Find answers, share feedback, or connect with the community.
+                </HelpSubtitle>
+              </HelpHeaderContent>
+              <IconButton
+                variant="ghost"
+                name="close"
+                size={18}
+                aria-label="Close help panel"
+                onClick={() => {
+                  setAnchorEl(null)
+                  setIsHelpDropdownOpen(false)
                 }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                  }}
-                >
-                  <span>{option.label}</span>
-                  <Icon
-                    name="openInNewWindow"
-                    aria-hidden="true"
-                  />
-                </div>
-              </NavigationLink>
-            </Tooltip>
-          ))}
-          <span
-            style={{
-              fontWeight: 500,
-              fontFamily: getFont('roboto'),
-              color: 'blue.800',
-              fontSize: '14px',
-              marginTop: '16px',
-              marginBottom: '8px',
-            }}
-          >
-            Support & community
-          </span>
-          {helpOptions.slice(2).map((option, index) => (
-            <Tooltip
-              placement="left"
-              title={option.tooltip}
-              key={index + 2}
-            >
-              <NavigationLink
-                to={option.url}
-                hideUnderline
-                isExternalUrl
-                target="_blank"
-                rel="noopener noreferrer"
-                hideExternalUrlIcon
-                style={{
-                  display: 'block',
-                  marginRight: 'auto',
-                  marginBottom: '8px',
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                  }}
-                >
-                  <Icon
-                    name={option.icon}
-                    size={13}
-                    aria-hidden="true"
-                  />
-                  <span>{option.label}</span>
-                  <Icon
-                    name="openInNewWindow"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div
-                  style={{
-                    marginLeft: '21px',
-                    fontSize: '12px',
-                    fontWeight: 'normal',
-                  }}
-                >
-                  {option.tooltip}
-                </div>
-              </NavigationLink>
-            </Tooltip>
-          ))}
-        </div>
+              />
+            </HelpHeader>
+
+            {helpSections.map((section) => (
+              <HelpSection key={section.title}>
+                <HelpSectionTitle>{section.title}</HelpSectionTitle>
+                <HelpSectionList>
+                  {section.items.map(renderHelpItem)}
+                </HelpSectionList>
+              </HelpSection>
+            ))}
+          </HelpPanel>
+        </HelpPopoverPaper>
       </Popover>
       {!isHomepage && showHomeButton && (
         <ContainerIcon>
