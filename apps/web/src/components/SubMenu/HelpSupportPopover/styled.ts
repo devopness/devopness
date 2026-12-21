@@ -4,10 +4,13 @@ import { getColor, getFont } from '../../../helpers/theme'
 
 export const HelpPopoverPaper = styled.div`
   width: min(100vw - 20px, 450px);
+  max-height: min(calc(100vh - 24px), 560px);
   border-radius: 16px;
   background: ${getColor('white')};
   box-shadow: 0 18px 48px rgba(15, 23, 42, 0.14);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding-bottom: 20px;
 `
 
