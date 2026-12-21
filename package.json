@@ -8,13 +8,13 @@
   ],
   "dependencies": {
     "@changesets/changelog-github": "^2.0.1",
-    "@changesets/cli": "^3.1.0"
+    "@changesets/cli": "^3.2.0"
   },
   "scripts": {
     "format:changelogs": "vp fmt \"packages/*/*/CHANGELOG.md\""
   },
   "devDependencies": {
-    "jsdom": "^31.2.0",
+    "jsdom": "^31.3.0",
     "vite-plus": "1.11.0"
   },
   "overrides": {
