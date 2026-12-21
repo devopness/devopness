@@ -15,10 +15,10 @@
   },
   "devDependencies": {
     "jsdom": "^31.2.0",
-    "vite-plus": "1.10.0"
+    "vite-plus": "1.11.0"
   },
   "overrides": {
-    "vite-plus": "1.10.0",
+    "vite-plus": "1.11.0",
     "babel-plugin-istanbul": {
       "test-exclude": "^7.0.1"
     },
