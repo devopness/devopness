@@ -53,6 +53,9 @@ export function CredentialsSummary({
     },
   })
 
+  // Wait for the project too so links never use an unresolved organization slug.
+  const isSummaryLoading = isLoading || isProjectLoading
+
   const formattedCredentials = useMemo(
     () =>
       credentials?.map((credential) => {
@@ -123,7 +126,7 @@ export function CredentialsSummary({
     []
   )
 
-  if (!isLoading && !isProjectLoading && credentials.length === 0) {
+  if (!isSummaryLoading && credentials.length === 0) {
     return (
       <EnvironmentCredentialsEmptySummary
         url={`/projects/${projectId}/environments/${environmentId}/credentials/link`}
@@ -135,7 +138,7 @@ export function CredentialsSummary({
     <ResourcesSummary
       data={formattedCredentials}
       schema={credentialsSchema}
-      isLoading={isLoading || isProjectLoading}
+      isLoading={isSummaryLoading}
       pageCount={pageCount}
       pagination={pagination}
       resourceTypeHumanReadable="Credential"

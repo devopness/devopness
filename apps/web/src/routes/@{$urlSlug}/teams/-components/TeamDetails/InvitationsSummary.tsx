@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import type { DetailsContentProps } from '@devopness/ui-react'
-import { getColor, LoadStarship, ViewDetailsContent } from '@devopness/ui-react'
+import { getColor, ViewDetailsContent } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { capitalize } from 'lodash'
 import NavigationLink from 'src/components/NavigationLink'

@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { LoadStarship } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'

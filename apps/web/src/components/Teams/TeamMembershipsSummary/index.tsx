@@ -61,6 +61,9 @@ function TeamMembershipsSummary({
     pageCount,
   } = scope === 'project' ? projectMemberships : environmentMemberships
 
+  // Wait for the project too so links never use an unresolved organization slug.
+  const isSummaryLoading = isLoading || isProjectLoading
+
   const formattedMemberships = useMemo(
     () =>
       memberships?.map((membership) => {
@@ -139,7 +142,7 @@ function TeamMembershipsSummary({
     ]
   }, [scope])
 
-  if (!isLoading && !isProjectLoading && !memberships.length) {
+  if (!isSummaryLoading && !memberships.length) {
     switch (scope) {
       case 'project':
         return (
@@ -165,7 +168,7 @@ function TeamMembershipsSummary({
         projectId={projectId}
         environmentId={environmentId}
         orgUrlSlug={project?.organization?.url_slug}
-        isLoading={isLoading || isProjectLoading}
+        isLoading={isSummaryLoading}
         pageCount={pageCount}
         pagination={pagination}
       />
@@ -175,7 +178,7 @@ function TeamMembershipsSummary({
   return (
     <ResourceSummaryTable
       data={formattedMemberships}
-      isLoading={isLoading || isProjectLoading}
+      isLoading={isSummaryLoading}
       pageCount={pageCount}
       pagination={pagination}
       schema={membershipsSchema}
