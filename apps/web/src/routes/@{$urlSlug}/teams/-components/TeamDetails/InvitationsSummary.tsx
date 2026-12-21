@@ -155,13 +155,9 @@ function TeamDetailsInvitationsSummary({
     []
   )
 
-  if (isLoading) {
-    return <LoadStarship />
-  }
-
   const addInvitationUrl = `/@${urlSlug}/teams/${teamId}/invitations/add`
 
-  if (!invitations.length) {
+  if (!isLoading && !invitations.length) {
     return <InvitationsEmptySummary url={addInvitationUrl} />
   }
 

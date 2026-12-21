@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import NavigationLink from '@components/NavigationLink'
 import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from '@components/ResourceSummaryTable/types'
-import { LoadStarship } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate } from '@tanstack/react-router'
 import usePagination from 'src/hooks/usePagination'
@@ -140,9 +139,7 @@ function TeamMembershipsSummary({
     ]
   }, [scope])
 
-  if (isLoading || isProjectLoading) return <LoadStarship />
-
-  if (!memberships.length) {
+  if (!isLoading && !isProjectLoading && !memberships.length) {
     switch (scope) {
       case 'project':
         return (
@@ -168,7 +165,7 @@ function TeamMembershipsSummary({
         projectId={projectId}
         environmentId={environmentId}
         orgUrlSlug={project?.organization?.url_slug}
-        isLoading={isLoading}
+        isLoading={isLoading || isProjectLoading}
         pageCount={pageCount}
         pagination={pagination}
       />
@@ -178,7 +175,7 @@ function TeamMembershipsSummary({
   return (
     <ResourceSummaryTable
       data={formattedMemberships}
-      isLoading={isLoading}
+      isLoading={isLoading || isProjectLoading}
       pageCount={pageCount}
       pagination={pagination}
       schema={membershipsSchema}

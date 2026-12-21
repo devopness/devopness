@@ -86,13 +86,9 @@ function TeamDetailsMembersSummary({
     []
   )
 
-  if (isLoading) {
-    return <LoadStarship />
-  }
-
   const addMemberUrl = `/@${urlSlug}/teams/${teamId}/invitations/add`
 
-  if (!members.length) {
+  if (!isLoading && !members.length) {
     return <MembersEmptySummary url={addMemberUrl} />
   }
 

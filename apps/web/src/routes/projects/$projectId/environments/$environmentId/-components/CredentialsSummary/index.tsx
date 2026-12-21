@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import NavigationLink from '@components/NavigationLink'
 import type { ResourceSummaryTableProps } from '@components/ResourceSummaryTable/types'
 import type { SdkModels } from '@devopness/sdk-js'
-import { LoadStarship, TableCellWrapper } from '@devopness/ui-react'
+import { TableCellWrapper } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { resourceDataToDetails } from 'src/components/Resources/Details/helpers'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
@@ -123,9 +123,7 @@ export function CredentialsSummary({
     []
   )
 
-  if (isLoading || isProjectLoading) return <LoadStarship />
-
-  if (credentials.length === 0) {
+  if (!isLoading && !isProjectLoading && credentials.length === 0) {
     return (
       <EnvironmentCredentialsEmptySummary
         url={`/projects/${projectId}/environments/${environmentId}/credentials/link`}
@@ -137,7 +135,7 @@ export function CredentialsSummary({
     <ResourcesSummary
       data={formattedCredentials}
       schema={credentialsSchema}
-      isLoading={isLoading}
+      isLoading={isLoading || isProjectLoading}
       pageCount={pageCount}
       pagination={pagination}
       resourceTypeHumanReadable="Credential"
