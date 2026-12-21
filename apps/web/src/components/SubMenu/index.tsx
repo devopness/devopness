@@ -1,18 +1,12 @@
 import React, { Fragment, useMemo } from 'react'
-import type {
-  ButtonProps,
-  DropdownOption,
-  IconProps,
-} from '@devopness/ui-react'
+import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
 import {
   Button,
   Dropdown,
   IconComponent as Icon,
-  IconButton,
   Tooltip,
   NavigationLink as Link,
 } from '@devopness/ui-react'
-import Popover from '@mui/material/Popover'
 import { Link as RouterLink } from '@tanstack/react-router'
 import { useMediaQuery } from '@mui/material'
 import { useLocation, type NavigateFn } from '@tanstack/react-router'
@@ -25,6 +19,7 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/typeGuards'
 
 import { DesktopButtons } from './DesktopButton'
+import { HelpSupportPopover } from './HelpSupportPopover'
 import { MobileButton } from './MobileButton'
 import type { NavigateOptionProps } from './Navigate'
 import Navigate from './Navigate'
@@ -32,22 +27,6 @@ import {
   Container,
   ContainerIcon,
   DropdownSubmenuActions,
-  HelpHeader,
-  HelpHeaderContent,
-  HelpItem,
-  HelpItemContent,
-  HelpItemDescription,
-  HelpItemExternalIcon,
-  HelpItemIcon,
-  HelpItemLink,
-  HelpItemTitle,
-  HelpPanel,
-  HelpPopoverPaper,
-  HelpSection,
-  HelpSectionList,
-  HelpSectionTitle,
-  HelpSubtitle,
-  HelpTitle,
   NavigateWrapper,
   WrapperDiv,
 } from './styled'
@@ -785,159 +764,17 @@ function SubMenu({
     setIsHelpDropdownOpen(true)
   }
 
-  type HelpOption = {
-    label: string
-    url: string
-    icon: IconProps['name']
-    tooltip: string
-  }
-
-  const helpSections: { title: string; items: HelpOption[] }[] = [
-    {
-      title: 'Resources',
-      items: [
-        {
-          label: 'Documentation',
-          url: helpDocUrl,
-          icon: 'description',
-          tooltip: 'Browse guides and product documentation.',
-        },
-        {
-          label: 'Changelog',
-          url: 'https://devopness.com/changelog',
-          icon: 'pending',
-          tooltip: 'See product improvements and bug fixes.',
-        },
-      ],
-    },
-    {
-      title: 'Support & community',
-      items: [
-        {
-          label: 'GitHub Discussions',
-          url: 'https://github.com/devopness/devopness/discussions',
-          icon: 'github',
-          tooltip: 'Ask a question or share feedback with the team.',
-        },
-        {
-          label: 'Discord Community',
-          url:
-            import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD ??
-            'https://discord.com/invite/5KphsWxHeJ',
-          icon: 'discord',
-          tooltip:
-            'Connect with the Devopness developers and other users around the world.',
-        },
-      ],
-    },
-  ]
-
-  const renderHelpItem = (option: HelpOption) => (
-    <HelpItemLink key={option.label}>
-      <Tooltip
-        placement="left"
-        title={option.tooltip}
-      >
-        <NavigationLink
-          to={option.url}
-          hideUnderline
-          hideUnderlineOnHover
-          isExternalUrl
-          target="_blank"
-          rel="noopener noreferrer"
-          hideExternalUrlIcon
-          style={{
-            display: 'block',
-            width: '100%',
-            color: 'inherit',
-          }}
-        >
-          <HelpItem>
-            <HelpItemIcon>
-              <Icon
-                name={option.icon}
-                size={20}
-                aria-hidden="true"
-              />
-            </HelpItemIcon>
-            <HelpItemContent>
-              <HelpItemTitle>{option.label}</HelpItemTitle>
-              <HelpItemDescription>{option.tooltip}</HelpItemDescription>
-            </HelpItemContent>
-            <HelpItemExternalIcon>
-              <Icon
-                name="openInNewWindow"
-                size={18}
-                aria-hidden="true"
-              />
-            </HelpItemExternalIcon>
-          </HelpItem>
-        </NavigationLink>
-      </Tooltip>
-    </HelpItemLink>
-  )
-
   return (
     <Container>
-      <Popover
+      <HelpSupportPopover
         anchorEl={anchorEl}
+        helpLink={helpDocUrl}
+        open={isHelpDropdownOpen}
         onClose={() => {
           setAnchorEl(null)
           setIsHelpDropdownOpen(false)
         }}
-        open={isHelpDropdownOpen}
-        disableAutoFocus
-        anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'right',
-        }}
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
-        slotProps={{
-          paper: {
-            sx: {
-              marginTop: '12px',
-              backgroundColor: 'transparent',
-              boxShadow: 'none',
-              overflow: 'visible',
-            },
-          },
-        }}
-      >
-        <HelpPopoverPaper>
-          <HelpPanel>
-            <HelpHeader>
-              <HelpHeaderContent>
-                <HelpTitle>Help &amp; Support</HelpTitle>
-                <HelpSubtitle>
-                  Find answers, share feedback, or connect with the community.
-                </HelpSubtitle>
-              </HelpHeaderContent>
-              <IconButton
-                variant="ghost"
-                name="close"
-                size={18}
-                aria-label="Close help panel"
-                onClick={() => {
-                  setAnchorEl(null)
-                  setIsHelpDropdownOpen(false)
-                }}
-              />
-            </HelpHeader>
-
-            {helpSections.map((section) => (
-              <HelpSection key={section.title}>
-                <HelpSectionTitle>{section.title}</HelpSectionTitle>
-                <HelpSectionList>
-                  {section.items.map(renderHelpItem)}
-                </HelpSectionList>
-              </HelpSection>
-            ))}
-          </HelpPanel>
-        </HelpPopoverPaper>
-      </Popover>
+      />
       {!isHomepage && showHomeButton && (
         <ContainerIcon>
           <Button
