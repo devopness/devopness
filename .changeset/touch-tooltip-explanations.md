@@ -2,10 +2,10 @@
 "@devopness/ui-react": patch
 ---
 
-Add `enableTouch` to `Tooltip` so a disabled control can explain why it is unusable on touch screens, where hover never fires.
+Added `enableTouch` to `Tooltip` so disabled controls can explain why they are unavailable on touch screens, where hover never fires. The prop defaults to `false`, so existing tooltips are unchanged; when enabled, the message opens on tap and closes four seconds after the tap ends.
 
 ```tsx
-<Tooltip title="Requires server:run_command." enableTouch>
-  <button disabled>Retry</button>
+<Tooltip title="Required permission missing" enableTouch>
+  <button disabled>Disabled action</button>
 </Tooltip>
 ```
