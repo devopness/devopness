@@ -34,6 +34,7 @@ type Story = StoryObj<typeof meta>
 const Default: Story = {
   args: {
     title: 'Tooltip content',
+    enableTouch: true,
     placement: 'bottom',
     /**
      * This prop will be replaced by a Button,
@@ -53,24 +54,5 @@ const Default: Story = {
   ),
 }
 
-const DisabledActionWithTouchExplanation: Story = {
-  args: {
-    title: 'Requires server:run_command.',
-    enableTouch: true,
-    placement: 'bottom',
-    children: <></>,
-  },
-  parameters: {
-    controls: {
-      exclude: ['ref', 'children', 'enableOnlyWithEllipsisPoints'],
-    },
-  },
-  render: (props) => (
-    <Tooltip {...props}>
-      <Button disabled>Retry</Button>
-    </Tooltip>
-  ),
-}
-
 export default meta
-export { Default, DisabledActionWithTouchExplanation }
+export { Default }
