@@ -8,6 +8,7 @@ const meta = {
   argTypes: {
     enableOnlyWithEllipsisPoints: { control: 'boolean' },
     disableHover: { control: 'boolean' },
+    enableTouch: { control: 'boolean' },
     placement: {
       control: 'radio',
       options: [
@@ -52,5 +53,24 @@ const Default: Story = {
   ),
 }
 
+const DisabledActionWithTouchExplanation: Story = {
+  args: {
+    title: 'Requires server:run_command.',
+    enableTouch: true,
+    placement: 'bottom',
+    children: <></>,
+  },
+  parameters: {
+    controls: {
+      exclude: ['ref', 'children', 'enableOnlyWithEllipsisPoints'],
+    },
+  },
+  render: (props) => (
+    <Tooltip {...props}>
+      <Button disabled>Retry</Button>
+    </Tooltip>
+  ),
+}
+
 export default meta
-export { Default }
+export { Default, DisabledActionWithTouchExplanation }

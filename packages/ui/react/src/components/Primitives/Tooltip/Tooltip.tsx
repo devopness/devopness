@@ -38,6 +38,11 @@ type TooltipComponentProps = Unwrap<
      */
     disableHover?: boolean
     /**
+     * Let the message open on tap. Disabled controls cannot be hovered on
+     * touch screens, so their explanation needs a touch trigger.
+     */
+    enableTouch?: boolean
+    /**
      * If `true`, hover in the tooltip is disabled and enabled only when the
      * content overflows horizontally or is truncated by a line clamp.
      */
@@ -101,6 +106,7 @@ const StyledTooltip = ({
 const Tooltip = ({
   disableHover = false,
   enableOnlyWithEllipsisPoints = false,
+  enableTouch = false,
   title = '',
   children,
   ...props
@@ -159,7 +165,9 @@ const Tooltip = ({
         disableHover || disableHoverListener || isControlled
       }
       disableFocusListener
-      disableTouchListener
+      disableTouchListener={!enableTouch}
+      enterTouchDelay={enableTouch ? 0 : undefined}
+      leaveTouchDelay={enableTouch ? 4000 : undefined}
       title={title}
       {...props}
     >
