@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { IconComponent, Tooltip } from '@devopness/ui-react'
 
 import { useApplications } from 'src/services/hooks/applications'
@@ -103,9 +103,8 @@ function DeployGuide({
     (shouldFetchEnvironments && isLoadingEnvironments) ||
     (shouldFetchApplications && isLoadingApplications)
 
-  if (isLoadingDeployGuideState) return null
-
-  const guideState = useMemo<DeployGuideMode | null>(() => {
+  const guideState = (() => {
+    if (isLoadingDeployGuideState) return null
     if (!hasOrganizationContext || !project || !environment) return null
 
     if (applications.length === 0) return 'create'
@@ -117,12 +116,7 @@ function DeployGuide({
     if (hasLiveDeployment) return null
 
     return 'deploy'
-  }, [
-    applications,
-    environment,
-    hasOrganizationContext,
-    project,
-  ])
+  })()
 
   const storageKey = guideState && urlSlug ? getStorageKey(urlSlug, guideState) : ''
   const [isDismissed, setIsDismissed] = useState(false)
@@ -141,7 +135,7 @@ function DeployGuide({
     writeDismissed(storageKey, isDismissed)
   }, [isDismissed, storageKey])
 
-  if (!guideState || isDismissed || !project || !environment) return null
+  if (!guideState || isDismissed || isLoadingDeployGuideState) return null
 
   const isCreateState = guideState === 'create'
   const title = isCreateState
