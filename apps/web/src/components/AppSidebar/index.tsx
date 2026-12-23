@@ -8,6 +8,7 @@ import { useSidebar } from 'src/context/sidebar.context'
 import { useOrganizationContext } from 'src/hooks/useOrganizationContext'
 import int from 'src/utils/int'
 
+import { DeployGuide } from './-components/DeployGuide'
 import OrganizationSwitcher from './OrganizationSwitcher'
 import SidebarNav from './SidebarNav'
 import { RecentContext } from './RecentContext'
@@ -16,7 +17,11 @@ import { SidebarArea, SidebarOrgSection } from './styled'
 
 function AppSidebar() {
   const { isCollapsed, isDesktop, isResizing, sidebarWidth } = useSidebar()
-  const { urlSlug } = useOrganizationContext()
+  const {
+    urlSlug,
+    hasOrganizationContext,
+    isLoading: isLoadingOrganizationContext,
+  } = useOrganizationContext()
   const params = useParams({ strict: false })
   const projectId = int(params.projectId)
 
@@ -38,6 +43,13 @@ function AppSidebar() {
       >
         <OrganizationSwitcher collapsed={isCollapsed} />
       </SidebarOrgSection>
+      <DeployGuide
+        collapsed={isCollapsed}
+        hasOrganizationContext={hasOrganizationContext}
+        isProjectRoute={isProjectRoute}
+        isLoadingOrganizationContext={isLoadingOrganizationContext}
+        urlSlug={urlSlug}
+      />
       <SidebarNav
         collapsed={isCollapsed}
         urlSlug={urlSlug}
