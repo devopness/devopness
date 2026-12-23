@@ -8,21 +8,23 @@
   ],
   "dependencies": {
     "@changesets/changelog-github": "^2.0.1",
-    "@changesets/cli": "^3.1.0"
+    "@changesets/cli": "^3.2.0"
   },
   "scripts": {
     "format:changelogs": "vp fmt \"packages/*/*/CHANGELOG.md\""
   },
   "devDependencies": {
-    "jsdom": "^31.0.1",
-    "vite-plus": "1.9.0"
+    "jsdom": "^31.3.0",
+    "vite-plus": "1.11.0"
   },
   "overrides": {
-    "vite-plus": "1.9.0",
+    "vite-plus": "1.11.0",
     "babel-plugin-istanbul": {
       "test-exclude": "^7.0.1"
     },
     "test-exclude": "^7.0.1",
-    "glob": "^11.0.0"
+    "@openapitools/openapi-generator-cli": {
+      "glob": "^14.0.6"
+    }
   }
 }

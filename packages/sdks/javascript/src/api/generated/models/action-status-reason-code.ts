@@ -18,16 +18,26 @@
  * @export
  * @enum {string}
  */
-export enum ActionStatusReasonCode {
-    COMPLETED = 'COMPLETED',
-    FAILEDINSUFFICIENTCREDITS = 'FAILED_INSUFFICIENT_CREDITS',
-    FAILED = 'FAILED',
-    INPROGRESS = 'IN_PROGRESS',
-    PENDING = 'PENDING',
-    QUEUED = 'QUEUED',
-    SKIPPED = 'SKIPPED',
-    WAITINGCONCURRENCYPIPELINE = 'WAITING_CONCURRENCY_PIPELINE',
-    WAITINGCONCURRENCYTARGET = 'WAITING_CONCURRENCY_TARGET'
-}
+export const ActionStatusReasonCode = {
+    COMPLETED: 'COMPLETED',
+    FAILEDINSUFFICIENTCREDITS: 'FAILED_INSUFFICIENT_CREDITS',
+    FAILED: 'FAILED',
+    INPROGRESS: 'IN_PROGRESS',
+    PENDING: 'PENDING',
+    QUEUED: 'QUEUED',
+    SKIPPED: 'SKIPPED',
+    WAITINGCONCURRENCYPIPELINE: 'WAITING_CONCURRENCY_PIPELINE',
+    WAITINGCONCURRENCYTARGET: 'WAITING_CONCURRENCY_TARGET'
+} as const;
+
+/**
+ * Values of ActionStatusReasonCode.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * ActionStatusReasonCode.COMPLETED
+ * and its string value both type-check.
+ */
+export type ActionStatusReasonCode = (typeof ActionStatusReasonCode)[keyof typeof ActionStatusReasonCode];
 
 

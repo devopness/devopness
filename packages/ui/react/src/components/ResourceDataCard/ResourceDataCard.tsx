@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { ReactNode } from 'react'
+import type { ElementType, ReactNode } from 'react'
 
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { iconLoader } from 'src/icons'
@@ -45,6 +45,7 @@ type ResourceDataCardProps = {
   prefixBackgroundColor?: string
   viewDetailsHref?: string
   viewDetailsLabel?: string
+  viewDetailsLinkAs?: ElementType
 }
 
 const ResourceDataCard = ({
@@ -57,6 +58,7 @@ const ResourceDataCard = ({
   prefixBackgroundColor,
   viewDetailsHref,
   viewDetailsLabel = 'View Details',
+  viewDetailsLinkAs,
 }: ResourceDataCardProps) => {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded)
 
@@ -126,6 +128,7 @@ const ResourceDataCard = ({
 
       {hasFooter && (
         <CardFooter
+          forwardedAs={viewDetailsLinkAs}
           to={viewDetailsHref as string}
           target="_self"
           hideUnderline={false}

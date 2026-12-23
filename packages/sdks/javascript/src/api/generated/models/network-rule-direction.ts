@@ -18,9 +18,19 @@
  * @export
  * @enum {string}
  */
-export enum NetworkRuleDirection {
-    Inbound = 'inbound',
-    Outbound = 'outbound'
-}
+export const NetworkRuleDirection = {
+    Inbound: 'inbound',
+    Outbound: 'outbound'
+} as const;
+
+/**
+ * Values of NetworkRuleDirection.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * NetworkRuleDirection.Inbound
+ * and its string value both type-check.
+ */
+export type NetworkRuleDirection = (typeof NetworkRuleDirection)[keyof typeof NetworkRuleDirection];
 
 

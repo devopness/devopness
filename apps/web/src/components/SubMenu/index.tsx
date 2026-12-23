@@ -1,17 +1,15 @@
-import { types } from 'util'
 import React, { Fragment, useMemo } from 'react'
 import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
 import {
   Button,
   Dropdown,
-  Popover,
+  IconComponent as Icon,
   Tooltip,
   NavigationLink as Link,
 } from '@devopness/ui-react'
 import { Link as RouterLink } from '@tanstack/react-router'
 import { useMediaQuery } from '@mui/material'
 import { useLocation, type NavigateFn } from '@tanstack/react-router'
-import type { HelpCenter } from 'src/components/HelpCenter'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
@@ -21,6 +19,7 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/typeGuards'
 
 import { DesktopButtons } from './DesktopButton'
+import { HelpSupportPopover } from './HelpSupportPopover'
 import { MobileButton } from './MobileButton'
 import type { NavigateOptionProps } from './Navigate'
 import Navigate from './Navigate'
@@ -38,11 +37,6 @@ enum SubMenuButtonType {
   NavigationLink = 'link',
   Dialog = 'dialog',
   Dropdown = 'dropdown',
-}
-
-type HelpCenter = {
-  footer?: React.ReactNode
-  onClose?: () => void | Promise<void>
 }
 
 type SubMenuButtonProps = Omit<ButtonProps, 'onClick'> & {
@@ -139,9 +133,6 @@ type SubMenuProps = {
    * URL to load help docs
    */
   helpLink: string
-  helpCenter?: HelpCenter
-  /**
-   */
   /**
    * When false, hides the home shortcut (e.g. desktop sidebar already provides it).
    * @default true
@@ -718,24 +709,12 @@ function ThreeDots() {
 function SubMenu({
   navigateCrumbs,
   navigateButtons: deprecatedNavigateButtons,
-  helpCenter,
   helpLink,
   showHomeButton = true,
   navigate,
   ...buttonGroupsProps
 }: SubMenuProps) {
-  const [anchorEl, setAnchorEl] = React.useState<HTMLDivElement | null>(null)
   const location = useLocation()
-  const helpLinkWithoutQueryParams = helpLink.split('?')[0]
-
-  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-    Analytics.trackActionEvent('Help Button Clicked', {
-      page_title: document.title,
-    })
-    setAnchorEl(event.currentTarget as HTMLDivElement)
-  }
-
-  const open = Boolean(anchorEl)
 
   const isNavigateButtonsVisible = (deprecatedNavigateButtons?.length ?? 0) > 0
   const isActionsGroupVisible =
@@ -772,34 +751,30 @@ function SubMenu({
   const { pathname } = useLocation()
   const isHomepage = pathname === DEVOPNESS_WEB_APP_HOMEPAGE
 
+  const helpDocUrl = helpLink
+
+  const [isHelpDropdownOpen, setIsHelpDropdownOpen] = React.useState(false)
+  const [anchorEl, setAnchorEl] = React.useState<HTMLDivElement | null>(null)
+
+  const handleHelpClick = (event: React.MouseEvent<HTMLElement>) => {
+    Analytics.trackActionEvent('Help Button Clicked', {
+      page_title: document.title,
+    })
+    setAnchorEl(event.currentTarget as HTMLDivElement)
+    setIsHelpDropdownOpen(true)
+  }
+
   return (
     <Container>
-      <Popover
-        title="Help Documentation"
+      <HelpSupportPopover
         anchorEl={anchorEl}
-        onClose={async () => {
-          const isAsyncOnClose = types.isAsyncFunction(helpCenter?.onClose)
-          if (helpCenter?.onClose && !types.isAsyncFunction)
-            helpCenter.onClose()
-          else if (helpCenter?.onClose && isAsyncOnClose)
-            await helpCenter?.onClose()
+        helpLink={helpDocUrl}
+        open={isHelpDropdownOpen}
+        onClose={() => {
           setAnchorEl(null)
+          setIsHelpDropdownOpen(false)
         }}
-        open={open}
-        footer={
-          <>
-            {helpCenter?.footer}
-            <Link to={helpLinkWithoutQueryParams}>Open in a new window</Link>
-          </>
-        }
-      >
-        <iframe
-          src={helpLink}
-          style={{
-            paddingLeft: '1rem',
-          }}
-        />
-      </Popover>
+      />
       {!isHomepage && showHomeButton && (
         <ContainerIcon>
           <Button
@@ -818,14 +793,14 @@ function SubMenu({
       <DesktopButtons
         isShowActionsDivider={!!showActionsDivider}
         isShowCrudDivider={showCrudDivider}
-        handleClick={handleClick}
+        handleClick={handleHelpClick}
         {...buttonGroupsProps}
         navigateButtons={deprecatedNavigateButtons}
         navigate={navigate}
       />
       <MobileButton
         key={location.pathname}
-        handleClick={handleClick}
+        handleClick={handleHelpClick}
         {...buttonGroupsProps}
         navigateButtons={deprecatedNavigateButtons}
         navigate={navigate}

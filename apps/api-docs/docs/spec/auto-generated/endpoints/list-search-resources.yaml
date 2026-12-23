@@ -39,7 +39,7 @@ parameters:
     example: project
     required: true
     schema:
-      type: string
+      $ref: '#/components/schemas/SearchResourceType'
 responses:
   200:
     description: Ok

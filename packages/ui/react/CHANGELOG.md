@@ -1,5 +1,28 @@
 # @devopness/ui-react
 
+## 2.213.8
+
+### Patch Changes
+
+- [#4128](https://github.com/devopness/devopness/pull/4128) [`ac3a8a3`](https://github.com/devopness/devopness/commit/ac3a8a31ac00154b8e6f47c52644ef15db819809) Thanks [@Diegiwg](https://github.com/Diegiwg)! - Users on phones and tablets can now tap a disabled control to read its `Tooltip` message, which hover cannot show on touch screens. Set `enableTouch` to opt in; existing tooltips are unchanged because it defaults to `false`. When enabled, the message opens immediately on `touchStart` and closes four seconds after `touchEnd`.
+
+  ```tsx
+  <Tooltip
+    title="Required permission missing"
+    enableTouch
+  >
+    <button disabled>Disabled action</button>
+  </Tooltip>
+  ```
+
+## 2.213.7
+
+### Patch Changes
+
+- [#4058](https://github.com/devopness/devopness/pull/4058) [`cca2b4e`](https://github.com/devopness/devopness/commit/cca2b4e5a5a548866a0edfdb8fa79eef05f2e69c) Thanks [@flaviomartil](https://github.com/flaviomartil)! - Make `Cover` fill the width of its parent so its background and content reach both edges of the column instead of shrinking to the width of a narrower child image. This removes the white strip beside the cover on the sign-up legal consent page and the matching sign-in page. If a narrower cover was intended, constrain the parent width instead of relying on shrink-to-fit sizing.
+
+- [#4066](https://github.com/devopness/devopness/pull/4066) [`1eeeaf7`](https://github.com/devopness/devopness/commit/1eeeaf7be4543b91688cc632c45d33a301f5532a) Thanks [@therealrinku](https://github.com/therealrinku)! - Add `viewDetailsLinkAs` prop to resource card list component so details page can be visited without full page reload
+
 ## 2.213.6
 
 ### Patch Changes

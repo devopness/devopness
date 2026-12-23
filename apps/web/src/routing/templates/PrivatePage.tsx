@@ -1,12 +1,7 @@
 import path from 'path'
 import type { PropsWithChildren } from 'react'
 import { Suspense, useEffect } from 'react'
-import {
-  Button,
-  LoadStarship,
-  BreadCrumbs,
-  ImageThemes,
-} from '@devopness/ui-react'
+import { LoadStarship, BreadCrumbs, ImageThemes } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { ErrorBoundary } from 'react-error-boundary'
@@ -16,7 +11,6 @@ import {
   SidebarMobileMenuButton,
 } from 'src/components/AppSidebar/MobileSidebarDrawer'
 import SidebarBrandToggle from 'src/components/AppSidebar/SidebarBrandToggle'
-import { useHelpCenter } from 'src/components/HelpCenter'
 import { NotificationsPopover } from 'src/components/Notifications/NotificationsPopover'
 import Submenu from 'src/components/SubMenu'
 import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
@@ -55,11 +49,11 @@ import getBreadCrumbTooltipTitle from 'src/utils/getBreadCrumbTooltipTitle'
 
 import Header from '../../components/Header'
 import Avatar from '../wrappers/RouterNavigate/Avatar'
-import { BannerErrorBoundaryFallback } from './BannerErrorBoundary'
-import { BannerNotFound } from './BannerNotFound'
-import { BannerServerError } from './BannerServerError'
+import { BannerErrorBoundaryFallback } from 'src/components/Banners/BannerErrorBoundary'
+import { BannerNotFound } from 'src/components/Banners/BannerNotFound'
+import { BannerServerError } from 'src/components/Banners/BannerServerError'
 import { BannerServiceUnavailable } from './BannerServiceUnavailable'
-import { BannerUpgradePlan } from './BannerUpgradePlan'
+import { BannerUpgradePlan } from 'src/components/Banners/BannerUpgradePlan'
 import {
   AppTopBar,
   AppTopBarBrandSlot,
@@ -184,8 +178,6 @@ function PrivatePageContent({ children }: PropsWithChildren) {
     params?.virtualHostId ??
     params?.resourceId
 
-  const { asyncClose, close, isOpened, open } = useHelpCenter()
-
   const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
 
   const environmentId = int(params?.environmentId)
@@ -288,11 +280,6 @@ function PrivatePageContent({ children }: PropsWithChildren) {
     staticResourceTypeData?.supported_operations.filter(
       ({ operation }) => !IGNORED_OPERATIONS_ACTIONS_MENU.includes(operation)
     ) ?? []
-
-  const handleToggleHelpCenter = () => {
-    if (!isOpened) open()
-    else close()
-  }
 
   useEffect(() => {
     // Here analytics is tracking direct access to a page by typing the browser
@@ -502,20 +489,6 @@ function PrivatePageContent({ children }: PropsWithChildren) {
                 }}
                 navigate={navigate}
                 helpLink={buildHelpLinkFromUrl()}
-                helpCenter={{
-                  footer: import.meta.env.VITE_PRODUCT_FRUITS_WORKSPACE_ID ? (
-                    <>
-                      <Button
-                        backgroundColor="#121126"
-                        borderColor="#121126"
-                        onClick={handleToggleHelpCenter}
-                      >
-                        Support
-                      </Button>
-                    </>
-                  ) : null,
-                  onClose: async () => await asyncClose(),
-                }}
               />
             )}
           </NavContent>

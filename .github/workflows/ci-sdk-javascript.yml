@@ -5,6 +5,9 @@ on:
       - opened
       - synchronize
 
+permissions:
+  contents: read
+
 defaults:
   run:
     working-directory: packages/sdks/javascript
@@ -33,6 +36,8 @@ jobs:
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.changes == 'true' }}
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
 
     strategy:
       matrix:
@@ -65,7 +70,7 @@ jobs:
       - name: test
         run: npm test
 
-      - uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
+      - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
         with:
           commit_message: 'docs: Update auto generated models'
           file_pattern: 'packages/sdks/javascript/*'

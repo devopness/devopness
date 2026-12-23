@@ -1,0 +1,22 @@
+/**
+ * {{{description}}}
+ * @export
+ * @enum {string}
+ */
+export const {{classname}} = {
+{{#allowableValues}}
+{{#enumVars}}
+    {{{name}}}: {{{value}}}{{^-last}},{{/-last}}
+{{/enumVars}}
+{{/allowableValues}}
+} as const;
+
+/**
+ * Values of {{classname}}.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * {{classname}}.{{#allowableValues}}{{#enumVars}}{{#-first}}{{{name}}}{{/-first}}{{/enumVars}}{{/allowableValues}}
+ * and its string value both type-check.
+ */
+export type {{classname}} = (typeof {{classname}})[keyof typeof {{classname}}];

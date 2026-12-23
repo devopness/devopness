@@ -18,13 +18,23 @@
  * @export
  * @enum {string}
  */
-export enum CloudOsVersionCode {
-    Centos7 = 'centos_7',
-    Ubuntu1804 = 'ubuntu_18_04',
-    Ubuntu2004 = 'ubuntu_20_04',
-    Ubuntu2204 = 'ubuntu_22_04',
-    Ubuntu2404 = 'ubuntu_24_04',
-    Ubuntu2604 = 'ubuntu_26_04'
-}
+export const CloudOsVersionCode = {
+    Centos7: 'centos_7',
+    Ubuntu1804: 'ubuntu_18_04',
+    Ubuntu2004: 'ubuntu_20_04',
+    Ubuntu2204: 'ubuntu_22_04',
+    Ubuntu2404: 'ubuntu_24_04',
+    Ubuntu2604: 'ubuntu_26_04'
+} as const;
+
+/**
+ * Values of CloudOsVersionCode.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * CloudOsVersionCode.Centos7
+ * and its string value both type-check.
+ */
+export type CloudOsVersionCode = (typeof CloudOsVersionCode)[keyof typeof CloudOsVersionCode];
 
 

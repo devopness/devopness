@@ -155,6 +155,13 @@ export const StyledAccordionDetails = styled(AccordionDetails)<{
   }
 `
 
+export const AutomaticPermissionNote = styled.div`
+  margin-top: 8px;
+  color: ${getColor('blue.800')};
+  font-size: 13px;
+  font-family: ${getFont('roboto')};
+`
+
 export const ErrorMessageContainer = styled.div`
   padding: 0 16px 16px;
   color: ${getColor('red.600')};

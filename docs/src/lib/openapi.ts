@@ -2,13 +2,9 @@ import { basename, extname, join } from "node:path";
 import { cache } from "react";
 
 import { loader, type PageData } from "fumadocs-core/source";
-import {
-  createOpenAPI,
-  type OpenAPIPageData,
-  openapiPlugin,
-  openapiSource,
-} from "fumadocs-openapi/server";
-import { apiRefCollection } from "fumadocs-mdx:collections/server";
+import { createOpenAPI, type OpenAPIPageData, openapiSource } from "fumadocs-openapi/server";
+import openapiPlugin from "fumadocs-openapi/press";
+import { apiRefCollection } from "@/lib/collections";
 
 import { acronymSpacingPlugin } from "@/lib/page-tree";
 
@@ -73,7 +69,7 @@ export const getApiReferenceSource = cache(async () => {
   return loader({
     baseUrl: API_REFERENCE_BASE_URL,
     source: { files: [...staticSource.files, ...patchedOpenapiFiles] },
-    plugins: [openapiPlugin(), acronymSpacingPlugin],
+    plugins: [openapiPlugin({ server: openapi }), acronymSpacingPlugin],
   });
 });
 

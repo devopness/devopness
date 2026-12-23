@@ -4,7 +4,7 @@ build-backend = "poetry.core.masonry.api"
 
 [project]
 name = "devopness"
-version = "2.8.14"
+version = "2.8.19"
 description = "Devopness API Python SDK - Painless essential DevOps to everyone"
 license = "Apache-2.0"
 readme = "README.md"
@@ -40,6 +40,8 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Software Development",
   "Topic :: Software Development :: Libraries",
   "Topic :: Software Development :: Libraries :: Python Modules",
@@ -59,6 +61,9 @@ dependencies = [
 [project.urls]
 homepage = "https://devopness.com"
 repository = "https://github.com/devopness/devopness"
+Documentation = "https://github.com/devopness/devopness/blob/main/packages/sdks/python/README.md"
+Issues = "https://github.com/devopness/devopness/issues"
+Changelog = "https://github.com/devopness/devopness/blob/main/packages/sdks/python/CHANGELOG.md"
 
 [tool.poetry]
 packages = [
@@ -68,8 +73,8 @@ exclude = ["src/devopness/generated/.openapi-generator-ignore"]
 
 [tool.poetry.group.dev.dependencies]
 openapi-generator-cli = { version = "7.28.0", markers = "python_version < '4.0'" }
-ruff = "^0.17.6"
-mypy = "^2.4.1"
+ruff = "^0.17.8"
+mypy = "^2.5.0"
 
 [tool.ruff]
 line-length = 88
@@ -107,8 +112,8 @@ ignore = [
 "src/devopness/generated/**/*" = [
   "line-too-long",                 # Line too long
   "non-pep604-annotation-union",   # Use `X | Y` for type annotations (auto-generated code uses Union)
-  "builtin-argument-shadowing",    # Shadowing builtin argument
-  "replace-str-enum",              # Generated enums intentionally inherit from str and Enum
+  "builtin-parameter-shadowing",    # Shadowing builtin argument
+  "manual-str-enum",              # Generated enums intentionally inherit from str and Enum
 ]
 "src/devopness/generated/**/__init__.py" = [
   "unused-import", # Module imported but unused

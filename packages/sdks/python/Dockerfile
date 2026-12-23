@@ -1,5 +1,5 @@
 ARG PYTHON_VERSION="3.13"
-ARG ALPINE_VERSION="3.21"
+ARG ALPINE_VERSION="3.23"
 FROM python:${PYTHON_VERSION}-alpine${ALPINE_VERSION}
 
 # --- System dependencies installation ---

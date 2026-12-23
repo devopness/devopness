@@ -4,7 +4,7 @@ Devopness API Python SDK - Painless essential DevOps to everyone
 
 import re
 import warnings
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from platform import python_version, system
 from typing import Any, TypedDict
 
@@ -20,7 +20,12 @@ def get_user_agent(
     product_name: str = "devopness-sdk-python",
     product_package_name: str = "devopness",
 ) -> str:
-    product_version = version(product_package_name)
+    try:
+        product_version = version(product_package_name)
+    except PackageNotFoundError:
+        # Source checkouts and metadata-less imports have no distribution
+        # metadata; keep the SDK usable with a placeholder version.
+        product_version = "unknown"
     product_home_url = "https://github.com/devopness/devopness"
 
     platform = "python"

@@ -18,10 +18,20 @@
  * @export
  * @enum {string}
  */
-export enum DeploymentType {
-    Deploy = 'deploy',
-    Redeploy = 'redeploy',
-    Rollback = 'rollback'
-}
+export const DeploymentType = {
+    Deploy: 'deploy',
+    Redeploy: 'redeploy',
+    Rollback: 'rollback'
+} as const;
+
+/**
+ * Values of DeploymentType.
+ *
+ * A literal union avoids casts for callers that already hold an exact string,
+ * while still rejecting values outside the enum. A member such as
+ * DeploymentType.Deploy
+ * and its string value both type-check.
+ */
+export type DeploymentType = (typeof DeploymentType)[keyof typeof DeploymentType];
 
 

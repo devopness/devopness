@@ -35,6 +35,7 @@ Please make sure to read and observe our [Contributor Code of Conduct](./CODE_OF
 
 1. [Report a bug 🐛 or submit new ideas 🆕 💡](https://github.com/devopness/devopness/issues/new/choose)
    - ❓ Ask questions and help other Devopness users with open [discussions](https://github.com/devopness/devopness/discussions)
+   - For SDK issues, put `sdk-js:` or `sdk-python:` in the title. The labeler also accepts `(SDK-JS)` or `(SDK-PY)` in the body.
 1. Find a [Good First Issue](https://github.com/devopness/devopness/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22)
    - **Good first issues** are a great way to start contributing to the project and get familiar with the codebase. Browse the list and choose an issue that interests you!
    - **House rule: no assignments.** We do not assign issues. If you want to work on one, leave a short comment like `I’d like to work on this` or `I’m starting on this one`, then open a PR when you have it ready.
@@ -43,6 +44,7 @@ Please make sure to read and observe our [Contributor Code of Conduct](./CODE_OF
 ### Submitting a Pull Request
 
 1. **Open a pull request:** Once you've implemented a new feature or fix, open a pull request for review
+   - Before your first pull request can be reviewed, sign the [Contributor License Agreement](https://github.com/devopness/.github/blob/main/CLA.md) by posting the comment the CLA bot asks for on the PR.
    - You do not need to wait for an issue to be assigned before opening a PR.
    - For bigger changes or new ideas, it helps to open an issue first and discuss the proposal with the team before you spend too much time on the PR.
 1. **Review your own PR first:** Take a moment to review your own changes:
@@ -182,7 +184,7 @@ npx @changesets/cli
 
 This interactive command will ask which packages are affected, what type of bump is required, and for a short description. It will create a new file under `.changeset/` which must be included in your **Pull Request**.
 
-Manual: you can also create a markdown file directly in `.changeset/`. See the docs for the exact file format and examples: [Adding a changeset](https://github.com/changesets/changesets/blob/main/docs/adding-a-changeset.md). The body is copied into every listed package's CHANGELOG, so keep it short, start with the outcome, and include a migration action for breaking changes.
+Manual: you can also create a markdown file directly in `.changeset/`. See the docs for the exact file format and examples: [Adding a changeset](https://github.com/changesets/changesets/blob/main/docs/guide/writing-changesets.md). The body is copied into every listed package's CHANGELOG, so keep it short, start with the outcome, and include a migration action for breaking changes.
 
 ### Pull Request checklist for changes that affect packages
 
