@@ -73,10 +73,7 @@ describe('HelpSupportPopover', () => {
       'href',
       'https://github.com/devopness/devopness/discussions'
     )
-    expect(discordLink).toHaveAttribute(
-      'href',
-      'https://discord.gg/5KphsWxHeJ'
-    )
+    expect(discordLink).toHaveAttribute('href', 'https://discord.gg/5KphsWxHeJ')
 
     for (const link of [
       documentationLink,
