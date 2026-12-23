@@ -10,6 +10,9 @@ const DeployGuideCard = styled.section`
   box-sizing: border-box;
   margin: 8px 12px 6px;
   padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 `
 
 const DeployGuideCompactLink = styled(Link)`
@@ -41,20 +44,8 @@ const DeployGuideCompactWrap = styled.div<{ $collapsed: boolean }>`
 
 const DeployGuideHeader = styled.div`
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-`
-
-const DeployGuideIcon = styled.div`
   align-items: center;
-  background: ${getColor('purple.100')};
-  border-radius: 10px;
-  color: ${getColor('purple.800')};
-  display: inline-flex;
-  flex: 0 0 36px;
-  height: 36px;
-  justify-content: center;
-  width: 36px;
+  justify-content: space-between;
 `
 
 const DeployGuideContent = styled.div`
@@ -71,14 +62,6 @@ const DeployGuideTitle = styled.h3`
   font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
-  margin: 0;
-`
-
-const DeployGuideDescription = styled.p`
-  color: ${getColor('gray.615')};
-  font-family: ${getFont('roboto')};
-  font-size: 13px;
-  line-height: 1.45;
   margin: 0;
 `
 
@@ -120,17 +103,11 @@ const DeployGuideActionLink = styled(Link)`
 `
 
 const DeployGuideDismissButton = styled.button`
-  align-items: center;
   background: transparent;
   border: none;
-  border-radius: 999px;
   color: ${getColor('gray.615')};
   cursor: pointer;
-  display: inline-flex;
   height: 24px;
-  justify-content: center;
-  margin: 0;
-  padding: 0;
   width: 24px;
 
   &:hover {
@@ -143,12 +120,6 @@ const DeployGuideDismissButton = styled.button`
   }
 `
 
-const DeployGuideSmallText = styled.span`
-  color: ${getColor('gray.615')};
-  font-family: ${getFont('roboto')};
-  font-size: 12px;
-`
-
 export {
   DeployGuideActionLink,
   DeployGuideActions,
@@ -156,10 +127,7 @@ export {
   DeployGuideCompactLink,
   DeployGuideCompactWrap,
   DeployGuideContent,
-  DeployGuideDescription,
   DeployGuideDismissButton,
   DeployGuideHeader,
-  DeployGuideIcon,
-  DeployGuideSmallText,
   DeployGuideTitle,
 }

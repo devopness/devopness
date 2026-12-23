@@ -12,11 +12,8 @@ import {
   DeployGuideCompactLink,
   DeployGuideCompactWrap,
   DeployGuideContent,
-  DeployGuideDescription,
   DeployGuideDismissButton,
   DeployGuideHeader,
-  DeployGuideIcon,
-  DeployGuideSmallText,
   DeployGuideTitle,
 } from './index.styled'
 
@@ -147,10 +144,6 @@ function DeployGuide({
   const action = (
     <DeployGuideActionLink to={href}>
       Get started
-      <IconComponent
-        name="launch"
-        size={14}
-      />
     </DeployGuideActionLink>
   )
 
@@ -175,33 +168,24 @@ function DeployGuide({
   return (
     <DeployGuideCard>
       <DeployGuideHeader>
-        <DeployGuideIcon>
-          <IconComponent
-            name="launch"
-            size={18}
-          />
-        </DeployGuideIcon>
-        <DeployGuideContent>
           <DeployGuideTitle>{title}</DeployGuideTitle>
-          <DeployGuideDescription>{description}</DeployGuideDescription>
+          <DeployGuideDismissButton
+            aria-label="Dismiss deploy guide"
+            onClick={() => setIsDismissed(true)}
+            type="button"
+          >
+            <IconComponent
+              name="close"
+              size={14}
+            />
+          </DeployGuideDismissButton>
+      </DeployGuideHeader>
+
+      <DeployGuideContent>
           <DeployGuideActions>
             {action}
-            <DeployGuideDismissButton
-              aria-label="Dismiss deploy guide"
-              onClick={() => setIsDismissed(true)}
-              type="button"
-            >
-              <IconComponent
-                name="close"
-                size={14}
-              />
-            </DeployGuideDismissButton>
           </DeployGuideActions>
         </DeployGuideContent>
-      </DeployGuideHeader>
-      <DeployGuideSmallText>
-        Follow the first deploy steps from the sidebar.
-      </DeployGuideSmallText>
     </DeployGuideCard>
   )
 }
