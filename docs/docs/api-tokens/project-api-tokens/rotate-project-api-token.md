@@ -8,6 +8,8 @@ links:
   guides:
     - api-tokens/project-api-tokens/view-project-api-token
   featured:
+required_permissions:
+  - api_token:update
 ---
 
 Replace a project token's secret without changing its name or role.
@@ -15,6 +17,10 @@ Replace a project token's secret without changing its name or role.
 ## Goal
 
 Get a new token value and expiration date while keeping the same token record. The old secret stops working as soon as the rotation completes.
+
+## Prerequisites
+
+Only the organization owner can manage project API tokens.
 
 ## What you need
 

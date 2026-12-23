@@ -33,10 +33,16 @@ function FormStep({
 }: FormStepProps) {
   const navigate = useNavigate()
   const { register, control, formState } = useFormContext<TokenFormValues>()
+  const isAdd = mode === 'add'
+  const hasRole = kind === 'api-token'
 
   const { data: project } = useProject(projectId)
   const urlSlug = project?.organization?.url_slug
-  const { data: roles } = useRoles({ urlSlug })
+  // Only project-token creation needs the role list; fetching it on rotate would add
+  // an unused request whose failure can replace the rotation screen.
+  const { data: roles } = useRoles({
+    urlSlug: isAdd && hasRole ? urlSlug : undefined,
+  })
 
   const selectedRole = useWatch<TokenFormValues, 'role'>({
     control,
@@ -93,9 +99,6 @@ function FormStep({
       ({ value }) =>
         value === getAPITokenExpirationDate(DEFAULT_EXPIRATION_VALUE)
     ) ?? allowedExpirations[0]
-
-  const isAdd = mode === 'add'
-  const hasRole = kind === 'api-token'
 
   return (
     <>
