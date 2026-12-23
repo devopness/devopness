@@ -129,29 +129,6 @@ function FormStep({
         />
       )}
 
-      <Label
-        value="Expiration"
-        helpValue={
-          isAdd
-            ? 'The token will expire on the selected date'
-            : 'The rotated token will expire on the selected date'
-        }
-      />
-      <Controller
-        control={control}
-        name="expiration"
-        rules={{ required: true }}
-        defaultValue={recommendedExpiration}
-        render={({ field, fieldState }) => (
-          <Select
-            key="token_expiration"
-            options={allowedExpirations}
-            error={fieldState.error}
-            {...field}
-          />
-        )}
-      />
-
       {hasRole && (
         <>
           <Label
@@ -188,6 +165,29 @@ function FormStep({
           )}
         </>
       )}
+
+      <Label
+        value="Expiration"
+        helpValue={
+          isAdd
+            ? 'The token will expire on the selected date'
+            : 'The rotated token will expire on the selected date'
+        }
+      />
+      <Controller
+        control={control}
+        name="expiration"
+        rules={{ required: true }}
+        defaultValue={recommendedExpiration}
+        render={({ field, fieldState }) => (
+          <Select
+            key="token_expiration"
+            options={allowedExpirations}
+            error={fieldState.error}
+            {...field}
+          />
+        )}
+      />
     </>
   )
 }
