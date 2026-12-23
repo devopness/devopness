@@ -29,7 +29,7 @@ type HelpOption = {
   description: string
 }
 
-type HelpSection = {
+type HelpSectionData = {
   title: string
   items: HelpOption[]
 }
@@ -47,7 +47,7 @@ function HelpSupportPopover({
   open,
   onClose,
 }: HelpSupportPopoverProps) {
-  const helpSections: HelpSection[] = [
+  const helpSections: HelpSectionData[] = [
     {
       title: 'Resources',
       items: [
@@ -132,7 +132,7 @@ function HelpSupportPopover({
       anchorEl={anchorEl}
       onClose={onClose}
       open={open}
-      disableAutoFocus
+      aria-label="Help & Support"
       anchorOrigin={{
         vertical: 'bottom',
         horizontal: 'right',
@@ -147,11 +147,14 @@ function HelpSupportPopover({
             marginTop: '12px',
             backgroundColor: 'transparent',
             boxShadow: 'none',
+            maxHeight: 'none',
+            maxWidth: 'none',
             overflow: 'visible',
           },
         },
       }}
     >
+      {/* Let the inner card control its own frame and scroll area. */}
       <HelpPopoverPaper>
         <HelpPanel>
           <HelpHeader>

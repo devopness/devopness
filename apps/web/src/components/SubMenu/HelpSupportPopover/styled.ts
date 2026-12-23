@@ -39,7 +39,7 @@ export const HelpTitle = styled.h2`
   font-family: ${getFont('montserrat')};
   font-size: 16px;
   line-height: 1.2;
-  font-weight: 700;
+  font-weight: 600;
 `
 
 export const HelpSubtitle = styled.p`
