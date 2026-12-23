@@ -57,11 +57,11 @@ const routeVariations = [
   },
   {
     route: '/projects/123/roles/123/edit',
-    expectedUrl: `${DOCS_HOMEPAGE}/roles/edit-role`,
+    expectedUrl: `${DOCS_HOMEPAGE}/roles`,
   },
   {
     route: '/projects/123/roles/123/remove',
-    expectedUrl: `${DOCS_HOMEPAGE}/roles/remove-role`,
+    expectedUrl: `${DOCS_HOMEPAGE}/roles`,
   },
   {
     route: '/projects/123/teams',
@@ -73,7 +73,7 @@ const routeVariations = [
   },
   {
     route: '/projects/1/teams/2/members',
-    expectedUrl: `${DOCS_HOMEPAGE}/teams/members/list-members`,
+    expectedUrl: `${DOCS_HOMEPAGE}/teams/members`,
   },
   {
     route: '/projects/1/teams/2/members/invitations',
@@ -97,7 +97,7 @@ const routeVariations = [
   },
   {
     route: '/projects/2/environments/2/applications/55/pipelines/60/steps',
-    expectedUrl: `${DOCS_HOMEPAGE}/pipelines/steps/list-steps`,
+    expectedUrl: `${DOCS_HOMEPAGE}/pipelines/steps`,
   },
   {
     route: '/projects/2/environments/2/applications/55/pipelines/60/steps/add',
@@ -128,7 +128,7 @@ const routeVariations = [
   },
   {
     route: '/projects/2/environments/2/applications/55/files',
-    expectedUrl: `${DOCS_HOMEPAGE}/files/list-files`,
+    expectedUrl: `${DOCS_HOMEPAGE}/files`,
   },
   {
     route: '/projects/2/environments/2/applications/55/files/60',
@@ -164,23 +164,23 @@ const routeVariations = [
   },
   {
     route: '/profile/subscriptions',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/list-subscriptions`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions`,
   },
   {
     route: '/profile/subscriptions/123',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/view-subscription`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions`,
   },
   {
     route: '/profile/subscriptions/add',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/add-subscription`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions`,
   },
   {
     route: '/profile/subscriptions/123/edit',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/edit-subscription`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions`,
   },
   {
     route: '/profile/subscriptions/123/remove',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/remove-subscription`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions`,
   },
   {
     route: '/profile/personal-access-tokens',
@@ -200,7 +200,7 @@ const routeVariations = [
   },
   {
     route: '/projects/123/environments/123/servers/123/connect',
-    expectedUrl: `${DOCS_HOMEPAGE}/servers/connect-server`,
+    expectedUrl: `${DOCS_HOMEPAGE}/servers`,
   },
   {
     route: '/projects/123/api-tokens',
@@ -247,4 +247,42 @@ describe('Page Title Helper', () => {
       expect(title).toEqual(`${expectedUrl}/${SEARCH_PARAMS}`)
     }
   )
+})
+
+describe('Help link for a docs page that does not exist', () => {
+  it('links a page that exists unchanged', () => {
+    expect(
+      buildHelpLinkFromUrl('/projects/1/environments/2/servers/3')
+    ).toEqual(`${DOCS_HOMEPAGE}/servers/view-server/${SEARCH_PARAMS}`)
+  })
+
+  it.each([
+    {
+      route: '/projects/1/environments/2/servers/3/edit',
+      expectedUrl: `${DOCS_HOMEPAGE}/servers`,
+    },
+    {
+      route: '/projects/1/environments/2/cronjobs',
+      expectedUrl: `${DOCS_HOMEPAGE}/cronjobs`,
+    },
+    {
+      route: '/projects/1/teams/2/remove',
+      expectedUrl: `${DOCS_HOMEPAGE}/teams`,
+    },
+  ])(
+    'links the section page when the page for $route is missing',
+    ({ route, expectedUrl }) => {
+      expect(buildHelpLinkFromUrl(route)).toEqual(
+        `${expectedUrl}/${SEARCH_PARAMS}`
+      )
+    }
+  )
+
+  it('keeps the built link when its section page is missing too', () => {
+    expect(
+      buildHelpLinkFromUrl('/projects/1/teams/2/members/invitations')
+    ).toEqual(
+      `${DOCS_HOMEPAGE}/teams/members/invitations/list-invitations/${SEARCH_PARAMS}`
+    )
+  })
 })
