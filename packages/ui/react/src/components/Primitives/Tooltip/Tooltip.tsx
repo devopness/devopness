@@ -11,6 +11,16 @@ import { getColor } from 'src/colors'
 import { Unwrap } from 'src/components/types'
 import { getFont } from 'src/fonts'
 
+/**
+ * Open on the first tap because disabled controls cannot be hovered on touch.
+ */
+const TOUCH_ENTER_DELAY_MS = 0
+
+/**
+ * Keep the message visible long enough to read after the finger lifts.
+ */
+const TOUCH_LEAVE_DELAY_MS = 4000
+
 type Nullable<T extends object> = { [K in keyof T]: T[K] | null | undefined }
 
 type TooltipComponentProps = Unwrap<
@@ -37,6 +47,11 @@ type TooltipComponentProps = Unwrap<
      * If `true`, hover in the tooltip is disabled.
      */
     disableHover?: boolean
+    /**
+     * Let the message open on tap. Disabled controls cannot be hovered on
+     * touch screens, so their explanation needs a touch trigger.
+     */
+    enableTouch?: boolean
     /**
      * If `true`, hover in the tooltip is disabled and enabled only when the
      * content overflows horizontally or is truncated by a line clamp.
@@ -101,6 +116,7 @@ const StyledTooltip = ({
 const Tooltip = ({
   disableHover = false,
   enableOnlyWithEllipsisPoints = false,
+  enableTouch = false,
   title = '',
   children,
   ...props
@@ -159,7 +175,9 @@ const Tooltip = ({
         disableHover || disableHoverListener || isControlled
       }
       disableFocusListener
-      disableTouchListener
+      disableTouchListener={!enableTouch}
+      enterTouchDelay={enableTouch ? TOUCH_ENTER_DELAY_MS : undefined}
+      leaveTouchDelay={enableTouch ? TOUCH_LEAVE_DELAY_MS : undefined}
       title={title}
       {...props}
     >
