@@ -2,8 +2,10 @@ import { render, screen, waitFor } from 'tests-utils/custom-render'
 
 import { HelpSupportPopover } from './index'
 
+let anchorEl: HTMLDivElement | undefined
+
 const makeAnchorEl = () => {
-  const anchorEl = document.createElement('div')
+  anchorEl = document.createElement('div')
   Object.defineProperty(anchorEl, 'getBoundingClientRect', {
     value: () => ({
       bottom: 200,
@@ -24,7 +26,7 @@ const makeAnchorEl = () => {
 
 describe('HelpSupportPopover', () => {
   afterEach(() => {
-    document.body.innerHTML = ''
+    anchorEl?.remove()
     jest.clearAllMocks()
   })
 
@@ -73,7 +75,7 @@ describe('HelpSupportPopover', () => {
     )
     expect(discordLink).toHaveAttribute(
       'href',
-      'https://discord.com/invite/5KphsWxHeJ'
+      'https://discord.gg/5KphsWxHeJ'
     )
 
     for (const link of [
