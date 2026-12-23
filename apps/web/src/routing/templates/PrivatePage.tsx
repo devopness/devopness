@@ -254,6 +254,7 @@ function PrivatePageContent({ children }: PropsWithChildren) {
   const {
     edit: enableEdit,
     remove: enableRemove,
+    rotate: enableRotate,
     revoke: enableRevoke,
     ...submenuButtons
   } = currentBreadcrumb.meta.submenu ?? {}
@@ -448,6 +449,21 @@ function PrivatePageContent({ children }: PropsWithChildren) {
                       : checkPermission({
                           resourceTypePlural,
                           operation: 'delete',
+                          isProjectOwner: isOwner ?? false,
+                          isUserAllowedTo,
+                        }),
+                }}
+                rotate={{
+                  enable: isDefined(enableRotate) ? true : undefined,
+                  errors:
+                    enableRotate === false
+                      ? {
+                          message: `This ${lastSegmentResourceTypeHumanReadable} cannot be rotated`,
+                        }
+                      : // Rotating replaces the secret and expiry, so it needs the same permission as an update.
+                        checkPermission({
+                          resourceTypePlural,
+                          operation: 'update',
                           isProjectOwner: isOwner ?? false,
                           isUserAllowedTo,
                         }),

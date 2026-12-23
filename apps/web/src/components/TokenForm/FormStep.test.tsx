@@ -4,7 +4,7 @@ import { useRoles } from 'src/services/hooks/roles'
 import { render } from 'tests-utils/custom-render'
 
 import { FormStep } from './FormStep'
-import type { ApiTokenFormProps } from '.'
+import type { TokenFormValues } from '.'
 
 jest.mock('@tanstack/react-router', () => ({
   useNavigate: jest.fn(() => jest.fn()),
@@ -32,18 +32,22 @@ const mockedUseProject = useProject as jest.MockedFunction<typeof useProject>
 const mockedUseRoles = useRoles as jest.MockedFunction<typeof useRoles>
 
 function FormStepWrapper() {
-  const methods = useForm<ApiTokenFormProps>({
+  const methods = useForm<TokenFormValues>({
     defaultValues: {},
   })
 
   return (
     <FormProvider {...methods}>
-      <FormStep projectId={1} />
+      <FormStep
+        kind="api-token"
+        mode="add"
+        projectId={1}
+      />
     </FormProvider>
   )
 }
 
-describe('FormStep', () => {
+describe('TokenForm FormStep', () => {
   beforeEach(() => {
     jest.clearAllMocks()
     mockedUseRoles.mockReturnValue({

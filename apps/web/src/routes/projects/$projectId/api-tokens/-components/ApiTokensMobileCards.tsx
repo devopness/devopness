@@ -1,5 +1,6 @@
 import { SdkModels } from '@devopness/sdk-js'
 import {
+  ActionsContainer,
   Button,
   getColor,
   getResourceCardAvatar,
@@ -100,19 +101,33 @@ export function ApiTokensMobileCards({
       viewDetailsHref: `/projects/${projectId}/api-tokens/${token.id}`,
       viewDetailsLinkAs: Link,
       actions:
-        token.status !== 'revoked' ? (
-          <Button
-            typeSize="medium"
-            backgroundColor={getColor('red.500')}
-            borderColor={getColor('red.500')}
-            onClick={() =>
-              navigate({
-                to: `/projects/${projectId}/api-tokens/${token.id}/revoke`,
-              })
-            }
-          >
-            Revoke
-          </Button>
+        token.status !== SdkModels.ApiTokenStatus.Revoked ? (
+          <ActionsContainer>
+            <Button
+              typeSize="medium"
+              buttonType="outlinedSecondary"
+              icon="key"
+              onClick={() =>
+                navigate({
+                  to: `/projects/${projectId}/api-tokens/${token.id}/rotate`,
+                })
+              }
+            >
+              Rotate
+            </Button>
+            <Button
+              typeSize="medium"
+              backgroundColor={getColor('red.500')}
+              borderColor={getColor('red.500')}
+              onClick={() =>
+                navigate({
+                  to: `/projects/${projectId}/api-tokens/${token.id}/revoke`,
+                })
+              }
+            >
+              Revoke
+            </Button>
+          </ActionsContainer>
         ) : undefined,
     }
   })

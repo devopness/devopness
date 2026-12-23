@@ -13,4 +13,20 @@ const StyledPre = styled.pre`
   overflow-wrap: break-word;
 `
 
-export { StyledPre }
+const Img = styled.img`
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  max-height: 100%;
+`
+
+const DetailsContainer = styled.div`
+  display: block;
+  background-color: ${getColor('gray.200')};
+  padding: 1rem;
+  border-radius: 6px;
+  font-family: monospace;
+  margin-top: 0.5rem;
+`
+
+export { DetailsContainer, Img, StyledPre }

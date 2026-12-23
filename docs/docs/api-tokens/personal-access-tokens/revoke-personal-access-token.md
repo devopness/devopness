@@ -3,7 +3,7 @@ title: Revoke a Personal Access Token
 links:
   overview:
   quickstart:
-  previous: api-tokens/personal-access-tokens/list-personal-access-tokens
+  previous: api-tokens/personal-access-tokens/rotate-personal-access-token
   next: api-tokens/personal-access-tokens/add-personal-access-token
   guides:
     - api-tokens/personal-access-tokens/view-personal-access-token

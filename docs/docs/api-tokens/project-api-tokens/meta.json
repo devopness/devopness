@@ -4,6 +4,7 @@
     "add-project-api-token",
     "list-project-api-tokens",
     "view-project-api-token",
+    "rotate-project-api-token",
     "revoke-project-api-token"
   ]
 }

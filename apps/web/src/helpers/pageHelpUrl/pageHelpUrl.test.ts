@@ -195,6 +195,10 @@ const routeVariations = [
     expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/personal-access-tokens/view-personal-access-token`,
   },
   {
+    route: '/profile/personal-access-tokens/123/rotate',
+    expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/personal-access-tokens/rotate-personal-access-token`,
+  },
+  {
     route: '/profile/personal-access-tokens/123/revoke',
     expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/personal-access-tokens/revoke-personal-access-token`,
   },
@@ -213,6 +217,10 @@ const routeVariations = [
   {
     route: '/projects/123/api-tokens/123',
     expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/project-api-tokens/view-project-api-token`,
+  },
+  {
+    route: '/projects/123/api-tokens/123/rotate',
+    expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/project-api-tokens/rotate-project-api-token`,
   },
   {
     route: '/projects/123/api-tokens/123/revoke',
