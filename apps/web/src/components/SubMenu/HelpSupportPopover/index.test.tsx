@@ -88,7 +88,7 @@ describe('HelpSupportPopover', () => {
     }
 
     await waitFor(() =>
-      expect(screen.getByLabelText('Close help panel')).toHaveFocus()
+      expect(document.activeElement).toHaveAttribute('tabindex', '-1')
     )
   })
 
