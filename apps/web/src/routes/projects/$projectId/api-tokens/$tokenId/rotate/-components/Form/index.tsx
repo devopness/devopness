@@ -19,7 +19,7 @@ function ApiTokenRotateForm({
 
   return (
     <TokenForm
-      kind="api-token"
+      kind="project-api-token"
       mode="rotate"
       projectId={projectId}
       token={token}

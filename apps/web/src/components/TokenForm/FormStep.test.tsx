@@ -39,7 +39,7 @@ function FormStepWrapper() {
   return (
     <FormProvider {...methods}>
       <FormStep
-        kind="api-token"
+        kind="project-api-token"
         mode="add"
         projectId={1}
       />

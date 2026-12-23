@@ -8,7 +8,7 @@ function ApiTokenForm({ projectId }: { projectId: number }) {
 
   return (
     <TokenForm
-      kind="api-token"
+      kind="project-api-token"
       mode="add"
       projectId={projectId}
       submit={(values, onSuccess, onError) => {

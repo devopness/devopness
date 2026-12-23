@@ -1,90 +1,65 @@
-import { useEffect, useMemo } from 'react'
 import { Input, Label, Select } from '@devopness/ui-react'
-import { useNavigate } from '@tanstack/react-router'
-import { Controller, useFormContext, useWatch } from 'react-hook-form'
-import { useProject } from 'src/services/hooks/project'
-import { useRoles } from 'src/services/hooks/roles'
+import { Controller, useFormContext } from 'react-hook-form'
 import {
   ApiTokenExpirationInterval,
   formatAPITokenExpirationLabel,
   getAPITokenExpirationDate,
 } from 'src/utils/timeFormatters'
 
+import { RoleField } from './RoleField'
 import { TokenHeader } from './TokenHeader'
-import type { TokenFormProps, TokenFormValues, TokenKind, TokenMode } from '.'
+import type { TokenFormValues, TokenKind, TokenMode } from '.'
 
-const ADD_NEW_ID = 'ADD_NEW'
-const DEFAULT_EXPIRATION_VALUE = ApiTokenExpirationInterval.DAYS_IN_MONTH
+/** Expiration offered by default, matching the platform's recommended token lifetime. */
+const DEFAULT_EXPIRATION_DAYS = ApiTokenExpirationInterval.DAYS_IN_MONTH
+
+const NAME_HELP: Record<TokenMode, string> = {
+  add: 'A unique name for this token',
+  rotate: 'The name of the token stays the same',
+}
+
+const NAME_PLACEHOLDER: Record<TokenKind, string> = {
+  'personal-access-token': 'My token',
+  'project-api-token': 'Project X Token',
+}
+
+const ROLE_HELP: Record<TokenMode, string> = {
+  add: 'The role defines the access permissions for this token',
+  rotate: 'The role of the token stays the same',
+}
+
+const EXPIRATION_HELP: Record<TokenMode, string> = {
+  add: 'The token will expire on the selected date',
+  rotate: 'The rotated token will expire on the selected date',
+}
 
 interface FormStepProps {
-  kind: TokenKind
+  /** Whether this screen creates a token or rotates an existing one. */
   mode: TokenMode
+  /** Kind of token being created or rotated. */
+  kind: TokenKind
+  /** Project that owns a Project API Token, needed to load roles on add. */
   projectId?: number
+  /** Existing token name, shown read-only on rotate. */
   tokenName?: string
+  /** Existing role name, shown read-only when rotating a Project API Token. */
   tokenRole?: string
 }
 
+/** Fields for creating or rotating a Personal Access Token or a Project API Token. */
 function FormStep({
-  kind,
   mode,
+  kind,
   projectId,
   tokenName,
   tokenRole,
 }: FormStepProps) {
-  const navigate = useNavigate()
   const { register, control, formState } = useFormContext<TokenFormValues>()
+
   const isAdd = mode === 'add'
-  const hasRole = kind === 'api-token'
+  const hasRole = kind === 'project-api-token'
 
-  const { data: project } = useProject(projectId)
-  const urlSlug = project?.organization?.url_slug
-  // Only project-token creation needs the role list; fetching it on rotate would add
-  // an unused request whose failure can replace the rotation screen.
-  const { data: roles } = useRoles({
-    urlSlug: isAdd && hasRole ? urlSlug : undefined,
-  })
-
-  const selectedRole = useWatch<TokenFormValues, 'role'>({
-    control,
-    name: 'role',
-  })
-
-  // The role dropdown can't be interacted with until roles have loaded,
-  // which requires urlSlug to already be defined.
-  useEffect(() => {
-    if (!urlSlug || !projectId) return
-
-    if (
-      selectedRole &&
-      'value' in selectedRole &&
-      selectedRole.value === ADD_NEW_ID
-    ) {
-      navigate({
-        to: '/@{$urlSlug}/roles/add',
-        params: { urlSlug },
-        search: {
-          returnTo: `/projects/${projectId}/api-tokens/add`,
-        },
-      })
-    }
-  }, [selectedRole, navigate, projectId, urlSlug])
-
-  const roleOptions = useMemo(
-    () => [
-      ...roles.map(({ name: label, id }) => ({
-        label,
-        value: String(id),
-      })),
-      {
-        label: 'Create a new role',
-        value: ADD_NEW_ID,
-        isCreateLink: true,
-        icon: 'add',
-      },
-    ],
-    [roles]
-  )
-
+  /** Expiration options derived from the platform's predefined intervals. */
   const allowedExpirations = Object.values(ApiTokenExpirationInterval)
     .filter(
       (value): value is ApiTokenExpirationInterval => typeof value === 'number'
@@ -94,10 +69,11 @@ function FormStep({
       label: formatAPITokenExpirationLabel(expiration),
     }))
 
+  /** Default selection in the expiration dropdown. */
   const recommendedExpiration =
     allowedExpirations.find(
       ({ value }) =>
-        value === getAPITokenExpirationDate(DEFAULT_EXPIRATION_VALUE)
+        value === getAPITokenExpirationDate(DEFAULT_EXPIRATION_DAYS)
     ) ?? allowedExpirations[0]
 
   return (
@@ -106,19 +82,16 @@ function FormStep({
         kind={kind}
         mode={mode}
       />
+
       <Label
         value="Name"
-        helpValue={
-          isAdd
-            ? 'A unique name for this token'
-            : 'The name of the token stays the same'
-        }
+        helpValue={NAME_HELP[mode]}
       />
       {isAdd ? (
         <Input
           key="token_name"
           type="text"
-          placeholder={hasRole ? 'Project X Token' : 'My token'}
+          placeholder={NAME_PLACEHOLDER[kind]}
           error={formState.errors?.name}
           {...register('name', { required: true })}
         />
@@ -136,46 +109,19 @@ function FormStep({
         <>
           <Label
             value="Role"
-            helpValue={
-              isAdd
-                ? 'The role defines the access permissions for this token'
-                : 'The role of the token stays the same'
-            }
+            helpValue={ROLE_HELP[mode]}
           />
-          {isAdd ? (
-            <Controller
-              control={control}
-              name="role"
-              rules={{ required: true }}
-              defaultValue={null}
-              render={({ field, fieldState }) => (
-                <Select
-                  key="role"
-                  options={roleOptions}
-                  error={fieldState.error}
-                  {...field}
-                />
-              )}
-            />
-          ) : (
-            <Input
-              key="token_role"
-              name="role"
-              type="text"
-              value={tokenRole ?? ''}
-              readOnly
-            />
-          )}
+          <RoleField
+            mode={mode}
+            projectId={projectId}
+            tokenRole={tokenRole}
+          />
         </>
       )}
 
       <Label
         value="Expiration"
-        helpValue={
-          isAdd
-            ? 'The token will expire on the selected date'
-            : 'The rotated token will expire on the selected date'
-        }
+        helpValue={EXPIRATION_HELP[mode]}
       />
       <Controller
         control={control}
@@ -196,4 +142,3 @@ function FormStep({
 }
 
 export { FormStep }
-export type { TokenFormProps }

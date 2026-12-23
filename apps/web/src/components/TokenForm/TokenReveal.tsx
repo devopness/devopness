@@ -22,41 +22,72 @@ interface RevealedToken {
   updated_at?: string
 }
 
+const TOKEN_LABELS: Record<TokenKind, string> = {
+  'personal-access-token': 'Personal Access Token',
+  'project-api-token': 'Project API Token',
+}
+
+const TOKEN_NOUNS: Record<TokenKind, string> = {
+  'personal-access-token': 'personal access token',
+  'project-api-token': 'project API token',
+}
+
+const TOKEN_STRING_HELP: Record<TokenKind, string> = {
+  'personal-access-token':
+    'Use this personal access token to authenticate with the Devopness API and SDKs',
+  'project-api-token':
+    'Use this project API token to authenticate and manage resources through the Devopness API and SDKs',
+}
+
+const ADD_SUBTITLES: Record<TokenKind, string> = {
+  'personal-access-token':
+    'This token has access to all your projects and cannot be scoped to a single project.',
+  'project-api-token':
+    'This token is scoped to this project and inherits the permissions of the selected role.',
+}
+
+const ROTATE_SUBTITLE =
+  'The previous secret stopped working. Update your integrations with the new value below.'
+
 interface TokenRevealProps {
+  /** Kind of token revealed. */
   kind: TokenKind
+  /** Whether the token was created or rotated. */
   mode: TokenMode
+  /** Token data returned by the API, including the one-time secret. */
   token: RevealedToken
+  /** Called by the "Go to Tokens List" button. */
   onFinish: () => void
 }
 
+/** Displays the one-time token secret and its details after creation or rotation. */
 function TokenReveal({ kind, mode, token, onFinish }: TokenRevealProps) {
   const isMobile = useMediaQuery('(max-width:600px)')
   const isAdd = mode === 'add'
-  const isProjectToken = kind === 'api-token'
-  const tokenLabel = isProjectToken
-    ? 'project API token'
-    : 'personal access token'
+  const isProjectToken = kind === 'project-api-token'
+  const tokenLabel = TOKEN_LABELS[kind]
+  const tokenNoun = TOKEN_NOUNS[kind]
+  const tokenStringHelp = TOKEN_STRING_HELP[kind]
+
+  const title = `${tokenLabel} ${isAdd ? 'generated' : 'rotated'}: ${token.name}`
+  const subTitle = isAdd ? ADD_SUBTITLES[kind] : ROTATE_SUBTITLE
+  const detailsHelp = isAdd
+    ? 'Details of the token you just created'
+    : 'Details of the token you just renewed'
+  const warning = isAdd
+    ? `Make sure to copy the ${tokenNoun} string above. For security reasons, it will only be displayed once.`
+    : `Make sure to copy the new ${tokenNoun} string above. The old secret stopped working and the new value will not be shown again.`
 
   return (
     <>
       <FormText
-        title={`${isProjectToken ? 'Project API Token' : 'Personal Access Token'} ${isAdd ? 'generated' : 'rotated'}: ${token.name}`}
-        subTitle={
-          isAdd
-            ? isProjectToken
-              ? 'This token is scoped to this project and inherits the permissions of the selected role.'
-              : 'This token has access to all your projects and cannot be scoped to a single project.'
-            : 'The previous secret stopped working. Update your integrations with the new value below.'
-        }
+        title={title}
+        subTitle={subTitle}
       />
 
       <Label
         value="Token Details"
-        helpValue={
-          isAdd
-            ? 'Details of the token you just created'
-            : 'Details of the token you just renewed'
-        }
+        helpValue={detailsHelp}
       />
       <DetailsContainer>
         <div>
@@ -98,11 +129,7 @@ function TokenReveal({ kind, mode, token, onFinish }: TokenRevealProps) {
 
       <Label
         value="Token String"
-        helpValue={
-          isProjectToken
-            ? 'Use this project API token to authenticate and manage resources through the Devopness API and SDKs'
-            : 'Use this personal access token to authenticate with the Devopness API and SDKs'
-        }
+        helpValue={tokenStringHelp}
       />
       <CopyToClipboard
         id="token"
@@ -115,11 +142,7 @@ function TokenReveal({ kind, mode, token, onFinish }: TokenRevealProps) {
 
       <Alert
         type="warning"
-        alertDescription={
-          isAdd
-            ? `Make sure to copy the ${tokenLabel} string above. For security reasons, it will only be displayed once.`
-            : `Make sure to copy the new ${tokenLabel} string above. The old secret stopped working and the new value will not be shown again.`
-        }
+        alertDescription={warning}
       />
 
       <div

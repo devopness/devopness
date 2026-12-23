@@ -14,7 +14,7 @@ import { FormStep } from './FormStep'
 import { TokenReveal } from './TokenReveal'
 import type { RevealedToken } from './TokenReveal'
 
-type TokenKind = 'personal-access-token' | 'api-token'
+type TokenKind = 'personal-access-token' | 'project-api-token'
 type TokenMode = 'add' | 'rotate'
 
 interface TokenFormValues {
@@ -34,13 +34,21 @@ type SubmitTokenFn = (
 ) => void
 
 interface TokenFormProps {
+  /** Kind of token being created or rotated. */
   kind: TokenKind
+  /** Whether the form creates a token or rotates an existing one. */
   mode: TokenMode
+  /** Project that owns a Project API Token, needed to load roles on add. */
   projectId?: number
+  /** Existing token details, shown read-only on rotate. */
   token?: { name: string; role?: { name: string } | null }
+  /** Calls the matching hook operation with the form values. */
   submit: SubmitTokenFn
+  /** Whether initial token data is still loading. */
   isLoading: boolean
+  /** Whether a submit request is in flight. */
   isSubmitting: boolean
+  /** Called by Cancel and by "Go to Tokens List". */
   onCancel: () => void
 }
 
@@ -56,7 +64,12 @@ function TokenForm({
 }: TokenFormProps) {
   const { triggerNotification } = useNotifications()
   const isAdd = mode === 'add'
-  const hasRole = kind === 'api-token'
+  const isProjectToken = kind === 'project-api-token'
+
+  // Notification labels use the API resource type, which calls Project API Tokens "api-token".
+  const notificationResourceType = isProjectToken
+    ? 'api-token'
+    : 'personal-access-token'
 
   const [formError, setFormError] =
     useState<SdkExceptions.ErrorResponseData | null>(null)
@@ -70,40 +83,51 @@ function TokenForm({
   const onSubmit = (formToken: TokenFormValues) => {
     const onSuccess: Parameters<SubmitTokenFn>[1] = (response) => {
       triggerNotification({
-        resourceType: kind,
+        resourceType: notificationResourceType,
         operation: isAdd ? 'add' : 'rotate',
       })
       setRevealedToken(response.data)
     }
 
-    const onError: Parameters<SubmitTokenFn>[2] = (err) => {
-      setFormError(err)
+    const onError: Parameters<SubmitTokenFn>[2] = setFormError
+    const expiresAt = formToken.expiration.value
+
+    if (isProjectToken && isAdd) {
+      submit(
+        {
+          name: formToken.name,
+          roleId: Number(formToken.role?.value),
+          expiresAt,
+        },
+        onSuccess,
+        onError
+      )
+      return
     }
 
-    submit(
-      {
-        ...(isAdd ? { name: formToken.name } : {}),
-        ...(isAdd && hasRole ? { roleId: Number(formToken.role?.value) } : {}),
-        expiresAt: formToken.expiration?.value,
-      },
-      onSuccess,
-      onError
-    )
+    if (isAdd) {
+      submit({ name: formToken.name, expiresAt }, onSuccess, onError)
+      return
+    }
+
+    submit({ expiresAt }, onSuccess, onError)
   }
 
-  const validateFields = isAdd
-    ? hasRole
-      ? ['name', 'expiration', 'role']
-      : ['name', 'expiration']
-    : ['expiration']
+  let validateFields = ['expiration']
+  if (isAdd) {
+    validateFields = ['name', 'expiration']
+    if (isProjectToken) {
+      validateFields = ['name', 'expiration', 'role']
+    }
+  }
 
   const steppers: StepperDataProps[] = [
     {
       label: 'Token',
       component: (
         <FormStep
-          kind={kind}
           mode={mode}
+          kind={kind}
           projectId={projectId}
           tokenName={token?.name}
           tokenRole={token?.role?.name ?? undefined}
@@ -121,32 +145,36 @@ function TokenForm({
     )
   }
 
-  return (
-    <Container shouldRemoveTopMargin>
-      {revealedToken ? (
+  if (revealedToken) {
+    return (
+      <Container shouldRemoveTopMargin>
         <TokenReveal
           kind={kind}
           mode={mode}
           token={revealedToken}
           onFinish={onCancel}
         />
-      ) : (
-        <FormProvider {...useFormMethods}>
-          <MultiStepForm<TokenFormValues>
-            getValues={useFormMethods.getValues}
-            trigger={useFormMethods.trigger}
-            setError={useFormMethods.setError}
-            errors={useFormMethods.formState.errors}
-            clearErrors={useFormMethods.clearErrors}
-            handleSubmit={useFormMethods.handleSubmit}
-            steppersData={steppers}
-            onSubmit={onSubmit}
-            onCancel={onCancel}
-            submitting={isSubmitting}
-            error={formError}
-          />
-        </FormProvider>
-      )}
+      </Container>
+    )
+  }
+
+  return (
+    <Container shouldRemoveTopMargin>
+      <FormProvider {...useFormMethods}>
+        <MultiStepForm<TokenFormValues>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
+          steppersData={steppers}
+          onSubmit={onSubmit}
+          onCancel={onCancel}
+          submitting={isSubmitting}
+          error={formError}
+        />
+      </FormProvider>
     </Container>
   )
 }
