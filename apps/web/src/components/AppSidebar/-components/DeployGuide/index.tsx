@@ -59,40 +59,54 @@ function DeployGuide({
   isProjectRoute,
   urlSlug,
 }: DeployGuideProps) {
+  const shouldFetchProjects =
+    hasOrganizationContext && !isLoadingOrganizationContext && !isProjectRoute
 
-  const { data: projects = [] } = useProjects({
+  const {
+    data: projects = [],
+    isLoading: isLoadingProjects,
+  } = useProjects({
     shouldFetch:
-      hasOrganizationContext && !isLoadingOrganizationContext && !isProjectRoute,
+      shouldFetchProjects,
     ownerSlug: urlSlug,
     page: 1,
     perPage: 1,
   })
 
   const project = projects[0]
+  const shouldFetchEnvironments = !!project?.id
 
-  const { data: environments = [] } = useEnvironments({
+  const {
+    data: environments = [],
+    isLoading: isLoadingEnvironments,
+  } = useEnvironments({
     projectId: project?.id,
     page: 1,
     perPage: 1,
   })
 
   const environment = environments[0]
+  const shouldFetchApplications = !!environment?.id
 
-  const { data: applications = [] } = useApplications({
+  const {
+    data: applications = [],
+    isLoading: isLoadingApplications,
+  } = useApplications({
     environmentId: environment?.id,
     page: 1,
     perPage: 1,
   })
 
+  const isLoadingDeployGuideState =
+    isLoadingOrganizationContext ||
+    isLoadingProjects ||
+    (shouldFetchEnvironments && isLoadingEnvironments) ||
+    (shouldFetchApplications && isLoadingApplications)
+
+  if (isLoadingDeployGuideState) return null
+
   const guideState = useMemo<DeployGuideMode | null>(() => {
-    if (
-      isLoadingOrganizationContext ||
-      !hasOrganizationContext ||
-      !project ||
-      !environment
-    ) {
-      return null
-    }
+    if (!hasOrganizationContext || !project || !environment) return null
 
     if (applications.length === 0) return 'create'
 
@@ -107,7 +121,6 @@ function DeployGuide({
     applications,
     environment,
     hasOrganizationContext,
-    isLoadingOrganizationContext,
     project,
   ])
 
@@ -168,24 +181,21 @@ function DeployGuide({
   return (
     <DeployGuideCard>
       <DeployGuideHeader>
-          <DeployGuideTitle>{title}</DeployGuideTitle>
-          <DeployGuideDismissButton
-            aria-label="Dismiss deploy guide"
-            onClick={() => setIsDismissed(true)}
-            type="button"
-          >
-            <IconComponent
-              name="close"
-              size={14}
-            />
-          </DeployGuideDismissButton>
+        <DeployGuideTitle>{title}</DeployGuideTitle>
+        <DeployGuideDismissButton
+          aria-label="Dismiss deploy guide"
+          onClick={() => setIsDismissed(true)}
+          type="button"
+        >
+          <IconComponent
+            name="close"
+            size={14}
+          />
+        </DeployGuideDismissButton>
       </DeployGuideHeader>
-
       <DeployGuideContent>
-          <DeployGuideActions>
-            {action}
-          </DeployGuideActions>
-        </DeployGuideContent>
+        <DeployGuideActions>{action}</DeployGuideActions>
+      </DeployGuideContent>
     </DeployGuideCard>
   )
 }

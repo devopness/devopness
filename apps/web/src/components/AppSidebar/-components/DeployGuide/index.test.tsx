@@ -141,4 +141,27 @@ describe('DeployGuide', () => {
       'true'
     )
   })
+
+  it('stays hidden while the required data is still loading', () => {
+    useProjectsMock.mockReturnValue({ data: [], isLoading: true })
+    useEnvironmentsMock.mockReturnValue({ data: [], isLoading: false })
+    useApplicationsMock.mockReturnValue({ data: [], isLoading: false })
+
+    render(
+      <DeployGuide
+        collapsed={false}
+        hasOrganizationContext={true}
+        isProjectRoute={false}
+        isLoadingOrganizationContext={false}
+        urlSlug="devopness-dev"
+      />
+    )
+
+    expect(
+      screen.queryByRole('heading', { name: 'Create your first application' })
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { name: 'Deploy your first application' })
+    ).not.toBeInTheDocument()
+  })
 })
