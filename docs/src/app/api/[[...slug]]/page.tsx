@@ -132,5 +132,8 @@ export async function generateMetadata(props: {
  */
 export async function generateStaticParams() {
   const source = await getApiReferenceSource();
-  return source.generateParams();
+  const params = source.generateParams();
+  const hasRootPage = params.some((entry) => Array.isArray(entry) ? entry.length === 0 : (entry.slug?.length ?? 0) === 0);
+
+  return hasRootPage ? params : [{ slug: [] }, ...params];
 }
