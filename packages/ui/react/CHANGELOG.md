@@ -1,5 +1,20 @@
 # @devopness/ui-react
 
+## 2.213.8
+
+### Patch Changes
+
+- [#4128](https://github.com/devopness/devopness/pull/4128) [`ac3a8a3`](https://github.com/devopness/devopness/commit/ac3a8a31ac00154b8e6f47c52644ef15db819809) Thanks [@Diegiwg](https://github.com/Diegiwg)! - Users on phones and tablets can now tap a disabled control to read its `Tooltip` message, which hover cannot show on touch screens. Set `enableTouch` to opt in; existing tooltips are unchanged because it defaults to `false`. When enabled, the message opens immediately on `touchStart` and closes four seconds after `touchEnd`.
+
+  ```tsx
+  <Tooltip
+    title="Required permission missing"
+    enableTouch
+  >
+    <button disabled>Disabled action</button>
+  </Tooltip>
+  ```
+
 ## 2.213.7
 
 ### Patch Changes
