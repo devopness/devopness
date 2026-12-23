@@ -10,7 +10,7 @@ links:
   featured:
 ---
 
-Replace the secret of one of your Personal Access Tokens without changing its name.
+Replace the secret of one of your Personal Access Tokens without changing its name. Devopness MCP does not support token operations; rotate this token in the web app.
 
 ## Goal
 

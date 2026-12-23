@@ -12,7 +12,7 @@ required_permissions:
   - api_token:update
 ---
 
-Replace a project token's secret without changing its name or role.
+Replace a project token's secret without changing its name or role. Devopness MCP does not support token operations; rotate this token in the web app.
 
 ## Goal
 
