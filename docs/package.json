@@ -18,7 +18,7 @@
     "fumadocs-openapi": "^12.6.14",
     "fumadocs-ui": "16.20.4",
     "lucide-react": "^1.91.0",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remark-directive": "^4.0.0",
