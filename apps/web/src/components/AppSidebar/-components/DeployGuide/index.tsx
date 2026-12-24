@@ -10,7 +10,6 @@ import {
   DeployGuideCard,
   DeployGuideDismissButton,
   DeployGuideHeader,
-  DeployGuideDescription,
   DeployGuideTitle,
 } from './index.styled'
 
@@ -158,11 +157,6 @@ function DeployGuide({
           />
         </DeployGuideDismissButton>
       </DeployGuideHeader>
-      <DeployGuideDescription>
-        {isCreateState
-          ? 'Set up the application that Devopness will deploy for you.'
-          : 'Deploy the application you already created.'}
-      </DeployGuideDescription>
       <DeployGuideActionLink to={href}>
         <IconComponent
           name="launch"

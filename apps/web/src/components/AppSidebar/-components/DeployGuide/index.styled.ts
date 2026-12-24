@@ -30,14 +30,6 @@ const DeployGuideTitle = styled.h3`
   margin: 0;
 `
 
-const DeployGuideDescription = styled.p`
-  color: ${getColor('gray.615')};
-  font-family: ${getFont('roboto')};
-  font-size: 13px;
-  line-height: 1.45;
-  margin: 0;
-`
-
 const DeployGuideActionLink = styled(Link)`
   align-items: center;
   background: ${getColor('purple.800')};
@@ -91,6 +83,5 @@ export {
   DeployGuideCard,
   DeployGuideDismissButton,
   DeployGuideHeader,
-  DeployGuideDescription,
   DeployGuideTitle,
 }
