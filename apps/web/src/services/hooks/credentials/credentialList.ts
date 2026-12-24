@@ -10,7 +10,7 @@ const fetcher = ([parentResourceId, page, perPage, provider, type]: [
   number?,
   number?,
   SdkModels.ProviderCode?,
-  SdkModels.ProviderType | undefined,
+  SdkModels.ProviderType?,
 ]) =>
   devopnessApi.credentials.listOrganizationCredentials(
     String(parentResourceId),
@@ -25,7 +25,7 @@ type UseCredentialsProps = {
   page?: number
   perPage?: number
   provider?: string
-  type?: SdkModels.ProviderType
+  type?: `${'cloud' | 'source'}_provider`
   options?: SWRConfiguration<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
