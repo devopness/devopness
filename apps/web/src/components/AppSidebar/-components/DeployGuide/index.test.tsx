@@ -93,7 +93,7 @@ describe('DeployGuide', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute(
       'href',
-      '/projects/42/environments/7/applications/11/deployments'
+      '/projects/42/environments/7/applications/11/deploy'
     )
   })
 
