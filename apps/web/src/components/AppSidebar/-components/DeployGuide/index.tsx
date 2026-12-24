@@ -62,12 +62,8 @@ function DeployGuide({
   const shouldFetchProjects =
     hasOrganizationContext && !isLoadingOrganizationContext && !isProjectRoute
 
-  const {
-    data: projects = [],
-    isLoading: isLoadingProjects,
-  } = useProjects({
-    shouldFetch:
-      shouldFetchProjects,
+  const { data: projects = [], isLoading: isLoadingProjects } = useProjects({
+    shouldFetch: shouldFetchProjects,
     ownerSlug: urlSlug,
     page: 1,
     perPage: 1,
@@ -76,14 +72,12 @@ function DeployGuide({
   const project = projects[0]
   const shouldFetchEnvironments = !!project?.id
 
-  const {
-    data: environments = [],
-    isLoading: isLoadingEnvironments,
-  } = useEnvironments({
-    projectId: project?.id,
-    page: 1,
-    perPage: 1,
-  })
+  const { data: environments = [], isLoading: isLoadingEnvironments } =
+    useEnvironments({
+      projectId: project?.id,
+      page: 1,
+      perPage: 1,
+    })
 
   const environment = environments[0]
   const shouldFetchApplications = !!environment?.id
@@ -119,7 +113,8 @@ function DeployGuide({
     return 'deploy'
   })()
 
-  const storageKey = guideState && urlSlug ? getStorageKey(urlSlug, guideState) : ''
+  const storageKey =
+    guideState && urlSlug ? getStorageKey(urlSlug, guideState) : ''
   const [isDismissed, setIsDismissed] = useState(false)
 
   useEffect(() => {
@@ -155,6 +150,11 @@ function DeployGuide({
 
   const action = (
     <DeployGuideActionLink to={href}>
+      <IconComponent
+        name="launch"
+        size={14}
+        color="white"
+      />
       Get started
     </DeployGuideActionLink>
   )

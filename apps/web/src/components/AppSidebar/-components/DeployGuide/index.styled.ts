@@ -44,7 +44,7 @@ const DeployGuideCompactWrap = styled.div<{ $collapsed: boolean }>`
 
 const DeployGuideHeader = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
 `
 

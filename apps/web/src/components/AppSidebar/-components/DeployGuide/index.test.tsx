@@ -68,9 +68,7 @@ describe('DeployGuide', () => {
     expect(
       screen.getByRole('heading', { name: 'Create your first application' })
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole('link', { name: 'Get started' })
-    ).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute(
       'href',
       '/projects/42/environments/7/applications/add'
     )
@@ -95,9 +93,7 @@ describe('DeployGuide', () => {
     expect(
       screen.getByRole('heading', { name: 'Deploy your first application' })
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole('link', { name: 'Get started' })
-    ).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute(
       'href',
       '/projects/42/environments/7/applications/11/deployments'
     )
@@ -125,9 +121,10 @@ describe('DeployGuide', () => {
     expect(
       screen.getByRole('heading', { name: 'Deploy your first application' })
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole('link', { name: 'Get started' })
-    ).toHaveAttribute('href', '/projects/42/environments/7/applications')
+    expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute(
+      'href',
+      '/projects/42/environments/7/applications'
+    )
   })
 
   it('renders the collapsed shortcut with the matching tooltip text', () => {
@@ -168,9 +165,11 @@ describe('DeployGuide', () => {
     expect(
       screen.queryByRole('heading', { name: 'Create your first application' })
     ).not.toBeInTheDocument()
-    expect(localStorage.getItem('sidebar:deploy-guide:dismissed:devopness-dev:create')).toBe(
-      'true'
-    )
+    expect(
+      localStorage.getItem(
+        'sidebar:deploy-guide:dismissed:devopness-dev:create'
+      )
+    ).toBe('true')
   })
 
   it('stays hidden while the required data is still loading', () => {
