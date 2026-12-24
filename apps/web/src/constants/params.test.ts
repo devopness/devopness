@@ -1,5 +1,8 @@
 import { parseParams } from './params'
 
+const asParamRecord = <Key extends string>(key: Key, value: string) =>
+  ({ [key]: value }) as Record<Key, string>
+
 describe('parseParams', () => {
   describe('Number Validator (coerced positive integers)', () => {
     // Test with any numeric parameter - they all use the same validator
@@ -15,42 +18,42 @@ describe('parseParams', () => {
     numericParams.forEach((param) => {
       describe(`${param}`, () => {
         it('should parse valid positive integer string', () => {
-          const result = parseParams({ [param]: '123' })
+          const result = parseParams(asParamRecord(param, '123'))
           expect(result[param]).toBe(123)
           expect(typeof result[param]).toBe('number')
         })
 
         it('should coerce strings with spaces (trimmed by Zod)', () => {
-          const result = parseParams({ [param]: ' 456 ' })
+          const result = parseParams(asParamRecord(param, ' 456 '))
           expect(result[param]).toBe(456)
         })
 
         it('should reject zero (not positive)', () => {
-          expect(() => parseParams({ [param]: '0' })).toThrow()
+          expect(() => parseParams(asParamRecord(param, '0'))).toThrow()
         })
 
         it('should reject negative numbers', () => {
-          expect(() => parseParams({ [param]: '-123' })).toThrow()
+          expect(() => parseParams(asParamRecord(param, '-123'))).toThrow()
         })
 
         it('should reject float strings (not integers)', () => {
-          expect(() => parseParams({ [param]: '123.45' })).toThrow()
+          expect(() => parseParams(asParamRecord(param, '123.45'))).toThrow()
         })
 
         it('should reject non-numeric strings', () => {
-          expect(() => parseParams({ [param]: 'abc' })).toThrow()
+          expect(() => parseParams(asParamRecord(param, 'abc'))).toThrow()
         })
 
         it('should reject empty string', () => {
-          expect(() => parseParams({ [param]: '' })).toThrow()
+          expect(() => parseParams(asParamRecord(param, ''))).toThrow()
         })
 
         it('should reject null/undefined', () => {
           expect(() =>
-            parseParams({ [param]: null as unknown as string })
+            parseParams(asParamRecord(param, null as unknown as string))
           ).toThrow()
           expect(() =>
-            parseParams({ [param]: undefined as unknown as string })
+            parseParams(asParamRecord(param, undefined as unknown as string))
           ).toThrow()
         })
       })
@@ -75,38 +78,42 @@ describe('parseParams', () => {
     uuidParams.forEach((param) => {
       describe(`${param}`, () => {
         it('should parse valid UUID string', () => {
-          const result = parseParams({ [param]: validUuid })
+          const result = parseParams(asParamRecord(param, validUuid))
           expect(result[param]).toBe(validUuid)
           expect(typeof result[param]).toBe('string')
         })
 
         it('should parse different valid UUID formats', () => {
-          const result = parseParams({ [param]: validUuid2 })
+          const result = parseParams(asParamRecord(param, validUuid2))
           expect(result[param]).toBe(validUuid2)
         })
 
         it('should reject invalid UUID format (too short)', () => {
           expect(() =>
-            parseParams({ [param]: '123e4567-e89b-12d3-a456' })
+            parseParams(asParamRecord(param, '123e4567-e89b-12d3-a456'))
           ).toThrow()
         })
 
         it('should reject invalid UUID format (wrong structure)', () => {
           expect(() =>
-            parseParams({ [param]: '123e4567e89b12d3a456426614174000' })
+            parseParams(
+              asParamRecord(param, '123e4567e89b12d3a456426614174000')
+            )
           ).toThrow()
         })
 
         it('should reject numeric string as UUID', () => {
-          expect(() => parseParams({ [param]: '123456' })).toThrow()
+          expect(() => parseParams(asParamRecord(param, '123456'))).toThrow()
         })
 
         it('should reject empty string as UUID', () => {
-          expect(() => parseParams({ [param]: '' })).toThrow()
+          expect(() => parseParams(asParamRecord(param, ''))).toThrow()
         })
 
         it('should reject random string as UUID', () => {
-          expect(() => parseParams({ [param]: 'not-a-valid-uuid' })).toThrow()
+          expect(() =>
+            parseParams(asParamRecord(param, 'not-a-valid-uuid'))
+          ).toThrow()
         })
       })
     })
@@ -116,60 +123,60 @@ describe('parseParams', () => {
     const param = 'urlSlug'
 
     it('should parse valid slug with alphanumeric and hyphens', () => {
-      const result = parseParams({ [param]: 'my-project-123' })
+      const result = parseParams(asParamRecord(param, 'my-project-123'))
       expect(result[param]).toBe('my-project-123')
     })
 
     it('should parse slug with only letters', () => {
-      const result = parseParams({ [param]: 'myproject' })
+      const result = parseParams(asParamRecord(param, 'myproject'))
       expect(result[param]).toBe('myproject')
     })
 
     it('should parse slug with only numbers', () => {
-      const result = parseParams({ [param]: '12345' })
+      const result = parseParams(asParamRecord(param, '12345'))
       expect(result[param]).toBe('12345')
     })
 
     it('should parse slug with multiple hyphens', () => {
-      const result = parseParams({ [param]: 'my-awesome-project' })
+      const result = parseParams(asParamRecord(param, 'my-awesome-project'))
       expect(result[param]).toBe('my-awesome-project')
     })
 
     it('should parse slug with uppercase letters', () => {
-      const result = parseParams({ [param]: 'MyProject123' })
+      const result = parseParams(asParamRecord(param, 'MyProject123'))
       expect(result[param]).toBe('MyProject123')
     })
 
     it('should allow slug starting with hyphen (current regex)', () => {
-      const result = parseParams({ [param]: '-myproject' })
+      const result = parseParams(asParamRecord(param, '-myproject'))
       expect(result[param]).toBe('-myproject')
     })
 
     it('should allow slug ending with hyphen (current regex)', () => {
-      const result = parseParams({ [param]: 'myproject-' })
+      const result = parseParams(asParamRecord(param, 'myproject-'))
       expect(result[param]).toBe('myproject-')
     })
 
     it('should reject empty string', () => {
-      expect(() => parseParams({ [param]: '' })).toThrow()
+      expect(() => parseParams(asParamRecord(param, ''))).toThrow()
     })
 
     it('should reject slug with spaces', () => {
-      expect(() => parseParams({ [param]: 'my project' })).toThrow()
+      expect(() => parseParams(asParamRecord(param, 'my project'))).toThrow()
     })
 
     it('should reject slug with underscores', () => {
-      expect(() => parseParams({ [param]: 'my_project' })).toThrow()
+      expect(() => parseParams(asParamRecord(param, 'my_project'))).toThrow()
     })
 
     it('should reject slug with dots', () => {
-      expect(() => parseParams({ [param]: 'my.project' })).toThrow()
+      expect(() => parseParams(asParamRecord(param, 'my.project'))).toThrow()
     })
 
     it('should reject slug with special characters', () => {
-      expect(() => parseParams({ [param]: 'my@project' })).toThrow()
-      expect(() => parseParams({ [param]: 'my/project' })).toThrow()
-      expect(() => parseParams({ [param]: 'my\\project' })).toThrow()
+      expect(() => parseParams(asParamRecord(param, 'my@project'))).toThrow()
+      expect(() => parseParams(asParamRecord(param, 'my/project'))).toThrow()
+      expect(() => parseParams(asParamRecord(param, 'my\\project'))).toThrow()
     })
   })
 
