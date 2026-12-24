@@ -61,7 +61,7 @@
     "react": "19.3.1",
     "react-animated-css": "^1.2.1",
     "react-dom": "19.3.1",
-    "react-draggable": "^4.7.2",
+    "react-draggable": "^5.0.0",
     "react-error-boundary": "^6.1.7",
     "react-hook-form": "^7.94.0",
     "react-product-fruits": "^2.3.0",
