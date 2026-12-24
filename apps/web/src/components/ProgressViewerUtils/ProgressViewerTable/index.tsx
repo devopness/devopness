@@ -259,9 +259,17 @@ function Timer(
 ) {
   const { Failed, Pending, Completed, InProgress, Skipped } =
     SdkModels.ActionStatus
-  const resetTimer = [Pending].includes(actionStep.status)
-  const stopTimer = [Failed, Skipped, Completed].includes(actionStep.status)
-  const startTimer = [InProgress].includes(actionStep.status)
+  const resetTimerStatuses: SdkModels.ActionStatus[] = [Pending]
+  const stopTimerStatuses: SdkModels.ActionStatus[] = [
+    Failed,
+    Skipped,
+    Completed,
+  ]
+  const startTimerStatuses: SdkModels.ActionStatus[] = [InProgress]
+
+  const resetTimer = resetTimerStatuses.includes(actionStep.status)
+  const stopTimer = stopTimerStatuses.includes(actionStep.status)
+  const startTimer = startTimerStatuses.includes(actionStep.status)
 
   return (
     <TimerCounter
@@ -293,6 +301,11 @@ function ProgressViewerTable({
             const stepsTarget: SdkModels.ActionStep[] = target.steps || []
             const { Pending, InProgress, Failed, Queued, Skipped } =
               SdkModels.ActionStatus
+            const disabledStatuses: SdkModels.ActionStatus[] = [
+              Pending,
+              Queued,
+              Skipped,
+            ]
 
             const isSingleTarget = openedAction?.targets?.length === 1
             const isSingleStep = openedAction?.targets?.at(0)?.total_steps === 1
@@ -326,7 +339,7 @@ function ProgressViewerTable({
                     step.status_reason_human_readable ?? '',
                 },
                 subRows: [],
-                disabled: [Pending, Queued, Skipped].includes(step.status),
+                disabled: disabledStatuses.includes(step.status),
                 fixedLine: {
                   activated: step.status === InProgress,
                   lineBackgroundColor: lineColorByStatus.subRow(step.status)
@@ -369,8 +382,7 @@ function ProgressViewerTable({
               },
               subRows: subRowsTargetSteps,
               disabled:
-                !!target.status &&
-                [Pending, Queued, Skipped].includes(target.status),
+                !!target.status && disabledStatuses.includes(target.status),
               fixedLine: {
                 activated: true,
                 lineBackgroundColor: getColor('purple.50'),
