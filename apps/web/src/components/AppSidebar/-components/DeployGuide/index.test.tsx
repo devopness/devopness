@@ -53,7 +53,7 @@ describe('DeployGuide', () => {
   })
 
   it('shows the create application banner when there are no applications yet', () => {
-    useApplicationsMock.mockReturnValue({ data: [] })
+    useApplicationsMock.mockReturnValue({ data: [], pageCount: 0 })
 
     render(
       <DeployGuide
@@ -79,6 +79,37 @@ describe('DeployGuide', () => {
   it('shows the deploy banner when applications exist but none has a live deployment', () => {
     useApplicationsMock.mockReturnValue({
       data: [{ id: 11, last_deployments: { live: null } }],
+      pageCount: 1,
+    })
+
+    render(
+      <DeployGuide
+        collapsed={false}
+        hasOrganizationContext={true}
+        isProjectRoute={false}
+        isLoadingOrganizationContext={false}
+        urlSlug="devopness-dev"
+      />
+    )
+
+    expect(
+      screen.getByRole('heading', { name: 'Deploy your first application' })
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Get started' })
+    ).toHaveAttribute(
+      'href',
+      '/projects/42/environments/7/applications/11/deployments'
+    )
+  })
+
+  it('shows the deploy banner and links to the applications list when there are multiple applications', () => {
+    useApplicationsMock.mockReturnValue({
+      data: [
+        { id: 11, last_deployments: { live: null } },
+        { id: 12, last_deployments: { live: null } },
+      ],
+      pageCount: 2,
     })
 
     render(
@@ -100,7 +131,7 @@ describe('DeployGuide', () => {
   })
 
   it('renders the collapsed shortcut with the matching tooltip text', () => {
-    useApplicationsMock.mockReturnValue({ data: [] })
+    useApplicationsMock.mockReturnValue({ data: [], pageCount: 0 })
 
     render(
       <DeployGuide
@@ -118,7 +149,7 @@ describe('DeployGuide', () => {
   })
 
   it('can be dismissed and stores the dismissed state', () => {
-    useApplicationsMock.mockReturnValue({ data: [] })
+    useApplicationsMock.mockReturnValue({ data: [], pageCount: 0 })
 
     render(
       <DeployGuide
@@ -146,6 +177,30 @@ describe('DeployGuide', () => {
     useProjectsMock.mockReturnValue({ data: [], isLoading: true })
     useEnvironmentsMock.mockReturnValue({ data: [], isLoading: false })
     useApplicationsMock.mockReturnValue({ data: [], isLoading: false })
+
+    render(
+      <DeployGuide
+        collapsed={false}
+        hasOrganizationContext={true}
+        isProjectRoute={false}
+        isLoadingOrganizationContext={false}
+        urlSlug="devopness-dev"
+      />
+    )
+
+    expect(
+      screen.queryByRole('heading', { name: 'Create your first application' })
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { name: 'Deploy your first application' })
+    ).not.toBeInTheDocument()
+  })
+
+  it('stays hidden when the first application already has a live deployment', () => {
+    useApplicationsMock.mockReturnValue({
+      data: [{ id: 11, last_deployments: { live: { id: 99 } } }],
+      pageCount: 1,
+    })
 
     render(
       <DeployGuide

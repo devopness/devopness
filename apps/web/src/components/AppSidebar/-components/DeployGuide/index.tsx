@@ -90,6 +90,7 @@ function DeployGuide({
 
   const {
     data: applications = [],
+    pageCount: applicationsPageCount = 0,
     isLoading: isLoadingApplications,
   } = useApplications({
     environmentId: environment?.id,
@@ -138,15 +139,19 @@ function DeployGuide({
   if (!guideState || isDismissed || isLoadingDeployGuideState) return null
 
   const isCreateState = guideState === 'create'
+  const isSingleApplication = applicationsPageCount === 1
   const title = isCreateState
     ? 'Create your first application'
     : 'Deploy your first application'
   const description = isCreateState
     ? 'Set up the application that Devopness will deploy for you.'
     : 'Deploy the application you already created.'
+  const firstApplication = applications[0]
   const href = isCreateState
     ? `/projects/${project.id}/environments/${environment.id}/applications/add`
-    : `/projects/${project.id}/environments/${environment.id}/applications`
+    : isSingleApplication && firstApplication?.id
+      ? `/projects/${project.id}/environments/${environment.id}/applications/${firstApplication.id}/deployments`
+      : `/projects/${project.id}/environments/${environment.id}/applications`
 
   const action = (
     <DeployGuideActionLink to={href}>
