@@ -155,11 +155,15 @@ function DeployGuide({
           />
         </DeployGuideDismissButton>
       </DeployGuideHeader>
-      <DeployGuideActionLink to={href}>
+      <DeployGuideActionLink
+        aria-label="Get started"
+        to={href}
+      >
         <IconComponent
           name="launch"
           size={14}
           color="white"
+          aria-hidden="true"
         />
         Get started
       </DeployGuideActionLink>
