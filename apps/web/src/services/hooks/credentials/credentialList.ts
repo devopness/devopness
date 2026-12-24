@@ -9,8 +9,8 @@ const fetcher = ([parentResourceId, page, perPage, provider, type]: [
   number | string,
   number?,
   number?,
-  string?,
-  string?,
+  SdkModels.ProviderCode?,
+  SdkModels.ProviderType?,
 ]) =>
   devopnessApi.credentials.listOrganizationCredentials(
     String(parentResourceId),

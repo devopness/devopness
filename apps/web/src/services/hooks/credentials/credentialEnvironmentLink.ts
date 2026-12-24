@@ -11,8 +11,8 @@ const fetcher = ([parentResourceId, page, perPage, provider, type]: [
   number,
   number?,
   number?,
-  string?,
-  string?,
+  SdkModels.ProviderCode?,
+  SdkModels.ProviderType?,
 ]) =>
   devopnessApi.credentials.listEnvironmentCredentials(
     parentResourceId,
