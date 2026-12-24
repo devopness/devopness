@@ -137,7 +137,7 @@ function DeployGuide({
   const href = isCreateState
     ? `/projects/${project.id}/environments/${environment.id}/applications/add`
     : isSingleApplication && firstApplication?.id
-      ? `/projects/${project.id}/environments/${environment.id}/applications/${firstApplication.id}/deployments`
+      ? `/projects/${project.id}/environments/${environment.id}/applications/${firstApplication.id}/deploy`
       : `/projects/${project.id}/environments/${environment.id}/applications`
 
   return (
