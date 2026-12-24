@@ -1,4 +1,4 @@
-import type { SdkExceptions } from '@devopness/sdk-js'
+import { SdkModels, type SdkExceptions } from '@devopness/sdk-js'
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/typeGuards'
@@ -18,7 +18,7 @@ const fetcher = ([parentResourceId, page, perPage, provider, type]: [
     parentResourceId,
     page,
     perPage,
-    provider,
+    provider as SdkModels.ProviderCode | undefined,
     type
   )
 

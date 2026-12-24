@@ -20,9 +20,7 @@ const useNotificationFeedMock = jest.requireMock(
 const makeAction = (
   id: number,
   createdAt: string,
-  status:
-    | SdkModels.ActionStatus.Failed
-    | SdkModels.ActionStatus.InProgress = SdkModels.ActionStatus.Failed
+  status: SdkModels.ActionStatus = SdkModels.ActionStatus.Failed
 ) =>
   makeFeedAction({
     id,
