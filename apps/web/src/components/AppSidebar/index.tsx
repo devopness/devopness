@@ -46,7 +46,6 @@ function AppSidebar() {
       <DeployGuide
         collapsed={isCollapsed}
         hasOrganizationContext={hasOrganizationContext}
-        isProjectRoute={isProjectRoute}
         isLoadingOrganizationContext={isLoadingOrganizationContext}
         urlSlug={urlSlug}
       />

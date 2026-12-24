@@ -16,7 +16,6 @@ import {
 type DeployGuideProps = {
   collapsed: boolean
   hasOrganizationContext: boolean
-  isProjectRoute: boolean
   isLoadingOrganizationContext: boolean
   urlSlug?: string
 }
@@ -52,11 +51,10 @@ function DeployGuide({
   collapsed,
   hasOrganizationContext,
   isLoadingOrganizationContext,
-  isProjectRoute,
   urlSlug,
 }: DeployGuideProps) {
   const shouldFetchProjects =
-    hasOrganizationContext && !isLoadingOrganizationContext && !isProjectRoute
+    hasOrganizationContext && !isLoadingOrganizationContext
 
   const { data: projects = [], isLoading: isLoadingProjects } = useProjects({
     shouldFetch: shouldFetchProjects,

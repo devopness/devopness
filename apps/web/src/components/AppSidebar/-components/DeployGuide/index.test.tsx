@@ -59,7 +59,6 @@ describe('DeployGuide', () => {
       <DeployGuide
         collapsed={false}
         hasOrganizationContext={true}
-        isProjectRoute={false}
         isLoadingOrganizationContext={false}
         urlSlug="devopness-dev"
       />
@@ -84,7 +83,6 @@ describe('DeployGuide', () => {
       <DeployGuide
         collapsed={false}
         hasOrganizationContext={true}
-        isProjectRoute={false}
         isLoadingOrganizationContext={false}
         urlSlug="devopness-dev"
       />
@@ -112,7 +110,6 @@ describe('DeployGuide', () => {
       <DeployGuide
         collapsed={false}
         hasOrganizationContext={true}
-        isProjectRoute={false}
         isLoadingOrganizationContext={false}
         urlSlug="devopness-dev"
       />
@@ -134,7 +131,6 @@ describe('DeployGuide', () => {
       <DeployGuide
         collapsed={true}
         hasOrganizationContext={true}
-        isProjectRoute={false}
         isLoadingOrganizationContext={false}
         urlSlug="devopness-dev"
       />
@@ -155,7 +151,6 @@ describe('DeployGuide', () => {
       <DeployGuide
         collapsed={false}
         hasOrganizationContext={true}
-        isProjectRoute={false}
         isLoadingOrganizationContext={false}
         urlSlug="devopness-dev"
       />
@@ -184,9 +179,35 @@ describe('DeployGuide', () => {
       <DeployGuide
         collapsed={false}
         hasOrganizationContext={true}
-        isProjectRoute={false}
         isLoadingOrganizationContext={false}
         urlSlug="devopness-dev"
+      />
+    )
+
+    expect(
+      screen.queryByRole('heading', { name: 'Create your first application' })
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { name: 'Deploy your first application' })
+    ).not.toBeInTheDocument()
+  })
+
+  it('stays hidden when no organization is selected', () => {
+    useOrganizationContextMock.mockReturnValue({
+      hasOrganizationContext: false,
+      isLoading: false,
+      urlSlug: undefined,
+    })
+    useProjectsMock.mockReturnValue({ data: [], isLoading: false })
+    useEnvironmentsMock.mockReturnValue({ data: [], isLoading: false })
+    useApplicationsMock.mockReturnValue({ data: [], isLoading: false })
+
+    render(
+      <DeployGuide
+        collapsed={false}
+        hasOrganizationContext={false}
+        isLoadingOrganizationContext={false}
+        urlSlug={undefined}
       />
     )
 
@@ -208,7 +229,6 @@ describe('DeployGuide', () => {
       <DeployGuide
         collapsed={false}
         hasOrganizationContext={true}
-        isProjectRoute={false}
         isLoadingOrganizationContext={false}
         urlSlug="devopness-dev"
       />
