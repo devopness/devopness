@@ -4,7 +4,7 @@ links:
   overview:
   quickstart:
   previous: api-tokens/project-api-tokens/list-project-api-tokens
-  next: api-tokens/project-api-tokens/revoke-project-api-token
+  next: api-tokens/project-api-tokens/rotate-project-api-token
   guides:
     - api-tokens/project-api-tokens/list-project-api-tokens
   featured:

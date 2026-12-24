@@ -92,12 +92,14 @@ type CrudButtonsProps = {
   }
   edit?: SubmenuButton
   remove?: SubmenuButton
+  rotate?: SubmenuButton
   revoke?: SubmenuButton
 }
 
 type SubmenuButtonPaths =
   | 'edit'
   | 'remove'
+  | 'rotate'
   | 'revoke'
   | 'deploy'
   | 'actions'
@@ -550,6 +552,16 @@ function CrudButtons({
         iconSize={SUBMENU_ICON_SIZE}
         style={{ padding: '0 8px' }}
       />
+      <GenericSubmenuButton
+        label="rotate"
+        url={navigateUrl('rotate')}
+        {...navigateButtons.rotate}
+        icon="key"
+        buttonType="borderless"
+        color={getColor('blue.800')}
+        iconSize={SUBMENU_ICON_SIZE}
+        style={{ padding: '0 8px' }}
+      />
       {navigateButtons.revoke?.enable && (
         <Tooltip title={navigateButtons.revoke?.errors?.message ?? ''}>
           <WrapperDiv
@@ -722,6 +734,7 @@ function SubMenu({
   const isCrudGroupVisible =
     buttonGroupsProps.edit?.enable ||
     buttonGroupsProps.remove?.enable ||
+    buttonGroupsProps.rotate?.enable ||
     buttonGroupsProps.revoke?.enable ||
     isDefined(buttonGroupsProps.settings)
 

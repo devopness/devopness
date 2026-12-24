@@ -1,11 +1,13 @@
 import { SdkModels } from '@devopness/sdk-js'
 import {
+  ActionsContainer,
   Button,
   getColor,
   getResourceCardAvatar,
   ResourceDataCardList,
   ViewDetailsContent,
   TokenStatus,
+  Tooltip,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
 import { Link, useNavigate } from '@tanstack/react-router'
@@ -99,21 +101,59 @@ export function ApiTokensMobileCards({
       ],
       viewDetailsHref: `/projects/${projectId}/api-tokens/${token.id}`,
       viewDetailsLinkAs: Link,
-      actions:
-        token.status !== 'revoked' ? (
-          <Button
-            typeSize="medium"
-            backgroundColor={getColor('red.500')}
-            borderColor={getColor('red.500')}
-            onClick={() =>
-              navigate({
-                to: `/projects/${projectId}/api-tokens/${token.id}/revoke`,
-              })
+      actions: (
+        <ActionsContainer>
+          <Tooltip
+            title={
+              token.status === SdkModels.ApiTokenStatus.Revoked
+                ? 'Revoked tokens cannot be rotated'
+                : ''
             }
+            enterTouchDelay={0}
           >
-            Revoke
-          </Button>
-        ) : undefined,
+            <span
+              style={{
+                display: 'inline-flex',
+                cursor:
+                  token.status === SdkModels.ApiTokenStatus.Revoked
+                    ? 'not-allowed'
+                    : 'auto',
+              }}
+            >
+              <Button
+                typeSize="medium"
+                buttonType="outlinedSecondary"
+                icon="key"
+                disabled={token.status === SdkModels.ApiTokenStatus.Revoked}
+                noPointerEvents={
+                  token.status === SdkModels.ApiTokenStatus.Revoked
+                }
+                onClick={() =>
+                  navigate({
+                    to: `/projects/${projectId}/api-tokens/${token.id}/rotate`,
+                  })
+                }
+              >
+                Rotate
+              </Button>
+            </span>
+          </Tooltip>
+          {token.status !== SdkModels.ApiTokenStatus.Revoked && (
+            <Button
+              typeSize="medium"
+              backgroundColor={getColor('red.500')}
+              borderColor={getColor('red.500')}
+              onClick={() =>
+                navigate({
+                  to: `/projects/${projectId}/api-tokens/${token.id}/revoke`,
+                })
+              }
+            >
+              Revoke
+            </Button>
+          )}
+        </ActionsContainer>
+      ),
     }
   })
 

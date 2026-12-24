@@ -5,6 +5,7 @@ import {
   getColor,
   LoadStarship,
   TokenStatus,
+  Tooltip,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { Link, useNavigate } from '@tanstack/react-router'
@@ -68,6 +69,43 @@ function PersonalAccessTokensSummary() {
             ? formatDateTime(token.last_used_at)
             : '-',
           created_at: formatDateTime(token.created_at),
+          rotate: (
+            <Tooltip
+              title={
+                token.status === SdkModels.ApiTokenStatus.Revoked
+                  ? 'Revoked tokens cannot be rotated'
+                  : ''
+              }
+              enterTouchDelay={0}
+            >
+              <span
+                style={{
+                  display: 'inline-flex',
+                  cursor:
+                    token.status === SdkModels.ApiTokenStatus.Revoked
+                      ? 'not-allowed'
+                      : 'auto',
+                }}
+              >
+                <Button
+                  typeSize="medium"
+                  buttonType="outlinedSecondary"
+                  icon="key"
+                  disabled={token.status === SdkModels.ApiTokenStatus.Revoked}
+                  noPointerEvents={
+                    token.status === SdkModels.ApiTokenStatus.Revoked
+                  }
+                  onClick={() =>
+                    navigate({
+                      to: `/profile/personal-access-tokens/${token.id}/rotate`,
+                    })
+                  }
+                >
+                  Rotate
+                </Button>
+              </span>
+            </Tooltip>
+          ),
           revoke: (
             <Button
               typeSize="medium"
@@ -88,7 +126,7 @@ function PersonalAccessTokensSummary() {
           ),
         }
       }),
-    [tokens]
+    [tokens, navigate]
   )
 
   const tokensSchema: TableSchemaColumn[] = useMemo(
@@ -116,6 +154,10 @@ function PersonalAccessTokensSummary() {
       {
         name: 'created_at',
         header: 'Created at',
+      },
+      {
+        name: 'rotate',
+        header: '',
       },
       {
         name: 'revoke',
