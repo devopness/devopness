@@ -12,7 +12,7 @@ const fetcher = ([parentResourceId, page, perPage, provider, type]: [
   number?,
   number?,
   SdkModels.ProviderCode?,
-  SdkModels.ProviderType?,
+  SdkModels.ProviderType | undefined,
 ]) =>
   devopnessApi.credentials.listEnvironmentCredentials(
     parentResourceId,
@@ -28,7 +28,7 @@ interface CredentialEnvironmentLinkDataProps {
   page?: number
   perPage?: number
   provider?: string
-  type?: `${'cloud' | 'source'}_provider`
+  type?: SdkModels.ProviderType
   options?: SWRConfiguration<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
