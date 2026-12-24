@@ -210,6 +210,26 @@ export const MobileButton = ({
       )
     }
 
+    if (crud.rotate?.enable) {
+      buttons.push(
+        <GenericSubmenuButton
+          key="rotate"
+          label="Rotate"
+          url={navigateUrl('rotate')}
+          {...crud.rotate}
+          noPadding
+          icon="key"
+          buttonType="borderless"
+          color={getColor('blue.800')}
+          iconSize={18}
+          style={{
+            justifyContent: 'start',
+            padding: '0 8px',
+          }}
+        />
+      )
+    }
+
     if (crud.revoke?.enable) {
       buttons.push(
         <Tooltip

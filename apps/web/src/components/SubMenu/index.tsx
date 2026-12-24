@@ -1,14 +1,9 @@
 import React, { Fragment, useMemo } from 'react'
-import type {
-  ButtonProps,
-  DropdownOption,
-  IconProps,
-} from '@devopness/ui-react'
+import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
 import {
   Button,
   Dropdown,
   IconComponent as Icon,
-  Popover,
   Tooltip,
   NavigationLink as Link,
 } from '@devopness/ui-react'
@@ -18,12 +13,13 @@ import { useLocation, type NavigateFn } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
-import { getColor, getFont } from 'src/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 import type { ValidPathSegment } from 'src/utils/joinPaths'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/typeGuards'
 
 import { DesktopButtons } from './DesktopButton'
+import { HelpSupportPopover } from './HelpSupportPopover'
 import { MobileButton } from './MobileButton'
 import type { NavigateOptionProps } from './Navigate'
 import Navigate from './Navigate'
@@ -96,12 +92,14 @@ type CrudButtonsProps = {
   }
   edit?: SubmenuButton
   remove?: SubmenuButton
+  rotate?: SubmenuButton
   revoke?: SubmenuButton
 }
 
 type SubmenuButtonPaths =
   | 'edit'
   | 'remove'
+  | 'rotate'
   | 'revoke'
   | 'deploy'
   | 'actions'
@@ -554,6 +552,16 @@ function CrudButtons({
         iconSize={SUBMENU_ICON_SIZE}
         style={{ padding: '0 8px' }}
       />
+      <GenericSubmenuButton
+        label="rotate"
+        url={navigateUrl('rotate')}
+        {...navigateButtons.rotate}
+        icon="key"
+        buttonType="borderless"
+        color={getColor('blue.800')}
+        iconSize={SUBMENU_ICON_SIZE}
+        style={{ padding: '0 8px' }}
+      />
       {navigateButtons.revoke?.enable && (
         <Tooltip title={navigateButtons.revoke?.errors?.message ?? ''}>
           <WrapperDiv
@@ -726,6 +734,7 @@ function SubMenu({
   const isCrudGroupVisible =
     buttonGroupsProps.edit?.enable ||
     buttonGroupsProps.remove?.enable ||
+    buttonGroupsProps.rotate?.enable ||
     buttonGroupsProps.revoke?.enable ||
     isDefined(buttonGroupsProps.settings)
 
@@ -768,172 +777,17 @@ function SubMenu({
     setIsHelpDropdownOpen(true)
   }
 
-  type HelpOption = {
-    label: string
-    url: string
-    icon: IconProps['name']
-    tooltip: string
-  }
-
-  const helpOptions: HelpOption[] = [
-    {
-      label: 'Documentation',
-      url: helpDocUrl,
-      icon: 'openInNewWindow',
-      tooltip: '(opens in a new tab)',
-    },
-    {
-      label: 'Changelog',
-      url: 'https://devopness.com/changelog',
-      icon: 'openInNewWindow',
-      tooltip: '(opens in a new tab)',
-    },
-    {
-      label: 'GitHub Discussions',
-      url: 'https://github.com/devopness/devopness/discussions',
-      icon: 'github',
-      tooltip: 'Ask questions and share ideas',
-    },
-    {
-      label: 'Discord Community',
-      url:
-        import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD ??
-        'https://discord.com/invite/5KphsWxHeJ',
-      icon: 'discord',
-      tooltip: 'Chat with the community in real time',
-    },
-  ]
-
   return (
     <Container>
-      <Popover
-        title="Help"
+      <HelpSupportPopover
         anchorEl={anchorEl}
+        helpLink={helpDocUrl}
+        open={isHelpDropdownOpen}
         onClose={() => {
           setAnchorEl(null)
           setIsHelpDropdownOpen(false)
         }}
-        open={isHelpDropdownOpen}
-        disableAutoFocus
-      >
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            minHeight: '200px',
-            padding: '15px',
-            boxSizing: 'border-box',
-          }}
-        >
-          <span
-            style={{
-              fontWeight: 500,
-              fontFamily: getFont('roboto'),
-              color: 'blue.800',
-              fontSize: '14px',
-              marginBottom: '8px',
-            }}
-          >
-            Resources
-          </span>
-          {helpOptions.slice(0, 2).map((option, index) => (
-            <Tooltip
-              placement="left"
-              title={option.tooltip}
-              key={index}
-            >
-              <NavigationLink
-                to={option.url}
-                hideUnderline
-                isExternalUrl
-                target="_blank"
-                rel="noopener noreferrer"
-                hideExternalUrlIcon
-                style={{
-                  display: 'block',
-                  marginRight: 'auto',
-                  marginBottom: '8px',
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                  }}
-                >
-                  <span>{option.label}</span>
-                  <Icon
-                    name="openInNewWindow"
-                    aria-hidden="true"
-                  />
-                </div>
-              </NavigationLink>
-            </Tooltip>
-          ))}
-          <span
-            style={{
-              fontWeight: 500,
-              fontFamily: getFont('roboto'),
-              color: 'blue.800',
-              fontSize: '14px',
-              marginTop: '16px',
-              marginBottom: '8px',
-            }}
-          >
-            Support & community
-          </span>
-          {helpOptions.slice(2).map((option, index) => (
-            <Tooltip
-              placement="left"
-              title={option.tooltip}
-              key={index + 2}
-            >
-              <NavigationLink
-                to={option.url}
-                hideUnderline
-                isExternalUrl
-                target="_blank"
-                rel="noopener noreferrer"
-                hideExternalUrlIcon
-                style={{
-                  display: 'block',
-                  marginRight: 'auto',
-                  marginBottom: '8px',
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                  }}
-                >
-                  <Icon
-                    name={option.icon}
-                    size={13}
-                    aria-hidden="true"
-                  />
-                  <span>{option.label}</span>
-                  <Icon
-                    name="openInNewWindow"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div
-                  style={{
-                    marginLeft: '21px',
-                    fontSize: '12px',
-                    fontWeight: 'normal',
-                  }}
-                >
-                  {option.tooltip}
-                </div>
-              </NavigationLink>
-            </Tooltip>
-          ))}
-        </div>
-      </Popover>
+      />
       {!isHomepage && showHomeButton && (
         <ContainerIcon>
           <Button
