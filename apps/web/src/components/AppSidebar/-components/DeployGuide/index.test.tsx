@@ -127,7 +127,7 @@ describe('DeployGuide', () => {
     )
   })
 
-  it('renders the collapsed shortcut with the matching tooltip text', () => {
+  it('stays hidden when the sidebar is collapsed', () => {
     useApplicationsMock.mockReturnValue({ data: [], pageCount: 0 })
 
     render(
@@ -141,8 +141,11 @@ describe('DeployGuide', () => {
     )
 
     expect(
-      screen.getByLabelText('Create your first application')
-    ).toBeInTheDocument()
+      screen.queryByRole('heading', { name: 'Create your first application' })
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { name: 'Deploy your first application' })
+    ).not.toBeInTheDocument()
   })
 
   it('can be dismissed and stores the dismissed state', () => {

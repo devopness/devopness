@@ -15,45 +15,10 @@ const DeployGuideCard = styled.section`
   gap: 12px;
 `
 
-const DeployGuideCompactLink = styled(Link)`
-  align-items: center;
-  background: ${getColor('purple.800')};
-  border-radius: 999px;
-  color: ${getColor('white')};
-  display: inline-flex;
-  height: 40px;
-  justify-content: center;
-  text-decoration: none;
-  width: 40px;
-
-  &:hover {
-    background: ${getColor('blue.950')};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${getColor('blue.500')};
-    outline-offset: 2px;
-  }
-`
-
-const DeployGuideCompactWrap = styled.div<{ $collapsed: boolean }>`
-  display: flex;
-  justify-content: ${({ $collapsed }) => ($collapsed ? 'center' : 'flex-start')};
-  margin: ${({ $collapsed }) => ($collapsed ? '8px 0 6px' : '8px 12px 6px')};
-`
-
 const DeployGuideHeader = styled.div`
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-`
-
-const DeployGuideContent = styled.div`
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
 `
 
 const DeployGuideTitle = styled.h3`
@@ -65,11 +30,12 @@ const DeployGuideTitle = styled.h3`
   margin: 0;
 `
 
-const DeployGuideActions = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: space-between;
+const DeployGuideDescription = styled.p`
+  color: ${getColor('gray.615')};
+  font-family: ${getFont('roboto')};
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
 `
 
 const DeployGuideActionLink = styled(Link)`
@@ -78,7 +44,7 @@ const DeployGuideActionLink = styled(Link)`
   border: 1px solid ${getColor('purple.800')};
   border-radius: 8px;
   color: ${getColor('white')};
-  display: inline-flex;
+  display: flex;
   font-family: ${getFont('roboto')};
   font-size: 13px;
   font-weight: 700;
@@ -122,12 +88,9 @@ const DeployGuideDismissButton = styled.button`
 
 export {
   DeployGuideActionLink,
-  DeployGuideActions,
   DeployGuideCard,
-  DeployGuideCompactLink,
-  DeployGuideCompactWrap,
-  DeployGuideContent,
   DeployGuideDismissButton,
   DeployGuideHeader,
+  DeployGuideDescription,
   DeployGuideTitle,
 }

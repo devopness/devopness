@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { IconComponent, Tooltip } from '@devopness/ui-react'
+import { IconComponent } from '@devopness/ui-react'
 
 import { useApplications } from 'src/services/hooks/applications'
 import { useEnvironments } from 'src/services/hooks/environments'
@@ -7,13 +7,10 @@ import { useProjects } from 'src/services/hooks/projects'
 
 import {
   DeployGuideActionLink,
-  DeployGuideActions,
   DeployGuideCard,
-  DeployGuideCompactLink,
-  DeployGuideCompactWrap,
-  DeployGuideContent,
   DeployGuideDismissButton,
   DeployGuideHeader,
+  DeployGuideDescription,
   DeployGuideTitle,
 } from './index.styled'
 
@@ -131,6 +128,7 @@ function DeployGuide({
     writeDismissed(storageKey, isDismissed)
   }, [isDismissed, storageKey])
 
+  if (collapsed) return null
   if (!guideState || isDismissed || isLoadingDeployGuideState) return null
 
   const isCreateState = guideState === 'create'
@@ -138,44 +136,12 @@ function DeployGuide({
   const title = isCreateState
     ? 'Create your first application'
     : 'Deploy your first application'
-  const description = isCreateState
-    ? 'Set up the application that Devopness will deploy for you.'
-    : 'Deploy the application you already created.'
   const firstApplication = applications[0]
   const href = isCreateState
     ? `/projects/${project.id}/environments/${environment.id}/applications/add`
     : isSingleApplication && firstApplication?.id
       ? `/projects/${project.id}/environments/${environment.id}/applications/${firstApplication.id}/deployments`
       : `/projects/${project.id}/environments/${environment.id}/applications`
-
-  const action = (
-    <DeployGuideActionLink to={href}>
-      <IconComponent
-        name="launch"
-        size={14}
-        color="white"
-      />
-      Get started
-    </DeployGuideActionLink>
-  )
-
-  if (collapsed) {
-    return (
-      <DeployGuideCompactWrap $collapsed={collapsed}>
-        <Tooltip title={title}>
-          <DeployGuideCompactLink
-            aria-label={title}
-            to={href}
-          >
-            <IconComponent
-              name="launch"
-              size={18}
-            />
-          </DeployGuideCompactLink>
-        </Tooltip>
-      </DeployGuideCompactWrap>
-    )
-  }
 
   return (
     <DeployGuideCard>
@@ -192,9 +158,19 @@ function DeployGuide({
           />
         </DeployGuideDismissButton>
       </DeployGuideHeader>
-      <DeployGuideContent>
-        <DeployGuideActions>{action}</DeployGuideActions>
-      </DeployGuideContent>
+      <DeployGuideDescription>
+        {isCreateState
+          ? 'Set up the application that Devopness will deploy for you.'
+          : 'Deploy the application you already created.'}
+      </DeployGuideDescription>
+      <DeployGuideActionLink to={href}>
+        <IconComponent
+          name="launch"
+          size={14}
+          color="white"
+        />
+        Get started
+      </DeployGuideActionLink>
     </DeployGuideCard>
   )
 }
