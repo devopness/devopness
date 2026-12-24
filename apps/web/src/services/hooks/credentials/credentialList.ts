@@ -16,7 +16,7 @@ const fetcher = ([parentResourceId, page, perPage, provider, type]: [
     String(parentResourceId),
     page,
     perPage,
-    provider as SdkModels.ProviderCode | undefined,
+    provider as SdkModels.ProviderType | undefined,
     type
   )
 
