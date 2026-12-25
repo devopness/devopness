@@ -287,6 +287,7 @@ function TemplateResourceSelectField({
 }: TemplateResourceSelectFieldProps) {
   const { control, clearErrors } = useFormContext<TemplateConfigureFormData>()
   const { pathname } = useLocation()
+  const returnTo = `${pathname}${window.location.search}`
 
   const resourceArgs = mapResourceRequirementsToListArgs(
     input.resource_requirements
@@ -336,7 +337,7 @@ function TemplateResourceSelectField({
       <Redirect
         to={`/projects/${projectId}/environments/${environmentId}/${resourceArgs.resourceTypePlural}/add`}
         search={{
-          returnTo: pathname,
+          returnTo,
         }}
       />
     )
