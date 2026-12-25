@@ -19,6 +19,10 @@ const submitFormData = {
     label: 'EC2',
     value: SdkModels.ServerCloudServiceCode.AwsEc2,
   },
+  server_os: {
+    label: 'Linux',
+    value: 'linux',
+  },
   os_version_code: {
     label: 'Ubuntu 22.04',
     value: SdkModels.CloudOsVersionCode.Ubuntu2204,
