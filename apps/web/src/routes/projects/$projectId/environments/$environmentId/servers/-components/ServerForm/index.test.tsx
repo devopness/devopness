@@ -184,7 +184,7 @@ describe('ServerForm', () => {
           id: 9,
           provider_name_human_readable: 'AWS',
         },
-        actionId: 'action-123',
+        actionId: 123,
       } as never)
     })
 
@@ -233,7 +233,7 @@ describe('ServerForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'submit' }))
 
     expect(navigate).toHaveBeenCalledWith({
-      to: '/actions/action-123',
+      to: '/actions/123',
     })
   })
 })

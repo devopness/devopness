@@ -2,7 +2,6 @@ import { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Controller } from 'react-hook-form'
 import { Label, FormText, Select, type OptionProps } from '@devopness/ui-react'
-import { useLocation } from '@tanstack/react-router'
 import { useFormContext } from 'react-hook-form'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
@@ -46,7 +45,6 @@ function TargetStep({
 }: TargetStepProps) {
   const { clearErrors, control, setValue } =
     useFormContext<TargetStepFormData>()
-  const { pathname } = useLocation()
 
   const targets = useMemo(
     () => [
@@ -77,7 +75,7 @@ function TargetStep({
   )
 
   const currentValues = useFormValues<TargetStepFormData>()
-  const returnTo = `${pathname}${window.location.search}`
+  const returnTo = `${window.location.pathname}${window.location.search}`
 
   // Set default targets when they become available (after async load completes)
   useEffect(() => {
