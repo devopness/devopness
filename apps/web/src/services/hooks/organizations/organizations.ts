@@ -18,7 +18,7 @@ type UseOrganizationsProps = {
 }
 
 function useOrganizations(props: UseOrganizationsProps) {
-  let { page, perPage, shouldFetch = true, options = {} } = props ?? {}
+  let { page, perPage = 3, shouldFetch = true, options = {} } = props ?? {}
 
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
