@@ -208,7 +208,7 @@ describe('ServerForm', () => {
     })
   })
 
-  it('navigates to the server action page after a successful add without returnTo', () => {
+  it('navigates to the connect page after a successful add without returnTo', () => {
     mockUseLocation.mockReturnValue({
       pathname: '/projects/1/environments/2/servers/add',
       search: {},
@@ -219,7 +219,7 @@ describe('ServerForm', () => {
           id: 9,
           provider_name_human_readable: 'AWS',
         },
-        actionId: 'action-123',
+        actionId: undefined,
       } as never)
     })
 
@@ -233,7 +233,7 @@ describe('ServerForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'submit' }))
 
     expect(navigate).toHaveBeenCalledWith({
-      to: '/actions/123',
+      to: '/projects/1/environments/2/servers/9/connect',
     })
   })
 })
