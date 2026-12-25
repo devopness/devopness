@@ -24,7 +24,7 @@ function SubnetDetails() {
   })
   const { data: subnet, isLoading } = useSubnet(Number(subnetId))
   const { data: staticResourceData } = useStaticResourceType('subnets')
-  const returnTo = `${location.pathname}${window.location.search}`
+  const returnTo = `${location.pathname}${window.location.search}${window.location.hash}`
 
   // Fetch parent network for this subnet
   const { data: parentNetworks } = useResourceLinksByLinkType({
