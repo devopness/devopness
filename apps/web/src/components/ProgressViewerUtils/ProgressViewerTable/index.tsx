@@ -1,4 +1,11 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type MouseEvent,
+} from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import {
   Button,
@@ -283,6 +290,19 @@ function Timer(
       formatDateTime={formatDateTime}
     />
   )
+}
+
+function handleEventClick({ target }: MouseEvent<HTMLElement>) {
+  if (
+    !(target instanceof Element) ||
+    target.closest('button, a, [role="button"]')
+  )
+    return
+
+  target
+    .closest('tr')
+    ?.querySelector<HTMLButtonElement>('button[data-log-toggle]:enabled')
+    ?.click()
 }
 
 function ProgressViewerTable({
@@ -620,6 +640,8 @@ function ProgressViewerTable({
           } else if (showLogButton) {
             return (
               <Button
+                data-log-toggle
+                aria-expanded={data.row.getIsExpanded()}
                 type="button"
                 typeSize="medium"
                 icon={data.row.getIsExpanded() ? 'arrowUp' : 'arrowDown'}
@@ -627,9 +649,7 @@ function ProgressViewerTable({
                   event.stopPropagation()
                   toggleExpandedRow(data.row.id)
                 }}
-                disabled={
-                  !isActionStatusFinished(status.key) || rowIsExpandedDefault
-                }
+                disabled={!isActionStatusFinished(status.key)}
                 revertOrientation
               >
                 LOG
@@ -640,6 +660,19 @@ function ProgressViewerTable({
           return <Fragment />
         }
         return <Fragment />
+      },
+    },
+    {
+      id: 'timestamp',
+      header: 'Timestamp',
+      cell: ({ row }) => {
+        const { started_at, created_at } = row.original.duration
+        const timestamp = started_at ?? created_at
+        return timestamp ? (
+          <time dateTime={timestamp}>{formatDateTime(timestamp)}</time>
+        ) : (
+          EMPTY_CONTENT
+        )
       },
     },
   ]
@@ -699,8 +732,12 @@ function ProgressViewerTable({
 
   return (
     <FlexContainer>
-      <DrawerContainer $active={hasRelatedActions}>
+      <DrawerContainer
+        $active={hasRelatedActions}
+        onClick={handleEventClick}
+      >
         <Table<ProgressViewerTableData>
+          padding="42px 32px"
           isLoading={!openedAction}
           loadingTableCells={loadingTableCells.progress_viewer_table}
           isEmpty={!progressViewerTableData?.length}
