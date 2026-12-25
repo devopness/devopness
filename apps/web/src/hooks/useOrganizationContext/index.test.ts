@@ -52,8 +52,17 @@ describe('useOrganizationContext', () => {
     jest.clearAllMocks()
   })
 
-  it('loads enough organizations for the sidebar switcher', () => {
+  it('defaults to 3 organizations per page', () => {
     renderHook(() => useOrganizationContext())
+
+    expect(useOrganizations).toHaveBeenCalledWith({
+      page: 1,
+      perPage: 3,
+    })
+  })
+
+  it('allows callers to override the organization page size', () => {
+    renderHook(() => useOrganizationContext({ organizationsPerPage: 100 }))
 
     expect(useOrganizations).toHaveBeenCalledWith({
       page: 1,
