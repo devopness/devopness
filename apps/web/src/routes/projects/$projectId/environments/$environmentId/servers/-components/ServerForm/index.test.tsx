@@ -38,6 +38,8 @@ const submitFormData = {
   },
   network: null,
   subnet: null,
+  ip_address: '10.0.0.1',
+  ssh_port: 22,
   storage_size: 20,
 } satisfies FormData
 
