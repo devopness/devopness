@@ -29,7 +29,7 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
     organizations,
     isLoading,
     isLoadingOrganizations,
-  } = useOrganizationContext({ organizationsPerPage: 100 })
+  } = useOrganizationContext({ perPage: 100 })
 
   const organizationIcon = resourceTypeToIcon.organization
   const organizationColor = getColor(resourceTypeToColor.organization)
