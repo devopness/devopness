@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react'
+import { SdkModels } from '@devopness/sdk-js'
 import { render } from 'tests-utils/custom-render'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import { useStaticCredential } from '@hooks/static'
@@ -16,11 +17,11 @@ const submitFormData = {
   },
   cloud_service: {
     label: 'EC2',
-    value: 'ec2',
+    value: SdkModels.ServerCloudServiceCode.AwsEc2,
   },
   os_version_code: {
     label: 'Ubuntu 22.04',
-    value: 'ubuntu-22.04',
+    value: SdkModels.CloudOsVersionCode.Ubuntu2204,
   },
   name: 'Test server',
   instance: {
@@ -92,8 +93,9 @@ const mockUseLocation = useLocation as jest.MockedFunction<typeof useLocation>
 const mockUseNavigate = useNavigate as jest.MockedFunction<typeof useNavigate>
 const mockUseProject = useProject as jest.MockedFunction<typeof useProject>
 const mockUseServers = useServers as jest.MockedFunction<typeof useServers>
-const mockUseStaticCredential =
-  useStaticCredential as jest.MockedFunction<typeof useStaticCredential>
+const mockUseStaticCredential = useStaticCredential as jest.MockedFunction<
+  typeof useStaticCredential
+>
 const mockTrackActionEvent = Analytics.trackActionEvent as jest.MockedFunction<
   typeof Analytics.trackActionEvent
 >
@@ -115,11 +117,21 @@ describe('ServerForm', () => {
     } as ReturnType<typeof useProject>)
     mockUseStaticCredential.mockReturnValue({
       data: { supported_providers: [] },
-    } as ReturnType<typeof useStaticCredential>)
+      isLoading: false,
+      isError: false,
+      isValidating: false,
+    } as unknown as ReturnType<typeof useStaticCredential>)
     mockUseServers.mockReturnValue({
       add,
-      convertToHostname: (name: string) => name.toLowerCase().replace(/\s+/g, '-'),
+      convertToHostname: (name: string) =>
+        name.toLowerCase().replace(/\s+/g, '-'),
+      data: [],
+      error: undefined,
+      isError: false,
+      isLoading: false,
       isSubmitting: false,
+      isValidating: false,
+      pageCount: 0,
     } as ReturnType<typeof useServers>)
   })
 
