@@ -138,6 +138,26 @@ describe('ServerForm', () => {
     })
   })
 
+  it('returns to the servers list when cancel is clicked without returnTo', () => {
+    mockUseLocation.mockReturnValue({
+      pathname: '/projects/1/environments/2/servers/add',
+      search: {},
+    } as ReturnType<typeof useLocation>)
+
+    render(
+      <ServerForm
+        environmentId={2}
+        projectId={1}
+      />
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'cancel' }))
+
+    expect(navigate).toHaveBeenCalledWith({
+      to: '/projects/1/environments/2/servers',
+    })
+  })
+
   it('returns to the source page after a successful add', () => {
     add.mockImplementation((_data, onSuccess) => {
       onSuccess?.({
@@ -166,6 +186,35 @@ describe('ServerForm', () => {
     })
     expect(navigate).toHaveBeenCalledWith({
       to: '/projects/1/environments/2/subnets/3',
+    })
+  })
+
+  it('navigates to the server action page after a successful add without returnTo', () => {
+    mockUseLocation.mockReturnValue({
+      pathname: '/projects/1/environments/2/servers/add',
+      search: {},
+    } as ReturnType<typeof useLocation>)
+    add.mockImplementation((_data, onSuccess) => {
+      onSuccess?.({
+        data: {
+          id: 9,
+          provider_name_human_readable: 'AWS',
+        },
+        actionId: 'action-123',
+      } as never)
+    })
+
+    render(
+      <ServerForm
+        environmentId={2}
+        projectId={1}
+      />
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'submit' }))
+
+    expect(navigate).toHaveBeenCalledWith({
+      to: '/actions/action-123',
     })
   })
 })
