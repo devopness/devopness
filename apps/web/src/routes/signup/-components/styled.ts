@@ -3,17 +3,17 @@ import styled from 'styled-components'
 export const Main = styled.main`
   display: grid;
   grid-template-columns: 1fr;
-  height: 100vh;
+  min-height: 100svh;
 
-  @media (min-width: 960px) {
-    grid-template-columns: 0.5fr 1fr;
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
   }
 `
 
 export const CoverBlock = styled.div`
   display: none;
 
-  @media (min-width: 960px) {
+  @media (min-width: 1024px) {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -35,13 +35,15 @@ export const CoverBlock = styled.div`
 
 export const FormBlock = styled.div`
   background-color: white;
-  display: grid;
+  display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 0;
+  padding: 32px 24px;
 `
 
 export const FormContent = styled.div`
   width: 100%;
-  max-width: 36rem;
+  max-width: 360px;
   margin: 0 auto;
 `
