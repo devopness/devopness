@@ -4,7 +4,7 @@ import { render } from 'tests-utils/custom-render'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import { useStaticCredential } from '@hooks/static'
 import { Analytics } from 'src/helpers/Analytics'
-import useProject from 'src/services/hooks/project'
+import { useProject } from 'src/services/hooks/project'
 import { useServers } from 'src/services/hooks/servers'
 
 import { ServerForm } from '.'
@@ -61,7 +61,7 @@ jest.mock('src/helpers/Analytics', () => ({
 
 jest.mock('src/services/hooks/project', () => ({
   __esModule: true,
-  default: jest.fn(),
+  useProject: jest.fn(),
 }))
 
 jest.mock('src/services/hooks/servers', () => ({
