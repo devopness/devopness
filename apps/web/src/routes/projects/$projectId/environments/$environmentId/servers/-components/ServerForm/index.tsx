@@ -45,6 +45,7 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
     useState<SdkExceptions.ErrorResponseData | null>(null)
   const navigate = useNavigate()
   const location = useLocation()
+  const returnTo = (location.search as { returnTo?: string }).returnTo
 
   const isEditPage =
     location.pathname !==
@@ -137,6 +138,11 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
           provider_name: server.provider_name_human_readable,
         })
 
+        if (returnTo) {
+          navigate({ to: returnTo })
+          return
+        }
+
         if (isValidId(actionId)) {
           navigate({ to: `/actions/${actionId}` })
           return
@@ -153,6 +159,11 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
   }
 
   const onCancel = () => {
+    if (returnTo) {
+      navigate({ to: returnTo })
+      return
+    }
+
     navigate({
       to: `/projects/${projectId}/environments/${environmentId}/servers`,
     })

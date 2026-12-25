@@ -9,7 +9,7 @@ import {
 } from '@devopness/ui-react'
 import type { DetailsDataProps } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
-import { useParams } from '@tanstack/react-router'
+import { useLocation, useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
@@ -18,11 +18,13 @@ import { isDefined } from 'src/utils/typeGuards'
 
 function SubnetDetails() {
   const { tabAnchor, setTabAnchor } = useTabAnchor('details')
+  const location = useLocation()
   const { projectId, environmentId, subnetId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/subnets/$subnetId/',
   })
   const { data: subnet, isLoading } = useSubnet(Number(subnetId))
   const { data: staticResourceData } = useStaticResourceType('subnets')
+  const returnTo = `${location.pathname}${window.location.search}`
 
   // Fetch parent network for this subnet
   const { data: parentNetworks } = useResourceLinksByLinkType({
@@ -113,7 +115,7 @@ function SubnetDetails() {
             parentResourceId={String(subnetId)}
             resourceType="server"
             showManageButton={true}
-            manageButtonUrl={`/projects/${projectId}/environments/${environmentId}/servers/add`}
+            manageButtonUrl={`/projects/${projectId}/environments/${environmentId}/servers/add?returnTo=${encodeURIComponent(returnTo)}`}
             manageButtonText="add server"
             supportedOperations={resourceSupportedOperations}
           />
