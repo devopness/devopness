@@ -32,6 +32,7 @@ const submitFormData = {
     label: 'US East (N. Virginia)',
     value: 'us-east-1',
   },
+  network: null,
   subnet: null,
   storage_size: 20,
 } satisfies FormData
