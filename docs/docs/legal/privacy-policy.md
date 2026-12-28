@@ -51,19 +51,19 @@ We collect several different types of information for various purposes to provid
 
 **Personal Data**
 
-‍While using our Service, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you (“**Personal Data**”). Personally identifiable information may include, but is not limited to:
+While using our Service, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you (“**Personal Data**”). Personally identifiable information may include, but is not limited to:
 
 1. Email address
 1. First name and last name
 1. Phone number
 1. Address, State, Province, ZIP/Postal code, City
 1. Cookies and Usage Data
-   ‍
+
    We may use your Personal Data to contact you with newsletters, marketing or promotional materials and other information that may be of interest to you. You may opt out of receiving any, or all, of these promotional emails from us by following the unsubscribe link.
 
 **Usage Data**
 
-‍We may also collect information that your browser sends whenever you visit our Service or when you access Service by or through a mobile device (“**Usage Data**”).
+We may also collect information that your browser sends whenever you visit our Service or when you access Service by or through a mobile device (“**Usage Data**”).
 
 This Usage Data may include information such as your computer's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that you visit, the time and date of your visit, the time spent on those pages, unique device identifiers and other diagnostic data.
 
@@ -86,7 +86,7 @@ Examples of Cookies we use:
 
 **Other Data**
 
-‍While using our Service, we may also collect the following information: sex, age, date of birth, place of birth, actual address, telephone number (work, mobile),office location and other data.
+While using our Service, we may also collect the following information: sex, age, date of birth, place of birth, actual address, telephone number (work, mobile),office location and other data.
 
 ## 5. Use of Data
 
@@ -139,10 +139,10 @@ We may disclose personal information that we collect, or you provide:
 
 The security of your data is important to us but remember that no method of transmission over the Internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.
 
-## 10. Your Data Protection Rights Under General Data Protection Regulation (GDPR)‍
+## 10. Your Data Protection Rights Under General Data Protection Regulation (GDPR)
 
 If you are a resident of the European Union (EU) and European Economic Area (EEA), you have certain data protection rights, covered by GDPR. – See more at
-‍https://eur-lex.europa.eu/eli/reg/2016/679/oj
+https://eur-lex.europa.eu/eli/reg/2016/679/oj
 
 We aim to take reasonable steps to allow you to correct, amend, delete, or limit the use of your Personal Data.
 
@@ -163,7 +163,7 @@ You have the right to complain to a Data Protection Authority about our collecti
 
 ## 11. Your Data Protection Rights under the California Privacy Protection Act (CalOPPA)
 
-CalOPPA is the first state law in the nation to require commercial websites and online services to post a privacy policy. The law’s reach stretches well beyond California to require a person or company in the United States (and conceivable the world) that operates websites collecting personally identifiable information from California consumers to post a conspicuous privacy policy on its website stating exactly the information being collected and those individuals with whom it is being shared, and to comply with this policy. – See more at: https://consumercal.org/about-cfc/cfc-education-foundation/california-online-privacy-protection-act-caloppa-3/
+CalOPPA is the first state law in the nation to require commercial websites and online services to post a privacy policy. The law’s reach stretches well beyond California to require a person or company in the United States (and conceivably the world) that operates websites collecting personally identifiable information from California consumers to post a conspicuous privacy policy on its website stating exactly the information being collected and those individuals with whom it is being shared, and to comply with this policy. – See more at: https://consumercal.org/about-cfc/cfc-education-foundation/california-online-privacy-protection-act-caloppa-3/
 
 According to CalOPPA we agree to the following:
 
@@ -200,7 +200,7 @@ If you submit a request to stop selling your personal information, we will stop 
 Please note, if you ask us to delete or stop selling your data, it may impact your experience with us, and you may not be able to participate in certain programs or membership services which require the usage of your personal information to function. But in no circumstances, we will discriminate against you for exercising your rights.
 
 To exercise your California data protection rights described above, please send your request(s) to legal@devopness.com .
-‍Your data protection rights, described above, are covered by the CCPA, short for the California Consumer Privacy Act. To find out more, visit the official California Legislative Information website. The CCPA took effect on 01/01/2020.
+Your data protection rights, described above, are covered by the CCPA, short for the California Consumer Privacy Act. To find out more, visit the official California Legislative Information website. The CCPA took effect on 01/01/2020.
 
 ## 13. Service Providers
 
@@ -214,7 +214,7 @@ We may use third-party Service Providers to monitor and analyze the use of our S
 
 **Google Analytics**
 
-‍Google Analytics is a web analytics service offered by Google that tracks and reports website traffic. Google uses the data collected to track and monitor the use of our Service. This data is shared with other Google services. Google may use the collected data to contextualise and personalise the ads of its own advertising network.
+Google Analytics is a web analytics service offered by Google that tracks and reports website traffic. Google uses the data collected to track and monitor the use of our Service. This data is shared with other Google services. Google may use the collected data to contextualise and personalise the ads of its own advertising network.
 
 For more information on the privacy practices of Google, please visit the Google Privacy Terms web page:
 
@@ -226,13 +226,13 @@ https://support.google.com/analytics/answer/6004245
 
 **Segment.io**
 
-‍Segment.io is a web traffic analysis tool. You can read the Privacy Policy for Segment.io here:
+Segment.io is a web traffic analysis tool. You can read the Privacy Policy for Segment.io here:
 
 https://segment.com/legal/privacy/
 
 **Mixpanel**
 
-‍Mixpanel is provided by Mixpanel Inc.
+Mixpanel is provided by Mixpanel Inc.
 
 You can prevent Mixpanel from using your information for analytics purposes by opting-out. To opt-out of Mixpanel service, please visit this page:
 
@@ -248,7 +248,7 @@ Devopness uses remarketing services to advertise on third party websites to you 
 
 **Google Ads (AdWords)**
 
-‍Google Ads (AdWords) remarketing service is provided by Google Inc.
+Google Ads (AdWords) remarketing service is provided by Google Inc.
 
 You can opt-out of Google Analytics for Display Advertising and customize the Google Display Network ads by visiting the Google Ads Settings page: http://www.google.com/settings/ads
 
@@ -258,7 +258,7 @@ For more information on the privacy practices of Google, please visit the Google
 
 **Bing Ads Remarketing**
 
-‍Bing Ads remarketing service is provided by Microsoft Inc.
+Bing Ads remarketing service is provided by Microsoft Inc.
 
 You can opt-out of Bing Ads interest-based ads by following their instructions: https://advertise.bingads.microsoft.com/en-us/resources/policies/personalized-ads
 
@@ -266,7 +266,7 @@ You can learn more about the privacy practices and policies of Microsoft by visi
 
 **Twitter**
 
-‍Twitter remarketing service is provided by Twitter Inc.
+Twitter remarketing service is provided by Twitter Inc.
 
 You can opt-out from Twitter's interest-based ads by following their instructions: https://support.twitter.com/articles/20170405
 
@@ -284,7 +284,7 @@ The payment processors we work with are:
 
 All purchases made through the Website are processed by a third party payment processor, Paddle (https://www.paddle.com). Paddle may ask you for personal and/or non-personal information, such as your name, address, email address, credit card information, or other Personal Information.
 
-Paddle has a privacy policy (https://www.paddle.com/legal-buyers/) that describes their collection and use of personal information. Tailwind does not control Paddle or its collection or use of information. Any questions or concerns about Paddle’s practices should be directed to Paddle.
+Paddle has a privacy policy (https://www.paddle.com/legal-buyers/) that describes their collection and use of personal information. Devopness does not control Paddle or its collection or use of information. Any questions or concerns about Paddle’s practices should be directed to Paddle.
 
 Paddle provides us with certain non-personal information relating to purchases made by visitors to the Website. The non-personal information may include details of the purchase such as the date, amount paid, and product purchased. The non-personal purchase information may be linked to the Personal Information you provide to us (typically limited to your email address, as stated above). Paddle does not supply us with any of your other Personal Information such as your name, street address, or credit card information.
 
@@ -310,6 +310,6 @@ You are advised to review this Privacy Policy periodically for any changes. Chan
 
 ## 20. Contact Us
 
-‍If you have any questions about this Privacy Policy, please contact us:
+If you have any questions about this Privacy Policy, please contact us:
 
 By email: legal@devopness.com
