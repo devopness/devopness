@@ -30,8 +30,8 @@ export const OpenAPIPage = createOpenAPIPage({
   // Upstream fix: https://github.com/fuma-nama/fumadocs/pull/3883
   playground: { enabled: false },
   content: {
-    // Keep one reading column and give the request/response examples their own
-    // H2 below the contract sections so they are easy to find and link to.
+    // Keep one reading column and give request/response examples their own H2
+    // so readers can find and link to them.
     renderOperationLayout(slots) {
       return (
         <div className="flex flex-col gap-y-4 min-w-0 prose-no-margin">
@@ -43,10 +43,12 @@ export const OpenAPIPage = createOpenAPIPage({
           {slots.body}
           {slots.responses}
           {slots.callbacks}
-          <section id="examples" className="min-w-0">
+          <section id="examples" className="flex min-w-0 flex-col gap-y-4">
             <div className="flex flex-wrap items-center gap-2 mt-10 mb-3 first:mt-0">
               <h2 id="examples-heading" className="my-0!">
-                Examples
+                <a href="#examples" data-card="">
+                  Examples
+                </a>
               </h2>
             </div>
             {slots.apiExample}
