@@ -13,7 +13,7 @@ links:
 
 :::note
 
-You can create outgoing webhooks more simply with the [Devopness MCP Server](/docs/mcp/) or an SDK. This guide shows the manual API calls if you need them.
+Webhooks are not available in the Web App yet. For a simpler flow, use your AI agent with the [Devopness MCP Server](/docs/mcp/) or one of our SDKs. You can also call the API directly with the steps below.
 
 :::
 
