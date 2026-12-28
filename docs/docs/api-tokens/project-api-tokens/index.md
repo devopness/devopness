@@ -39,7 +39,7 @@ Project API Tokens keep permission scope small. Instead of a token that can act 
 ## Which token should I use
 
 Use a Project API Token when a service needs recurring access to one project, when multiple people share the automation, or when you want production-safe access.
-For personal, temporary, or user-like tasks, use a [Personal Access Token](/docs/api-tokens/personal-access-tokens/index).
+For personal, temporary, or user-like tasks, use a [Personal Access Token](/docs/api-tokens/personal-access-tokens).
 
 ## Start here
 

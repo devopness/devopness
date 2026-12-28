@@ -23,8 +23,6 @@ Before submitting your first request, make sure to obtain a token following the 
 
 Once a token is obtained, you can test access to Devopness API using the example requests below:
 
-:::
-
 :::note
 
 The examples below use `cURL`, which is a command line utility to be used from a terminal window. If you're not familiar with running commands on a terminal or you simply don't want to use a terminal you could, alternatively, copy the examples and import the `cURL` command line into your favorite API client platform. Here are links with instructions on how to achieve that on some of the most popular API client platforms:
@@ -39,7 +37,7 @@ To send your first API request using `curl`:
 1. On your local machine open a terminal window
 2. Make a copy of the `curl` request below
 3. Replace `<your_api_token>` with the value of your API Token
-4. Replace `{project_id}` with the ID of your Devopness project (you can get ir from the project URL in https://app.devopness.com/)
+4. Replace `{project_id}` with the ID of your Devopness project (you can get it from the project URL in https://app.devopness.com/)
 5. Hit the ENTER key in the terminal to submit the request
 
 ```bash
@@ -50,4 +48,4 @@ curl --request GET \
     --header 'Content-Type: application/json'
 ```
 
-5. If your token is valid and there are no syntax errors with your command, we should see a JSON response with details of your project
+6. If your token is valid and there are no syntax errors with your command, you should see a JSON response with details of your project
