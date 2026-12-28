@@ -13,7 +13,9 @@ links:
 
 :::note
 
-Webhooks, for now, are an API only feature; so this post will guide you through the usage of our API to help you create an outgoing webhook.
+Webhooks are not available in the Web App yet. For a simpler flow, use your AI agent with the [Devopness MCP Server](/docs/mcp/) or one of our SDKs. You can also call the API directly with the steps below.
+
+:::
 
 1. Make sure you have API access by following the instructions in [/docs/api]
 1. Take note of the ID (`<pipeline_id>`) of a pipeline that runs the `deploy` operation for the application which you want to watch the action statuses
