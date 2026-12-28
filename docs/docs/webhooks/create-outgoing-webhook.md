@@ -13,7 +13,7 @@ links:
 
 :::note
 
-Webhooks, for now, are an API only feature; so this post will guide you through the usage of our API to help you create an outgoing webhook.
+You can create outgoing webhooks more simply with the [Devopness MCP Server](/docs/mcp/) or an SDK. This guide shows the manual API calls if you need them.
 
 :::
 
