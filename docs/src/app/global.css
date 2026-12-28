@@ -10,3 +10,77 @@
 .prose :where(p, li, td) a:hover {
   text-decoration: underline;
 }
+
+.devopness-http-method {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 2.6rem;
+  height: 1.25rem;
+  padding: 0 0.38rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.25rem;
+  background: var(--color-fd-secondary);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.devopness-sidebar-page {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.devopness-sidebar-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.devopness-method-get {
+  color: #047857;
+  background: rgb(16 185 129 / 0.1);
+  border-color: rgb(16 185 129 / 0.28);
+}
+.dark .devopness-method-get {
+  color: #6ee7b7;
+  background: rgb(52 211 153 / 0.12);
+  border-color: rgb(52 211 153 / 0.28);
+}
+.devopness-method-post {
+  color: #0369a1;
+  background: rgb(14 165 233 / 0.1);
+  border-color: rgb(14 165 233 / 0.28);
+}
+.dark .devopness-method-post {
+  color: #7dd3fc;
+  background: rgb(56 189 248 / 0.12);
+  border-color: rgb(56 189 248 / 0.28);
+}
+.devopness-method-put {
+  color: #b45309;
+  background: rgb(245 158 11 / 0.1);
+  border-color: rgb(245 158 11 / 0.28);
+}
+.dark .devopness-method-put {
+  color: #fcd34d;
+  background: rgb(251 191 36 / 0.12);
+  border-color: rgb(251 191 36 / 0.28);
+}
+.devopness-method-delete {
+  color: #be123c;
+  background: rgb(244 63 94 / 0.1);
+  border-color: rgb(244 63 94 / 0.28);
+}
+.dark .devopness-method-delete {
+  color: #fda4af;
+  background: rgb(251 113 133 / 0.12);
+  border-color: rgb(251 113 133 / 0.28);
+}
