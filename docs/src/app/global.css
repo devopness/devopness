@@ -16,7 +16,8 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  min-width: 2.6rem;
+  /* DELETE is the longest verb; matching its width aligns all sidebar titles. */
+  width: 3.125rem;
   height: 1.25rem;
   padding: 0 0.38rem;
   border: 1px solid var(--color-fd-border);
