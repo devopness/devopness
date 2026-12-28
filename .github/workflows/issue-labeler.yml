@@ -24,31 +24,46 @@ jobs:
           include-body: 1
           repo-token: ${{ github.token }}
 
-      # GitHub renders issue form labels as H3 and the form schema cannot change that level.
-      - name: Use H2 headings for new enhancement issues
+      - name: Add separators to enhancement issue headings
         if: >-
-          github.event.action == 'opened' &&
-          contains(github.event.issue.labels.*.name, 'type: enhancement')
+          contains(github.event.issue.labels.*.name, 'type: enhancement') &&
+          (github.event.action == 'opened' || startsWith(github.event.changes.body.from, '### '))
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
-            const { number, body } = context.payload.issue
+            const { action, issue, changes } = context.payload
+            const { viewer, node: current } = await github.graphql(`
+              query ($id: ID!) {
+                viewer { login }
+                node(id: $id) { ... on Issue {
+                  body
+                  editor { login }
+                  userContentEdits(first: 2) { nodes { diff deletedAt } }
+                } }
+              }`, { id: issue.node_id })
+
             const headings = [
               '### Problem to be solved',
               '### Impact: why does this matter?',
               "### Describe the change you'd like",
               '### Additional context',
             ]
-            const lines = (body ?? '').split(/(\r?\n)/)
-            if (lines[0] !== headings[0]) return
+            function format(text) {
+              const lines = (text ?? '').split(/(\r?\n)/)
+              const matches = lines.filter(line => headings.includes(line))
+              if (lines[0] !== headings[0] || matches.join('\n') !== headings.join('\n')) return
+              return lines.map(line => headings.includes(line) ? line.slice(1) : line).join('')
+            }
 
-            // Skip ambiguous submissions to avoid changing headings inside answers.
-            const matches = lines.filter(line => headings.includes(line))
-            if (matches.length !== headings.length || matches.some((line, i) => line !== headings[i])) return
+            let body = format(current.body)
+            if (action === 'edited') {
+              // Recover only an edit that our own formatting just overwrote.
+              const previous = current.userContentEdits.nodes[1]
+              if (current.editor?.login !== viewer.login || current.body !== format(changes.body.from)) return
+              if (!previous || previous.deletedAt || previous.diff !== issue.body) return
+              body = format(issue.body) ?? issue.body
+            }
 
-            const issue = { ...context.repo, issue_number: number }
-            const { data: current } = await github.rest.issues.get(issue)
-            if (current.body !== body) return
-
-            const formatted = lines.map(line => headings.includes(line) ? line.slice(1) : line).join('')
-            await github.rest.issues.update({ ...issue, body: formatted })
+            if (body != null && body !== current.body) {
+              await github.rest.issues.update({ ...context.repo, issue_number: issue.number, body })
+            }
