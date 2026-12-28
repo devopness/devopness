@@ -3,7 +3,7 @@ title: Revoke a Project API Token
 links:
   overview:
   quickstart:
-  previous: api-tokens/project-api-tokens/view-project-api-token
+  previous: api-tokens/project-api-tokens/rotate-project-api-token
   next: api-tokens/project-api-tokens/add-project-api-token
   guides:
     - api-tokens/project-api-tokens/view-project-api-token

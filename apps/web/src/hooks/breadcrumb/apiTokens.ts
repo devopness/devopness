@@ -126,6 +126,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           },
         ],
         submenu: {
+          // Expired tokens can still be rotated to renew their expiry; the API only rejects revoked tokens.
+          rotate:
+            projectToken?.status === SdkModels.ApiTokenStatus.Revoked
+              ? false
+              : true,
           revoke:
             projectToken?.status === SdkModels.ApiTokenStatus.Expired ||
             projectToken?.status === SdkModels.ApiTokenStatus.Revoked
@@ -162,7 +167,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         ],
         subcrumbs: [
           {
-            label: tokenName,
+            label: projectToken?.name ?? tokenName,
             link: {
               url: projectToken
                 ? `/projects/${projectId}/api-tokens/${projectToken?.id}`
@@ -326,12 +331,59 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           },
         ],
         submenu: {
+          // Expired tokens can still be rotated to renew their expiry; the API only rejects revoked tokens.
+          rotate:
+            userToken?.status === SdkModels.ApiTokenStatus.Revoked
+              ? false
+              : true,
           revoke:
             userToken?.status === SdkModels.ApiTokenStatus.Revoked ||
             userToken?.status === SdkModels.ApiTokenStatus.Expired
               ? false
               : true,
         },
+      },
+    }),
+  },
+  {
+    regex: '/profile/personal-access-tokens/[0-9a-fA-F-]+/rotate[/]?$',
+    generate: ({
+      staticData: data,
+      resourceName: tokenName,
+      navigate,
+      userToken,
+    }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label: label.personalAccessTokens,
+            navigationPath: '/profile/personal-access-tokens',
+            badge: {
+              icon: true,
+              name: personalAccessTokenIcon.name,
+              backgroundColor: personalAccessTokenIcon.bgColor,
+            },
+            onClick: () => navigate({ to: '/profile/personal-access-tokens' }),
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: userToken?.name ?? tokenName,
+            link: {
+              url: userToken
+                ? `/profile/personal-access-tokens/${userToken.id}`
+                : ``,
+            },
+            list: [],
+          },
+          {
+            label: 'Rotate',
+            list: [],
+          },
+        ],
       },
     }),
   },

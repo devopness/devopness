@@ -58,6 +58,7 @@ import { Route as AtChar123urlSlugChar125RolesRoleIdRemoveIndexRouteImport } fro
 import { Route as AtChar123urlSlugChar125TeamsTeamIdEditIndexRouteImport } from './@{$urlSlug}/teams/$teamId/edit/index'
 import { Route as AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRouteImport } from './@{$urlSlug}/teams/$teamId/remove/index'
 import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRouteImport } from './profile/personal-access-tokens/$personalAccessTokenId/revoke/index'
+import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdRotateIndexRouteImport } from './profile/personal-access-tokens/$personalAccessTokenId/rotate/index'
 import { Route as ProjectsProjectIdApiTokensTokenIdIndexRouteImport } from './projects/$projectId/api-tokens/$tokenId/index'
 import { Route as ProjectsProjectIdApiTokensAddIndexRouteImport } from './projects/$projectId/api-tokens/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdIndexRouteImport } from './projects/$projectId/environments/$environmentId/index'
@@ -495,6 +496,14 @@ const ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute =
     {
       id: '/profile/personal-access-tokens/$personalAccessTokenId/revoke/',
       path: '/profile/personal-access-tokens/$personalAccessTokenId/revoke/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProfilePersonalAccessTokensPersonalAccessTokenIdRotateIndexRoute =
+  ProfilePersonalAccessTokensPersonalAccessTokenIdRotateIndexRouteImport.update(
+    {
+      id: '/profile/personal-access-tokens/$personalAccessTokenId/rotate/',
+      path: '/profile/personal-access-tokens/$personalAccessTokenId/rotate/',
       getParentRoute: () => rootRouteImport,
     } as any,
   )
@@ -1707,6 +1716,7 @@ export interface FileRoutesByFullPath {
   '/@{$urlSlug}/teams/$teamId/edit/': typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
   '/@{$urlSlug}/teams/$teamId/remove/': typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
+  '/profile/personal-access-tokens/$personalAccessTokenId/rotate/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRotateIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/': typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   '/projects/$projectId/api-tokens/add/': typeof ProjectsProjectIdApiTokensAddIndexRoute
   '/projects/$projectId/environments/$environmentId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdIndexRoute
@@ -1911,6 +1921,7 @@ export interface FileRoutesByTo {
   '/@{$urlSlug}/teams/$teamId/edit': typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
   '/@{$urlSlug}/teams/$teamId/remove': typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
+  '/profile/personal-access-tokens/$personalAccessTokenId/rotate': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRotateIndexRoute
   '/projects/$projectId/api-tokens/$tokenId': typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   '/projects/$projectId/api-tokens/add': typeof ProjectsProjectIdApiTokensAddIndexRoute
   '/projects/$projectId/environments/$environmentId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdIndexRoute
@@ -2116,6 +2127,7 @@ export interface FileRoutesById {
   '/@{$urlSlug}/teams/$teamId/edit/': typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
   '/@{$urlSlug}/teams/$teamId/remove/': typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
+  '/profile/personal-access-tokens/$personalAccessTokenId/rotate/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRotateIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/': typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   '/projects/$projectId/api-tokens/add/': typeof ProjectsProjectIdApiTokensAddIndexRoute
   '/projects/$projectId/environments/$environmentId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdIndexRoute
@@ -2322,6 +2334,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/teams/$teamId/edit/'
     | '/@{$urlSlug}/teams/$teamId/remove/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
+    | '/profile/personal-access-tokens/$personalAccessTokenId/rotate/'
     | '/projects/$projectId/api-tokens/$tokenId/'
     | '/projects/$projectId/api-tokens/add/'
     | '/projects/$projectId/environments/$environmentId/'
@@ -2526,6 +2539,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/teams/$teamId/edit'
     | '/@{$urlSlug}/teams/$teamId/remove'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
+    | '/profile/personal-access-tokens/$personalAccessTokenId/rotate'
     | '/projects/$projectId/api-tokens/$tokenId'
     | '/projects/$projectId/api-tokens/add'
     | '/projects/$projectId/environments/$environmentId'
@@ -2730,6 +2744,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/teams/$teamId/edit/'
     | '/@{$urlSlug}/teams/$teamId/remove/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
+    | '/profile/personal-access-tokens/$personalAccessTokenId/rotate/'
     | '/projects/$projectId/api-tokens/$tokenId/'
     | '/projects/$projectId/api-tokens/add/'
     | '/projects/$projectId/environments/$environmentId/'
@@ -2935,6 +2950,7 @@ export interface RootRouteChildren {
   AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
   AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
   ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
+  ProfilePersonalAccessTokensPersonalAccessTokenIdRotateIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRotateIndexRoute
   ProjectsProjectIdApiTokensTokenIdIndexRoute: typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   ProjectsProjectIdApiTokensAddIndexRoute: typeof ProjectsProjectIdApiTokensAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdIndexRoute
@@ -3433,6 +3449,13 @@ declare module '@tanstack/react-router' {
       path: '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
       fullPath: '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
       preLoaderRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile/personal-access-tokens/$personalAccessTokenId/rotate/': {
+      id: '/profile/personal-access-tokens/$personalAccessTokenId/rotate/'
+      path: '/profile/personal-access-tokens/$personalAccessTokenId/rotate'
+      fullPath: '/profile/personal-access-tokens/$personalAccessTokenId/rotate/'
+      preLoaderRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRotateIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/api-tokens/$tokenId/': {
@@ -4585,6 +4608,8 @@ const rootRouteChildren: RootRouteChildren = {
     AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute,
   ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute:
     ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute,
+  ProfilePersonalAccessTokensPersonalAccessTokenIdRotateIndexRoute:
+    ProfilePersonalAccessTokensPersonalAccessTokenIdRotateIndexRoute,
   ProjectsProjectIdApiTokensTokenIdIndexRoute:
     ProjectsProjectIdApiTokensTokenIdIndexRoute,
   ProjectsProjectIdApiTokensAddIndexRoute:

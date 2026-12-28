@@ -75,6 +75,7 @@ function TargetStep({
   )
 
   const currentValues = useFormValues<TargetStepFormData>()
+  const returnTo = `${window.location.pathname}${window.location.search}`
 
   // Set default targets when they become available (after async load completes)
   useEffect(() => {
@@ -86,7 +87,12 @@ function TargetStep({
   if (
     currentValues.targets?.some(({ value }) => value === ADD_NEW_TARGET.value)
   ) {
-    return <Redirect to={joinPaths([environmentUrl, 'servers', 'add'])} />
+    return (
+      <Redirect
+        to={joinPaths([environmentUrl, 'servers', 'add'])}
+        search={{ returnTo }}
+      />
+    )
   }
 
   return (

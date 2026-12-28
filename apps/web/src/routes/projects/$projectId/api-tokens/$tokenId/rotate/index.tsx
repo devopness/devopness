@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useParams } from '@tanstack/react-router'
 import { FormLoading } from '@devopness/ui-react'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
@@ -20,12 +20,20 @@ export const Route = createFileRoute(
 )({
   component: () => {
     const { isLoaded } = useAuth()
+    const { projectId, tokenId } = useParams({
+      from: '/projects/$projectId/api-tokens/$tokenId/rotate/',
+    })
 
     if (!isLoaded) {
       return <FormLoading />
     }
 
-    return <ApiTokenRotateForm />
+    return (
+      <ApiTokenRotateForm
+        projectId={Number(projectId)}
+        tokenId={tokenId}
+      />
+    )
   },
   head: () => headMetadata,
   params: {

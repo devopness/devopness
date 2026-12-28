@@ -27,9 +27,10 @@ type DetailsStepFormData = {
 
 type DetailsStepProps = {
   environment: ReturnType<typeof useEnvironment>['data']
+  isEditRoute?: boolean
 }
 
-function DetailsStep({ environment }: DetailsStepProps) {
+function DetailsStep({ environment, isEditRoute = false }: DetailsStepProps) {
   const { register, formState, control } = useFormContext<DetailsStepFormData>()
   const { data: environmentStaticData, isLoading: isLoadingStaticData } =
     useStaticEnvironment()
@@ -46,7 +47,7 @@ function DetailsStep({ environment }: DetailsStepProps) {
   return (
     <>
       <FormText
-        title="Create an environment"
+        title={isEditRoute ? 'Edit an environment' : 'Create an environment'}
         subTitle={`In Devopness, environments are where your resources actually live. Within a project, you can create multiple environments like Production, Staging, and Development. Each environment contains its own applications, servers, databases, credentials, and other infrastructure resources.`}
       />
 

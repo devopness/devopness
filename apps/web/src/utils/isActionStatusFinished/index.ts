@@ -1,5 +1,9 @@
 import { SdkModels } from '@devopness/sdk-js'
 
+type FinishedActionStatus =
+  | typeof SdkModels.ActionStatus.Completed
+  | typeof SdkModels.ActionStatus.Failed
+
 /**
  * Validates if action status indicates
  * the action was processed by a worker
@@ -20,11 +24,9 @@ import { SdkModels } from '@devopness/sdk-js'
  */
 export function isActionStatusFinished(
   status: SdkModels.ActionStatus | undefined
-): status is SdkModels.ActionStatus.Completed | SdkModels.ActionStatus.Failed {
+): status is FinishedActionStatus {
   return (
-    !!status &&
-    [SdkModels.ActionStatus.Completed, SdkModels.ActionStatus.Failed].includes(
-      status
-    )
+    status === SdkModels.ActionStatus.Completed ||
+    status === SdkModels.ActionStatus.Failed
   )
 }

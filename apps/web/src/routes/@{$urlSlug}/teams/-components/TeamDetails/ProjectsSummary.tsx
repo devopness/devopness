@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 import NavigationLink from '@components/NavigationLink'
-import { LoadStarship } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
@@ -84,13 +83,9 @@ function TeamDetailsProjectsSummary({
     []
   )
 
-  if (isLoading) {
-    return <LoadStarship />
-  }
-
   const addProjectUrl = `/@${urlSlug}/teams/${teamId}/projects/link`
 
-  if (!memberships.length) {
+  if (!isLoading && !memberships.length) {
     return <ProjectsEmptySummary url={addProjectUrl} />
   }
 

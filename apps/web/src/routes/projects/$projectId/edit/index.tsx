@@ -24,5 +24,10 @@ export const Route = createFileRoute('/projects/$projectId/edit/')({
 function RouteComponent() {
   const { projectId } = Route.useParams()
 
-  return <ProjectEdit projectId={projectId} />
+  return (
+    <ProjectEdit
+      isEditRoute={true}
+      projectId={projectId}
+    />
+  )
 }
