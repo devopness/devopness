@@ -37,7 +37,7 @@ Personal Access Tokens give you a way to authenticate to the API without sharing
 ## Which token should I use
 
 Use a Personal Access Token when you need user-like access, such as quick scripts and personal tooling.
-For service-to-service or shared automations, prefer a [Project API Token](/docs/api-tokens/project-api-tokens/index), which keeps the permission scope smaller.
+For service-to-service or shared automations, prefer a [Project API Token](/docs/api-tokens/project-api-tokens), which keeps the permission scope smaller.
 
 ## Start here
 
