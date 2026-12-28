@@ -109,10 +109,6 @@ const loadingTableCells = {
     {
       name: '',
       rowVariation: TableLoadingRowVariation.ONE_BUTTON_EFFECT,
-    },
-    {
-      name: 'Timestamp',
-      rowVariation: TableLoadingRowVariation.BAR_EFFECT,
       alignEnd: true,
     },
   ],

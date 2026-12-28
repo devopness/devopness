@@ -49,8 +49,6 @@ const action = {
       resource_type: 'server',
       resource_id: 10,
       resource_data: { hostname: 'server-1' },
-      started_at: '2026-12-09T18:17:00Z',
-      created_at: '2026-12-09T18:16:00Z',
       total_steps: 2,
       status: SdkModels.ActionStatus.Completed,
       status_human_readable: 'Completed',
@@ -64,7 +62,7 @@ const action = {
           status_human_readable: 'Failed',
           started_at: null,
           completed_at: null,
-          created_at: '2026-12-09T18:18:00Z',
+          created_at: '',
           updated_at: '',
         },
         {
@@ -234,19 +232,21 @@ describe('ProgressViewerTable', () => {
     }
   )
 
-  it('shows target and step timestamps in the last column, falling back to creation time', () => {
+  it('keeps the target and step controls after duration and status', () => {
     mockShouldExpandLogsByDefault.mockReturnValue(true)
     const { getAllByRole, getByRole } = render(
       <ProgressViewerTable action={action} />
     )
 
-    expect(getAllByRole('columnheader').at(-1)).toHaveTextContent('Timestamp')
+    expect(
+      getAllByRole('columnheader').map((cell) => cell.textContent)
+    ).toEqual(['server', 'Duration', 'Status', ''])
     expect(
       getByRole('row', { name: /server-1/ }).lastElementChild
-    ).toHaveTextContent('December 09, 2026, 18:17:00')
+    ).toHaveTextContent('STEPS')
     expect(
       getByRole('row', { name: /Failed step/ }).lastElementChild
-    ).toHaveTextContent('December 09, 2026, 18:18:00')
+    ).toHaveTextContent('LOG')
   })
 
   it('stops showing loading when the log request finishes with no output', () => {

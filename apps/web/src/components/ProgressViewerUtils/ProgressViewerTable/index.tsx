@@ -629,19 +629,6 @@ function ProgressViewerTable({
         return <Fragment />
       },
     },
-    {
-      id: 'timestamp',
-      header: 'Timestamp',
-      cell: ({ row }) => {
-        const { started_at, created_at } = row.original.duration
-        const timestamp = started_at ?? created_at
-        return timestamp ? (
-          <time dateTime={timestamp}>{formatDateTime(timestamp)}</time>
-        ) : (
-          EMPTY_CONTENT
-        )
-      },
-    },
   ]
 
   useEffect(() => {
@@ -671,7 +658,6 @@ function ProgressViewerTable({
         onClick={handleEventClick}
       >
         <Table<ProgressViewerTableData>
-          padding="42px 32px"
           isLoading={!openedAction}
           loadingTableCells={loadingTableCells.progress_viewer_table}
           isEmpty={!progressViewerTableData?.length}
