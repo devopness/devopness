@@ -12,6 +12,8 @@ import { isRedundantDocsHref, normalizeInternalDocUrl } from "@/lib/internal-doc
 import { getApiReferenceSource, isOpenAPIPageData } from "@/lib/openapi";
 import { getMDXComponents } from "@/mdx-components";
 
+import "../api-reference.css";
+
 type ApiPageData = {
   body?: React.FC<{ components?: Record<string, unknown> }>;
   toc?: ComponentProps<typeof DocsPage>["toc"];
@@ -89,7 +91,9 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
       {isRootPage ? <CanonicalApiRoot /> : null}
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsBody>
-        <OpenAPIPage {...apiPageProps} />
+        <div className="devopness-api-reference">
+          <OpenAPIPage {...apiPageProps} />
+        </div>
       </DocsBody>
     </DocsPage>
   );
