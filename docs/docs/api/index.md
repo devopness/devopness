@@ -29,7 +29,7 @@ Once a token is obtained, you can test access to Devopness API using the example
 
 The examples below use `cURL`, which is a command line utility to be used from a terminal window. If you're not familiar with running commands on a terminal or you simply don't want to use a terminal you could, alternatively, copy the examples and import the `cURL` command line into your favorite API client platform. Here are links with instructions on how to achieve that on some of the most popular API client platforms:
 
-- [Postman](https://learning.postman.comgetting-started/importing-and-exporting-data/#importing-with-curl-commands)
+- [Postman](https://learning.postman.com/docs/getting-started/importing-and-exporting-data/#importing-with-curl-commands)
 - [Insomnia](https://docs.insomnia.rest/insomnia/import-export-data#import-data)
 
 :::
