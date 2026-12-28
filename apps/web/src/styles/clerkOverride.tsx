@@ -25,7 +25,9 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
   }
 
   .cl-signIn-root .card, .cl-signUp-root .card {
-    padding: 0;
+    /* Clerk's card normally overlaps its border. The borderless layout clips that overhang. */
+    margin-inline: 0;
+    padding: 0 4px;
     border: 0;
     box-sizing: border-box;
     width: 100%;
@@ -85,7 +87,13 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
     line-height: 16px;
   }
 
-  .cl-formFieldCheckboxInput {
+  .cl-signUp-root :has(> .cl-formFieldCheckboxInput):has(> .cl-formFieldCheckboxLabel) {
+    align-items: center;
+  }
+
+  .cl-signUp-root .cl-formFieldCheckboxInput {
+    margin: 0;
+    box-sizing: border-box;
     width: 24px;
     height: 24px;
     flex-shrink: 0;
@@ -203,6 +211,20 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
       min-height: 40px;
       box-sizing: border-box;
     }
+  }
+
+  .cl-signIn-root .cl-logoBox, .cl-signUp-root .cl-logoBox {
+    height: auto;
+    padding-block: 4px;
+    align-items: center;
+  }
+
+  .cl-signIn-root .cl-logoImage, .cl-signUp-root .cl-logoImage {
+    display: block;
+    width: 169px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
   @media (min-width: 1024px) {

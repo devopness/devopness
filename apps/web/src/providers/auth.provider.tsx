@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import { ClerkProvider } from '@clerk/clerk-react'
 import { getColor } from '@devopness/ui-react'
+import logoImageUrl from 'src/assets/images/logo-devopness-primary.svg'
 import { BannerErrorBoundaryFallback } from 'src/components/Banners/BannerErrorBoundary'
 import { ClerkAuthHandler } from 'src/services/clerk/auth'
 import { ClerkOverrides } from 'src/styles/clerkOverride'
@@ -46,6 +47,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
               footer: 'footer',
             },
             layout: {
+              logoImageUrl,
               socialButtonsVariant: 'blockButton',
             },
           }}
