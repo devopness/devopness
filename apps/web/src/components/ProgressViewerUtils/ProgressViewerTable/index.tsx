@@ -16,7 +16,6 @@ import {
   TableCellWrapper,
   type TableColumn,
   type TableRow,
-  type TableRowOriginalProps,
 } from '@devopness/ui-react'
 import NavigationLink from 'src/components/NavigationLink'
 import { EMPTY_CONTENT } from 'src/constants/content'
@@ -56,7 +55,7 @@ enum RowTypes {
 
 interface ProgressViewerTableData {
   name: string | null
-  actionTargetId: number | undefined
+  logStep?: SdkModels.ActionStep
   duration: {
     id: number | undefined
     status: {
@@ -75,7 +74,6 @@ interface ProgressViewerTableData {
     statusHumanReadable: string | undefined
     statusReasonHumanReadable: string | undefined
   }
-  order: number | null
   disabled: boolean
   fixedLine?: {
     activated: boolean
@@ -87,6 +85,9 @@ interface ProgressViewerTableData {
   expanded?: boolean
   tableId?: string
 }
+
+const hasLogAddress = (step: SdkModels.ActionStep) =>
+  step.action_target_id > 0 && step.order > 0
 
 function getInitiallyExpandedRows(
   rows: readonly ProgressViewerTableData[]
@@ -300,8 +301,6 @@ function handleEventClick({ target }: MouseEvent<HTMLElement>) {
 function ProgressViewerTable({
   action: openedAction,
 }: ProgressViewerTableProps) {
-  const [actionStatus, setActionStatus] = useState<SdkModels.ActionStatus>()
-
   const hasRelatedActions =
     !!openedAction?.parent || (openedAction?.children.length ?? 0) > 0
 
@@ -315,7 +314,16 @@ function ProgressViewerTable({
               SdkModels.ActionStatus
 
             const isSingleTarget = openedAction?.targets?.length === 1
-            const isSingleStep = openedAction?.targets?.at(0)?.total_steps === 1
+            // A running target can receive more steps on the next poll.
+            const isSingleStep =
+              stepsTarget.length === 1 &&
+              (target.total_steps === 1 ||
+                (target.total_steps == null &&
+                  isActionStatusFinished(target.status)))
+            const logStep =
+              isSingleStep && hasLogAddress(stepsTarget[0])
+                ? stepsTarget[0]
+                : undefined
 
             const shouldExpandLogs = shouldExpandLogsByDefault({
               isSingleTarget,
@@ -323,11 +331,15 @@ function ProgressViewerTable({
               targetStatus: target.status,
             })
 
+            const nestedSteps = isSingleStep ? [] : stepsTarget
             const subRowsTargetSteps: ProgressViewerTableData[] =
-              stepsTarget.map((step) => ({
-                expanded: step.status === Failed && shouldExpandLogs,
+              nestedSteps.map((step) => ({
+                expanded:
+                  step.status === Failed &&
+                  shouldExpandLogs &&
+                  hasLogAddress(step),
                 name: step.name,
-                actionTargetId: step.action_target_id,
+                logStep: hasLogAddress(step) ? step : undefined,
                 duration: {
                   id: step.id,
                   status: {
@@ -355,12 +367,13 @@ function ProgressViewerTable({
                 },
                 rowType: RowTypes.SubRow,
                 resource_id: target.resource_id || 0,
-                order: step.order,
               }))
 
-            const targetRow: ProgressViewerTableData = {
-              expanded: shouldExpandLogs,
-              actionTargetId: target?.current_step?.action_target_id,
+            return {
+              logStep,
+              expanded:
+                shouldExpandLogs &&
+                (!!logStep || subRowsTargetSteps.length > 0),
               name:
                 // TODO: Remove @ts-expect-error once `resource_data` type is updated in SDK
                 // @ts-expect-error
@@ -397,21 +410,8 @@ function ProgressViewerTable({
                 lineHoverColor: getColor('purple.50'),
               },
               rowType: RowTypes.Row,
-              order: null,
               tableId: openedAction?.id.toString(),
             }
-
-            if (stepsTarget.length === 1) {
-              return {
-                ...targetRow,
-                subRows: [],
-                actionTargetId: subRowsTargetSteps[0].actionTargetId,
-                resource_id: subRowsTargetSteps[0].resource_id,
-                order: subRowsTargetSteps[0].order,
-              }
-            }
-
-            return targetRow
           })
         return tableData
       }
@@ -419,17 +419,16 @@ function ProgressViewerTable({
     }, [openedAction])
 
   const customSubRowInjection = (row: TableRow<ProgressViewerTableData>) => {
-    const { actionTargetId, order } = row.original
-    if (actionTargetId && order) {
-      return (
-        <ActionLogViewer
-          actionId={openedAction?.id}
-          targetId={actionTargetId}
-          order={order}
-        />
-      )
-    }
-    return <div />
+    const { logStep } = row.original
+    if (!logStep) return null
+
+    return (
+      <ActionLogViewer
+        actionId={openedAction?.id}
+        targetId={logStep.action_target_id}
+        order={logStep.order}
+      />
+    )
   }
 
   /**
@@ -548,38 +547,14 @@ function ProgressViewerTable({
     {
       accessorKey: 'status',
       header: 'Status',
-      cell: (data) => {
-        const failedStatus = data.table
-          .getRowModel()
-          .rows.find(
-            (row) => row.original.status.key === SdkModels.ActionStatus.Failed
-          )
-
-        if (
-          failedStatus &&
-          data.row.original.status.key === SdkModels.ActionStatus.Pending
-        )
-          return (
-            <Status
-              status={SdkModels.ActionStatus.Failed}
-              statusHumanReadable={
-                failedStatus.original.status.statusHumanReadable as string
-              }
-              statusReasonHumanReadable={
-                failedStatus.original.status.statusReasonHumanReadable as string
-              }
-            />
-          )
-
-        return data.row.original.status ? (
+      cell: ({ row }) => {
+        const { key, statusHumanReadable, statusReasonHumanReadable } =
+          row.original.status
+        return key ? (
           <Status
-            status={data.row.original.status.key as SdkModels.ActionStatus}
-            statusHumanReadable={
-              data.row.original.status.statusHumanReadable as string
-            }
-            statusReasonHumanReadable={
-              data.row.original.status.statusReasonHumanReadable as string
-            }
+            status={key}
+            statusHumanReadable={statusHumanReadable ?? ''}
+            statusReasonHumanReadable={statusReasonHumanReadable ?? ''}
           />
         ) : (
           <TableCellWrapper value={EMPTY_CONTENT} />
@@ -593,21 +568,13 @@ function ProgressViewerTable({
       header: '',
       cell: (data) => {
         if (openedAction?.resource?.id) {
-          const {
-            rowType,
-            subRows,
-            status,
-            order,
-          }: TableRowOriginalProps<ProgressViewerTableData> = data.row.original
-          const { Row, SubRow } = RowTypes
+          const { rowType, logStep, status, expanded } = data.row.original
+          const targetIsWaiting = status.key === SdkModels.ActionStatus.Pending
 
-          const targetIsWaiting =
-            rowType === Row && status.key === SdkModels.ActionStatus.Pending
-          const targetWithoutSubRows = rowType === Row && subRows.length === 0
-          const showLogButton = targetWithoutSubRows || rowType === SubRow
-          const rowIsExpandedDefault = data.row.original.expanded
-
-          if (rowType === Row && (targetIsWaiting || data.row.getCanExpand())) {
+          if (
+            rowType === RowTypes.Row &&
+            (targetIsWaiting || data.row.getCanExpand())
+          ) {
             return (
               <Button
                 type="button"
@@ -619,13 +586,13 @@ function ProgressViewerTable({
                   event.stopPropagation()
                   toggleExpandedRow(data.row.id)
                 }}
-                disabled={targetIsWaiting || rowIsExpandedDefault}
+                disabled={targetIsWaiting || expanded}
                 loading={targetIsWaiting}
               >
                 STEPS
               </Button>
             )
-          } else if (showLogButton) {
+          } else if (logStep) {
             return (
               <Button
                 data-log-toggle
@@ -666,57 +633,24 @@ function ProgressViewerTable({
   ]
 
   useEffect(() => {
-    if (openedAction?.status && !actionStatus) {
-      setActionStatus(openedAction?.status)
-    }
-  }, [setActionStatus, actionStatus, openedAction?.status])
+    if (!openedAction || !isActionStatusFinished(openedAction.status)) return
 
-  /**
-   * "Wow Effect"
-   * > "The logs were loaded so fast, it's like they were already there"
-   *
-   * This effect preloads the logs for the target step of finished actions
-   * or for the failed steps from all targets, so opening a panel is instant.
-   *
-   * It's called only when the action is finished.
-   */
-  useEffect(() => {
-    const isFinished = isActionStatusFinished(openedAction?.status)
-
-    if (!openedAction || !isFinished) return
-
-    /**
-     * The total steps count is the same for all targets
-     * So we can use the first target to check if the action is single or multi-step
-     */
-    const isSingleStep = openedAction.targets?.at(0)?.total_steps === 1
-
-    openedAction.targets
-      ?.map((target) => {
-        /**
-         * For single step actions, fetch the log for the target's first step
-         * So whenever the user clicks on the expander button, the LOGS
-         * will already be loaded
-         */
-        if (isSingleStep) return target.steps?.at(0)
-
-        /**
-         * For multi-step actions, fetch the logs for the target's failed step
-         */
-        return target.steps?.find(
-          (step) => step.status === SdkModels.ActionStatus.Failed
-        )
-      })
-      .filter(isDefined)
-      .forEach((step) => {
+    for (const target of progressViewerTableData) {
+      const step =
+        target.logStep ??
+        target.subRows.find(
+          (row) => row.status.key === SdkModels.ActionStatus.Failed
+        )?.logStep
+      if (step)
         preloadActionLog(openedAction.id, step.action_target_id, step.order)
-      })
-  }, [openedAction])
+    }
+  }, [openedAction, progressViewerTableData])
 
-  const layout =
-    progressViewerTableData && progressViewerTableData[0]?.subRows?.length === 0
-      ? undefined
-      : 'indented'
+  const layout = progressViewerTableData.some(
+    (target) => target.subRows.length > 0
+  )
+    ? 'indented'
+    : undefined
 
   return (
     <FlexContainer>
