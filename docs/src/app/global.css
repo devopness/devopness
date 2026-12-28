@@ -101,3 +101,9 @@
 .prose div.flex.flex-wrap.items-center.gap-2.mt-10.mb-3 {
   margin-block: 0 0.375rem;
 }
+
+/* Fumadocs wraps the response section in `mt-10`, which doubles the gap before
+   Response Body because the layout column already spaces top-level sections. */
+.prose .prose-no-margin > div.mt-10.first\:mt-0 {
+  margin-top: 0;
+}
