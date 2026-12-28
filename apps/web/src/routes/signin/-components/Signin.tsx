@@ -1,5 +1,6 @@
 import { SignIn as ClerkSignIn } from '@clerk/clerk-react'
 import { Cover } from '@devopness/ui-react'
+import { Link } from '@tanstack/react-router'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getCookie } from 'src/helpers/cookie'
 
@@ -25,6 +26,12 @@ function Signin() {
 
       <FormBlock>
         <FormContent>
+          <Link
+            className="auth-switch"
+            to="/signup"
+          >
+            Create an account
+          </Link>
           <ClerkSignIn
             signUpUrl="/signup/"
             fallbackRedirectUrl={getCookie('redirect_path') || '/'}

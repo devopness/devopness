@@ -5,6 +5,11 @@ export const Main = styled.main`
   grid-template-columns: 1fr;
   height: 100vh;
 
+  @media (width < 768px) {
+    height: auto;
+    min-height: 100svh;
+  }
+
   @media (min-width: 960px) {
     grid-template-columns: 0.5fr 1fr;
   }
@@ -38,10 +43,21 @@ export const FormBlock = styled.div`
   display: grid;
   align-items: center;
   justify-content: center;
+
+  @media (width < 768px) {
+    display: flex;
+    min-width: 0;
+    padding: 12px;
+  }
 `
 
 export const FormContent = styled.div`
   width: 100%;
   max-width: 36rem;
   margin: 0 auto;
+
+  @media (width < 768px) {
+    position: relative;
+    max-width: 360px;
+  }
 `

@@ -1,4 +1,5 @@
 import type { getColor } from '@devopness/ui-react'
+import { getFont } from 'src/helpers/theme'
 import { createGlobalStyle } from 'styled-components'
 
 interface ClerkOverrideProps {
@@ -133,6 +134,121 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
     border: none;
     border-radius: 25px;
     padding: 5px 15px;
+  }
+
+  .auth-switch {
+    display: none;
+  }
+
+  @media (width < 768px) {
+    :is(.cl-signIn-start, .cl-signUp-start).cardBox {
+      width: 100%;
+      box-sizing: border-box;
+      border: 0;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start).card {
+      width: 100%;
+      box-sizing: border-box;
+      border: 0;
+      margin-inline: 0;
+      padding: 0 4px;
+      gap: 16px;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start) .cl-main {
+      gap: 0;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start) .cl-socialButtons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start) .cl-socialButtonsBlockButton {
+      min-height: 48px;
+      width: 100%;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start) .cl-logoBox {
+      width: 45%;
+      height: 40px;
+      padding-block: 4px;
+      box-sizing: border-box;
+      justify-content: flex-start;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start) .cl-logoImage {
+      width: 144px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Keep the link outside the clipped Clerk footer and before the form in tab order. */
+    .auth-switch:has(~ * :is(.cl-signIn-start, .cl-signUp-start)) {
+      display: inline-flex;
+      align-items: center;
+      position: absolute;
+      top: 0;
+      right: 4px;
+      z-index: 2;
+      min-height: 40px;
+      padding-inline: 12px;
+      border-radius: 10px;
+      background-color: ${({ $getColor }) => $getColor('purple.100')};
+      font-family: ${getFont('roboto')};
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      color: ${({ $getColor }) => $getColor('blue.800')};
+      text-decoration: none;
+    }
+
+    .auth-switch:hover {
+      background-color: ${({ $getColor }) => $getColor('purple.300')};
+    }
+
+    .auth-switch:focus-visible {
+      outline: 2px solid ${({ $getColor }) => $getColor('purple.800')};
+      outline-offset: 2px;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start) .cl-footerAction {
+      display: none;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start) .cl-dividerRow {
+      margin-block: 8px;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start) .cl-form,
+    :is(.cl-signIn-start, .cl-signUp-start) .cl-form :has(> .cl-formFieldRow) {
+      gap: 16px;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start) .cl-formField > :has(> .cl-formFieldLabelRow) {
+      gap: 4px;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start) .formFieldLabel {
+      margin-bottom: 0;
+    }
+
+    :is(.cl-signIn-start, .cl-signUp-start) :is(.formFieldInput, .formButtonPrimary) {
+      box-sizing: border-box;
+      height: 48px;
+      min-height: 48px;
+    }
+  }
+
+  @media (width < 390px) and (height < 720px),
+         (390px <= width < 600px) and (height < 680px),
+         (width < 600px) and (orientation: landscape) and (height < 480px) {
+    :is(.cl-signIn-start, .cl-signUp-start) .cl-headerSubtitle {
+      display: none;
+    }
   }
 
   /* === Navigation Links (e.g., Sign in / Sign up) === */
