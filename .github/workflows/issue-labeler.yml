@@ -23,3 +23,32 @@ jobs:
           include-title: 1
           include-body: 1
           repo-token: ${{ github.token }}
+
+      # GitHub renders issue form labels as H3 and the form schema cannot change that level.
+      - name: Use H2 headings for new enhancement issues
+        if: >-
+          github.event.action == 'opened' &&
+          contains(github.event.issue.labels.*.name, 'type: enhancement')
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { number, body } = context.payload.issue
+            const headings = [
+              '### Problem to be solved',
+              '### Impact: why does this matter?',
+              "### Describe the change you'd like",
+              '### Additional context',
+            ]
+            const lines = (body ?? '').split(/(\r?\n)/)
+            if (lines[0] !== headings[0]) return
+
+            // Skip ambiguous submissions to avoid changing headings inside answers.
+            const matches = lines.filter(line => headings.includes(line))
+            if (matches.length !== headings.length || matches.some((line, i) => line !== headings[i])) return
+
+            const issue = { ...context.repo, issue_number: number }
+            const { data: current } = await github.rest.issues.get(issue)
+            if (current.body !== body) return
+
+            const formatted = lines.map(line => headings.includes(line) ? line.slice(1) : line).join('')
+            await github.rest.issues.update({ ...issue, body: formatted })
