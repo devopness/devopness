@@ -259,8 +259,8 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
       padding-inline: 12px;
       border-radius: 10px;
       background-color: ${({ $getColor }) => $getColor('purple.100')};
-      font-family: ${getFont('roboto')};
-      font-size: 14px;
+      font-family: ${getFont('roboto')}, Montserrat, sans-serif;
+      font-size: 13px;
       font-weight: 500;
       line-height: 20px;
       color: ${({ $getColor }) => $getColor('blue.800')};
