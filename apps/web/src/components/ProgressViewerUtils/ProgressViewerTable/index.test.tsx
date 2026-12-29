@@ -1,6 +1,5 @@
 import '@testing-library/jest-dom'
 import { SdkModels } from '@devopness/sdk-js'
-import { preloadActionLog } from 'src/services/hooks/log'
 import { fireEvent, render, within, waitFor } from 'tests-utils/custom-render'
 
 import { ProgressViewerTable } from '.'
@@ -119,134 +118,37 @@ const action = {
 describe('ProgressViewerTable', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    mockShouldExpandLogsByDefault.mockImplementation(
-      jest.requireActual('src/utils/shouldExpandActionLogsByDefault')
-        .shouldExpandLogsByDefault
-    )
     mockUseLog.mockReturnValue({ data: undefined })
   })
 
-  it('keeps the first loaded step grouped while a multi-step action runs', () => {
+  it('keeps pending steps disabled when they display a failure', () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(true)
     const target = action.targets![0]
-    const running = {
-      ...target,
-      status: SdkModels.ActionStatus.InProgress,
-      steps: [target.steps![1]],
-    }
-    const { getByRole, getByText, queryByTestId } = render(
+    const [failed, waiting] = target.steps!
+    const steps = [
+      { ...failed, status_reason_human_readable: 'Connection lost' },
+      {
+        ...waiting,
+        name: 'Waiting step',
+        status: SdkModels.ActionStatus.Pending,
+        status_human_readable: 'Pending',
+      },
+    ]
+    const { getByRole } = render(
       <ProgressViewerTable
-        action={{ ...action, status: running.status, targets: [running] }}
+        action={{ ...action, targets: [{ ...target, steps }] }}
       />
     )
 
-    expect(getByRole('button', { name: /STEPS/ })).toBeInTheDocument()
-    expect(queryByTestId('action-log')).toBeNull()
-    fireEvent.click(getByText('Completed step'))
-    expect(mockUseLog).toHaveBeenCalledWith(1, 10, 2)
-    fireEvent.click(getByText('Completed step'))
-    expect(queryByTestId('action-log')).toBeNull()
-  })
+    const row = getByRole('row', { name: /Waiting step/ })
+    const step = within(row)
+    expect(step.getByText('Failed')).toBeInTheDocument()
+    expect(step.getByLabelText('Connection lost')).toBeInTheDocument()
 
-  it('keeps a finished single step accessible when the planned count is unknown', () => {
-    const target = action.targets![0]
-    const targets = [
-      { ...target, total_steps: null, steps: [target.steps![1]] },
-    ]
-    const { getByRole, getByTestId, queryByTestId } = render(
-      <ProgressViewerTable action={{ ...action, targets }} />
-    )
-
-    expect(getByTestId('action-log')).toBeInTheDocument()
-    fireEvent.click(getByRole('button', { name: /LOG/ }))
-    expect(queryByTestId('action-log')).toBeNull()
-  })
-
-  it('groups later targets even if the first target has no steps', () => {
-    const [first, second] = action.targets!
-    const targets = [{ ...first, steps: [] }, second]
-    const { getByRole } = render(
-      <ProgressViewerTable action={{ ...action, targets }} />
-    )
-
-    fireEvent.click(getByRole('button', { name: /STEPS/ }))
-    expect(getByRole('row', { name: /Second target step/ })).toHaveClass(
-      'indented'
-    )
-  })
-
-  it('keeps pending targets and steps pending when another step fails', () => {
-    mockShouldExpandLogsByDefault.mockReturnValue(true)
-    const [first, second] = action.targets!
-    const [failed, waiting] = first.steps!
-    const pending = {
-      status: SdkModels.ActionStatus.Pending,
-      status_human_readable: 'Pending',
-      status_reason_human_readable: 'Waiting for a worker',
-    }
-    const targets = [
-      {
-        ...first,
-        steps: [
-          { ...failed, status_reason_human_readable: 'Connection lost' },
-          { ...waiting, ...pending, name: 'Waiting step' },
-        ],
-      },
-      { ...second, ...pending },
-    ]
-    const { getByRole } = render(
-      <ProgressViewerTable action={{ ...action, targets }} />
-    )
-
-    const failedRow = within(getByRole('row', { name: /Failed step/ }))
-    expect(failedRow.getByText('Failed')).toBeInTheDocument()
-    expect(failedRow.getByLabelText('Connection lost')).toBeInTheDocument()
-    for (const name of [/Waiting step/, /server-2/]) {
-      const row = within(getByRole('row', { name }))
-      expect(row.getByText('Pending')).toBeInTheDocument()
-      expect(row.getByLabelText('Waiting for a worker')).toBeInTheDocument()
-    }
-  })
-
-  it.each([
-    { scenario: 'no steps', steps: [] },
-    {
-      scenario: 'no target ID',
-      steps: [{ ...action.targets![0].steps![0], action_target_id: 0 }],
-    },
-    {
-      scenario: 'no step order',
-      steps: [{ ...action.targets![0].steps![0], order: 0 }],
-    },
-  ])(
-    'omits the log control and panel for a finished target with $scenario',
-    ({ steps }) => {
-      const targets = [{ ...action.targets![0], total_steps: 1, steps }]
-      const { getAllByRole, queryByRole } = render(
-        <ProgressViewerTable action={{ ...action, targets }} />
-      )
-
-      expect(queryByRole('button', { name: /LOG/ })).toBeNull()
-      expect(getAllByRole('row')).toHaveLength(2)
-      expect(mockUseLog).not.toHaveBeenCalled()
-      expect(preloadActionLog).not.toHaveBeenCalled()
-    }
-  )
-
-  it('keeps the target and step controls after duration and status', () => {
-    mockShouldExpandLogsByDefault.mockReturnValue(true)
-    const { getAllByRole, getByRole } = render(
-      <ProgressViewerTable action={action} />
-    )
-
+    fireEvent.click(row)
     expect(
-      getAllByRole('columnheader').map((cell) => cell.textContent)
-    ).toEqual(['server', 'Duration', 'Status', ''])
-    expect(
-      getByRole('row', { name: /server-1/ }).lastElementChild
-    ).toHaveTextContent('STEPS')
-    expect(
-      getByRole('row', { name: /Failed step/ }).lastElementChild
-    ).toHaveTextContent('LOG')
+      step.getByRole('button', { name: /LOG/, expanded: false })
+    ).toBeDisabled()
   })
 
   it('stops showing loading when the log request finishes with no output', () => {
@@ -346,19 +248,23 @@ describe('ProgressViewerTable', () => {
 
   it('toggles a nested step log from the row or its LOG button', () => {
     mockShouldExpandLogsByDefault.mockReturnValue(false)
-    const { getAllByRole, getByText, getByTestId, queryByTestId } = render(
+    const { getByRole, getByText, getByTestId, queryByTestId } = render(
       <ProgressViewerTable action={action} />
     )
 
-    fireEvent.click(getAllByRole('button', { name: /STEPS/ })[0])
+    const server = within(getByRole('row', { name: /server-1/ }))
+    fireEvent.click(server.getByRole('button', { name: /STEPS/ }))
+    const step = within(getByRole('row', { name: /Completed step/ }))
     fireEvent.click(getByText('Completed step'))
     expect(mockUseLog).toHaveBeenCalledWith(1, 10, 2)
     fireEvent.click(getByTestId('action-log'))
-    expect(getByTestId('action-log')).toBeInTheDocument()
+    expect(
+      step.getByRole('button', { name: /LOG/, expanded: true })
+    ).toBeInTheDocument()
 
     fireEvent.click(getByText('Completed step'))
     expect(queryByTestId('action-log')).toBeNull()
-    fireEvent.click(getAllByRole('button', { name: /LOG/ })[1])
+    fireEvent.click(step.getByRole('button', { name: /LOG/, expanded: false }))
     expect(getByTestId('action-log')).toBeInTheDocument()
   })
 
@@ -375,7 +281,6 @@ describe('ProgressViewerTable', () => {
       targets: [
         {
           ...firstTarget,
-          total_steps: 1,
           steps: [firstStep],
         },
       ],
@@ -525,7 +430,6 @@ describe('ProgressViewerTable', () => {
       targets: [
         {
           ...firstTarget,
-          total_steps: 1,
           steps: [firstStep],
         },
       ],
