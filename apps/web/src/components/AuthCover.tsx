@@ -1,7 +1,13 @@
 import { Cover, getColor } from '@devopness/ui-react'
 import boyOnClouds from 'src/assets/images/boy-on-clouds.svg'
 import signupScene from 'src/assets/images/signup_devopness_original-min.gif'
-import styled from 'styled-components'
+import styled, { keyframes } from 'styled-components'
+
+const float = keyframes`
+  50% {
+    transform: translateY(var(--float-distance));
+  }
+`
 
 const Panel = styled(Cover)`
   position: relative;
@@ -23,6 +29,11 @@ const Scene = styled.div`
     left: 0;
     width: 100%;
     height: auto;
+
+    @media (prefers-reduced-motion: no-preference) {
+      --float-distance: -20px;
+      animation: ${float} 3.2s ease-in-out infinite;
+    }
   }
 `
 
@@ -60,11 +71,16 @@ const Sky = styled(Panel)`
   &::after {
     content: '';
     position: absolute;
-    inset: 50% 0 0;
+    inset: 50% 0 -8px;
     background:
       radial-gradient(ellipse at 50% 100%, currentColor 70%, transparent 71%) 0
         0 / 25% 88px repeat-x,
       linear-gradient(currentColor, currentColor) 0 88px / 100% 100% no-repeat;
+
+    @media (prefers-reduced-motion: no-preference) {
+      --float-distance: -8px;
+      animation: ${float} 6s ease-in-out infinite;
+    }
   }
 
   &::before {
@@ -74,6 +90,7 @@ const Sky = styled(Panel)`
   &::after {
     color: ${getColor('white')};
     top: 55%;
+    animation-delay: -3s;
     background-position:
       12.5% 0,
       0 88px;
