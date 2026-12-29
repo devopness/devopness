@@ -20,6 +20,7 @@ import { Server } from '../../generated/models';
 import { ServerCommand } from '../../generated/models';
 import { ServerEnvironmentCreate } from '../../generated/models';
 import { ServerRelation } from '../../generated/models';
+import { ServerRunCommand } from '../../generated/models';
 import { ServerUpdate } from '../../generated/models';
 
 /**
@@ -205,6 +206,27 @@ export class ServersApiService extends ApiBaseService {
         const requestUrl = '/servers/{server_id}/rotate-key';
 
         const response = await this.post <void>(requestUrl.replace(`{${"server_id"}}`, encodeURIComponent(String(serverId))));
+        return new ApiResponse(response);
+    }
+
+    /**
+     * 
+     * @summary Run a non-interactive command on a server
+     * @param {number} serverId The ID of the server.
+     * @param {ServerRunCommand} serverRunCommand A JSON object containing the resource data
+     */
+    public async runCommandServer(serverId: number, serverRunCommand: ServerRunCommand): Promise<ApiResponse<void>> {
+        if (serverId === null || serverId === undefined) {
+            throw new ArgumentNullException('serverId', 'runCommandServer');
+        }
+
+        if (serverRunCommand === null || serverRunCommand === undefined) {
+            throw new ArgumentNullException('serverRunCommand', 'runCommandServer');
+        }
+
+        const requestUrl = '/servers/{server_id}/run-command';
+
+        const response = await this.post <void, ServerRunCommand>(requestUrl.replace(`{${"server_id"}}`, encodeURIComponent(String(serverId))), serverRunCommand);
         return new ApiResponse(response);
     }
 
