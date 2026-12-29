@@ -70,7 +70,7 @@ Read more in [/docs/organizations], [/docs/projects], and [/docs/environments].
 
 ## Where to start
 
-- [Create an account and sign in](https://app.devopness.com/). It is free, and no credit card is required.
+- [Create an account and sign in](https://app.devopness.com/signup). It is free, and no credit card is required.
 - Follow the **Getting started** section in the sidebar for the first-setup path from organization creation through creating a server and deploying your application
 - Watch walkthroughs on the [Devopness YouTube channel](https://www.youtube.com/@devopness)
 
