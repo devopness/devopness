@@ -11,6 +11,7 @@ import { Link as RouterLink } from '@tanstack/react-router'
 import { useMediaQuery } from '@mui/material'
 import { useLocation, type NavigateFn } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
+import type { ResourceAction } from 'src/constants/action'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { getColor } from 'src/helpers/theme'
@@ -75,7 +76,8 @@ type SubmenuButton = {
 }
 
 type ActionButtonsProps = {
-  deploy?: SubmenuButton
+  /** Main action of the resource, no button is rendered when undefined */
+  primaryAction?: ResourceAction & Pick<SubmenuButton, 'errors'>
   actions?: SubmenuButton & {
     /** Renders actions dropdown instead of button */
     operations?: (Pick<DropdownOption, 'label'> & { name: string })[]
@@ -101,7 +103,6 @@ type SubmenuButtonPaths =
   | 'remove'
   | 'rotate'
   | 'revoke'
-  | 'deploy'
   | 'actions'
   | 'archive'
   | 'unarchive'
@@ -339,6 +340,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
 function ActionButtons({
   navigateUrl,
   styles,
+  primaryAction,
   ...navigateButtons
 }: Pick<SubmenuButtonsProps, 'navigateUrl'> &
   ActionButtonsProps & {
@@ -354,12 +356,15 @@ function ActionButtons({
         ...styles,
       }}
     >
-      <GenericSubmenuButton
-        label="deploy"
-        url={navigateUrl('deploy')}
-        {...navigateButtons.deploy}
-        buttonType="Default"
-      />
+      {isDefined(primaryAction) && (
+        <GenericSubmenuButton
+          label={primaryAction.label}
+          url={navigateUrl(primaryAction.name)}
+          errors={primaryAction.errors}
+          enable
+          buttonType="Default"
+        />
+      )}
       <GenericSubmenuButton
         label="actions"
         url={navigateUrl('actions')}
@@ -380,7 +385,7 @@ function ActionButtons({
           >
             <DropdownSubmenuActions
               id="dropdown_submenu_actions"
-              label="actions"
+              label="more actions"
               anchorType="button"
               tooltip={
                 isDefined(navigateButtons.actions.errors)
@@ -730,7 +735,8 @@ function SubMenu({
 
   const isNavigateButtonsVisible = (deprecatedNavigateButtons?.length ?? 0) > 0
   const isActionsGroupVisible =
-    buttonGroupsProps.deploy?.enable || buttonGroupsProps.actions?.enable
+    isDefined(buttonGroupsProps.primaryAction) ||
+    buttonGroupsProps.actions?.enable
   const isCrudGroupVisible =
     buttonGroupsProps.edit?.enable ||
     buttonGroupsProps.remove?.enable ||

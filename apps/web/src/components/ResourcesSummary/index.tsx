@@ -19,7 +19,7 @@ import type {
   NavigateCallbackProps,
   ResourceSummaryTableProps,
 } from 'src/components/ResourceSummaryTable/types'
-import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
+import { getActionMenuOperations } from 'src/constants/action'
 import {
   DevopnessResourceTypePlural,
   formatResourceTypePluralToHumanReadable,
@@ -395,23 +395,8 @@ function DataFetchingResourcesSummary(props: ResourcesSummaryProps) {
   })
   const { data: staticResourceTypeData } = useStaticResourceType(resourceType)
 
-  /**
-   * List with all supported resource type operations
-   *
-   * Allows deploy to be shown in ACTIONS dropdown in resource list pages
-   */
-  const supportedOperations =
-    staticResourceTypeData?.supported_operations.filter(
-      ({ operation }) =>
-        !IGNORED_OPERATIONS_ACTIONS_MENU.includes(operation) ||
-        operation === 'deploy'
-    ) ?? []
-
-  const resourceOperations = supportedOperations.map(
-    ({ operation, operation_human_readable: label }) => ({
-      label,
-      name: operation?.replaceAll('_', '-') ?? '',
-    })
+  const resourceOperations = getActionMenuOperations(
+    staticResourceTypeData?.supported_operations
   )
 
   const handleAcceptInvitation = (
