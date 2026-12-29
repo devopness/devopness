@@ -292,7 +292,7 @@ function Timer(
   )
 }
 
-function handleEventClick({ target }: MouseEvent<HTMLElement>) {
+function handleRowClick({ target }: MouseEvent<HTMLElement>) {
   if (
     !(target instanceof Element) ||
     target.closest('button, a, [role="button"]')
@@ -301,7 +301,7 @@ function handleEventClick({ target }: MouseEvent<HTMLElement>) {
 
   target
     .closest('tr')
-    ?.querySelector<HTMLButtonElement>('button[data-log-toggle]:enabled')
+    ?.querySelector<HTMLButtonElement>('button[data-row-toggle]:enabled')
     ?.click()
 }
 
@@ -621,6 +621,8 @@ function ProgressViewerTable({
           if (rowType === Row && (targetIsWaiting || data.row.getCanExpand())) {
             return (
               <Button
+                data-row-toggle
+                aria-expanded={data.row.getIsExpanded()}
                 type="button"
                 typeSize="medium"
                 icon={data.row.getIsExpanded() ? 'arrowUp' : 'arrowDown'}
@@ -639,7 +641,7 @@ function ProgressViewerTable({
           } else if (showLogButton) {
             return (
               <Button
-                data-log-toggle
+                data-row-toggle
                 aria-expanded={data.row.getIsExpanded()}
                 type="button"
                 typeSize="medium"
@@ -718,10 +720,7 @@ function ProgressViewerTable({
 
   return (
     <FlexContainer>
-      <DrawerContainer
-        $active={hasRelatedActions}
-        onClick={handleEventClick}
-      >
+      <DrawerContainer onClick={handleRowClick}>
         <Table<ProgressViewerTableData>
           isLoading={!openedAction}
           loadingTableCells={loadingTableCells.progress_viewer_table}
