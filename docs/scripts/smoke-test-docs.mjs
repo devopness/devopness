@@ -445,7 +445,10 @@ function assertLlmTxtLinks(llms) {
 }
 
 function assertLlmFullPageUrls(llmsFull) {
-  const headerPattern = /^# .+\n\n(https:\/\/[^\n]+)\n\n/gm;
+  const headerPattern = new RegExp(
+    `^# .+\\n\\n(${escapeRegExp(docsCanonicalPrefix)}[^\\n]+)\\n\\n`,
+    "gm",
+  );
   let match;
   let foundHeader = false;
 
