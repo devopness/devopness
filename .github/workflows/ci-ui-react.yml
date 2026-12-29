@@ -75,6 +75,9 @@ jobs:
     needs: [build, detect-changes]
     if: always()
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
 
     steps:
       - name: Fail if build did not succeed
