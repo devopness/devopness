@@ -8,6 +8,7 @@ const meta = {
   argTypes: {
     enableOnlyWithEllipsisPoints: { control: 'boolean' },
     disableHover: { control: 'boolean' },
+    enableTouch: { control: 'boolean' },
     placement: {
       control: 'radio',
       options: [
@@ -33,6 +34,7 @@ type Story = StoryObj<typeof meta>
 const Default: Story = {
   args: {
     title: 'Tooltip content',
+    enableTouch: true,
     placement: 'bottom',
     /**
      * This prop will be replaced by a Button,

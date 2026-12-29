@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { LoadStarship } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
@@ -86,13 +85,9 @@ function TeamDetailsMembersSummary({
     []
   )
 
-  if (isLoading) {
-    return <LoadStarship />
-  }
-
   const addMemberUrl = `/@${urlSlug}/teams/${teamId}/invitations/add`
 
-  if (!members.length) {
+  if (!isLoading && !members.length) {
     return <MembersEmptySummary url={addMemberUrl} />
   }
 

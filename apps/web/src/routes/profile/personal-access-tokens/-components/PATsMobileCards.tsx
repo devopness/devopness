@@ -42,9 +42,13 @@ export function PersonalAccessTokensMobileCards({
       ],
       viewDetailsHref: `/profile/personal-access-tokens/${token.id}`,
       viewDetailsLinkAs: Link,
-      actions: token.revoke ? (
-        <ActionsContainer>{token.revoke}</ActionsContainer>
-      ) : undefined,
+      actions:
+        token.rotate || token.revoke ? (
+          <ActionsContainer>
+            {token.rotate}
+            {token.revoke}
+          </ActionsContainer>
+        ) : undefined,
     }
   })
 

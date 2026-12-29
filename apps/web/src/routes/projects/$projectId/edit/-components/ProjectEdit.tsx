@@ -12,13 +12,14 @@ import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
 interface EditProjectsProps {
   projectId: number
+  isEditRoute?: boolean
 }
 
 interface EditProjectFormData {
   name: string
 }
 
-function EditProjects({ projectId }: EditProjectsProps) {
+function EditProjects({ projectId, isEditRoute = false }: EditProjectsProps) {
   const navigate = useNavigate()
   const [formError, setFormError] = useState<null | {
     field: string
@@ -82,7 +83,7 @@ function EditProjects({ projectId }: EditProjectsProps) {
         />
       )}
       <form onSubmit={handleSubmit(onSubmit)}>
-        <ProjectHeader />
+        <ProjectHeader isEditRoute={isEditRoute} />
         <Label
           value="Name"
           helpValue={`The name of your project.`}

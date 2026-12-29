@@ -60,15 +60,15 @@
     "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "devDependencies": {
-    "@openapitools/openapi-generator-cli": "^2.44.1",
+    "@openapitools/openapi-generator-cli": "^2.45.0",
     "axios-mock-adapter": "^2.1.0",
     "husky": "9.1.7",
-    "vite-plus": "1.10.0",
-    "typescript": "^7.0.2"
+    "vite-plus": "1.12.0",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "@types/parse-link-header": "^2.0.3",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "parse-link-header": "^2.0.0"
   }
 }

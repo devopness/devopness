@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from "fumadocs-ui/page";
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from "fumadocs-ui/layouts/notebook/page";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 
 import { LLMCopyButton, ViewOptions } from "@/components/ai/page-actions";
@@ -11,6 +11,8 @@ import { apiDocsCollectionDir, getGithubDocsEditUrl, getGithubDocsRawUrl } from 
 import { isRedundantDocsHref, normalizeInternalDocUrl } from "@/lib/internal-doc-links";
 import { getApiReferenceSource, isOpenAPIPageData } from "@/lib/openapi";
 import { getMDXComponents } from "@/mdx-components";
+
+import "../api-reference.css";
 
 type ApiPageData = {
   body?: React.FC<{ components?: Record<string, unknown> }>;
@@ -89,7 +91,9 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
       {isRootPage ? <CanonicalApiRoot /> : null}
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsBody>
-        <OpenAPIPage {...apiPageProps} />
+        <div className="devopness-api-reference">
+          <OpenAPIPage {...apiPageProps} />
+        </div>
       </DocsBody>
     </DocsPage>
   );

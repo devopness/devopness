@@ -1,4 +1,11 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type MouseEvent,
+} from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import {
   Button,
@@ -259,9 +266,17 @@ function Timer(
 ) {
   const { Failed, Pending, Completed, InProgress, Skipped } =
     SdkModels.ActionStatus
-  const resetTimer = [Pending].includes(actionStep.status)
-  const stopTimer = [Failed, Skipped, Completed].includes(actionStep.status)
-  const startTimer = [InProgress].includes(actionStep.status)
+  const resetTimerStatuses: SdkModels.ActionStatus[] = [Pending]
+  const stopTimerStatuses: SdkModels.ActionStatus[] = [
+    Failed,
+    Skipped,
+    Completed,
+  ]
+  const startTimerStatuses: SdkModels.ActionStatus[] = [InProgress]
+
+  const resetTimer = resetTimerStatuses.includes(actionStep.status)
+  const stopTimer = stopTimerStatuses.includes(actionStep.status)
+  const startTimer = startTimerStatuses.includes(actionStep.status)
 
   return (
     <TimerCounter
@@ -275,6 +290,19 @@ function Timer(
       formatDateTime={formatDateTime}
     />
   )
+}
+
+function handleEventClick({ target }: MouseEvent<HTMLElement>) {
+  if (
+    !(target instanceof Element) ||
+    target.closest('button, a, [role="button"]')
+  )
+    return
+
+  target
+    .closest('tr')
+    ?.querySelector<HTMLButtonElement>('button[data-log-toggle]:enabled')
+    ?.click()
 }
 
 function ProgressViewerTable({
@@ -293,6 +321,11 @@ function ProgressViewerTable({
             const stepsTarget: SdkModels.ActionStep[] = target.steps || []
             const { Pending, InProgress, Failed, Queued, Skipped } =
               SdkModels.ActionStatus
+            const disabledStatuses: SdkModels.ActionStatus[] = [
+              Pending,
+              Queued,
+              Skipped,
+            ]
 
             const isSingleTarget = openedAction?.targets?.length === 1
             const isSingleStep = openedAction?.targets?.at(0)?.total_steps === 1
@@ -326,7 +359,7 @@ function ProgressViewerTable({
                     step.status_reason_human_readable ?? '',
                 },
                 subRows: [],
-                disabled: [Pending, Queued, Skipped].includes(step.status),
+                disabled: disabledStatuses.includes(step.status),
                 fixedLine: {
                   activated: step.status === InProgress,
                   lineBackgroundColor: lineColorByStatus.subRow(step.status)
@@ -369,8 +402,7 @@ function ProgressViewerTable({
               },
               subRows: subRowsTargetSteps,
               disabled:
-                !!target.status &&
-                [Pending, Queued, Skipped].includes(target.status),
+                !!target.status && disabledStatuses.includes(target.status),
               fixedLine: {
                 activated: true,
                 lineBackgroundColor: getColor('purple.50'),
@@ -577,7 +609,6 @@ function ProgressViewerTable({
             rowType,
             subRows,
             status,
-            order,
           }: TableRowOriginalProps<ProgressViewerTableData> = data.row.original
           const { Row, SubRow } = RowTypes
 
@@ -608,6 +639,8 @@ function ProgressViewerTable({
           } else if (showLogButton) {
             return (
               <Button
+                data-log-toggle
+                aria-expanded={data.row.getIsExpanded()}
                 type="button"
                 typeSize="medium"
                 icon={data.row.getIsExpanded() ? 'arrowUp' : 'arrowDown'}
@@ -615,9 +648,7 @@ function ProgressViewerTable({
                   event.stopPropagation()
                   toggleExpandedRow(data.row.id)
                 }}
-                disabled={
-                  !isActionStatusFinished(status.key) || rowIsExpandedDefault
-                }
+                disabled={!isActionStatusFinished(status.key)}
                 revertOrientation
               >
                 LOG
@@ -687,7 +718,10 @@ function ProgressViewerTable({
 
   return (
     <FlexContainer>
-      <DrawerContainer $active={hasRelatedActions}>
+      <DrawerContainer
+        $active={hasRelatedActions}
+        onClick={handleEventClick}
+      >
         <Table<ProgressViewerTableData>
           isLoading={!openedAction}
           loadingTableCells={loadingTableCells.progress_viewer_table}

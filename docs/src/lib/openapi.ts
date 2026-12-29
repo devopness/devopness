@@ -2,15 +2,12 @@ import { basename, extname, join } from "node:path";
 import { cache } from "react";
 
 import { loader, type PageData } from "fumadocs-core/source";
-import {
-  createOpenAPI,
-  type OpenAPIPageData,
-  openapiPlugin,
-  openapiSource,
-} from "fumadocs-openapi/server";
+import { createOpenAPI, type OpenAPIPageData, openapiSource } from "fumadocs-openapi/server";
+import openapiPlugin from "fumadocs-openapi/press";
 import { apiRefCollection } from "@/lib/collections";
 
-import { acronymSpacingPlugin } from "@/lib/page-tree";
+import { acronymSpacingPlugin, createApiSidebarMethodBadgesPlugin } from "@/lib/page-tree";
+import { sortGeneratedOpenApiFiles } from "@/lib/openapi-sort";
 
 const openApiSpecPath = join(process.cwd(), "openapi.json");
 
@@ -50,6 +47,10 @@ export const getApiReferenceSource = cache(async () => {
     meta: { folderStyle: "folder" },
   });
 
+  // Generated entries follow OpenAPI definition order; sort them by visible
+  // titles so the sidebar stays alphabetical as endpoints change.
+  const sortedOpenapiFiles = sortGeneratedOpenApiFiles(generatedSource.files);
+
   const staticSource = apiRefCollection.toFumadocsSource();
 
   const staticSlugs: string[] = [];
@@ -62,7 +63,12 @@ export const getApiReferenceSource = cache(async () => {
     staticSlugs.push(basename(file.path, extname(file.path)));
   }
 
-  const patchedOpenapiFiles = patchOpenapiRootMeta(generatedSource.files, staticSlugs);
+  const openApiPressPlugin = openapiPlugin({ server: openapi });
+  const sidebarMethodBadgesPlugin = createApiSidebarMethodBadgesPlugin(
+    collectOpenApiMethodsByRef(generatedSource.files),
+  );
+
+  const patchedOpenapiFiles = patchOpenapiRootMeta(sortedOpenapiFiles, staticSlugs);
 
   /**
    * Merge both file sets into one source object.
@@ -73,7 +79,7 @@ export const getApiReferenceSource = cache(async () => {
   return loader({
     baseUrl: API_REFERENCE_BASE_URL,
     source: { files: [...staticSource.files, ...patchedOpenapiFiles] },
-    plugins: [openapiPlugin(), acronymSpacingPlugin],
+    plugins: [openApiPressPlugin, acronymSpacingPlugin, sidebarMethodBadgesPlugin],
   });
 });
 
@@ -88,6 +94,30 @@ type RootMetaData = {
 type RootMetaFile = OpenApiFile & {
   data: RootMetaData;
 };
+
+/**
+ * Map generated OpenAPI page refs to their HTTP method for the sidebar badges.
+ *
+ * Fumadocs does not include the HTTP verb in the page-tree node, but generated
+ * page data carries `_openapi.method`. Passing a ref-keyed map to the badges
+ * plugin keeps labels accurate when operationIds change.
+ */
+function collectOpenApiMethodsByRef(files: OpenApiFile[]): Map<string, string> {
+  const methodByRef = new Map<string, string>();
+
+  for (const file of files) {
+    if (file.type !== "page") {
+      continue;
+    }
+
+    const method = (file.data as { _openapi?: { method?: string } })?._openapi?.method;
+    if (method) {
+      methodByRef.set(file.path.replace(/\.mdx?$/, ""), method);
+    }
+  }
+
+  return methodByRef;
+}
 
 /**
  * Patch the generated root meta file so the manual API pages stay first.

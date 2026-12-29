@@ -26,6 +26,7 @@ const UNTYPED_OPERATIONS_WITH_PAST_TENSE = [
   'reject',
   'restart',
   'reload',
+  'rotate',
   'start',
   'stop',
   'provision',
@@ -40,7 +41,6 @@ const OPERATIONS_WITH_PAST_TENSE =
 type Operation =
   | (typeof OPERATIONS_WITH_PAST_TENSE)[number]
   | 'deploy'
-  | 'rotate'
   | 'revoke'
   | 'retry'
 
@@ -127,7 +127,14 @@ const useNotifications = () => {
       !props.isPipeline && OPERATIONS_WITH_PAST_TENSE.includes(props.operation)
         ? formatOperationToPastTense(props.operation)
         : props.operation
-    const message = `${resourceType} ${operation} ${props.isPipeline ? 'triggered' : ''} successfully!`
+    const message = [
+      resourceType,
+      operation,
+      props.isPipeline ? 'triggered' : '',
+      'successfully!',
+    ]
+      .filter(Boolean)
+      .join(' ')
     const notificationType = props.notificationType ?? 'toast'
 
     switch (notificationType) {

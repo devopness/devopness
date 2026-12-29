@@ -14,7 +14,7 @@ import {
 import { isDefined } from 'src/utils/typeGuards'
 
 /** Lists all action status that should stop action data polling */
-const ACTION_FINISHED_STATUSES = [
+const ACTION_FINISHED_STATUSES: SdkModels.ActionStatus[] = [
   SdkModels.ActionStatus.Failed,
   SdkModels.ActionStatus.Completed,
   SdkModels.ActionStatus.Skipped,

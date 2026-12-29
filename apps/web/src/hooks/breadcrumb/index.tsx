@@ -71,6 +71,7 @@ interface Route {
       settings?: Omit<NonNullable<SubMenuProps['settings']>, 'errors'> | false
       edit?: boolean
       remove?: boolean
+      rotate?: boolean
       revoke?: boolean
     }
     /**
