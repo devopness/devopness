@@ -66,7 +66,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             },
           ],
           submenu: {
-            deploy: true,
+            primaryAction: true,
           },
         },
       }
