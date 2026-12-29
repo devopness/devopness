@@ -28,7 +28,7 @@ const actionStatusToColor = {
 /**
  * Internal operations that users cannot trigger from the action buttons or menus
  */
-const IGNORED_OPERATIONS_ACTIONS_MENU = [
+const INTERNAL_OPERATIONS = [
   'custom',
   'delete',
   'provision',
@@ -43,6 +43,7 @@ const IGNORED_OPERATIONS_ACTIONS_MENU = [
  * types that support `deploy` or that have a single action.
  */
 const PRIMARY_OPERATION_BY_RESOURCE_TYPE: Partial<Record<string, Operation>> = {
+  // #4148: status checks are the most common server task, so Deploy moves to "More actions".
   servers: 'get_status',
 }
 
@@ -50,7 +51,6 @@ type SupportedOperation =
   SdkModels.ResourceTypeRelation['supported_operations'][number]
 
 type ResourceAction = {
-  /** Text shown to the user */
   label: string
   /** URL segment of the page that runs the action */
   name: string
@@ -66,8 +66,7 @@ const getActionMenuOperations = (
 ): ResourceAction[] =>
   supportedOperations.flatMap(
     ({ operation, operation_human_readable: label = '' }) =>
-      isDefined(operation) &&
-      !IGNORED_OPERATIONS_ACTIONS_MENU.includes(operation)
+      isDefined(operation) && !INTERNAL_OPERATIONS.includes(operation)
         ? [{ label, name: toActionName(operation) }]
         : []
   )
