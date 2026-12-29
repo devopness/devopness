@@ -18,6 +18,7 @@ type Operation =
   | 'start'
   | 'stop'
   | 'get_status'
+  | 'run_command'
   | 'deploy'
   | 'custom'
   | 'provision'
