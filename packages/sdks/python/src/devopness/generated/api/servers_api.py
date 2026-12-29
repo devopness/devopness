@@ -15,6 +15,8 @@ from ..models import (
     ServerEnvironmentCreate,
     ServerEnvironmentCreatePlain,
     ServerRelation,
+    ServerRunCommand,
+    ServerRunCommandPlain,
     ServerUpdate,
     ServerUpdatePlain,
 )
@@ -291,6 +293,35 @@ class ServersApiService(DevopnessBaseService):
 
         endpoint: str = "".join(endpoint_parts)
         response = self._post(endpoint)
+
+        return DevopnessResponse(response, None)
+
+    def run_command_server(
+        self,
+        server_id: int,
+        server_run_command: Union[
+            ServerRunCommand,
+            ServerRunCommandPlain,
+        ],
+    ) -> DevopnessResponse[None]:
+        """
+        Run a non-interactive command on a server
+
+        Attributes:
+            server_id (int): The ID of the server.
+            server_run_command (Union[ServerRunCommand, ServerRunCommandPlain,]): A JSON object containing the resource data
+
+        Raises:
+            DevopnessApiError: If an API request error occurs.
+            DevopnessNetworkError: If a network error occurs.
+        """
+
+        endpoint_parts = [
+            f"/servers/{encode_path_parameter(server_id)}/run-command",
+        ]
+
+        endpoint: str = "".join(endpoint_parts)
+        response = self._post(endpoint, server_run_command)
 
         return DevopnessResponse(response, None)
 
@@ -642,6 +673,35 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
 
         endpoint: str = "".join(endpoint_parts)
         response = await self._post(endpoint)
+
+        return await DevopnessResponse.from_async(response, None)
+
+    async def run_command_server(
+        self,
+        server_id: int,
+        server_run_command: Union[
+            ServerRunCommand,
+            ServerRunCommandPlain,
+        ],
+    ) -> DevopnessResponse[None]:
+        """
+        Run a non-interactive command on a server
+
+        Attributes:
+            server_id (int): The ID of the server.
+            server_run_command (Union[ServerRunCommand, ServerRunCommandPlain,]): A JSON object containing the resource data
+
+        Raises:
+            DevopnessApiError: If an API request error occurs.
+            DevopnessNetworkError: If a network error occurs.
+        """
+
+        endpoint_parts = [
+            f"/servers/{encode_path_parameter(server_id)}/run-command",
+        ]
+
+        endpoint: str = "".join(endpoint_parts)
+        response = await self._post(endpoint, server_run_command)
 
         return await DevopnessResponse.from_async(response, None)
 
