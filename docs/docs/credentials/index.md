@@ -21,7 +21,7 @@ Examples: an AWS access key for Production EC2, a GitHub token that can clone `a
 - **Environment:** separate infrastructure setup inside a project (own servers, applications, credentials, and pipelines)
 - **Cloud provider credential:** lets Devopness create and manage servers on that cloud in this environment
 - **Source provider credential:** lets Devopness read your git repositories when you add or deploy applications
-- **Credential scope:** credentials belong to one environment; Production and Development use different ones unless you add the same provider twice
+- **Credential scope:** each credential belongs to one environment; add it again in another environment if both need the same provider
 
 ## About
 
@@ -43,9 +43,8 @@ Credentials keep that access in Devopness per environment so the right project u
 
 ## Relationship to other concepts
 
-- **[Servers](/docs/servers/):** cloud provisioning guides ask for a matching credential in the same environment
-- **[Applications](/docs/applications/):** need a source credential that can read the connected repository
-- **[Pipelines](/docs/pipelines/):** run after your application and servers exist; they do not replace credentials for git or cloud APIs
+- **[Servers](/docs/servers):** cloud provisioning guides ask for a matching credential in the same environment
+- **[Applications](/docs/applications):** need a source credential that can read the connected repository
 
 ## Supported providers in this section
 
@@ -57,7 +56,7 @@ Credentials keep that access in Devopness per environment so the right project u
 - [DigitalOcean](/docs/credentials/add-digitalocean-credential)
 - [Hetzner](/docs/credentials/add-hetzner-credential)
 
-**Source providers:** add through [add a credential](/docs/credentials/add-credential) (for example GitHub, GitLab, or Bitbucket).
+**Source providers** (git hosts): add through [add a credential](/docs/credentials/add-credential) for GitHub, GitLab, or Bitbucket.
 
 Each add page explains what token or key to create on the provider side.
 
@@ -77,7 +76,6 @@ They add `acme-aws-prod` for EC2 provisioning and a separate `acme-aws-dev` cred
 
 - **One credential or many?** One per automation account is common; add another when a different cloud account or git identity should stay isolated
 - **Personal or shared account?** Prefer a dedicated automation user on git hosts so deploy access does not depend on one person's login
-- **Wrong environment?** Credentials do not move between environments: add them again in the other environment if both need the same provider
 
 ## Start here
 

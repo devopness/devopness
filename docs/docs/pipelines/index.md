@@ -26,8 +26,8 @@ Examples: the deploy pipeline that builds your Node API and copies the release t
 - Pipelines belong to resources inside an environment, not to the organization as a whole
 - When you add an application, Devopness can suggest default pipeline steps from the stack you select (language, framework, and engine version)
 - You can add pipelines, edit them, and manage steps when the defaults need changes
-- Running a deploy pipeline usually requires at least one server linked to the resource
-- After you change pipeline configuration, a new deployment is often required before the changes apply (see the notes on [add a pipeline](/docs/pipelines/add-pipeline) and [add step](/docs/pipelines/steps/add-step))
+- To run a deploy pipeline, at least one server must be linked to the resource
+- After you change pipeline configuration, a new deployment is required for your changes to take effect (see [add a pipeline](/docs/pipelines/add-pipeline) and [add step](/docs/pipelines/steps/add-step))
 
 ## Who this is for
 
@@ -42,9 +42,8 @@ Pipelines make that sequence explicit, repeatable, and visible in action history
 
 ## Relationship to other concepts
 
-- **[Applications](/docs/applications/):** most teams meet pipelines first on the application **Pipelines** tab; [deploy application](/docs/applications/deploy-application) runs the deploy pipeline you choose
-- **[Servers](/docs/servers/):** targets for steps that place releases or apply configuration on a machine
-- **Pipeline steps:** documented under [pipeline steps](/docs/pipelines/steps/add-step)
+- **[Applications](/docs/applications):** most teams meet pipelines first on the application **Pipelines** tab; [deploy application](/docs/applications/deploy-application) runs the deploy pipeline you choose
+- **[Servers](/docs/servers):** targets for steps that place releases or apply configuration on a machine
 
 ## Practical example
 
@@ -55,7 +54,7 @@ For a network rule, they open that resource's pipelines tab and [run](/docs/pipe
 
 ## First path in this section
 
-1. Add the resource (usually an [application](/docs/applications/add-application)) in the environment
+1. Add the resource (for example an [application](/docs/applications/add-application)) in the environment
 2. Review pipelines on that resource, or [add a pipeline](/docs/pipelines/add-pipeline) when you need another operation
 3. [Add or adjust pipeline steps](/docs/pipelines/steps/add-step) when build or deploy commands need changes
 4. [Deploy the application](/docs/applications/deploy-application) or [run a pipeline](/docs/pipelines/run-pipeline) for the resource you are updating

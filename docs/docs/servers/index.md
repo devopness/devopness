@@ -20,7 +20,7 @@ Examples: an EC2 instance in AWS, a Droplet on DigitalOcean, or a VPS you alread
 
 - **Environment:** separate infrastructure inside a project (its own servers, applications, and credentials)
 - **Server:** compute that lives in one environment and receives releases and configuration from Devopness
-- **Application:** code Devopness builds and deploys; on first deploy it can link a server when one is needed
+- **Application:** code Devopness builds and deploys; on first deploy, Devopness links a server automatically when one is needed
 - **Credential:** access Devopness uses to provision cloud servers or pull from your git host
 
 ## About
@@ -43,10 +43,10 @@ Devopness needs at least one connected server in an environment before most depl
 
 ## Relationship to other concepts
 
-- **[Environments](/docs/environments/)** isolate servers: production servers are not shared with development unless you create them in both places
-- **[Applications](/docs/applications/)** deploy to servers; recent versions link a server on first deploy when needed
-- **[Credentials](/docs/credentials/)** let Devopness provision on AWS, Azure, GCP, DigitalOcean, or Hetzner, and clone from git hosts
-- **[Pipelines](/docs/pipelines/)** define the steps Devopness runs on the server during deploy and related operations
+- **[Environments](/docs/environments)** isolate servers: production servers are not shared with development unless you create them in both places
+- **[Applications](/docs/applications)** deploy to servers; on first deploy, Devopness links a server automatically when one is needed
+- **[Credentials](/docs/credentials)** let Devopness provision on AWS, Azure, GCP, DigitalOcean, or Hetzner, and clone from git hosts
+- **[Pipelines](/docs/pipelines)** define the steps Devopness runs on the server during deploy and related operations
 
 ## Practical example
 

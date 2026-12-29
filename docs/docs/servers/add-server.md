@@ -65,8 +65,7 @@ Read it before you point Devopness at a live machine.
 Try these prompts in Devopness MCP:
 
 - "List servers in the Production environment and tell me which are connected."
-- "I need a new server in Staging on AWS: what credential and steps do I need first?"
-- "In project `acme-platform`, Development environment, connect an existing VPS at `203.0.113.10` on SSH port 22."
+- "In project `acme-platform`, Staging environment, create a cloud server on AWS using credential `acme-aws-staging`."
 
 ## Verify
 
