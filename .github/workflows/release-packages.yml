@@ -68,7 +68,7 @@ jobs:
           chmod +x /tmp/cs-version.sh
 
       - name: Create Release Pull Request or Publish Packages
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2 Pinned to a commit because this action runs with an automation personal access token that can publish packages and push release commits.
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.1.2 Pinned to a commit because this action runs with an automation personal access token that can publish packages and push release commits.
         with:
           github-token: ${{ secrets.DEVOPNESS_AUTOMATION_PAT }}
           pr-title: 'chore: version packages'
