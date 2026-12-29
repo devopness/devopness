@@ -26,6 +26,7 @@ class ActionType(str, Enum):
     REMOVE = "remove"
     RESTART = "restart"
     ROTATE_KEY = "rotate_key"
+    RUN_COMMAND = "run_command"
     START = "start"
     STOP = "stop"
 
@@ -51,6 +52,7 @@ ActionTypePlain = Literal[
     "remove",
     "restart",
     "rotate_key",
+    "run_command",
     "start",
     "stop",
 ]
