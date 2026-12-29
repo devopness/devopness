@@ -37,6 +37,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      id-token: write # Required for OIDC trusted publishing to npm because no NPM_TOKEN is configured.
 
     steps:
       - name: Checkout repository
