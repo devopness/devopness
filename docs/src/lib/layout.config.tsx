@@ -81,7 +81,7 @@ export function baseOptions(): BaseLayoutProps {
       {
         type: "button",
         text: "Get Started",
-        url: siteConfig.links.webApp,
+        url: siteConfig.links.signUp,
         external: false,
       },
     ],

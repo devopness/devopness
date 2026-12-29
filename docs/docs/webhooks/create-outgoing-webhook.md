@@ -1,6 +1,6 @@
 ---
 title: Create an Outgoing Webhook
-intro: Outgoing Webhooks are a simple way integrate your Devopness environment with external services, triggering a request when an action of a resource has its state updated. Some use cases of resource action state updates are “a new application deployment is done”, “the server is now stopped” and many more use cases that can benefit from webhooks integration. Learn how to create an outgoing webhook to comment the application deploy status on a Pull Request/Merge Request.
+intro: Outgoing Webhooks are a simple way to integrate your Devopness environment with external services, triggering a request when an action of a resource has its state updated. Some use cases of resource action state updates are “a new application deployment is done”, “the server is now stopped” and many more use cases that can benefit from webhooks integration. Learn how to create an outgoing webhook to comment the application deploy status on a Pull Request/Merge Request.
 links:
   overview:
   quickstart:
@@ -13,7 +13,9 @@ links:
 
 :::note
 
-Webhooks, for now, are an API only feature; so this post will guide you through the usage of our API to help you create an outgoing webhook.
+Webhooks are not available in the Web App yet. For a simpler flow, use your AI agent with the [Devopness MCP Server](/docs/mcp/) or one of our SDKs. You can also call the API directly with the steps below.
+
+:::
 
 1. Make sure you have API access by following the instructions in [/docs/api]
 1. Take note of the ID (`<pipeline_id>`) of a pipeline that runs the `deploy` operation for the application which you want to watch the action statuses
@@ -30,7 +32,7 @@ Webhooks, for now, are an API only feature; so this post will guide you through 
    }'
    ```
 1. From the previous command response, copy the field `access_token`
-1. Take note of the `Target URL` (`<target_url>`), `Request Headers` (`<request_headers>`) and `Request Body` (`<request_body>`) fields according to the source provider where the application' source code is hosted, by following the source provider's instructions on the links bellow:
+1. Take note of the `Target URL` (`<target_url>`), `Request Headers` (`<request_headers>`) and `Request Body` (`<request_body>`) fields according to the source provider where the application' source code is hosted, by following the source provider's instructions on the links below:
    - [Bitbucket](https://developer.atlassian.com/cloud/bitbucket/rest/api-group-pullrequests/#api-repositories-workspace-repo-slug-pullrequests-pull-request-id-comments-post)
    - [Github](https://docs.github.com/en/rest/issues/comments#create-an-issue-comment)
    - [Gitlab](https://docs.gitlab.com/ee/api/notes.html#create-new-issue-note)

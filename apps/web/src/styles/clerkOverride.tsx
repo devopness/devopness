@@ -14,10 +14,90 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
     box-shadow: none;
   }
 
-  /* === Sign Up Page === */
-  // Removes vertical spacing between sections on the sign-up page
-  .cl-signUp-root .cl-main {
+  /* === Authentication layout === */
+  .cl-signIn-root, .cl-signUp-root {
+    width: 100%;
+  }
+
+  .cl-signIn-root .cardBox, .cl-signUp-root .cardBox {
+    width: 100%;
+    border: 0;
+    box-sizing: border-box;
+  }
+
+  .cl-signIn-root .card, .cl-signUp-root .card {
+    /* Clerk's card normally overlaps its border. The borderless layout clips that overhang. */
+    margin-inline: 0;
+    padding: 0 4px;
+    border: 0;
+    box-sizing: border-box;
+    width: 100%;
+    gap: 24px;
+    border-radius: 0;
+  }
+
+  .cl-signIn-root .cl-main, .cl-signUp-root .cl-main {
     gap: 0;
+  }
+
+  .cl-signIn-root .cl-headerTitle, .cl-signUp-root .cl-headerTitle {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 36px;
+    text-align: left;
+  }
+
+  .cl-signIn-root .cl-headerSubtitle, .cl-signUp-root .cl-headerSubtitle {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: left;
+  }
+
+  .cl-socialButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cl-socialButtonsBlockButton {
+    height: 48px;
+    min-height: 48px;
+    width: 100%;
+    order: 2;
+  }
+
+  .cl-socialButtonsBlockButton__github {
+    order: 0;
+  }
+
+  .cl-socialButtonsBlockButton__google {
+    order: 1;
+  }
+
+  .cl-dividerRow {
+    margin-block: 16px;
+  }
+
+  .cl-formFieldRow {
+    gap: 8px;
+  }
+
+  .cl-formFieldHintText, .cl-formFieldErrorText {
+    margin-top: 4px;
+    line-height: 16px;
+  }
+
+  .cl-signUp-root :has(> .cl-formFieldCheckboxInput):has(> .cl-formFieldCheckboxLabel) {
+    align-items: center;
+  }
+
+  .cl-signUp-root .cl-formFieldCheckboxInput {
+    margin: 0;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
   }
 
   /* === Checkbox === */
@@ -52,8 +132,8 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
     font-size: 13px;
     border-radius: 30px;
     padding: 12px 15px;
-    border: 1px solid ${({ $getColor }) => $getColor('slate.300')} !important;
-    background: ${({ $getColor }) => $getColor('gray.200')};
+    border: 1px solid ${({ $getColor }) => $getColor('slate.450')} !important;
+    background: ${({ $getColor }) => $getColor('white')};
     color: ${({ $getColor }) => $getColor('blue.950')};
     box-shadow: none !important;
   }
@@ -72,8 +152,9 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
 
   // Change input placeholder default style to match our design system
   .formFieldInput::placeholder {
-    color: ${({ $getColor }) => $getColor('slate.400')};
+    color: ${({ $getColor }) => $getColor('slate.600')};
     font-style: normal;
+    opacity: 1;
   }
 
   // Error input styles with custom red background and border as used in our design system
@@ -88,7 +169,7 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
   .formFieldLabel {
     font-size: 13px;
     font-weight: 500;
-    margin-bottom: 6px;
+    margin-bottom: 0;
     color: ${({ $getColor }) => $getColor('black')};
   }
 
@@ -98,7 +179,7 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: ${({ $getColor }) => $getColor('purple.800')};
+    background: ${({ $getColor }) => $getColor('purple.800')};
     color: ${({ $getColor }) => $getColor('white')};
     font-size: 13px;
     text-transform: uppercase;
@@ -116,24 +197,34 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
     filter: none;
   }
 
-  // Removes default outline on focus since we don't use it on our design system
-  .formButtonPrimary:focus {
-    outline: none;
-    box-shadow: none;
+  .formButtonPrimary:focus-visible, .socialButtons:focus-visible {
+    outline: 2px solid ${({ $getColor }) => $getColor('purple.800')};
+    outline-offset: 2px;
   }
 
-  // Changes default disabled button style to match our design system
-  .formButtonPrimary:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
+  .formButtonPrimary .cl-buttonArrowIcon {
+    display: none;
   }
 
-  /* === Social OAuth Buttons (e.g., Google, GitHub...) === */
-  // Rounds corners and adjusts padding to match our design system
-  .socialButtons {
-    border: none;
-    border-radius: 25px;
-    padding: 5px 15px;
+  .cl-signIn-root .formFieldInput, .cl-signUp-root .formFieldInput,
+  .cl-signIn-root .formButtonPrimary, .cl-signUp-root .formButtonPrimary {
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+  }
+
+  .cl-signIn-root .cl-logoBox, .cl-signUp-root .cl-logoBox {
+    height: auto;
+    padding-block: 4px;
+    align-items: center;
+  }
+
+  .cl-signIn-root .cl-logoImage, .cl-signUp-root .cl-logoImage {
+    display: block;
+    width: 169px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
   .auth-switch {
@@ -141,49 +232,19 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
   }
 
   @media (width < 768px) {
-    :is(.cl-signIn-start, .cl-signUp-start).cardBox {
-      width: 100%;
-      box-sizing: border-box;
-      border: 0;
-    }
-
     :is(.cl-signIn-start, .cl-signUp-start).card {
-      width: 100%;
-      box-sizing: border-box;
-      border: 0;
-      margin-inline: 0;
-      padding: 0 4px;
       gap: 16px;
-    }
-
-    :is(.cl-signIn-start, .cl-signUp-start) .cl-main {
-      gap: 0;
-    }
-
-    :is(.cl-signIn-start, .cl-signUp-start) .cl-socialButtons {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    :is(.cl-signIn-start, .cl-signUp-start) .cl-socialButtonsBlockButton {
-      min-height: 48px;
-      width: 100%;
     }
 
     :is(.cl-signIn-start, .cl-signUp-start) .cl-logoBox {
       width: 45%;
       height: 40px;
-      padding-block: 4px;
       box-sizing: border-box;
       justify-content: flex-start;
     }
 
     :is(.cl-signIn-start, .cl-signUp-start) .cl-logoImage {
       width: 144px;
-      max-width: 100%;
-      height: auto;
-      object-fit: contain;
     }
 
     /* Keep the link outside the clipped Clerk footer and before the form in tab order. */
@@ -232,12 +293,7 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
       gap: 4px;
     }
 
-    :is(.cl-signIn-start, .cl-signUp-start) .formFieldLabel {
-      margin-bottom: 0;
-    }
-
     :is(.cl-signIn-start, .cl-signUp-start) :is(.formFieldInput, .formButtonPrimary) {
-      box-sizing: border-box;
       height: 48px;
       min-height: 48px;
     }
@@ -249,6 +305,33 @@ const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
     :is(.cl-signIn-start, .cl-signUp-start) .cl-headerSubtitle {
       display: none;
     }
+  }
+
+  @media (min-width: 1024px) {
+    .cl-signIn-root .cl-logoBox, .cl-signUp-root .cl-logoBox {
+      display: none;
+    }
+  }
+
+  // Changes default disabled button style to match our design system
+  .formButtonPrimary:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* === Social OAuth Buttons (e.g., Google, GitHub...) === */
+  // Rounds corners and adjusts padding to match our design system
+  .socialButtons {
+    border: 1px solid ${({ $getColor }) => $getColor('slate.450')};
+    border-radius: 25px;
+    padding: 0 16px;
+    background: ${({ $getColor }) => $getColor('white')};
+    box-shadow: none;
+  }
+
+  .cl-signIn-root .cl-formButtonPrimary.formButtonPrimary::after,
+  .cl-signUp-root .cl-formButtonPrimary.formButtonPrimary::after {
+    background: none;
   }
 
   /* === Navigation Links (e.g., Sign in / Sign up) === */
