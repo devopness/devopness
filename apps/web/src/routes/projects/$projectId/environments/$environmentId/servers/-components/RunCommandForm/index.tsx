@@ -15,6 +15,13 @@ import type { SubmitHandler } from 'react-hook-form'
 import { Controller, FormProvider, useForm } from 'react-hook-form'
 import { useRunCommandServer } from 'src/services/hooks/server'
 
+// Match the field limits documented in the API Docs.
+const MAX_COMMAND_LENGTH = 10000
+const MAX_TRIGGER_COMMENT_LENGTH = 255
+
+// TODO: replace the literal with the OsUser enum when the API exposes it for root commands.
+const RUN_AS_USER_OPTIONS = [{ label: 'devopness', value: 'devopness' }]
+
 type RunCommandFormData = {
   command: string
   run_as_user: { label: string; value: string } | null
@@ -27,20 +34,21 @@ type RunCommandFormProps = {
   serverId: string | number
 }
 
-// Only the devopness OS user is available until the API allows root commands.
-const RUN_AS_USER_OPTIONS = [{ label: 'devopness', value: 'devopness' }]
-
 function RunCommandForm({
   projectId,
   environmentId,
   serverId,
 }: RunCommandFormProps) {
   const navigate = useNavigate()
+
   const resourceDetailsUrl = `/projects/${projectId}/environments/${environmentId}/servers/${serverId}`
+
   const { run, isMutating } = useRunCommandServer()
+
   const [error, setError] = useState<SdkExceptions.ErrorResponseData | null>(
     null
   )
+
   const formMethods = useForm<RunCommandFormData>({
     mode: 'onBlur',
     defaultValues: {
@@ -49,6 +57,7 @@ function RunCommandForm({
       trigger_comment: '',
     },
   })
+
   const { control, register, handleSubmit, formState } = formMethods
 
   const onSubmit: SubmitHandler<RunCommandFormData> = (data) => {
@@ -73,7 +82,7 @@ function RunCommandForm({
         <>
           <FormText
             title="Run a command on this server"
-            subTitle="The command runs non-interactively as the devopness user. Output appears in the action log."
+            subTitle="The command runs non-interactively. Output appears in the action log."
           />
 
           <Label
@@ -87,9 +96,8 @@ function RunCommandForm({
             {...register('command', {
               required: 'Enter a command to run',
               maxLength: {
-                // Matches ServerRunCommandRequest::MAX_COMMAND_LENGTH in the API.
-                value: 10000,
-                message: 'Use at most 10000 characters',
+                value: MAX_COMMAND_LENGTH,
+                message: `Use at most ${MAX_COMMAND_LENGTH} characters`,
               },
               validate: (value) =>
                 value.trim().length > 0 || 'Enter a command to run',
@@ -98,7 +106,7 @@ function RunCommandForm({
 
           <Label
             value="Run as user"
-            helpValue="Commands run as the devopness user."
+            helpValue="Choose the OS user that runs this command."
           />
           <Controller
             control={control}
@@ -125,8 +133,10 @@ function RunCommandForm({
             placeholder="Checking disk space before the release"
             error={formState.errors.trigger_comment}
             {...register('trigger_comment', {
-              // Matches the API's trigger_comment limit.
-              maxLength: { value: 255, message: 'Use at most 255 characters' },
+              maxLength: {
+                value: MAX_TRIGGER_COMMENT_LENGTH,
+                message: `Use at most ${MAX_TRIGGER_COMMENT_LENGTH} characters`,
+              },
             })}
           />
         </>
