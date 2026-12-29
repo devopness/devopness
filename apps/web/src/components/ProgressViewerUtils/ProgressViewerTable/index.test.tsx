@@ -7,7 +7,8 @@ import { ProgressViewerTable } from '.'
 const mockShouldExpandLogsByDefault = jest.fn()
 
 interface MockLogData {
-  data?: { step?: { output?: string } }
+  data?: { step?: { output?: string | null } }
+  isLoading?: boolean
 }
 
 const mockUseLog = jest.fn((..._args: unknown[]): MockLogData => ({
@@ -27,7 +28,7 @@ jest.mock('./ProgressViewerDrawer', () => ({
 jest.mock('src/utils/LoggerUtils', () => ({
   __esModule: true,
   default: ({ text }: { text?: string }) => (
-    <div data-testid="action-log">{text}</div>
+    <div data-testid="action-log">{text ?? 'Loading...'}</div>
   ),
 }))
 
@@ -117,6 +118,53 @@ const action = {
 describe('ProgressViewerTable', () => {
   beforeEach(() => {
     jest.clearAllMocks()
+    mockUseLog.mockReturnValue({ data: undefined })
+  })
+
+  it('keeps pending steps disabled when they display a failure', () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(true)
+    const target = action.targets![0]
+    const [failed, waiting] = target.steps!
+    const steps = [
+      { ...failed, status_reason_human_readable: 'Connection lost' },
+      {
+        ...waiting,
+        name: 'Waiting step',
+        status: SdkModels.ActionStatus.Pending,
+        status_human_readable: 'Pending',
+      },
+    ]
+    const { getByRole } = render(
+      <ProgressViewerTable
+        action={{ ...action, targets: [{ ...target, steps }] }}
+      />
+    )
+
+    const row = getByRole('row', { name: /Waiting step/ })
+    const step = within(row)
+    expect(step.getByText('Failed')).toBeInTheDocument()
+    expect(step.getByLabelText('Connection lost')).toBeInTheDocument()
+
+    fireEvent.click(row)
+    expect(
+      step.getByRole('button', { name: /LOG/, expanded: false })
+    ).toBeDisabled()
+  })
+
+  it('stops showing loading when the log request finishes with no output', () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(true)
+    mockUseLog.mockReturnValue({ isLoading: true })
+    const { getByTestId, rerender } = render(
+      <ProgressViewerTable action={action} />
+    )
+    expect(getByTestId('action-log')).toHaveTextContent('Loading...')
+
+    mockUseLog.mockReturnValue({
+      isLoading: false,
+      data: { step: { output: null } },
+    })
+    rerender(<ProgressViewerTable action={action} />)
+    expect(getByTestId('action-log')).toBeEmptyDOMElement()
   })
 
   it('initially expands every target row and disables its STEPS control', async () => {
@@ -198,7 +246,29 @@ describe('ProgressViewerTable', () => {
     expect(within(body).queryByText('Failed step')).toBeNull()
   })
 
-  it('initially expands a single-step LOG row and disables its control', async () => {
+  it('toggles a nested step log from the row or its LOG button', () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(false)
+    const { getByRole, getByText, getByTestId, queryByTestId } = render(
+      <ProgressViewerTable action={action} />
+    )
+
+    const server = within(getByRole('row', { name: /server-1/ }))
+    fireEvent.click(server.getByRole('button', { name: /STEPS/ }))
+    const step = within(getByRole('row', { name: /Completed step/ }))
+    fireEvent.click(getByText('Completed step'))
+    expect(mockUseLog).toHaveBeenCalledWith(1, 10, 2)
+    fireEvent.click(getByTestId('action-log'))
+    expect(
+      step.getByRole('button', { name: /LOG/, expanded: true })
+    ).toBeInTheDocument()
+
+    fireEvent.click(getByText('Completed step'))
+    expect(queryByTestId('action-log')).toBeNull()
+    fireEvent.click(step.getByRole('button', { name: /LOG/, expanded: false }))
+    expect(getByTestId('action-log')).toBeInTheDocument()
+  })
+
+  it('allows collapsing a single-step log that opens by default', async () => {
     mockShouldExpandLogsByDefault.mockReturnValue(true)
     const firstTarget = action.targets?.[0]
     const firstStep = firstTarget?.steps?.[0]
@@ -230,7 +300,10 @@ describe('ProgressViewerTable', () => {
     const body = container.querySelector('tbody') as HTMLElement
     const logButton = within(body).getByRole('button', { name: /LOG/ })
 
-    expect(logButton).toBeDisabled()
+    fireEvent.click(within(body).getByText('server-1'))
+    expect(within(body).getByTestId('action-log')).toBeInTheDocument()
+    fireEvent.click(logButton.closest('tr')!)
+    expect(within(body).queryByTestId('action-log')).toBeNull()
   })
 
   it('shows steps added after the action page is opened', async () => {

@@ -12,9 +12,11 @@ interface ActionLogViewerProps {
  * time; a shared selection would make the last LOG click cancel earlier ones.
  */
 function ActionLogViewer({ actionId, targetId, order }: ActionLogViewerProps) {
-  const { data } = useLog(actionId, targetId, order)
+  const { data, isLoading } = useLog(actionId, targetId, order)
 
-  return <LoggerUtils text={data?.step?.output ?? undefined} />
+  return (
+    <LoggerUtils text={isLoading ? undefined : (data?.step?.output ?? '')} />
+  )
 }
 
 export { ActionLogViewer }
