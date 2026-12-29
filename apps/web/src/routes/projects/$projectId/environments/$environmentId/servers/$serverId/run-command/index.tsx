@@ -1,4 +1,4 @@
-import { createFileRoute, useParams } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { FormLoading } from '@devopness/ui-react'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
@@ -25,16 +25,15 @@ export const Route = createFileRoute(
 
 function RouteComponent() {
   const { isLoaded } = useAuth()
-  const { projectId, environmentId, serverId } = useParams({
-    from: '/projects/$projectId/environments/$environmentId/servers/$serverId/run-command/',
-  })
+  const { projectId, environmentId, serverId } = Route.useParams()
 
   if (!isLoaded) return <FormLoading />
 
   return (
     <RunCommandForm
-      serverId={Number(serverId)}
-      resourceDetailsUrl={`/projects/${projectId}/environments/${environmentId}/servers/${serverId}`}
+      projectId={projectId}
+      environmentId={environmentId}
+      serverId={serverId}
     />
   )
 }

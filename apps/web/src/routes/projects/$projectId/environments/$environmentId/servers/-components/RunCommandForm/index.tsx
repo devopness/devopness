@@ -22,15 +22,21 @@ type RunCommandFormData = {
 }
 
 type RunCommandFormProps = {
-  serverId: number
-  resourceDetailsUrl: string
+  projectId: string | number
+  environmentId: string | number
+  serverId: string | number
 }
 
 // Only the devopness OS user is available until the API allows root commands.
 const RUN_AS_USER_OPTIONS = [{ label: 'devopness', value: 'devopness' }]
 
-function RunCommandForm({ serverId, resourceDetailsUrl }: RunCommandFormProps) {
+function RunCommandForm({
+  projectId,
+  environmentId,
+  serverId,
+}: RunCommandFormProps) {
   const navigate = useNavigate()
+  const resourceDetailsUrl = `/projects/${projectId}/environments/${environmentId}/servers/${serverId}`
   const { run, isMutating } = useRunCommandServer()
   const [error, setError] = useState<SdkExceptions.ErrorResponseData | null>(
     null
@@ -48,7 +54,7 @@ function RunCommandForm({ serverId, resourceDetailsUrl }: RunCommandFormProps) {
   const onSubmit: SubmitHandler<RunCommandFormData> = (data) => {
     setError(null)
     run(
-      serverId,
+      Number(serverId),
       {
         command: data.command.trim(),
         run_as_user: data.run_as_user?.value,
