@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import { ClerkProvider } from '@clerk/clerk-react'
 import { getColor } from '@devopness/ui-react'
+import logoImageUrl from 'src/assets/images/logo-devopness-primary.svg'
 import { BannerErrorBoundaryFallback } from 'src/components/Banners/BannerErrorBoundary'
 import { ClerkAuthHandler } from 'src/services/clerk/auth'
 import { ClerkOverrides } from 'src/styles/clerkOverride'
@@ -37,6 +38,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
               formFieldLabel: 'formFieldLabel',
               formButtonPrimary: 'formButtonPrimary',
               socialButtonsIconButton: 'socialButtons',
+              socialButtonsBlockButton: 'socialButtons',
               footerActionLink: 'footerPagesLink',
               alternativeMethodsBlockButton: 'alternativeMethodsBlockButton',
               formFieldInputShowPasswordButton:
@@ -45,7 +47,23 @@ export default function AuthProvider({ children }: AuthProviderProps) {
               footer: 'footer',
             },
             layout: {
+              logoImageUrl,
               socialButtonsVariant: 'blockButton',
+            },
+          }}
+          localization={{
+            socialButtonsBlockButton: 'Continue with {{provider|titleize}}',
+            socialButtonsBlockButtonManyInView:
+              'Continue with {{provider|titleize}}',
+            formFieldInputPlaceholder__username: 'your-name',
+            formFieldInputPlaceholder__emailAddress: 'you@company.com',
+            formFieldInputPlaceholder__password: '',
+            signIn: {
+              start: {
+                subtitle: 'Welcome back.',
+                actionText: 'New to Devopness?',
+                actionLink: 'Create an account',
+              },
             },
           }}
           publishableKey={PUBLISHABLE_KEY}

@@ -40,4 +40,8 @@ export const DrawerContainer = styled.main<{
   width: 100%;
   box-sizing: border-box;
   cursor: ${({ $active }) => ($active ? 'auto' : 'not-allowed')};
+
+  tr:has(button[data-log-toggle]:enabled) {
+    cursor: pointer;
+  }
 `

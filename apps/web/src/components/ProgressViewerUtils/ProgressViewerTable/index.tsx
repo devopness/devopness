@@ -1,4 +1,11 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type MouseEvent,
+} from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import {
   Button,
@@ -283,6 +290,19 @@ function Timer(
       formatDateTime={formatDateTime}
     />
   )
+}
+
+function handleEventClick({ target }: MouseEvent<HTMLElement>) {
+  if (
+    !(target instanceof Element) ||
+    target.closest('button, a, [role="button"]')
+  )
+    return
+
+  target
+    .closest('tr')
+    ?.querySelector<HTMLButtonElement>('button[data-log-toggle]:enabled')
+    ?.click()
 }
 
 function ProgressViewerTable({
@@ -589,7 +609,6 @@ function ProgressViewerTable({
             rowType,
             subRows,
             status,
-            order,
           }: TableRowOriginalProps<ProgressViewerTableData> = data.row.original
           const { Row, SubRow } = RowTypes
 
@@ -620,6 +639,8 @@ function ProgressViewerTable({
           } else if (showLogButton) {
             return (
               <Button
+                data-log-toggle
+                aria-expanded={data.row.getIsExpanded()}
                 type="button"
                 typeSize="medium"
                 icon={data.row.getIsExpanded() ? 'arrowUp' : 'arrowDown'}
@@ -627,9 +648,7 @@ function ProgressViewerTable({
                   event.stopPropagation()
                   toggleExpandedRow(data.row.id)
                 }}
-                disabled={
-                  !isActionStatusFinished(status.key) || rowIsExpandedDefault
-                }
+                disabled={!isActionStatusFinished(status.key)}
                 revertOrientation
               >
                 LOG
@@ -699,7 +718,10 @@ function ProgressViewerTable({
 
   return (
     <FlexContainer>
-      <DrawerContainer $active={hasRelatedActions}>
+      <DrawerContainer
+        $active={hasRelatedActions}
+        onClick={handleEventClick}
+      >
         <Table<ProgressViewerTableData>
           isLoading={!openedAction}
           loadingTableCells={loadingTableCells.progress_viewer_table}
