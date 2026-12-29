@@ -6,7 +6,6 @@ on:
       - opened
       - edited
       - synchronize
-  # Report required "Validate PR title" on merge queue runs; the job below is skipped because title was validated on the PR.
   merge_group:
 
 permissions: {}
@@ -14,6 +13,7 @@ permissions: {}
 jobs:
   validate_pr_title:
     name: Validate PR title
+    # Skipped on merge_group because the title was already validated on the pull request.
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'pull_request_target' && !contains('dependabot[bot],devopness-automations,github-actions[bot]', github.event.pull_request.user.login) }}
     permissions:
