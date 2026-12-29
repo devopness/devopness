@@ -38,12 +38,13 @@ Devopness creates the server in your cloud account using a credential in this en
 
 Use this when you want a new VM sized for this environment and managed from Devopness.
 
-| Provider                    | Guide                                                              |
-| --------------------------- | ------------------------------------------------------------------ |
-| Amazon Web Services (AWS)   | [Add an AWS server](/docs/servers/add-aws-server)                  |
-| Microsoft Azure             | [Add an Azure server](/docs/servers/add-azure-server)              |
-| DigitalOcean                | [Add a DigitalOcean server](/docs/servers/add-digitalocean-server) |
-| Google Cloud Platform (GCP) | [Add a GCP server](/docs/servers/add-gcp-server)                   |
+| Provider                    | Guide                                                                                                                                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Amazon Web Services (AWS)   | [Add an AWS server](/docs/servers/add-aws-server)                                                                                                                                                      |
+| Microsoft Azure             | [Add an Azure server](/docs/servers/add-azure-server)                                                                                                                                                  |
+| DigitalOcean                | [Add a DigitalOcean server](/docs/servers/add-digitalocean-server)                                                                                                                                     |
+| Google Cloud Platform (GCP) | [Add a GCP server](/docs/servers/add-gcp-server)                                                                                                                                                       |
+| Hetzner                     | [Add a Hetzner credential](/docs/credentials/add-hetzner-credential), then choose `Hetzner` as cloud provider on **ADD SERVER** (same flow as the other provider guides after you select the provider) |
 
 You need a matching [cloud provider credential](/docs/credentials/add-credential) before provisioning.
 Each provider guide links to the credential page when you still need one.
@@ -65,7 +66,7 @@ Try these prompts in Devopness MCP:
 
 - "List servers in the Production environment and tell me which are connected."
 - "I need a new server in Staging on AWS: what credential and steps do I need first?"
-- "Add an existing VPS at this IP to Development" (use the existing-server flow when MCP supports it, or follow the linked guide in the app)
+- "In project `acme-platform`, Development environment, connect an existing VPS at `203.0.113.10` on SSH port 22."
 
 ## Verify
 
