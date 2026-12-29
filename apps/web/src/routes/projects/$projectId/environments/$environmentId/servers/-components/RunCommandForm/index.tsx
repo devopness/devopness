@@ -3,7 +3,6 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import {
   Container,
   FormText,
-  Input,
   Label,
   MultiStepForm,
   Select,
@@ -126,13 +125,12 @@ function RunCommandForm({
           />
 
           <Label
-            value="Comment (optional)"
-            helpValue="Add a comment to explain why you ran this command."
+            value="Comment (Optional)"
+            helpValue="Optional comment to explain why this command is being triggered."
           />
-          <Input
+          <TextArea
             key="trigger_comment"
-            type="text"
-            placeholder="Checking disk space before the release"
+            placeholder="Example: Checking disk space before the release."
             error={formState.errors.trigger_comment}
             // Same react-hook-form binding; validation errors populate formState.errors.
             {...register('trigger_comment', {
