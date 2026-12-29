@@ -2,7 +2,7 @@
 "@devopness/sdk-python": patch
 ---
 
-Queue a non-interactive shell command on a server with `devopness.servers.run_command_server(server_id, server_run_command)` (sync and async), so callers can run one-off commands through a tracked Action instead of connecting over SSH. `ServerRunCommand` requires `command` (1–10,000 characters) and `run_as_user`; V1 accepts `run_as_user="devopness"` only, and `trigger_comment` is optional (up to 255 characters). The `204` response has no body, and `action_id` on `DevopnessResponse` carries the dispatched Action ID. `ActionType.RUN_COMMAND` (`"run_command"`) is also available when checking Action types.
+Run a non-interactive shell command on a server with `devopness.servers.run_command_server(server_id, server_run_command)` (sync and async). Pass `command` (required string), `run_as_user` (`"devopness"`), and optionally `trigger_comment`. The `204` response has no body; `action_id` on `DevopnessResponse` gives the new Action ID. `ActionType.RUN_COMMAND` (`"run_command"`) is available for Action type checks.
 
 ```py
 from devopness import DevopnessClient
@@ -21,5 +21,3 @@ response = devopness.servers.run_command_server(
 
 print(response.action_id)
 ```
-
-No action needed for existing callers; requests that omit `run_as_user` or send a value other than `"devopness"` return `422`.

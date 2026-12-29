@@ -2,7 +2,7 @@
 "@devopness/sdk-js": patch
 ---
 
-Queue a non-interactive shell command on a server with `devopness.servers.runCommandServer(serverId, serverRunCommand)`, so callers can run one-off commands through a tracked Action instead of connecting over SSH. `command` (1–10,000 characters) and `run_as_user` are required; V1 accepts `run_as_user: "devopness"` only, and `trigger_comment` is optional (up to 255 characters). The `204` response has no body, and `actionId` on `ApiResponse` carries the dispatched Action ID. `SdkModels.ActionType.RunCommand` (`"run_command"`) is also available when checking Action types.
+Run a non-interactive shell command on a server with `devopness.servers.runCommandServer(serverId, serverRunCommand)`. Pass `command` (required string), `run_as_user` (`"devopness"`), and optionally `trigger_comment`. The `204` response has no body; `actionId` on `ApiResponse` gives the new Action ID. `SdkModels.ActionType.RunCommand` (`"run_command"`) is available for Action type checks.
 
 ```ts
 import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";
@@ -17,5 +17,3 @@ const response = await devopness.servers.runCommandServer(serverId, {
 
 console.log(response.actionId);
 ```
-
-No action needed for existing callers; requests that omit `run_as_user` or send a value other than `"devopness"` return `422`.
