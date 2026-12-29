@@ -76,7 +76,9 @@ links:
 
 ## Grant required IAM roles to the service account
 
-:::info Why are these permissions required?
+:::info
+
+**Why are these permissions required?**
 
 Devopness requires these roles to fully manage your infrastructure lifecycle on GCP.  
 In addition to reading resources, it must be able to create, start, stop, and delete Compute Engine instances when provisioning or updating environments.

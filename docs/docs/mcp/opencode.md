@@ -52,7 +52,7 @@ MCP servers
 
 ## Use the MCP server
 
-In a OpenCode session, try a prompt such as:
+In an OpenCode session, try a prompt such as:
 
 - "List my Devopness projects"
 - "Show the servers in my production environment"
@@ -61,5 +61,5 @@ In a OpenCode session, try a prompt such as:
 ## Troubleshooting
 
 - **Server not connecting:** Ensure the `url` uses the `https://` prefix and the JSON syntax is valid.
-- **Authentication errors:** Closes the OpenCode session and run `opencode mcp auth`, and choose the `devopness` option to authenticate again.
+- **Authentication errors:** Close the OpenCode session and run `opencode mcp auth`, and choose the `devopness` option to authenticate again.
 - **Wrong credentials:** Run `opencode mcp logout` and choose the `devopness` option to remove your credentials and authenticate again.

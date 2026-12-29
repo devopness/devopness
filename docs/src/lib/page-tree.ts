@@ -7,6 +7,9 @@
 // sidebar renderer, and without it the same acronym bug would show up in both
 // places.
 
+import type { ReactNode } from "react";
+import { createElement } from "react";
+
 import type { Folder, Item, Node, Root, Separator } from "fumadocs-core/page-tree";
 import type { LoaderPlugin } from "fumadocs-core/source";
 
@@ -18,7 +21,7 @@ import type { LoaderPlugin } from "fumadocs-core/source";
  * as written in the source files.
  */
 function normalizeAcronymSpacing(value: string): string {
-  const words = value.split(" ");
+  const words = value.trim().split(/\s+/).filter(Boolean);
 
   const normalizedWords: string[] = [];
 
@@ -108,3 +111,47 @@ export const acronymSpacingPlugin: LoaderPlugin = {
     },
   },
 };
+
+/**
+ * Prefix generated API reference sidebar entries with their HTTP verb badge.
+ *
+ * The method comes from the OpenAPI page data rather than parsing the URL so
+ * that sidebar labels stay accurate even when operationIds change.
+ */
+export function createApiSidebarMethodBadgesPlugin(methodByRef: Map<string, string>): LoaderPlugin {
+  return {
+    name: "api-sidebar-method-badges",
+    transformPageTree: {
+      file(node) {
+        const ref = (node.$ref ?? "").replace(/^\//, "").replace(/\.mdx?$/, "");
+        const method = methodByRef.get(ref) ?? methodByRef.get(`(generated-openapi)/${ref}`);
+
+        if (typeof node.name !== "string") {
+          return node;
+        }
+
+        const label = normalizeAcronymSpacing(node.name);
+        if (!method) {
+          return { ...node, name: label };
+        }
+
+        const verb = method.toUpperCase();
+        const badge = createElement(
+          "span",
+          { className: `devopness-http-method devopness-method-${verb.toLowerCase()}` },
+          verb,
+        );
+
+        return {
+          ...node,
+          name: createElement(
+            "span",
+            { className: "devopness-sidebar-page" },
+            badge,
+            createElement("span", { className: "devopness-sidebar-title" }, label),
+          ) as ReactNode,
+        };
+      },
+    },
+  };
+}
