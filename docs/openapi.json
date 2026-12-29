@@ -9675,6 +9675,85 @@
         }
       }
     },
+    "/servers/{server_id}/run-command": {
+      "post": {
+        "summary": "Run a non-interactive command on a server",
+        "operationId": "runCommandServer",
+        "description": "",
+        "tags": [
+          "Servers"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/acceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/authHeader"
+          },
+          {
+            "$ref": "#/components/parameters/contentTypeHeader"
+          },
+          {
+            "in": "path",
+            "name": "server_id",
+            "description": "The ID of the server.",
+            "example": 123,
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "X-Devopness-Action-Id": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "The dispatched action ID of the resource"
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden/Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource was not found"
+          },
+          "422": {
+            "description": "Unprocessable Entity/Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "A JSON object containing the resource data",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServerRunCommand"
+              }
+            }
+          }
+        }
+      }
+    },
     "/servers/{server_id}/start": {
       "post": {
         "summary": "Start a previously stopped server",
@@ -16019,6 +16098,7 @@
           "remove",
           "restart",
           "rotate_key",
+          "run_command",
           "start",
           "stop"
         ],
@@ -24064,6 +24144,30 @@
           "status"
         ],
         "nullable": true
+      },
+      "ServerRunCommand": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "description": "Non-interactive shell command to run on the server. Must be at least 1 character. Must not be greater than 10000 characters.",
+            "example": "df -h",
+            "type": "string"
+          },
+          "run_as_user": {
+            "description": "OS user that runs the command.",
+            "example": "devopness",
+            "type": "string"
+          },
+          "trigger_comment": {
+            "description": "Optional comment provided when triggering this action. Must not be greater than 255 characters.",
+            "example": "Checking disk space before the release.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command",
+          "run_as_user"
+        ]
       },
       "ServerStatus": {
         "type": "string",
