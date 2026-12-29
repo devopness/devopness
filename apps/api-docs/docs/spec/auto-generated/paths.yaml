@@ -395,6 +395,9 @@
 '/servers/{server_id}/rotate-key':
   post:
     $ref: ./auto-generated/endpoints/rotate-key-server.yaml
+'/servers/{server_id}/run-command':
+  post:
+    $ref: ./auto-generated/endpoints/run-command-server.yaml
 '/servers/{server_id}/start':
   post:
     $ref: ./auto-generated/endpoints/start-server.yaml
