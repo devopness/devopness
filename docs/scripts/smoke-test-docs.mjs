@@ -102,6 +102,7 @@ async function main() {
   );
 
   await assertSeoArtifacts(publicRoot);
+  await assertLlmArtifacts(publicRoot);
 
   const server = createStaticServer(buildRoot);
   const port = await listen(server);
@@ -384,6 +385,93 @@ async function assertSeoArtifacts(publicRoot) {
       throw new Error("expected sitemap.xml in the built docs output");
     }
     throw error;
+  }
+}
+
+const llmExcludedUrlFragments = [
+  `${docsCanonicalPrefix}legal/`,
+  `${docsCanonicalPrefix}authoring-guidelines/`,
+];
+
+async function assertLlmArtifacts(publicRoot) {
+  const llmsPath = path.join(publicRoot, "llms.txt");
+  const llmsFullPath = path.join(publicRoot, "llms-full.txt");
+
+  for (const filePath of [llmsPath, llmsFullPath]) {
+    try {
+      await stat(filePath);
+    } catch (error) {
+      if (error && typeof error === "object" && error.code === "ENOENT") {
+        throw new Error(`expected ${path.basename(filePath)} in the built docs output`);
+      }
+      throw error;
+    }
+  }
+
+  const llms = await readFile(llmsPath, "utf8");
+  assertLlmTxtLinks(llms);
+
+  const llmsFull = await readFile(llmsFullPath, "utf8");
+  assertLlmFullPageUrls(llmsFull);
+}
+
+function assertLlmTxtLinks(llms) {
+  const linkPattern = /\[([^\]]*)\]\(([^)]+)\)/g;
+  let match;
+  let foundLink = false;
+
+  while ((match = linkPattern.exec(llms)) !== null) {
+    foundLink = true;
+    const href = match[2];
+    if (!href.startsWith(docsCanonicalPrefix)) {
+      throw new Error(`llms.txt link ${href} must be an absolute URL under ${docsCanonicalPrefix}`);
+    }
+    if (!href.endsWith("/")) {
+      throw new Error(`llms.txt link ${href} must end with a trailing slash`);
+    }
+    if (href.startsWith("/")) {
+      throw new Error(`llms.txt must not use root-relative links; found ${href}`);
+    }
+    for (const fragment of llmExcludedUrlFragments) {
+      if (href.startsWith(fragment)) {
+        throw new Error(`llms.txt must not link to excluded pages; found ${href}`);
+      }
+    }
+  }
+
+  if (!foundLink) {
+    throw new Error("llms.txt must list at least one documentation link");
+  }
+}
+
+function assertLlmFullPageUrls(llmsFull) {
+  const headerPattern = new RegExp(
+    `^# .+\\n\\n(${escapeRegExp(docsCanonicalPrefix)}[^\\n]+)\\n\\n`,
+    "gm",
+  );
+  let match;
+  let foundHeader = false;
+
+  while ((match = headerPattern.exec(llmsFull)) !== null) {
+    foundHeader = true;
+    const href = match[1];
+    if (!href.startsWith(docsCanonicalPrefix)) {
+      throw new Error(
+        `llms-full.txt page URL ${href} must be an absolute URL under ${docsCanonicalPrefix}`,
+      );
+    }
+    if (!href.endsWith("/")) {
+      throw new Error(`llms-full.txt page URL ${href} must end with a trailing slash`);
+    }
+    for (const fragment of llmExcludedUrlFragments) {
+      if (href.startsWith(fragment)) {
+        throw new Error(`llms-full.txt must not include excluded pages; found ${href}`);
+      }
+    }
+  }
+
+  if (!foundHeader) {
+    throw new Error("llms-full.txt must include a canonical URL under each page title");
   }
 }
 

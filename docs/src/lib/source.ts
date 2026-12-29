@@ -1,8 +1,11 @@
 import { loader, type InferPageType } from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
 import { docs } from "@/lib/collections";
+import { getCanonicalDocsPageUrl, isPageExcludedFromLlmExport } from "@/lib/llm-export";
 
 import { acronymSpacingPlugin } from "@/lib/page-tree";
+
+export { getCanonicalDocsPageUrl, isPageExcludedFromLlmExport } from "@/lib/llm-export";
 
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader({
@@ -30,6 +33,13 @@ export function getPageImage(page: InferPageType<typeof source>) {
 }
 
 /**
+ * Docs pages included in LLM export endpoints.
+ */
+export function getPagesForLlmExport() {
+  return source.getPages().filter((page) => !isPageExcludedFromLlmExport(page.slugs));
+}
+
+/**
  * Build the LLM text version of a docs page.
  *
  * The processed body is the best source for downstream tools, and the intro
@@ -38,6 +48,7 @@ export function getPageImage(page: InferPageType<typeof source>) {
 export async function getLLMText(page: InferPageType<typeof source>) {
   const processed = await page.data.getText("processed");
   const intro = page.data.intro ? `${page.data.intro}\n\n` : "";
+  const canonicalUrl = getCanonicalDocsPageUrl(page.url);
 
-  return `# ${page.data.title}\n\n${intro}${processed}`;
+  return `# ${page.data.title}\n\n${canonicalUrl}\n\n${intro}${processed}`;
 }
