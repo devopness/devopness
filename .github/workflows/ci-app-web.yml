@@ -5,6 +5,7 @@ on:
     types:
       - opened
       - synchronize
+  merge_group:
 
 permissions:
   contents: read
@@ -27,8 +28,8 @@ jobs:
             changes:
               - 'apps/web/**'
               - '.github/workflows/ci-app-web.yml'
-          base: ${{ github.event.pull_request.base.sha }}
-          ref: ${{ github.event.pull_request.head.sha }}
+          base: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          ref: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
 
   build:
     name: Build Web App
@@ -41,9 +42,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7 # Pinned for a consistent checkout implementation on fork PRs.
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.head_ref }}
-          persist-credentials: true
+          repository: ${{ github.event_name == 'merge_group' && github.repository || github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event_name == 'merge_group' && github.event.merge_group.head_sha || github.head_ref }}
+          persist-credentials: ${{ github.event_name != 'merge_group' }}
           fetch-depth: 0
 
       - name: Set up `.env`

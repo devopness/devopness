@@ -4,6 +4,7 @@ on:
     types:
       - opened
       - synchronize
+  merge_group:
 
 permissions:
   contents: read
@@ -29,6 +30,8 @@ jobs:
               - 'package.json'
               - 'package-lock.json'
               - 'packages/ui/react/**'
+          base: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          ref: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
 
   build:
     name: Build UI-React
@@ -44,9 +47,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.head_ref }}
-          persist-credentials: true
+          repository: ${{ github.event_name == 'merge_group' && github.repository || github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event_name == 'merge_group' && github.event.merge_group.head_sha || github.head_ref }}
+          persist-credentials: ${{ github.event_name != 'merge_group' }}
           fetch-depth: 0
 
       - name: Use node ${{ matrix.node }}
@@ -74,12 +77,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.head_ref }}
-          fetch-depth: 0
-
       - name: Fail if build did not succeed
         run: |
           if [ "${{ needs.build.result }}" = "failure" ] || [ "${{ needs.build.result }}" = "cancelled" ]; then
