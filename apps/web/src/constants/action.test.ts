@@ -110,7 +110,7 @@ describe('resolveResourceActions', () => {
   it('has no primary action when none of several actions is deploy', () => {
     expect(
       resolveResourceActions(
-        'networks',
+        'daemons',
         toSupportedOperations(['get_status', 'restart'])
       )
     ).toEqual({
@@ -119,6 +119,13 @@ describe('resolveResourceActions', () => {
         { label: 'Get Status', name: 'get-status' },
         { label: 'Restart', name: 'restart' },
       ],
+    })
+  })
+
+  it('has no actions while the supported operations are unknown', () => {
+    expect(resolveResourceActions('servers', undefined)).toEqual({
+      primaryAction: undefined,
+      menuActions: undefined,
     })
   })
 
