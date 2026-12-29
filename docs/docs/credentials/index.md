@@ -12,7 +12,7 @@ links:
   featured:
 ---
 
-A **credential** stores access for one provider account in a single environment, so Devopness can provision cloud servers, reach git repositories, and run deploys without sharing personal passwords across the team.
+A **credential** stores access for one provider account in your organization. Link it to an environment so Devopness can provision cloud servers, reach git repositories, and run deploys without sharing personal passwords across the team.
 
 Examples: an AWS access key for Production EC2, a GitHub token that can clone `acme/api`, or a DigitalOcean token for Staging Droplets.
 
@@ -21,12 +21,12 @@ Examples: an AWS access key for Production EC2, a GitHub token that can clone `a
 - **Environment:** separate infrastructure setup inside a project (own servers, applications, credentials, and pipelines)
 - **Cloud provider credential:** lets Devopness create and manage servers on that cloud in this environment
 - **Source provider credential:** lets Devopness read your git repositories when you add or deploy applications
-- **Credential scope:** each credential belongs to one environment; add it again in another environment if both need the same provider
+- **Credential scope:** credentials belong to the organization; link each one to every environment that should use that provider account
 
 ## About
 
-- Credentials are environment-scoped, not organization-wide
-- You can add more than one credential per provider when different teams or accounts need separate access
+- Credentials are created in the organization and linked to environments ([list credentials](/docs/credentials/list-credentials) shows which are linked in each environment)
+- You can link one organization credential to multiple environments, or add separate credentials when cloud accounts or git identities must stay isolated
 - Cloud credentials are required before you [provision a server](/docs/servers/add-server) on that provider
 - Source credentials are required when Devopness must clone a private repository for an application
 
@@ -39,7 +39,7 @@ Examples: an AWS access key for Production EC2, a GitHub token that can clone `a
 ## Why this exists
 
 Deploy and provision actions need trusted provider access.
-Credentials keep that access in Devopness per environment so the right project uses the right cloud account and git identity.
+Credentials keep one automation account in Devopness, linked only to the environments that should use it.
 
 ## Relationship to other concepts
 
@@ -62,8 +62,8 @@ Each add page explains what token or key to create on the provider side.
 
 ## Practical example
 
-A team adds `acme-github` in Production so Devopness can deploy private repos.
-They add `acme-aws-prod` for EC2 provisioning and a separate `acme-aws-dev` credential in Development so test instances never use production cloud keys.
+A team creates `acme-github` once and links it to Production and Staging so Devopness can deploy private repos in both environments.
+They use `acme-aws-prod` linked only to Production and `acme-aws-dev` linked only to Development so test instances never use production cloud keys.
 
 ## First path in this section
 
