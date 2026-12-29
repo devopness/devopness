@@ -65,7 +65,7 @@ function RunCommandForm({
     run(
       Number(serverId),
       {
-        command: data.command.trim(),
+        command: data.command,
         run_as_user: data.run_as_user?.value,
         trigger_comment: data.trigger_comment?.trim() || undefined,
       },
@@ -82,7 +82,7 @@ function RunCommandForm({
         <>
           <FormText
             title="Run a command on this server"
-            subTitle="The command runs non-interactively. Output appears in the action log."
+            subTitle="The command runs non-interactively."
           />
 
           <Label
@@ -93,11 +93,13 @@ function RunCommandForm({
             key="command"
             placeholder="df -h"
             error={formState.errors.command}
+            // register() binds the field's input props (name, onChange, onBlur, ref)
+            // to react-hook-form and runs these rules before MultiStepForm submits.
             {...register('command', {
               required: 'Enter a command to run',
               maxLength: {
                 value: MAX_COMMAND_LENGTH,
-                message: `Use at most ${MAX_COMMAND_LENGTH} characters`,
+                message: `Must not be greater than ${MAX_COMMAND_LENGTH} characters`,
               },
               validate: (value) =>
                 value.trim().length > 0 || 'Enter a command to run',
@@ -132,10 +134,11 @@ function RunCommandForm({
             type="text"
             placeholder="Checking disk space before the release"
             error={formState.errors.trigger_comment}
+            // Same react-hook-form binding; validation errors populate formState.errors.
             {...register('trigger_comment', {
               maxLength: {
                 value: MAX_TRIGGER_COMMENT_LENGTH,
-                message: `Use at most ${MAX_TRIGGER_COMMENT_LENGTH} characters`,
+                message: `Must not be greater than ${MAX_TRIGGER_COMMENT_LENGTH} characters`,
               },
             })}
           />
