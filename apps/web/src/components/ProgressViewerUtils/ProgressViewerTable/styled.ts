@@ -1,7 +1,5 @@
 import styled from 'styled-components'
 
-import type { DrawerContainerProps } from './ProgressViewerDrawer'
-
 interface IconContentProps {
   icon?: string
   revertOrientation?: boolean
@@ -34,14 +32,11 @@ export const FlexContainer = styled.div`
   }
 `
 
-export const DrawerContainer = styled.main<{
-  $active?: DrawerContainerProps['active']
-}>`
+export const DrawerContainer = styled.main`
   width: 100%;
   box-sizing: border-box;
-  cursor: ${({ $active }) => ($active ? 'auto' : 'not-allowed')};
 
-  tr:has(button[data-log-toggle]:enabled) {
+  tr:has(button[data-row-toggle]:enabled) {
     cursor: pointer;
   }
 `

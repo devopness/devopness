@@ -232,18 +232,56 @@ describe('ProgressViewerTable', () => {
     })
   })
 
-  it('does not expand a target row when clicking the row itself', () => {
+  it('toggles steps for the clicked server and ignores clicks on its link', () => {
     mockShouldExpandLogsByDefault.mockReturnValue(false)
-    const { container } = render(<ProgressViewerTable action={action} />)
+    const { getByRole, getByText, queryByText } = render(
+      <ProgressViewerTable action={action} />
+    )
 
-    const body = container.querySelector('tbody') as HTMLElement
-    const firstTargetRow = within(body)
-      .getByText('server-1')
-      .closest('tr') as HTMLElement
+    const row = getByRole('row', { name: /server-1/ })
+    const server = within(row)
+    expect(row).toHaveStyle({ cursor: 'pointer' })
 
-    fireEvent.click(firstTargetRow)
+    fireEvent.click(server.getByText('server-1'))
+    expect(queryByText('Failed step')).toBeNull()
 
-    expect(within(body).queryByText('Failed step')).toBeNull()
+    fireEvent.click(server.getByText('Completed'))
+    expect(getByText('Failed step')).toBeInTheDocument()
+    expect(queryByText('Second target step')).toBeNull()
+    expect(
+      server.getByRole('button', { name: /STEPS/, expanded: true })
+    ).toBeEnabled()
+
+    fireEvent.click(row)
+    expect(queryByText('Failed step')).toBeNull()
+  })
+
+  it('keeps a pending server collapsed when its row is clicked', () => {
+    mockShouldExpandLogsByDefault.mockReturnValue(false)
+    const [first, second] = action.targets!
+    const targets = [
+      {
+        ...first,
+        status: SdkModels.ActionStatus.Pending,
+        status_human_readable: 'Pending',
+      },
+      second,
+    ]
+    const { getByRole, queryByText } = render(
+      <ProgressViewerTable action={{ ...action, targets }} />
+    )
+
+    const row = getByRole('row', { name: /server-1/ })
+    fireEvent.click(row)
+    expect(queryByText('Failed step')).toBeNull()
+    expect(
+      within(row).getByRole('button', { name: /STEPS/, expanded: false })
+    ).toBeDisabled()
+    expect(row).not.toHaveStyle({ cursor: 'pointer' })
+    expect(row).not.toHaveStyle({ cursor: 'not-allowed' })
+
+    // JSDOM omits the inherited cursor from the row's computed style.
+    expect(getByRole('main')).not.toHaveStyle({ cursor: 'not-allowed' })
   })
 
   it('toggles a nested step log from the row or its LOG button', () => {
