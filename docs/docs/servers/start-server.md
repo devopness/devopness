@@ -11,6 +11,8 @@ links:
     featured:
 ---
 
+On AWS and GCP, the server's public IP address can change when it starts. See [Stop a Server](/docs/servers/stop-server) for what to do.
+
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Servers` card
 1. Click the `View` in the `Servers` card to see a list of existing `Servers`
