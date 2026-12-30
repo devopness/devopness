@@ -17,70 +17,80 @@ required_permissions:
   - server:create
 ---
 
-Pick how you want to put a server in this environment: provision a new VM on a cloud provider, or connect a machine you already control.
+Devopness can create a new server in your own cloud account or connect one you already have. Either way, it sets up the server and adds it to your environment.
 
 ## Goal
 
-Choose the right add-server flow before you open provider-specific forms.
+Get a server that's set up and ready for your apps, databases, background workers and scheduled jobs.
 
 ## Prerequisites
 
-- You are in the correct project and environment
-- Permission to create servers in this environment (`server:create`)
+- A project and an environment for the server
+- Permission to create servers in that environment (`server:create`)
 
 ## What you need
 
-Answer one question: **who creates the machine?**
+Choose whether to create a new server or connect one you already have.
 
-### Provision on a cloud provider
+### Create a new server
 
-Devopness creates the server in your cloud account using a credential in this environment.
+Choose this if you want Devopness to create the server for you. You pick the region, size and Linux version, and Devopness creates the server in your cloud account.
 
-Use this when you want a new VM sized for this environment and managed from Devopness.
+You need a [cloud provider credential](/docs/credentials/add-credential) for the provider you choose.
 
-| Provider                    | Guide                                                                                                                                                                                                  |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Amazon Web Services (AWS)   | [Add an AWS server](/docs/servers/add-aws-server)                                                                                                                                                      |
-| Microsoft Azure             | [Add an Azure server](/docs/servers/add-azure-server)                                                                                                                                                  |
-| DigitalOcean                | [Add a DigitalOcean server](/docs/servers/add-digitalocean-server)                                                                                                                                     |
-| Google Cloud Platform (GCP) | [Add a GCP server](/docs/servers/add-gcp-server)                                                                                                                                                       |
-| Hetzner                     | [Add a Hetzner credential](/docs/credentials/add-hetzner-credential), then choose `Hetzner` as cloud provider on **ADD SERVER** (same flow as the other provider guides after you select the provider) |
+| Provider                    | Guide                                                                |
+| --------------------------- | -------------------------------------------------------------------- |
+| Amazon Web Services (AWS)   | [Add an AWS server](/docs/servers/add-aws-server)                    |
+| Microsoft Azure             | [Add an Azure server](/docs/servers/add-azure-server)                |
+| DigitalOcean                | [Add a DigitalOcean server](/docs/servers/add-digitalocean-server)   |
+| Google Cloud Platform (GCP) | [Add a GCP server](/docs/servers/add-gcp-server)                     |
+| Hetzner                     | [Add a Hetzner credential](/docs/credentials/add-hetzner-credential) |
 
-You need a matching [cloud provider credential](/docs/credentials/add-credential) before provisioning.
-Each provider guide links to the credential page when you still need one.
+For Hetzner, add the credential, then click **ADD SERVER** and choose `Hetzner` as the cloud provider. The rest of the steps are the same as in the other guides.
 
-### Connect an existing server (VPS / self-hosted)
+### Connect an existing server
 
-Devopness connects to a server that already has a public IP and allows SSH.
+Choose this if you already have a server, such as a VPS from another provider. In Devopness, this option is called `VPS/Self Hosted`.
 
-Use this when the machine lives outside Devopness provisioning, or you rent a VPS from any host.
+You need:
 
-- [Add an existing server](/docs/servers/add-existing-server)
+- The server's public IP address
+- The SSH port
+- `root` access to the server, to run the connect command
 
-That guide warns that connecting a server already used in production can replace its existing configuration during setup.
-Read it before you point Devopness at a live machine.
+:::warning
+
+During setup, Devopness creates a `devopness` user on the server and updates common software packages. These changes can affect what's already running, so we don't recommend connecting a server that's used in production.
+
+:::
+
+Follow [Add an existing server](/docs/servers/add-existing-server).
 
 ## Using Devopness MCP
 
-Try these prompts in Devopness MCP:
+Try these examples in Devopness MCP:
 
-- "List servers in the Production environment and tell me which are connected."
-- "In project `acme-platform`, Staging environment, create a cloud server on AWS using credential `acme-aws-staging`."
+- "Create a server on AWS in the Staging environment of project `acme-platform`, using the credential `acme-aws-staging`."
+- "List the servers in the Production environment of project `acme-platform`."
+
+## After you save
+
+Devopness creates the server if it's new, sets it up, and adds it to your environment. For an existing server, setup starts after you run the connect command.
+
+You can follow the progress in the [server logs](/docs/servers/check-server-provision-logs).
 
 ## Verify
 
-You picked the right path when:
-
-- **Cloud:** you opened the guide for the provider that hosts the VM, and a credential for that provider exists in this environment
-- **Existing:** you have the public IP, SSH port, and root access ready for the connect command in the existing-server guide
+You're done when the `Configure` action (`server:configure`) shows `Completed` in the [server logs](/docs/servers/check-server-provision-logs) and the server's status is `running` in your [server list](/docs/servers/list-servers).
 
 ## Common issues
 
-- **No credential listed for a cloud provider:** [add a credential](/docs/credentials/add-credential) for that provider in this environment first
-- **Unsure between cloud and existing:** provision on cloud when Devopness should create the VM; use existing when the machine is already running elsewhere
+- **No credential to choose for your cloud provider:** [add a credential](/docs/credentials/add-credential) for that provider in your environment
+- **`Error establishing a SSH connection to server`:** check the IP address and SSH port, and make sure the server allows SSH connections from outside
+- **Setup fails:** open the [server logs](/docs/servers/check-server-provision-logs) to see which step failed
 
 ## What to do next
 
-- After cloud provision: [check server provision logs](/docs/servers/check-server-provision-logs)
-- After any server is connected: [add an application](/docs/applications/add-application), then [deploy](/docs/applications/deploy-application)
-- To inspect hosts in the environment: [list servers](/docs/servers/list-servers)
+- [Add an application](/docs/applications/add-application) and [deploy it](/docs/applications/deploy-application)
+- [Add a service](/docs/services/add-service), such as a database
+- If Devopness created the server, read [how to manage it in Devopness](/docs/servers#manage-provisioned-servers-in-devopness)
