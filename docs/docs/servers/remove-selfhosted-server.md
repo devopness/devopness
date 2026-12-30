@@ -18,6 +18,10 @@ Remove an existing server (`VPS/Self Hosted`) that you connected to Devopness. D
 
 Remove an existing server from Devopness, without deleting the server or its data.
 
+## What you need
+
+- A server you connected as `VPS/Self Hosted` in your environment
+
 :::note
 
 Removing the server from Devopness doesn't delete the server or its data. The software Devopness installed, your applications and your data stay on the server.
