@@ -8,7 +8,7 @@
     "lint": "vp check",
     "lint:fix": "vp check --fix",
     "permissions:sync": "cp ../apps/api-docs/docs/spec/auto-generated/permissions.json src/_data/static_permissions.json && vp check --fix src/_data/static_permissions.json",
-    "test": "vitest run src/lib",
+    "test": "vitest run src/lib src/utils",
     "start": "next start",
     "smoke:docs": "node scripts/smoke-test-docs.mjs"
   },
