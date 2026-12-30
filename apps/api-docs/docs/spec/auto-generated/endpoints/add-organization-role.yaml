@@ -46,3 +46,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/RoleOrganizationCreate'
+x-devopness-permissions:
+  - 'role:create'
+  - 'role:read'

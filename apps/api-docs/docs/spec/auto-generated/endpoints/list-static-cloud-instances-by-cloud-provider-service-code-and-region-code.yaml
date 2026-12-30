@@ -39,3 +39,4 @@ responses:
       application/json:
         schema:
           $ref: '#/components/schemas/CloudInstanceList'
+x-devopness-permissions: []

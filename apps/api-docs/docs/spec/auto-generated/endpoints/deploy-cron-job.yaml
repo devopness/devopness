@@ -50,3 +50,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/CronJobDeploy'
+x-devopness-permissions:
+  - 'cronjob:deploy'
+  - 'cronjob:read'

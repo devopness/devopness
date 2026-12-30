@@ -37,3 +37,4 @@ requestBody:
       schema:
         $ref: '#/components/schemas/UserRefreshToken'
 deprecated: true
+x-devopness-permissions: []

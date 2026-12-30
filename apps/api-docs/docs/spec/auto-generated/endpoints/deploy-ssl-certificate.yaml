@@ -50,3 +50,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/SslCertificateDeploy'
+x-devopness-permissions:
+  - 'ssl-certificate:deploy'
+  - 'ssl-certificate:read'

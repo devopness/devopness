@@ -48,3 +48,6 @@ requestBody:
       schema:
         $ref: '#/components/schemas/VariableServiceCreate'
 deprecated: true
+x-devopness-permissions:
+  - 'service:read'
+  - 'service:update'

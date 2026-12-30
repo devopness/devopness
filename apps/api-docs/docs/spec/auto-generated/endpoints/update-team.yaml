@@ -43,3 +43,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/TeamUpdate'
+x-devopness-permissions:
+  - 'team:read'
+  - 'team:update'

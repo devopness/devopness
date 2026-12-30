@@ -38,3 +38,4 @@ responses:
           $ref: '#/components/schemas/ApiToken'
   404:
     description: 'The specified resource was not found'
+x-devopness-permissions: []

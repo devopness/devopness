@@ -51,3 +51,4 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/ApiTokenProjectRotate'
+x-devopness-permissions: []

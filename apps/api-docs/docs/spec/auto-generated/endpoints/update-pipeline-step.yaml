@@ -52,3 +52,5 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/StepPipelineUpdate'
+x-devopness-permissions:
+  - '{resource_type}:update'

@@ -47,3 +47,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/CronJobEnvironmentCreate'
+x-devopness-permissions:
+  - 'cronjob:create'
+  - 'cronjob:read'

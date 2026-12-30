@@ -46,3 +46,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/ProjectOrganizationCreate'
+x-devopness-permissions:
+  - 'project:create'
+  - 'project:read'

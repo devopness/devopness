@@ -41,3 +41,5 @@ responses:
       application/json:
         schema:
           $ref: '#/components/schemas/ApiError'
+x-devopness-permissions:
+  - 'hook:read'

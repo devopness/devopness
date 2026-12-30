@@ -45,3 +45,5 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/PipelineUpdate'
+x-devopness-permissions:
+  - '{resource_type}:update'

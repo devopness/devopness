@@ -45,3 +45,8 @@ responses:
       application/json:
         schema:
           $ref: '#/components/schemas/ApiError'
+x-devopness-permissions:
+  - 'team:delete_membership'
+  - 'team:read'
+  - 'team:read_membership'
+  - 'team:update'

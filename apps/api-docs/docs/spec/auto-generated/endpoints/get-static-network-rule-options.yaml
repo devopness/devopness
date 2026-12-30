@@ -19,3 +19,4 @@ responses:
       application/json:
         schema:
           $ref: '#/components/schemas/NetworkRuleOptions'
+x-devopness-permissions: []

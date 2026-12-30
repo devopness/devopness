@@ -43,3 +43,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/NetworkRuleUpdate'
+x-devopness-permissions:
+  - 'network-rule:read'
+  - 'network-rule:update'
