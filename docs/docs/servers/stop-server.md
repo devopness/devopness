@@ -10,38 +10,42 @@ links:
   featured:
 ---
 
-Stop a running server so Devopness shuts down the cloud instance and workloads on it stay down until you start the server again.
+Stop a running server at your cloud provider. It stays off until you [start it again](/docs/servers/start-server).
+
+## Goal
+
+Turn off a server without deleting it, so you can start it again later.
 
 :::note
 
-Any applications or daemons on this server will stop working as a consequence of the server being stopped.
+Applications and daemons on the server stop working while the server is stopped.
 
 :::
 
 :::warning
 
-Your server's public IP address will be updated the next time the server is started, unless you have a static IP address set configured for the selected instance on your cloud provider. That means that if your server does not have a static IP address associated to it, the next time this server is started all domains that point to this server's old IP address will need to be updated to point to the server's new IP address.
+The server's public IP address changes the next time you start it, unless it has a static IP address at your cloud provider. If the address changes, update every domain that points to the old one.
 
 :::
 
-1. On Devopness, navigate to a project then select an environment
-1. Find the `Servers` card
-1. Click the `View` in the `Servers` card to see a list of existing `Servers`
-1. In the list of servers, find the server you want to stop and click the `NAME` of the server
-1. On the upper-right corner of the server details view click `MORE ACTIONS`
-1. Use the drop-down menu to choose `Stop`
-1. Wait for the `server:stop` action to be completed
-1. Follow the guide [/docs/servers/get-server-status]
-   > The server status will be "stopped"
+## Steps
+
+1. In Devopness, open your project and select your environment
+1. On the `Servers` card, click `View`
+1. Click the name of the server you want to stop
+1. Click `MORE ACTIONS` and choose `Stop`
+1. Wait for the `server:stop` action to finish
 
 ## Using Devopness MCP
 
-Try these prompts in Devopness MCP:
+Try this example in Devopness MCP:
 
-- "Stop server `api-01` in the Production environment."
+- "Stop server `api-01` in the Staging environment of project `acme-platform`."
 
 ## Verify
 
-You're done when the `server:stop` action completes and [Get Status](/docs/servers/get-server-status) reports the server status as `"stopped"`.
+You're done when the `server:stop` action is complete and [Get Status](/docs/servers/get-server-status) shows the server as stopped.
 
-If Stop fails because the instance cannot be found, see [Common issues](/docs/servers/get-server-status#common-issues) on Get a Server's Status.
+## Common issues
+
+- **Stop fails with `Could not find instance`:** Devopness can't find the server at your cloud provider. Someone may have deleted the server in the provider's console. See [Manage servers in Devopness](/docs/servers#manage-provisioned-servers-in-devopness).

@@ -12,80 +12,87 @@ links:
   featured:
 ---
 
-A **server** is Linux compute in your environment. Devopness creates servers in your own cloud account or connects machines you already have, configures Linux, and lets you run applications, services, daemons, and cron jobs on them and manage them from the web app, API, or MCP.
+A **server** is where your apps, databases and background jobs run. Devopness sets it up for you, and you manage it from the web app, the API or an AI agent.
 
-Examples: an EC2 instance in AWS, a Droplet on DigitalOcean, or a VPS you already rent from another host.
+Examples: an EC2 instance on AWS, a Droplet on DigitalOcean, or a VPS you already rent from another provider.
 
 ## Think of it like this
 
-- **Environment:** separate infrastructure inside a project (its own servers, applications, and credentials)
-- **Server:** compute that lives in one environment and receives releases and configuration from Devopness
-- **Application:** code Devopness builds and deploys; on first deploy, Devopness links a server automatically when one is needed
-- **Credential:** access Devopness uses to provision cloud servers or pull from your git host
+- **Environment:** a separate setup inside a project, such as Development or Production, with its own servers and applications
+- **Server:** where your code runs inside an environment. Devopness deploys your apps to it and applies your settings
+- **Application:** the code Devopness builds and deploys to a server
+- **Credential:** the access Devopness uses to create servers in your cloud account or read your Git repositories
 
 ## About
 
-- Servers belong to one environment only
-- You can let Devopness provision a new server on a supported cloud provider, or connect a server you already manage (`VPS/Self Hosted`)
-- Cloud provisioning needs a matching [cloud provider credential](/docs/credentials/add-credential) in the same environment
-- After a server is connected, you use it for deploys, daemons, cron jobs, virtual hosts, and other environment actions that need a target machine
+- Each server belongs to one environment
+- Devopness can create a new server in your cloud account, or connect a server you already have (`VPS/Self Hosted`)
+- To create a new server, you need a [cloud provider credential](/docs/credentials/add-credential) in the same environment
+- You can run applications, services such as databases, daemons (background workers) and cron jobs (scheduled jobs) on a server, and point domains to it with virtual hosts
 
 ## Who this is for
 
-- Developers who deploy to their own VMs or cloud instances
-- Operators who provision infrastructure per environment
-- Teams automating deploys through the API or MCP
+- Developers and founders who run apps on their own servers
+- Teams that keep separate servers for each environment
+- Teams that manage servers through the API or an AI agent
 
 ## Why this exists
 
-You need Linux servers to host applications, databases, background workers, and scheduled jobs in each environment.
-Devopness provisions or connects those servers, configures them for you, and keeps them available for deploys, daemons, cron jobs, virtual hosts, and other actions you run through Devopness.
+Setting up a server by hand takes time and DevOps knowledge.
+Devopness creates or connects the server, sets it up, and lets you manage it in one place.
 
 ## Relationship to other concepts
 
-- **[Environments](/docs/environments)** isolate servers: production servers are not shared with development unless you create them in both places
-- **[Applications](/docs/applications)** deploy to servers; on first deploy, Devopness links a server automatically when one is needed
-- **[Credentials](/docs/credentials)** let Devopness provision on AWS, Azure, GCP, DigitalOcean, or Hetzner, and clone from git hosts
-- **[Pipelines](/docs/pipelines)** define the steps Devopness runs on the server during deploy and related operations
+- **[Environments](/docs/environments)** keep servers apart, so a server in Production isn't shared with Development
+- **[Applications](/docs/applications)** run on servers. On the first deploy, Devopness links a server automatically when one is needed
+- **[Credentials](/docs/credentials)** let Devopness create servers on AWS, Azure, GCP, DigitalOcean or Hetzner
+- **[Pipelines](/docs/pipelines)** are the steps Devopness runs to deploy to a server or change it
 
 ## Practical example
 
-A team runs `Production` on three servers in AWS: two app nodes and one smaller server for background jobs.
-They add an AWS credential, provision each server through Devopness, deploy `acme/api` and `acme/worker`, and use [SSH into server](/docs/servers/ssh-into-server) when they need a shell on a host.
+A team runs `Production` on three AWS servers: two for their app and a smaller one for background jobs.
+They add an AWS credential, create each server in Devopness, and deploy `acme/api` and `acme/worker`. When they need a terminal on a server, they [connect with SSH](/docs/servers/ssh-into-server).
 
-For `Development`, they connect one existing VPS with [add an existing server](/docs/servers/add-existing-server) instead of provisioning new cloud VMs.
+For `Development`, they [connect an existing VPS](/docs/servers/add-existing-server) instead of creating a new server.
 
 ## First path in this section
 
-1. Add a [credential](/docs/credentials/add-credential) for your cloud or git provider when you still need one
-2. [Add a server](/docs/servers/add-server): provision on a cloud provider or connect an existing machine
-3. [List servers](/docs/servers/list-servers) to see which servers are in your environment and their IP details
-4. [Add an application](/docs/applications/add-application) and [deploy](/docs/applications/deploy-application)
+1. Add a [credential](/docs/credentials/add-credential) for your cloud provider, if Devopness will create the server
+2. [Add a server](/docs/servers/add-server): create a new one or connect one you already have
+3. [List servers](/docs/servers/list-servers) to see the servers in your environment and their IP addresses
+4. [Add an application](/docs/applications/add-application) and [deploy it](/docs/applications/deploy-application)
 
 ## Manage provisioned servers in Devopness
 
-When Devopness provisions a server on AWS, Azure, GCP, DigitalOcean, or Hetzner, manage that machine in Devopness: start, stop, restart, and remove it. Devopness checks the server's state with the cloud provider when a server action runs (for example [Get a Server's Status](/docs/servers/get-server-status)), so it does not immediately know about changes made in the provider console. If someone deletes the VM in the provider console, Devopness can still list the server and offer actions such as Stop, and the action then fails. You can still open the VM in your cloud provider console; the add-server guides for [AWS](/docs/servers/add-aws-server), [Azure](/docs/servers/add-azure-server), [GCP](/docs/servers/add-gcp-server), and [DigitalOcean](/docs/servers/add-digitalocean-server) describe how.
+A provisioned server is one Devopness created in your cloud account. Start, stop, restart and delete it in Devopness, not in your cloud provider's console.
 
-To retire a provisioned server, use [Delete a Server provisioned by Devopness](/docs/servers/delete-cloudprovider-server) in Devopness. Don't delete the VM in the cloud provider console and leave the server record in Devopness.
+Devopness checks a server's state with your cloud provider when you run an action on it, such as [Get Status](/docs/servers/get-server-status). It doesn't find out right away about changes made in the provider's console.
 
-### Recognize provisioned servers in the cloud console
+For example, if someone deletes the server in the provider's console, Devopness can still show it and offer actions like Stop. When you try one of those actions, it fails.
 
-Devopness tags or labels the server VM when it provisions it:
+You can still look at the server in your provider's console. The guides for [AWS](/docs/servers/add-aws-server), [Azure](/docs/servers/add-azure-server), [GCP](/docs/servers/add-gcp-server) and [DigitalOcean](/docs/servers/add-digitalocean-server) show where to find it.
 
-- `managed_by`: marks the server as managed by Devopness
-- `devopness_project_id`: project ID
-- `devopness_environment_id`: environment ID
-- `devopness_resource_id`: server ID
+When you no longer need a server, [delete it in Devopness](/docs/servers/delete-cloudprovider-server).
 
-| Provider     | Where to look             | `managed_by`            |
-| ------------ | ------------------------- | ----------------------- |
-| AWS          | Tags                      | `managed_by: Devopness` |
-| Azure        | Tags                      | same as AWS             |
-| Hetzner      | Labels                    | same as AWS             |
-| GCP          | Labels (not network tags) | `managed_by: devopness` |
-| DigitalOcean | Tags                      | `managed_by_Devopness`  |
+### Find Devopness servers in your cloud console
 
-On DigitalOcean, tags join each key and value with an underscore, for example `devopness_project_id_<id>`.
+When Devopness creates a server, it adds these tags to it. Some providers call them labels.
+
+- `managed_by`: shows that Devopness manages the server
+- `devopness_project_id`: the ID of the project
+- `devopness_environment_id`: the ID of the environment
+- `devopness_resource_id`: the ID of the server
+
+| Provider     | Where to look             | What you'll see         | What gets tagged                                                |
+| ------------ | ------------------------- | ----------------------- | --------------------------------------------------------------- |
+| AWS          | Tags                      | `managed_by: Devopness` | Server and security group                                       |
+| Azure        | Tags                      | `managed_by: Devopness` | Server, public IP address, security group and network interface |
+| DigitalOcean | Tags                      | `managed_by_Devopness`  | Server only                                                     |
+| GCP          | Labels (not network tags) | `managed_by: devopness` | Server only                                                     |
+| Hetzner      | Labels                    | `managed_by: Devopness` | Server and firewall                                             |
+
+- On AWS, the security group has `devopness_server_id` instead of `devopness_resource_id`
+- On DigitalOcean, each tag joins the name and value with an underscore, such as `devopness_project_id_<id>`
 
 ## Start here
 

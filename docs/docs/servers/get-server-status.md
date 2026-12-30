@@ -10,26 +10,31 @@ links:
   featured:
 ---
 
-For a server provisioned by Devopness, Get Status asks the cloud provider for the server's current state so you can confirm what is running there. Use it when you suspect something changed outside Devopness, such as someone stopping or deleting the VM in the provider console.
+Check whether a server Devopness created is running or stopped. Devopness asks your cloud provider for the server's current status. Use it to confirm that a server started or stopped, or when you think someone changed it in your provider's console.
 
-1. On Devopness, navigate to a project then select an environment
-1. Find the `Servers` card
-1. Click the `View` in the `Servers` card to see a list of existing `Servers`
-1. In the list of servers, find the server you want to inspect and click the `NAME` of the server
-1. On the upper-right corner of the server details view click `GET STATUS`
-1. Wait for the `server:get-status` action to be completed
-1. Check the action logs to see the server's current status
+## Goal
+
+Find out the current status of a server at your cloud provider.
+
+## Steps
+
+1. In Devopness, open your project and select your environment
+1. On the `Servers` card, click `View`
+1. Click the name of the server
+1. Click `GET STATUS`
+1. Wait for the `server:get-status` action to finish
+1. Open the action logs to see the server's status
 
 ## Using Devopness MCP
 
-Try these prompts in Devopness MCP:
+Try this example in Devopness MCP:
 
-- "Get the status of server `api-01` in the Production environment."
+- "Get the status of server `api-01` in the Production environment of project `acme-platform`."
 
 ## Verify
 
-You're done when the `server:get-status` action completes and the action logs show the server's current status.
+You're done when the `server:get-status` action is complete and its logs show the server's status.
 
 ## Common issues
 
-- **Action fails with `Could not find instance`:** the VM may have been deleted in the cloud provider console while the server still exists in Devopness.
+- **An action fails with `Could not find instance`:** Devopness can't find the server at your cloud provider. Someone may have deleted it in the provider's console while it still exists in Devopness. See [Manage servers in Devopness](/docs/servers#manage-provisioned-servers-in-devopness).
