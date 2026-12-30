@@ -18,6 +18,10 @@ Stop works only for servers Devopness created. To stop an [existing server](/doc
 
 Turn off a server without deleting it, so you can start it again later.
 
+## What you need
+
+- A server Devopness created that is currently running
+
 :::note
 
 Applications and daemons on the server stop working while the server is stopped.

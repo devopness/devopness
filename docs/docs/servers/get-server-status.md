@@ -18,6 +18,10 @@ Get Status works only for servers Devopness created. Devopness can't check the s
 
 Find out the current status of a server at your cloud provider.
 
+## What you need
+
+- A server Devopness created in the environment
+
 ## Steps
 
 1. In Devopness, open your project and select your environment

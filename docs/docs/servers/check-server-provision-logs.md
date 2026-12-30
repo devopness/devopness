@@ -18,6 +18,10 @@ Check the logs of the actions that set up a server. Use them to follow the setup
 
 See the progress of a server's setup, or find out why the setup failed.
 
+## What you need
+
+- Permission to view servers in the environment (`server:read`)
+
 ## Steps
 
 1. In Devopness, open your project and select your environment
@@ -37,6 +41,10 @@ A new server that Devopness creates runs three setup actions, in this order:
 An [existing server](/docs/servers/add-existing-server) you connected runs only `Configure`, after you run the connect command on the server.
 
 Each action can have one of these statuses: `Queued`, `Pending`, `In progress`, `Completed` or `Failed`.
+
+## Using Devopness MCP
+
+Devopness MCP does not open provision log screens directly. Use `devopness_get_action_details` for the setup action you need, or follow the steps above in the web app.
 
 ## Verify
 
