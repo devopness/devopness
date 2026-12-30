@@ -9,10 +9,8 @@
      *   Placeholders like `{...}` are resolved from the target resource at request time.
 {{/has_dynamic}}
 {{/vendorExtensions.x-devopness-permissions}}
-{{^vendorExtensions.x-devopness-permissions}}
-{{^vendorExtensions.x-devopness-public-endpoint}}
+{{#vendorExtensions.x-devopness-no-rbac-permissions}}
      * 
      * @requiredPermissions
      *   No RBAC permissions are required for this endpoint.
-{{/vendorExtensions.x-devopness-public-endpoint}}
-{{/vendorExtensions.x-devopness-permissions}}
+{{/vendorExtensions.x-devopness-no-rbac-permissions}}

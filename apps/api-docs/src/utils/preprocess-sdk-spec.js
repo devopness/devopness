@@ -41,6 +41,10 @@ const API_PLACEHOLDER_PATTERN = /\{[^}]+\}/;
 // Marks endpoints with neither authentication nor RBAC requirements so SDK
 // templates omit the permissions section for them.
 const PUBLIC_ENDPOINT_FIELD = "x-devopness-public-endpoint";
+// Mustache's inverted section cannot distinguish `[]` from a missing
+// `x-devopness-permissions`, so an explicit flag avoids claiming "no RBAC" for
+// an unknown contract.
+const NO_RBAC_PERMISSIONS_FIELD = "x-devopness-no-rbac-permissions";
 
 /** Apply `update` to every OpenAPI operation object in `spec`. */
 function forEachOperation(spec, update) {
@@ -74,7 +78,12 @@ function addPermissionDocMetadata(spec) {
   forEachOperation(spec, (operation) => {
     const permissions = operation[API_PERMISSIONS_FIELD];
     if (!Array.isArray(permissions)) {
-      // A missing contract is left untouched so it is never presented as empty.
+      if (permissions === undefined) {
+        // A missing contract is never presented as an explicit empty list.
+        delete operation[PUBLIC_ENDPOINT_FIELD];
+        delete operation[NO_RBAC_PERMISSIONS_FIELD];
+      }
+      // Otherwise the field was already derived by an earlier run.
       return;
     }
 
@@ -93,21 +102,26 @@ function addPermissionDocMetadata(spec) {
         ),
       };
       delete operation[PUBLIC_ENDPOINT_FIELD];
+      delete operation[NO_RBAC_PERMISSIONS_FIELD];
       return;
     }
 
     if (permissions.length > 0) {
       // Malformed entries are not treated as an explicit empty list.
+      delete operation[PUBLIC_ENDPOINT_FIELD];
+      delete operation[NO_RBAC_PERMISSIONS_FIELD];
       return;
     }
 
     if (hasAuthHeader(operation)) {
-      // `[]` stays `[]` so authenticated endpoints render the no-RBAC note.
+      // `[]` stays `[]` and the explicit flag renders the no-RBAC note.
       delete operation[PUBLIC_ENDPOINT_FIELD];
+      operation[NO_RBAC_PERMISSIONS_FIELD] = true;
       return;
     }
 
     operation[PUBLIC_ENDPOINT_FIELD] = true;
+    delete operation[NO_RBAC_PERMISSIONS_FIELD];
   });
 }
 

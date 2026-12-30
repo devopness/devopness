@@ -70,7 +70,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/actions/targets/{target_resource_type}/{target_resource_id}": {
@@ -138,7 +139,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/actions/{action_id}": {
@@ -195,7 +197,8 @@
             "description": "The specified resource was not found"
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/actions/{action_id}/retry": {
@@ -249,7 +252,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/actions/{action_id}/targets/{action_target_id}/steps/{action_step_order}/logs": {
@@ -315,7 +319,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/actions/{resource_type}/{resource_id}": {
@@ -383,7 +388,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/applications/{application_id}": {
@@ -1216,7 +1222,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/credentials/{credential_id}/repositories/{repository_owner}/{repository_name}": {
@@ -1283,7 +1290,8 @@
             "description": "The specified resource was not found"
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/cron-jobs/{cron_job_id}": {
@@ -2379,7 +2387,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "put": {
         "summary": "Update a given environment",
@@ -2526,7 +2535,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/environments/{environment_id}/actions/{resource_type}": {
@@ -2605,7 +2615,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/environments/{environment_id}/applications": {
@@ -5102,7 +5113,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Process event for a resource",
@@ -5173,7 +5185,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/hook-requests/{hook_request_id}": {
@@ -6438,7 +6451,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Create a new organization",
@@ -6500,7 +6514,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/organizations/{organization_id}": {
@@ -6546,7 +6561,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "get": {
         "summary": "Get an organization by ID or URL Slug",
@@ -6597,7 +6613,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "put": {
         "summary": "Update an existing organization",
@@ -6662,7 +6679,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/organizations/{organization_id}/credentials": {
@@ -8604,7 +8622,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Create a project for the authenticated user",
@@ -8656,7 +8675,8 @@
           }
         },
         "deprecated": true,
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}": {
@@ -8771,7 +8791,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "put": {
         "summary": "Update an existing Project",
@@ -8917,7 +8938,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}/environments": {
@@ -8985,7 +9007,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Create a new environment on the current project",
@@ -9128,7 +9151,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}/team-memberships": {
@@ -9443,7 +9467,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Create a new API token for specific project.",
@@ -9516,7 +9541,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}/tokens/{token_id}": {
@@ -9573,7 +9599,8 @@
             "description": "The specified resource was not found"
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}/tokens/{token_id}/revoke": {
@@ -9633,7 +9660,8 @@
             "description": "The specified resource was not found"
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}/tokens/{token_id}/rotate": {
@@ -9711,7 +9739,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/resource-links/{resource_type}/{resource_id}": {
@@ -10362,7 +10391,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/servers/{server_id}": {
@@ -12178,7 +12208,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Add a social account",
@@ -12230,7 +12261,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/social-accounts/{social_account_id}": {
@@ -12270,7 +12302,8 @@
             "description": "The specified resource was not found"
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/social-accounts/{social_account_provider}": {
@@ -12316,7 +12349,8 @@
             "description": "The specified resource was not found"
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/social-accounts/{social_account_provider}/status": {
@@ -12362,7 +12396,8 @@
             "description": "The specified resource was not found"
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/ssh-keys/{ssh_key_id}": {
@@ -12913,7 +12948,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/billing-plans-options": {
@@ -12952,7 +12988,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/cloud-provider-service-options/{cloud_provider_service_code}": {
@@ -12998,7 +13035,8 @@
             "description": "The specified resource was not found"
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/cloud-provider-service-options/{cloud_provider_service_code}/regions/{region_code}/instances": {
@@ -13057,7 +13095,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/credential-options": {
@@ -13090,7 +13129,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/cronjob-options": {
@@ -13123,7 +13163,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/environment-options": {
@@ -13156,7 +13197,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/network-rule-options": {
@@ -13189,7 +13231,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/permissions": {
@@ -13228,7 +13271,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/resource-types": {
@@ -13267,7 +13311,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/server-options": {
@@ -13300,7 +13345,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/service-options": {
@@ -13333,7 +13379,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/user-profile-options": {
@@ -13366,7 +13413,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/virtual-host-options": {
@@ -13399,7 +13447,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/subnets/{subnet_id}": {
@@ -13651,7 +13700,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/team-invitations/{team_invitation_id}/reject": {
@@ -13700,7 +13750,8 @@
             "description": "The specified resource was not found"
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/teams/{team_id}": {
@@ -14533,7 +14584,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/login": {
@@ -14632,7 +14684,8 @@
           }
         },
         "deprecated": true,
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/me": {
@@ -14665,7 +14718,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/password/reset": {
@@ -14800,7 +14854,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Create a new personal access token for the authenticated user.",
@@ -14862,7 +14917,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/personal-access-tokens/{personal_access_token_id}": {
@@ -14908,7 +14964,8 @@
             "description": "The specified resource was not found"
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/personal-access-tokens/{personal_access_token_id}/revoke": {
@@ -14957,7 +15014,8 @@
             "description": "The specified resource was not found"
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/personal-access-tokens/{personal_access_token_id}/rotate": {
@@ -15024,7 +15082,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/refresh-token": {
@@ -15134,7 +15193,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/urls": {
@@ -15167,7 +15227,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/{user_id}": {
@@ -15220,7 +15281,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "put": {
         "summary": "Update an existing user",
@@ -15275,7 +15337,8 @@
           }
         },
         "deprecated": true,
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/{user_id}/activity": {
@@ -15328,7 +15391,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/{user_id}/environments": {
@@ -15397,7 +15461,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/{user_id}/projects": {
@@ -15466,7 +15531,8 @@
             }
           }
         },
-        "x-devopness-permissions": []
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/variables/{resource_type}/{resource_id}": {

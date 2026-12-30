@@ -74,9 +74,12 @@ describe("preprocess-sdk-spec", () => {
 
     expect(derived.paths["/example"].get["x-devopness-permissions"]).toEqual([]);
     expect(derived.paths["/example"].get["x-devopness-public-endpoint"]).toBe(true);
+    expect(
+      derived.paths["/example"].get["x-devopness-no-rbac-permissions"]
+    ).toBeUndefined();
   });
 
-  test("does not mark authenticated endpoints with [] as public", () => {
+  test("flags authenticated endpoints with [] without marking them public", () => {
     const derived = preprocessSpec(
       makeSpec({
         "x-devopness-permissions": [],
@@ -86,15 +89,24 @@ describe("preprocess-sdk-spec", () => {
 
     expect(derived.paths["/example"].get["x-devopness-permissions"]).toEqual([]);
     expect(
+      derived.paths["/example"].get["x-devopness-no-rbac-permissions"]
+    ).toBe(true);
+    expect(
       derived.paths["/example"].get["x-devopness-public-endpoint"]
     ).toBeUndefined();
   });
 
-  test("leaves a missing permissions field untouched", () => {
+  test("leaves a missing permissions field without no-RBAC or public flags", () => {
     const derived = preprocessSpec(makeSpec({}));
 
     expect(
       derived.paths["/example"].get["x-devopness-permissions"]
+    ).toBeUndefined();
+    expect(
+      derived.paths["/example"].get["x-devopness-no-rbac-permissions"]
+    ).toBeUndefined();
+    expect(
+      derived.paths["/example"].get["x-devopness-public-endpoint"]
     ).toBeUndefined();
   });
 
