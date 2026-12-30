@@ -62,16 +62,16 @@ Use this when the machine lives outside Devopness provisioning, or you rent a VP
 That guide warns that connecting a server already in use can replace its existing configuration during setup.
 Read it before you point Devopness at a live machine.
 
-## After you save
-
-Devopness creates the cloud VM when you provision a new server, runs setup on the machine, and adds the server to your environment. When you connect an existing server, it runs setup after you run the connect command on the host. [Check server provision logs](/docs/servers/check-server-provision-logs) to follow those actions.
-
 ## Using Devopness MCP
 
 Try these prompts in Devopness MCP:
 
 - "List servers in the Production environment."
 - "In project `acme-platform`, Staging environment, create a cloud server on AWS using credential `acme-aws-staging`."
+
+## After you save
+
+Devopness creates the cloud VM when you provision a new server, runs setup on the machine, and adds the server to your environment. When you connect an existing server, it runs setup after you run the connect command on the host. [Check server provision logs](/docs/servers/check-server-provision-logs) to follow those actions.
 
 ## Verify
 
