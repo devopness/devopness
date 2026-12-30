@@ -84,43 +84,28 @@ jobs:
       - name: test
         run: npm test
 
-      - name: Fail if generated models are out of date when CI cannot push
-        if: >
-          github.event_name == 'pull_request' &&
-          (github.event.pull_request.head.repo.full_name != github.repository ||
-           github.event.pull_request.user.login == 'dependabot[bot]')
+      - name: Fail if generated models are out of date on fork PRs
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
         working-directory: ${{ github.workspace }}
         run: |
-          if ! git diff --exit-code -- packages/sdks/javascript/src/api/generated; then
-            echo "Generated SDK JavaScript models differ from the committed files."
-            if [ "${{ github.event.pull_request.user.login }}" = "dependabot[bot]" ]; then
-              echo "Dependabot pull requests cannot read Actions secrets. Regenerate on a maintainer branch or add DEVOPNESS_AUTOMATION_PAT as a Dependabot secret (https://docs.github.com/en/code-security/dependabot/troubleshooting-dependabot/troubleshooting-dependabot-on-github-actions#accessing-secrets-for-dependabot-pull-requests)."
-            else
-              echo "Fork pull requests cannot auto-commit. Regenerate locally and push."
-            fi
-            exit 1
+          set -euo pipefail
+          if git diff --quiet -- packages/sdks/javascript && [ -z "$(git status --porcelain --untracked-files=all -- packages/sdks/javascript)" ]; then
+            exit 0
           fi
+          echo "Generated SDK JavaScript output differs from the committed files."
+          echo "Fork pull requests cannot auto-commit. Regenerate locally and push the result."
+          exit 1
 
-      # Push with the automation PAT so the new commit triggers downstream workflows
-      # (see https://docs.github.com/en/actions/using-workflows/triggering-a-workflow#triggering-new-workflows-using-a-personal-access-token).
-      - name: Set up automation remote for auto-commit
-        if: >
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.user.login != 'dependabot[bot]'
-        run: |
-          git config --global user.email "${{ vars.DEVOPNESS_AUTOMATIONS_EMAIL }}"
-          git config --global user.name "${{ vars.DEVOPNESS_AUTOMATIONS_USERNAME }}"
-          git remote set-url origin https://x-access-token:${{ secrets.DEVOPNESS_AUTOMATION_PAT }}@github.com/${{ github.repository }}
+      - name: Set up the Devopness Automation to auto-commit
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        working-directory: ${{ github.workspace }}
+        run: git remote set-url origin https://x-access-token:${{ secrets.DEVOPNESS_AUTOMATION_PAT }}@github.com/${{ github.repository }}
 
       - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
-        if: >
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.user.login != 'dependabot[bot]'
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         with:
           commit_message: 'docs: Update auto generated models'
-          file_pattern: packages/sdks/javascript/src/api/generated
+          file_pattern: 'packages/sdks/javascript/*'
           commit_user_name: ${{ vars.DEVOPNESS_AUTOMATIONS_USERNAME }}
           commit_user_email: ${{ vars.DEVOPNESS_AUTOMATIONS_EMAIL }}
 

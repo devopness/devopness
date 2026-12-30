@@ -72,9 +72,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Use the automation PAT so merge queue checks run (GITHUB_TOKEN does not trigger workflows:
-      # https://docs.github.com/en/actions/using-workflows/triggering-a-workflow#triggering-new-workflows-using-a-personal-access-token).
+      # https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
       # Add the same value as a Dependabot secret:
-      # https://docs.github.com/en/code-security/dependabot/troubleshooting-dependabot/troubleshooting-dependabot-on-github-actions#accessing-secrets-for-dependabot-pull-requests
+      # https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependabot-on-actions#accessing-secrets
       - name: Enable Auto Merge for Patch or Minor Update
         if: steps.eligibility.outputs.eligible == 'true'
         run: gh pr merge --auto --squash "$PR_URL"
