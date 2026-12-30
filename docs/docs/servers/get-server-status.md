@@ -1,6 +1,5 @@
 ---
 title: Get a Server’s Status
-intro: Sometimes you might want to check if a server is currently running. Get the server status to check if a server is currently running, stopped or deleted.
 links:
   overview:
   quickstart:
@@ -11,7 +10,7 @@ links:
   featured:
 ---
 
-Get Status asks the cloud provider for the server's current state. Use it when you suspect something changed outside Devopness, such as stopping or deleting the VM in the provider console.
+For a server provisioned by Devopness, Get Status asks the cloud provider for the server's current state. Use it when you suspect something changed outside Devopness, such as someone stopping or deleting the VM in the provider console.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Servers` card
@@ -23,4 +22,4 @@ Get Status asks the cloud provider for the server's current state. Use it when y
 
 ## Common issues
 
-- **Action fails with a message that the instance could not be found:** the VM may have been deleted in the cloud provider console while the server still exists in Devopness. See [Manage provisioned servers in Devopness](/docs/servers#manage-provisioned-servers-in-devopness).
+- **Action fails with `Could not find instance`:** the VM may have been deleted in the cloud provider console while the server still exists in Devopness.

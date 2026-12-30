@@ -19,7 +19,7 @@ This action will delete all server data on the cloud provider
 
 :::
 
-Delete the server in Devopness with the steps below. Do not remove the VM only in the cloud provider console. See [Manage provisioned servers in Devopness](/docs/servers#manage-provisioned-servers-in-devopness) for why and how Devopness tracks provisioned machines.
+Delete this server in Devopness, not in the cloud provider console. See [Manage provisioned servers in Devopness](/docs/servers#manage-provisioned-servers-in-devopness) to learn why.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Servers` card

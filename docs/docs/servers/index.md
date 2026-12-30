@@ -59,26 +59,33 @@ For `Development`, they connect one existing VPS with [add an existing server](/
 
 1. Add a [credential](/docs/credentials/add-credential) for your cloud or git provider when you still need one
 2. [Choose how to add a server](/docs/servers/add-server): provision on a cloud provider or connect an existing machine
-3. [List servers](/docs/servers/list-servers) to see which servers are in the environment and their recorded IP details
+3. [List servers](/docs/servers/list-servers) to see which servers are in the environment and their IP details
 4. [Add an application](/docs/applications/add-application) and [deploy](/docs/applications/deploy-application)
 
 ## Manage provisioned servers in Devopness
 
-When Devopness provisions a server on AWS, Azure, GCP, DigitalOcean, or Hetzner, manage that machine through Devopness: start, stop, restart, and remove it from the Devopness UI or API. Devopness learns the live state from the cloud provider when a server action runs (for example [Get a Server's Status](/docs/servers/get-server-status)), so changes you make only in the provider console are not reflected in Devopness until you run an action or refresh status that way.
+When Devopness provisions a server on AWS, Azure, GCP, DigitalOcean, or Hetzner, manage that machine in Devopness: start, stop, restart, and remove it. Devopness checks the server's state with the cloud provider when a server action runs (for example [Get a Server's Status](/docs/servers/get-server-status)), so it does not immediately know about changes made in the provider console. If someone deletes the VM in the provider console, Devopness can still list the server and offer actions such as Stop, and the action then fails. You can still open the VM in your cloud provider console; the [provider add-server guides](/docs/servers/add-server) describe how for each cloud.
 
-To retire a provisioned server, use [Delete a Server provisioned by Devopness](/docs/servers/delete-cloudprovider-server) in Devopness. Do not delete the VM only in the provider console and leave the server record in Devopness.
+To retire a provisioned server, use [Delete a Server provisioned by Devopness](/docs/servers/delete-cloudprovider-server) in Devopness. Don't delete the VM in the cloud provider console and leave the server record in Devopness.
 
 ### Recognize provisioned servers in the cloud console
 
-Devopness tags or labels the server VM when it provisions it. Keys are the same across providers; the value for `managed_by` identifies Devopness-managed machines:
+Devopness tags or labels the server VM when it provisions it:
 
-| Provider     | Where                     | `managed_by` value      | Other keys                                                                                 |
-| ------------ | ------------------------- | ----------------------- | ------------------------------------------------------------------------------------------ |
-| AWS          | tags                      | `Devopness`             | `devopness_project_id`, `devopness_environment_id`, `devopness_resource_id` (server ID)    |
-| Azure        | tags                      | `Devopness`             | same as AWS                                                                                |
-| Hetzner      | labels                    | `Devopness`             | same as AWS                                                                                |
-| GCP          | labels (not network tags) | `devopness` (lowercase) | same key names as AWS                                                                      |
-| DigitalOcean | tags                      | `managed_by_Devopness`  | `devopness_project_id_<id>`, `devopness_environment_id_<id>`, `devopness_resource_id_<id>` |
+- `managed_by`: marks the server as managed by Devopness
+- `devopness_project_id`: project ID
+- `devopness_environment_id`: environment ID
+- `devopness_resource_id`: server ID
+
+| Provider     | Where to look             | `managed_by`            |
+| ------------ | ------------------------- | ----------------------- |
+| AWS          | Tags                      | `managed_by: Devopness` |
+| Azure        | Tags                      | same as AWS             |
+| Hetzner      | Labels                    | same as AWS             |
+| GCP          | Labels (not network tags) | `managed_by: devopness` |
+| DigitalOcean | Tags                      | `managed_by_Devopness`  |
+
+On DigitalOcean, tags join each key and value with an underscore, for example `devopness_project_id_<id>`.
 
 ## Start here
 
