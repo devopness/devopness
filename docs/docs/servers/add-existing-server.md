@@ -1,6 +1,5 @@
 ---
 title: Add an Existing Server
-intro: If you have servers provisioned outside of your desired environment on Devopness, you can still connect them to your Devopness account and take the most of the Devopness infrastructure management features.
 links:
   overview:
   quickstart:
@@ -13,28 +12,58 @@ required_permissions:
   - server:create
 ---
 
-1. On Devopness, navigate to a project then select an environment
-1. If there's no other server in the selected environment, just click `Add Server`
-1. If a list of resource cards is displayed, find the `Servers` card
-1. Click `View` in the `Servers` card to see a list of existing `Servers`
-1. On the upper-right corner of the list click `ADD SERVER`
-1. On the `Cloud Provider` drop-down menu choose `VPS/Self Hosted`
-1. Provide the `Public IP address` of your existing server
-1. Enter the `SSH Port` to be used to connect to the server
+Connect a server you already have, such as a VPS from another provider, to Devopness. Devopness sets up the server and adds it to your environment, so you can manage it there.
 
-   :::note
+## Goal
 
-   We do not recommend connecting servers that are already being used in production. Server's existing configuration will be lost and replaced by Devopness during the server setup process
+Get your existing server set up and ready for your apps, databases, background workers and scheduled jobs.
 
-   :::
+## Prerequisites
 
-1. Click `NEXT`
-1. Follow the prompts to complete the configuration of the new `Server`
-1. Click `CONFIRM`
-   - If you see a message saying `Error establishing a SSH connection to server`, please verify if the IP address and SSH port used are correct and if external SSH connections are allowed on this server
-1. After the `Server` is added you will be redirected to the `Connect` page
-1. Find the `Command to connect` field and click `Copy to clipboard`
-1. Log into your server as the `root` user
-1. Paste the command that has been copied to the clipboard and run it
-1. A message will be displayed in the terminal window when the server connect command is successfully completed
-1. On Devopness, once the server is displayed as `Connected`, it's been added to the selected environment
+- A project and an environment for the server
+- Permission to create servers in that environment (`server:create`)
+
+## What you need
+
+- The server's public IP address
+- The SSH port
+- `root` access to the server, to run the connect command
+
+:::warning
+
+During setup, Devopness creates a `devopness` user on the server and updates common software packages. These changes can affect what's already running, so we don't recommend connecting a server that's used in production.
+
+:::
+
+## Steps
+
+1. In Devopness, open your project and select your environment
+1. If your environment has no servers yet, click `Add Server`. Otherwise, on the `Servers` card, click `View`, then click `ADD SERVER`
+1. In `Cloud Provider`, choose `VPS/Self Hosted`
+1. Enter the `Public IP address` and `SSH Port` of your server, then click `NEXT`
+1. Follow the prompts and click `CONFIRM`
+1. On the `Connect` page, find `Command to connect` and click `Copy to clipboard`
+1. Log in to your server as the `root` user, then paste and run the command
+1. Wait for the message in the terminal that says the connect command finished
+1. In Devopness, check that the server shows as `Connected`. It's now added to your environment
+
+## Using Devopness MCP
+
+Adding an existing server isn't available in Devopness MCP. Use the steps above in the web app.
+
+## After you save
+
+Devopness adds the server and runs `Configure` after you run the connect command on the server.
+
+## Verify
+
+You're done when the `Configure` action (`server:configure`) shows `Completed` in the [server logs](/docs/servers/check-server-provision-logs) and the server's status is `running` in your [server list](/docs/servers/list-servers).
+
+## Common issues
+
+- **`Error establishing a SSH connection to server`:** check the IP address and SSH port, and make sure the server allows SSH connections from outside
+- **Setup fails:** open the [server logs](/docs/servers/check-server-provision-logs) to see which step failed
+
+## What to do next
+
+- [Add an application](/docs/applications/add-application) and [deploy it](/docs/applications/deploy-application)
