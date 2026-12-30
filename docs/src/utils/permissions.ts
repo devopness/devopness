@@ -55,3 +55,15 @@ export const formatPermissionHumanReadable = (unformattedPermission: string) => 
   defaultValue.permission = staticPermission.human_readable;
   return defaultValue;
 };
+
+/**
+ * Look up the catalog hint for a `resource:operation` permission.
+ * Dynamic placeholders such as `{resource_type}:read` have no catalog entry.
+ */
+export function getPermissionHint(unformattedPermission: string): string | undefined {
+  const [resourceType, permission] = unformattedPermission.trim().split(":");
+
+  return staticPermissions
+    .find(({ resource_type }) => resource_type === resourceType)
+    ?.permissions.find(({ name }) => name === permission)?.hint;
+}
