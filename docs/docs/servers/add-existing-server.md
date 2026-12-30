@@ -17,6 +17,10 @@ required_permissions:
 
 Connect a server you already have to Devopness so it can configure the server for your environment.
 
+## Prerequisites
+
+- Permission to create servers in the environment (`server:create`)
+
 ## What you need
 
 - The server's public IP address and SSH port
