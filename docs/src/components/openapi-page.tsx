@@ -29,6 +29,8 @@ codeUsages.add("python", python);
  */
 export const OpenAPIPage = createOpenAPIPage({
   codeUsages,
+  // Keep schema headers focused on the examples; generated TS types add noise.
+  generateTypeScriptDefinitions: false,
   // Disabled until the playground can clone free-form JSON bodies safely.
   // Upstream issue: https://github.com/fuma-nama/fumadocs/issues/3882
   // Upstream fix: https://github.com/fuma-nama/fumadocs/pull/3883
