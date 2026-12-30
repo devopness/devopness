@@ -34,13 +34,12 @@ When you remove the server, Devopness also tries to remove the firewall rules it
 
 - Permission to delete servers in the environment (`server:delete`)
 
-- If you also plan to delete the server where you rent it, back up or move any data you need first
-
 You can remove an existing server whatever its status is. You don't need to stop it first.
 
 ## What you need
 
 - A server you connected as `VPS/Self Hosted` in your environment
+- If you also plan to delete the server where you rent it, back up or move any data you need first
 
 ## Steps
 

@@ -37,14 +37,18 @@ Try this example in Devopness MCP:
 
 - "Get the status of server `api-01` in the Production environment of project `acme-platform`."
 
-### For API users and AI agents
+An AI agent can get the current status like this:
 
-- `getServer` (`GET /servers/{server_id}`) returns the status stored in Devopness. It doesn't ask your cloud provider
-- `getStatusServer` (`POST /servers/{server_id}/get-status`) starts an action that asks your cloud provider for the status. Use `getAction` (`GET /actions/{action_id}`) to wait for the action to finish, then call `getServer` to read the updated status
-- In Devopness MCP, `devopness_get_server_status` starts the action and returns a summary of the action, not the server's status. Check the action with `devopness_get_action_details`, then read the server with `devopness_get_server`
-- Devopness has no status or field that says a server no longer exists at your cloud provider. To check, start Get Status and wait for the action to finish. If it fails, read the action logs with `getActionLog`. If the logs contain `Could not find instance on <provider code>:`, the server may no longer exist. The provider codes are `AWS-EC2`, `AZURE-RM`, `DIGITALOCEAN-DROPLET`, `GCP-GCE` and `HETZNER-HCLOUD`. On Azure, other errors can show the same message. Confirm in your cloud provider's console
+1. Call `devopness_get_server_status` to start the action. It returns an action summary, not the server's status
+1. Use `devopness_get_action_details` to wait until the action finishes
+1. Call `devopness_get_server` to read the server's status
+1. If the action failed, read the logs with `devopness_get_action_step_logs`. See [Using the API](#using-the-api) for the message that shows a server may be missing
 
-See the [Devopness API Reference](/docs/api) for details.
+## Using the API
+
+- [`getServer`](https://www.devopness.com/docs/api/servers/getServer/) returns the status stored in Devopness. It doesn't ask your cloud provider
+- [`getStatusServer`](https://www.devopness.com/docs/api/servers/getStatusServer/) starts an action that asks your cloud provider for the status. Use [`getAction`](https://www.devopness.com/docs/api/actions/getAction/) to wait for the action to finish, then call [`getServer`](https://www.devopness.com/docs/api/servers/getServer/) to read the updated status
+- Devopness has no status or field that says a server no longer exists at your cloud provider. To check, start Get Status and wait for the action to finish. If it fails, read the action logs with [`getActionLog`](https://www.devopness.com/docs/api/actions---logs/getActionLog/). If the logs contain `Could not find instance on <provider code>:`, the server may no longer exist. The provider codes are `AWS-EC2`, `AZURE-RM`, `DIGITALOCEAN-DROPLET`, `GCP-GCE` and `HETZNER-HCLOUD`. On Azure, other errors can show the same message. Confirm in your cloud provider's console
 
 ## Verify
 

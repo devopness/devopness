@@ -30,7 +30,7 @@ Applications and daemons on the server stop working while the server is stopped.
 
 :::warning
 
-On AWS and GCP, your cloud provider can give the server a new public IP address when it starts again. If that happens, update the IP address in Devopness through the [API](/docs/api) (`updateServer`) and update any domains that point to the old one.
+If the server has no static public IP address, as with AWS and GCP servers, your cloud provider can give it a new one when it starts again. If that happens, edit the server in Devopness and update its `IP Address`. You can also use the [`updateServer`](https://www.devopness.com/docs/api/servers/updateServer/) API operation. Then update any domains that point to the old address.
 
 :::
 

@@ -36,6 +36,10 @@ Delete the server here, not in your cloud provider's console. See [Manage server
 - Permission to delete servers in the environment (`server:delete`)
 - The server's status in Devopness is `stopped` or `failed`. If it's running, [stop the server](/docs/servers/stop-server) first
 
+## What you need
+
+- A decision on whether to keep or delete the server's disks, if your cloud provider offers that choice
+
 ## Steps
 
 1. In Devopness, open your project and select your environment
@@ -52,15 +56,14 @@ Try this example in Devopness MCP:
 
 - "Delete server `api-01` in the Staging environment of project `acme-platform`."
 
-### For API users and AI agents
+The Devopness MCP tool for this action is `devopness_delete_server`. The same rules as in [Using the API](#using-the-api) apply.
 
-- `deleteServer` (`DELETE /servers/{server_id}`) is the only operation that removes a server. To delete the server's disks too, set the `destroy_server_disks` query parameter to `true`
-- For a server Devopness created, `deleteServer` returns `403` unless the stored status is `stopped` or `failed`
-- After the removal is complete, `getServer` (`GET /servers/{server_id}`) returns `404`
-- If the server was deleted at your cloud provider, use the same operation. Call `stopServer` (`POST /servers/{server_id}/stop`) once if the status is `running`, then `deleteServer` once. Don't retry automatically if either fails
-- The Devopness MCP tool for this operation is `devopness_delete_server`
+## Using the API
 
-See the [Devopness API Reference](/docs/api) for details.
+- [`deleteServer`](https://www.devopness.com/docs/api/servers/deleteServer/) is the only operation that removes a server. To delete the server's disks too, set the `destroy_server_disks` query parameter to `true`
+- For a server Devopness created, [`deleteServer`](https://www.devopness.com/docs/api/servers/deleteServer/) returns `403` unless the stored status is `stopped` or `failed`
+- After the removal is complete, [`getServer`](https://www.devopness.com/docs/api/servers/getServer/) returns `404`
+- If the server was deleted at your cloud provider, use the same operation. Call [`stopServer`](https://www.devopness.com/docs/api/servers/stopServer/) once if the status is `running`, then [`deleteServer`](https://www.devopness.com/docs/api/servers/deleteServer/) once. Don't retry automatically if either fails
 
 ## Verify
 

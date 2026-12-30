@@ -18,9 +18,13 @@ Check the logs of the actions that set up a server. Use them to follow the setup
 
 See the progress of a server's setup, or find out why the setup failed.
 
-## What you need
+## Prerequisites
 
 - Permission to view servers in the environment (`server:read`)
+
+## What you need
+
+- A server you added to the environment
 
 ## Steps
 
@@ -44,7 +48,7 @@ Each action can have one of these statuses: `Queued`, `Pending`, `In progress`, 
 
 ## Using Devopness MCP
 
-You can check the progress of a setup action with the `devopness_get_action_details` tool in Devopness MCP.
+Use `devopness_get_action_details` to follow a setup action and `devopness_get_action_step_logs` to read the logs of one step.
 
 ## Verify
 
