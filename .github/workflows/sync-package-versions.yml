@@ -112,7 +112,8 @@ jobs:
 
       - name: Set up git identity
         # Reconfigure the remote with a PAT so the pushed commit triggers downstream CI.
-        # Commits pushed with GITHUB_TOKEN are suppressed by GitHub to prevent loops.
+        # Commits pushed with GITHUB_TOKEN are suppressed by GitHub to prevent loops
+        # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
         # The PAT is set via remote URL rather than actions/checkout's token: input due to
         # a bug in actions/checkout@v6 where custom tokens are not applied correctly.
         run: |
@@ -187,7 +188,8 @@ jobs:
 
       - name: Set up git identity
         # Reconfigure the remote with a PAT so the pushed commit triggers downstream CI.
-        # Commits pushed with GITHUB_TOKEN are suppressed by GitHub to prevent loops.
+        # Commits pushed with GITHUB_TOKEN are suppressed by GitHub to prevent loops
+        # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
         # The PAT is set via remote URL rather than actions/checkout's token: input due to
         # a bug in actions/checkout@v6 where custom tokens are not applied correctly.
         run: |
