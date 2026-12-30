@@ -49,7 +49,7 @@ Try these examples in Devopness MCP:
 
 ## After you save
 
-Open the [certificate's details](/docs/ssl-certificates/view-ssl-certificate) and click **DEPLOY**. Deploy the certificate to the same server as your virtual host. See [Run a pipeline](/docs/pipelines/run-pipeline) for help running the deploy.
+In the [SSL certificates list](/docs/ssl-certificates/list-ssl-certificates), click **DEPLOY** on the certificate you created. Deploy the certificate to the same server as your virtual host. See [Run a pipeline](/docs/pipelines/run-pipeline) for help running the deploy.
 
 When you deploy the certificate, Devopness checks your DNS, gets the certificate from Let's Encrypt, and installs it on the selected virtual host. Visitors who open `http://app.example.com` are then sent to `https://app.example.com`.
 
