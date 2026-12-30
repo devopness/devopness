@@ -32,3 +32,5 @@ Your server's public IP address will be updated the next time the server is star
 1. Wait for the `server:stop` action to be completed
 1. Follow the guide [/docs/servers/get-server-status]
    > The server status will be "stopped"
+
+If Stop fails because the instance cannot be found, see **Common issues** on [Get a Server's Status](/docs/servers/get-server-status).

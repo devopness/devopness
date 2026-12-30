@@ -38,6 +38,8 @@ Devopness creates the server in your cloud account using a credential in this en
 
 Use this when you want a new VM sized for this environment and managed from Devopness.
 
+After provisioning, start, stop, restart, and remove that server through Devopness, not only in the provider console. See [Manage provisioned servers in Devopness](/docs/servers#manage-provisioned-servers-in-devopness).
+
 | Provider                    | Guide                                                                                                                                                                                                  |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Amazon Web Services (AWS)   | [Add an AWS server](/docs/servers/add-aws-server)                                                                                                                                                      |
