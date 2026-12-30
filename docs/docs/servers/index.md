@@ -12,7 +12,7 @@ links:
   featured:
 ---
 
-A **server** is a machine in an environment where Devopness runs deploys, services, and supporting actions for your applications and other resources.
+A **server** is Linux compute in your environment. Devopness creates servers in your own cloud account or connects machines you already have, configures Linux, and lets you run applications, services, daemons, and cron jobs on them and manage them from the web app, API, or MCP.
 
 Examples: an EC2 instance in AWS, a Droplet on DigitalOcean, or a VPS you already rent from another host.
 
@@ -38,8 +38,8 @@ Examples: an EC2 instance in AWS, a Droplet on DigitalOcean, or a VPS you alread
 
 ## Why this exists
 
-Servers are where your releases land.
-Devopness needs at least one connected server in an environment before most deploy and infrastructure actions can run there.
+You need Linux servers to host applications, databases, background workers, and scheduled jobs in each environment.
+Devopness provisions or connects those servers, configures them for you, and keeps them available for deploys, daemons, cron jobs, virtual hosts, and other actions you run through Devopness.
 
 ## Relationship to other concepts
 

@@ -12,7 +12,7 @@ required_permissions:
   - server:delete
 ---
 
-Remove a server that Devopness provisioned on a cloud provider, including its data on that provider.
+Remove a Devopness-provisioned server from your environment and delete its VM and data on the cloud provider through Devopness.
 
 :::danger
 

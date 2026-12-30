@@ -10,7 +10,7 @@ links:
   featured:
 ---
 
-Stop a running server to end long-running tasks. Applications and daemons on the server stay down until you start the server again.
+Stop a running server so Devopness shuts down the cloud instance and workloads on it stay down until you start the server again.
 
 :::note
 
