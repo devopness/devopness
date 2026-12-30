@@ -81,7 +81,7 @@ You can follow the progress in the [server logs](/docs/servers/check-server-prov
 
 ## Verify
 
-You're done when the server appears in your [server list](/docs/servers/list-servers) and its setup actions show `Completed` in the [server logs](/docs/servers/check-server-provision-logs).
+You're done when the `Configure` action (`server:configure`) shows `Completed` in the [server logs](/docs/servers/check-server-provision-logs) and the server's status is `running` in your [server list](/docs/servers/list-servers).
 
 ## Common issues
 

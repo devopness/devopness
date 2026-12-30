@@ -66,13 +66,28 @@ For `Development`, they [connect an existing VPS](/docs/servers/add-existing-ser
 
 A provisioned server is one Devopness created in your cloud account. Start, stop, restart and delete it in Devopness, not in your cloud provider's console.
 
-Devopness checks a server's state with your cloud provider when you run an action on it, such as [Get Status](/docs/servers/get-server-status). It doesn't find out right away about changes made in the provider's console.
+The status Devopness shows for a server isn't updated live. It changes when you run actions such as [Get Status](/docs/servers/get-server-status), Start or Stop, so Devopness doesn't find out right away about changes made in the provider's console.
 
-For example, if someone deletes the server in the provider's console, Devopness can still show it and offer actions like Stop. When you try one of those actions, it fails.
+For example, if someone stops the server in the provider's console, Devopness keeps showing it as running until you run Get Status. If someone deletes the server there, Devopness can still show it and offer actions like Stop. Those actions can then fail with `Could not find instance`. See [what to do if the server was deleted at your cloud provider](/docs/servers/delete-cloudprovider-server#if-the-server-was-deleted-at-your-cloud-provider).
 
 You can still look at the server in your provider's console. The guides for [AWS](/docs/servers/add-aws-server), [Azure](/docs/servers/add-azure-server), [GCP](/docs/servers/add-gcp-server) and [DigitalOcean](/docs/servers/add-digitalocean-server) show where to find it.
 
 When you no longer need a server, [delete it in Devopness](/docs/servers/delete-cloudprovider-server).
+
+### Server size
+
+Devopness has no option to change the size of a server after you create it.
+
+If you change the size in your cloud provider's console, Devopness keeps showing the size you chose when you created the server. On AWS and GCP, the server's public IP address can also change. If it changes, Devopness keeps the old IP address. See [Stop a Server](/docs/servers/stop-server) for what to do when the IP address changes.
+
+### Existing servers
+
+If you connected a server you already had (`VPS/Self Hosted`), manage it differently:
+
+- Start, stop, restart and delete the server where you rent it, or with your own access to it
+- Keep using Devopness for the applications, databases and other resources you set up on the server
+- Devopness can't start, stop or restart these servers, and it can't check their status
+- To remove one from Devopness, see [Remove a Self Hosted Server](/docs/servers/remove-selfhosted-server)
 
 ### Find Devopness servers in your cloud console
 
@@ -93,6 +108,18 @@ When Devopness creates a server, it adds these tags to it. Some providers call t
 
 - On AWS, the security group has `devopness_server_id` instead of `devopness_resource_id`
 - On DigitalOcean, each tag joins the name and value with an underscore, such as `devopness_project_id_<id>`
+
+If you use the API or an AI agent, you can use these IDs to match a server at your cloud provider to its project, environment and server in Devopness.
+
+Leave these tags in place. Changing or removing them doesn't break anything, but they show that Devopness manages the server.
+
+:::warning
+
+On GCP, don't remove the network tag named after the server. The firewall rule that allows SSH uses that tag, so removing it can stop Devopness from connecting to the server.
+
+:::
+
+Older servers may have different tags or none of these. Devopness started adding the ID tags around October 2023 and `managed_by` around August 2024, and it doesn't go back to add them to older servers.
 
 ## Start here
 
