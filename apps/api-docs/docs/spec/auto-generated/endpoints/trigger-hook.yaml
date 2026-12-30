@@ -51,3 +51,4 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/HookTriggerPayload'
+x-devopness-permissions: []

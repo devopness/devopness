@@ -43,3 +43,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/CronJobUpdate'
+x-devopness-permissions:
+  - 'cronjob:read'
+  - 'cronjob:update'

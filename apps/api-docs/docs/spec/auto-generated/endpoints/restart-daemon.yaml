@@ -50,3 +50,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/DaemonRestart'
+x-devopness-permissions:
+  - 'daemon:read'
+  - 'daemon:restart'

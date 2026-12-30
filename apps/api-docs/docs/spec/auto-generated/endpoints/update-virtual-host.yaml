@@ -45,3 +45,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/VirtualHostUpdate'
+x-devopness-permissions:
+  - 'virtual-host:read'
+  - 'virtual-host:update'

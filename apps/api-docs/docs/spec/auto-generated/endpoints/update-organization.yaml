@@ -42,3 +42,4 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/OrganizationUpdate'
+x-devopness-permissions: []

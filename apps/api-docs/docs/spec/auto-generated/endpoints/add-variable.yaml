@@ -55,3 +55,5 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/VariableCreate'
+x-devopness-permissions:
+  - '{resource_type}:update'

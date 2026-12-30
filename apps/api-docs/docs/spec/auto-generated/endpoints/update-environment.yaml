@@ -43,3 +43,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/EnvironmentUpdate'
+x-devopness-permissions:
+  - 'environment:read'
+  - 'environment:update'

@@ -38,3 +38,4 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/OrganizationCreate'
+x-devopness-permissions: []

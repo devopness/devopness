@@ -43,3 +43,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/ProjectUpdate'
+x-devopness-permissions:
+  - 'project:read'
+  - 'project:update'

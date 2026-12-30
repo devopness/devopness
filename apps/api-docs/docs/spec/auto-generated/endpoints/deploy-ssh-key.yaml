@@ -50,3 +50,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/SshKeyDeploy'
+x-devopness-permissions:
+  - 'ssh-key:deploy'
+  - 'ssh-key:read'

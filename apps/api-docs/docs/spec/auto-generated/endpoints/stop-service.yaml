@@ -50,3 +50,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/ServiceStop'
+x-devopness-permissions:
+  - 'service:read'
+  - 'service:stop'

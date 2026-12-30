@@ -43,3 +43,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/ApplicationEnvironmentApplyTemplate'
+x-devopness-permissions:
+  - 'application:create'
+  - 'application:read'

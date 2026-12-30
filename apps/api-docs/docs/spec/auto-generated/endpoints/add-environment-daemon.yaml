@@ -47,3 +47,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/DaemonEnvironmentCreate'
+x-devopness-permissions:
+  - 'daemon:create'
+  - 'daemon:read'

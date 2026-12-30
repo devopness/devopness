@@ -32,3 +32,4 @@ responses:
         schema:
           $ref: '#/components/schemas/ApiError'
 deprecated: true
+x-devopness-permissions: []

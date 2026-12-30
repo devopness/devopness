@@ -23,3 +23,4 @@ responses:
       application/json:
         schema:
           $ref: '#/components/schemas/ResourceTypeList'
+x-devopness-permissions: []
