@@ -96,7 +96,6 @@ test-unit: build-image ## 🧪 Run unit tests
 	$(info 🧪 Running unit tests...)
 	@docker run --rm \
 		-v $(PWD):/$(WORKDIR) \
-		-v $(PWD)/../common:/common \
 		--name devopness-sdk-python-tests \
 		$(IMAGE):$(TAG) \
 		/bin/bash scripts/test-unit.sh
