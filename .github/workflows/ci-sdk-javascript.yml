@@ -63,7 +63,7 @@ jobs:
         with:
           repository: ${{ github.event_name == 'merge_group' && github.repository || github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event_name == 'merge_group' && github.event.merge_group.head_sha || github.head_ref }}
-          persist-credentials: ${{ github.event_name != 'merge_group' }}
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Use node ${{ matrix.node }}
@@ -84,8 +84,28 @@ jobs:
       - name: test
         run: npm test
 
+      - name: Fail if generated models are out of date on fork PRs
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- packages/sdks/javascript && [ -z "$(git status --porcelain --untracked-files=all -- packages/sdks/javascript)" ]; then
+            exit 0
+          fi
+          echo "Generated SDK JavaScript output differs from the committed files."
+          echo "Fork pull requests cannot auto-commit. Regenerate locally and push the result."
+          exit 1
+
+      # Push with the automation PAT so the auto-commit retriggers CI.
+      # GitHub suppresses downstream workflow events for pushes made with GITHUB_TOKEN
+      # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
+      - name: Set up the Devopness Automation to auto-commit
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        working-directory: ${{ github.workspace }}
+        run: git remote set-url origin https://x-access-token:${{ secrets.DEVOPNESS_AUTOMATION_PAT }}@github.com/${{ github.repository }}
+
       - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         with:
           commit_message: 'docs: Update auto generated models'
           file_pattern: 'packages/sdks/javascript/*'

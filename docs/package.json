@@ -17,7 +17,7 @@
     "fumadocs-mdx": "16.1.6",
     "fumadocs-openapi": "^13.0.0",
     "fumadocs-ui": "17.0.2",
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.96.0",
     "next": "16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -34,7 +34,7 @@
     "postcss": "^8.5.35",
     "tailwindcss": "^4.2.4",
     "typescript": "^7.1.2",
-    "vite-plus": "1.11.1",
+    "vite-plus": "1.12.0",
     "vitest": "5.1.2"
   }
 }
