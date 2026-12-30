@@ -60,7 +60,7 @@ You need:
 
 :::warning
 
-During setup, Devopness replaces the server's existing configuration. We don't recommend connecting a server that's already used in production.
+During setup, Devopness creates a `devopness` user on the server and updates common software packages. These changes can affect what's already running, so we don't recommend connecting a server that's used in production.
 
 :::
 

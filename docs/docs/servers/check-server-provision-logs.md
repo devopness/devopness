@@ -35,7 +35,7 @@ See the progress of a server's setup, or find out why the setup failed.
 A new server that Devopness creates runs three setup actions, in this order:
 
 1. `Provision` (`server:provision`): creates the server at your cloud provider
-1. `Wait Connectivity` (`server:check-provisioned`): waits until Devopness can connect to the server
+1. `Wait Connectivity` (`server:check-provisioned`): waits for your cloud provider to finish starting the server and setting up its network connection. Devopness keeps trying until it can connect to the server over SSH
 1. `Configure` (`server:configure`): sets up the server
 
 An [existing server](/docs/servers/add-existing-server) you connected runs only `Configure`, after you run the connect command on the server.
@@ -44,7 +44,7 @@ Each action can have one of these statuses: `Queued`, `Pending`, `In progress`, 
 
 ## Using Devopness MCP
 
-Devopness MCP does not open provision log screens directly. Use `devopness_get_action_details` for the setup action you need, or follow the steps above in the web app.
+You can check the progress of a setup action with the `devopness_get_action_details` tool in Devopness MCP.
 
 ## Verify
 

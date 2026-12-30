@@ -76,7 +76,7 @@ When you no longer need a server, [delete it in Devopness](/docs/servers/delete-
 
 ### Server size
 
-Devopness has no option to change the size of a server after you create it.
+Devopness currently has no option to change the size of a server after you create it. If you need this, let us know on [Discord](https://devopness.com/discord/).
 
 If you change the size in your cloud provider's console, Devopness keeps showing the size you chose when you created the server. On AWS and GCP, the server's public IP address can also change. If it changes, Devopness keeps the old IP address. See [Stop a Server](/docs/servers/stop-server) for what to do when the IP address changes.
 

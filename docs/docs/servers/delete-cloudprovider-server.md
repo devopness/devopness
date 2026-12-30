@@ -20,7 +20,12 @@ Permanently delete a server you no longer need, both in Devopness and at your cl
 
 :::danger
 
-Deleting a server can't be undone, and the data on it can be lost. Back up anything you need first. On AWS, Azure and GCP, Devopness keeps the server's disks by default. On DigitalOcean, the data is deleted with the server.
+Deleting a server can't be undone. What happens to its data depends on your cloud provider:
+
+- **AWS, Azure and GCP:** Devopness keeps the server's disks by default. If you choose to delete them, the data is lost
+- **DigitalOcean:** the data is deleted with the server
+
+Back up anything you need first.
 
 :::
 

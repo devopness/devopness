@@ -24,7 +24,7 @@ required_permissions:
 
    :::note
 
-   We do not recommend connecting servers that are already being used in production. Server's existing configuration will be lost and replaced by Devopness during the server setup process
+   During setup, Devopness creates a `devopness` user on the server and updates common software packages. These changes can affect what's already running, so we don't recommend connecting a server that's used in production.
 
    :::
 
