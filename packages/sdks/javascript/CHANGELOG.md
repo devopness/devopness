@@ -1,5 +1,22 @@
 # @devopness/sdk-js
 
+## 3.6.17
+
+### Patch Changes
+
+- [#4194](https://github.com/devopness/devopness/pull/4194) [`dd312db`](https://github.com/devopness/devopness/commit/dd312dbd75b4d82afb99e1983b87fd62c081d3ca) Thanks [@Diegiwg](https://github.com/Diegiwg)! - Show the effective RBAC permissions required by each API operation in `@requiredPermissions` JSDoc on generated service methods. Developers can see the requirements in their editor before calling an endpoint, including dynamic placeholders and endpoints with no RBAC requirement.
+
+  ```ts
+  import { DevopnessApiClient } from "@devopness/sdk-js";
+
+  const devopness = new DevopnessApiClient();
+  // Hover `devopness.applications.deleteApplication` to see:
+  // @requiredPermissions
+  // - application:delete
+  // - application:read
+  // - application:update
+  ```
+
 ## 3.6.16
 
 ### Patch Changes

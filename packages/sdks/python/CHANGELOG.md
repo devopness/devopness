@@ -1,5 +1,21 @@
 # @devopness/sdk-python
 
+## 2.8.21
+
+### Patch Changes
+
+- [#4194](https://github.com/devopness/devopness/pull/4194) [`dd312db`](https://github.com/devopness/devopness/commit/dd312dbd75b4d82afb99e1983b87fd62c081d3ca) Thanks [@Diegiwg](https://github.com/Diegiwg)! - Show the effective RBAC permissions required by each API operation in the generated service method docstrings. Developers can check the requirements in their editor or with `help()` before calling an endpoint, including dynamic placeholders and authenticated endpoints with no RBAC requirement.
+
+  ```py
+  from devopness.services.application_service import ApplicationService
+
+  help(ApplicationService.delete_application)
+  ## Required Permissions:
+  #     - `application:delete`
+  #     - `application:read`
+  #     - `application:update`
+  ```
+
 ## 2.8.20
 
 ### Patch Changes
