@@ -96,6 +96,9 @@ jobs:
           echo "Fork pull requests cannot auto-commit. Regenerate locally and push the result."
           exit 1
 
+      # Push with the automation PAT so the auto-commit retriggers CI.
+      # GitHub suppresses downstream workflow events for pushes made with GITHUB_TOKEN
+      # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
       - name: Set up the Devopness Automation to auto-commit
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         working-directory: ${{ github.workspace }}

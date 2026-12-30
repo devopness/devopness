@@ -86,7 +86,7 @@ jobs:
       - name: Test SDK - Python
         run: make test-unit
 
-      # Only the first matrix job auto-commits so parallel Python versions do not race on one push.
+      # Only strategy.job-index == 0 runs the fork drift check and auto-commit so parallel Python versions do not race on one push.
       - name: Fail if generated models are out of date on fork PRs
         if: >
           strategy.job-index == 0 &&
@@ -102,6 +102,9 @@ jobs:
           echo "Fork pull requests cannot auto-commit. Regenerate locally and push the result."
           exit 1
 
+      # Push with the automation PAT so the auto-commit retriggers CI.
+      # GitHub suppresses downstream workflow events for pushes made with GITHUB_TOKEN
+      # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
       - name: Set up the Devopness Automation to auto-commit
         if: >
           strategy.job-index == 0 &&
