@@ -71,9 +71,10 @@ jobs:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Use the automation token so GitHub starts the merge queue checks. Events created with
-      # GITHUB_TOKEN do not trigger workflows. This must be a Dependabot secret, because
-      # Dependabot runs cannot read Actions secrets.
+      # Use the automation PAT so merge queue checks run (GITHUB_TOKEN does not trigger workflows:
+      # https://docs.github.com/en/actions/using-workflows/triggering-a-workflow#triggering-new-workflows-using-a-personal-access-token).
+      # Add the same value as a Dependabot secret:
+      # https://docs.github.com/en/code-security/dependabot/troubleshooting-dependabot/troubleshooting-dependabot-on-github-actions#accessing-secrets-for-dependabot-pull-requests
       - name: Enable Auto Merge for Patch or Minor Update
         if: steps.eligibility.outputs.eligible == 'true'
         run: gh pr merge --auto --squash "$PR_URL"

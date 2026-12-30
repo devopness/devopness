@@ -22,9 +22,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up git identity
-        # Push with the automation PAT so updates to an existing PR retrigger CI.
-        # GitHub suppresses downstream workflow events for pushes made with GITHUB_TOKEN.
+      # Push with the automation PAT so the new commit triggers downstream workflows
+      # (see https://docs.github.com/en/actions/using-workflows/triggering-a-workflow#triggering-new-workflows-using-a-personal-access-token).
+      - name: Set up automation remote for auto-commit
         run: |
           git config --global user.email "${{ vars.DEVOPNESS_AUTOMATIONS_EMAIL }}"
           git config --global user.name "${{ vars.DEVOPNESS_AUTOMATIONS_USERNAME }}"

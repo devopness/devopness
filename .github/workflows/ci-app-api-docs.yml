@@ -133,9 +133,14 @@ jobs:
             exit 1
           fi
 
-      - name: Set up the Devopness Automation to auto-commit
+      # Push with the automation PAT so the new commit triggers downstream workflows
+      # (see https://docs.github.com/en/actions/using-workflows/triggering-a-workflow#triggering-new-workflows-using-a-personal-access-token).
+      - name: Set up automation remote for auto-commit
         if: github.event.pull_request.head.repo.full_name == github.repository
-        run: git remote set-url origin https://x-access-token:${{ secrets.DEVOPNESS_AUTOMATION_PAT }}@github.com/${{ github.repository }}
+        run: |
+          git config --global user.email "${{ vars.DEVOPNESS_AUTOMATIONS_EMAIL }}"
+          git config --global user.name "${{ vars.DEVOPNESS_AUTOMATIONS_USERNAME }}"
+          git remote set-url origin https://x-access-token:${{ secrets.DEVOPNESS_AUTOMATION_PAT }}@github.com/${{ github.repository }}
 
       - name: Commit shared spec updates
         if: github.event.pull_request.head.repo.full_name == github.repository
