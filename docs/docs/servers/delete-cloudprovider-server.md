@@ -1,17 +1,18 @@
 ---
 title: Delete a Server provisioned by Devopness
-intro: Learn how to delete a server provisioned by Devopness on a cloud provider
 links:
-    overview:
-    quickstart:
-    previous:
-    next:
-    guides:
-    related:
-    featured:
+  overview:
+  quickstart:
+  previous:
+  next:
+  guides:
+  related:
+  featured:
 required_permissions:
   - server:delete
 ---
+
+Remove a server that Devopness provisioned on a cloud provider, including its data on that provider.
 
 :::danger
 

@@ -58,8 +58,8 @@ For `Development`, they connect one existing VPS with [add an existing server](/
 ## First path in this section
 
 1. Add a [credential](/docs/credentials/add-credential) for your cloud or git provider when you still need one
-2. [Choose how to add a server](/docs/servers/add-server): provision on a cloud provider or connect an existing machine
-3. [List servers](/docs/servers/list-servers) to see which servers are in the environment and their IP details
+2. [Add a server](/docs/servers/add-server): provision on a cloud provider or connect an existing machine
+3. [List servers](/docs/servers/list-servers) to see which servers are in your environment and their IP details
 4. [Add an application](/docs/applications/add-application) and [deploy](/docs/applications/deploy-application)
 
 ## Manage provisioned servers in Devopness

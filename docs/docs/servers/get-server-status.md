@@ -10,7 +10,7 @@ links:
   featured:
 ---
 
-For a server provisioned by Devopness, Get Status asks the cloud provider for the server's current state. Use it when you suspect something changed outside Devopness, such as someone stopping or deleting the VM in the provider console.
+For a server provisioned by Devopness, Get Status asks the cloud provider for the server's current state. Use it when you suspect something changed outside Devopness, such as someone stopping or deleting the VM in the provider console. When the action completes, check the action logs for the reported status.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Servers` card

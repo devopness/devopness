@@ -1,15 +1,16 @@
 ---
 title: Stop a Server
-intro: Sometimes you may want to interrupt a server to stop a long running task. Stop a server to force any running tasks to end.
 links:
-    overview:
-    quickstart:
-    previous:
-    next:
-    guides:
-    related:
-    featured:
+  overview:
+  quickstart:
+  previous:
+  next:
+  guides:
+  related:
+  featured:
 ---
+
+Stop a running server to end long-running tasks. Applications and daemons on the server stay down until you start the server again.
 
 :::note
 
