@@ -43,6 +43,12 @@ jobs:
         working-directory: apps/api-docs
         run: npm ci
 
+      # The docs snapshot sync runs the docs formatter, so its dependencies
+      # must be installed before the import script runs.
+      - name: Install docs dependencies
+        working-directory: docs
+        run: npm ci
+
       - name: Create `.env`
         working-directory: apps/api-docs
         run: |
@@ -68,7 +74,9 @@ jobs:
       - name: Detect generated changes
         id: changes
         run: |
-          if git status --porcelain --untracked-files=normal -- apps/api-docs/docs/spec | grep -q .; then
+          if git status --porcelain --untracked-files=normal -- \
+            apps/api-docs/docs/spec \
+            docs/src/_data/static_permissions.json | grep -q .; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
@@ -79,14 +87,20 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
         with:
           commit_message: 'feat: update auto generated models'
-          file_pattern: 'apps/api-docs/docs/spec/**'
+          # Use a folded single-line string instead of a YAML list or block
+          # scalar: the action parses `file_pattern` as a space-separated shell
+          # word list, and block scalars can make it ignore later entries.
+          file_pattern: 'apps/api-docs/docs/spec/**
+            docs/src/_data/static_permissions.json'
           commit_user_name: ${{ vars.DEVOPNESS_AUTOMATIONS_USERNAME }}
           commit_user_email: ${{ vars.DEVOPNESS_AUTOMATIONS_EMAIL }}
 
       - name: Detect automation branch changes
         id: branch
         run: |
-          if git diff --quiet origin/main -- apps/api-docs/docs/spec; then
+          if git diff --quiet origin/main -- \
+            apps/api-docs/docs/spec \
+            docs/src/_data/static_permissions.json; then
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
           else
             echo "has_changes=true" >> "$GITHUB_OUTPUT"

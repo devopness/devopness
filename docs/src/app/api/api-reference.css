@@ -1,5 +1,75 @@
 /* Scoped to /docs/api so guide pages keep the default Fumadocs theme. */
 
+/* Shared semantic badge palette for the API reference sidebar verb badges and
+   the permissions cards. These live here because this stylesheet is loaded
+   only on /docs/api, where all verb badges are rendered. */
+:root {
+  --devopness-get-fg: #047857;
+  --devopness-get-bg: rgb(16 185 129 / 0.1);
+  --devopness-get-border: rgb(16 185 129 / 0.28);
+
+  --devopness-post-fg: #0369a1;
+  --devopness-post-bg: rgb(14 165 233 / 0.1);
+  --devopness-post-border: rgb(14 165 233 / 0.28);
+
+  --devopness-put-fg: #b45309;
+  --devopness-put-bg: rgb(245 158 11 / 0.1);
+  --devopness-put-border: rgb(245 158 11 / 0.28);
+
+  --devopness-delete-fg: #be123c;
+  --devopness-delete-bg: rgb(244 63 94 / 0.1);
+  --devopness-delete-border: rgb(244 63 94 / 0.28);
+
+  --devopness-action-fg: #6d28d9;
+  --devopness-action-bg: rgb(139 92 246 / 0.1);
+  --devopness-action-border: rgb(139 92 246 / 0.28);
+}
+
+.dark {
+  --devopness-get-fg: #6ee7b7;
+  --devopness-get-bg: rgb(52 211 153 / 0.12);
+  --devopness-get-border: rgb(52 211 153 / 0.28);
+
+  --devopness-post-fg: #7dd3fc;
+  --devopness-post-bg: rgb(56 189 248 / 0.12);
+  --devopness-post-border: rgb(56 189 248 / 0.28);
+
+  --devopness-put-fg: #fcd34d;
+  --devopness-put-bg: rgb(251 191 36 / 0.12);
+  --devopness-put-border: rgb(251 191 36 / 0.28);
+
+  --devopness-delete-fg: #fda4af;
+  --devopness-delete-bg: rgb(251 113 133 / 0.12);
+  --devopness-delete-border: rgb(251 113 133 / 0.28);
+
+  --devopness-action-fg: #c4b5fd;
+  --devopness-action-bg: rgb(167 139 250 / 0.12);
+  --devopness-action-border: rgb(167 139 250 / 0.28);
+}
+
+/* Sidebar badges sit outside `.devopness-api-reference`, so these rules are
+   unscoped even though the stylesheet as a whole is API-only. */
+.devopness-method-get {
+  color: var(--devopness-get-fg);
+  background: var(--devopness-get-bg);
+  border-color: var(--devopness-get-border);
+}
+.devopness-method-post {
+  color: var(--devopness-post-fg);
+  background: var(--devopness-post-bg);
+  border-color: var(--devopness-post-border);
+}
+.devopness-method-put {
+  color: var(--devopness-put-fg);
+  background: var(--devopness-put-bg);
+  border-color: var(--devopness-put-border);
+}
+.devopness-method-delete {
+  color: var(--devopness-delete-fg);
+  background: var(--devopness-delete-bg);
+  border-color: var(--devopness-delete-border);
+}
+
 /* Fumadocs sets `ps-3.5` on the endpoint bar, but this build computes only
    `p-1.5`, leaving the route text 6 px from the border while cards use 12 px. */
 .devopness-api-reference div.not-prose.flex.min-h-11.rounded-xl.border {
@@ -78,4 +148,87 @@
    Response Body because this column already spaces top-level sections. */
 .devopness-api-reference .prose-no-margin > div.mt-10.first\:mt-0 {
   margin-top: 0;
+}
+
+/* Parameter cards use a 0.75rem bottom margin on top of the layout's 1rem
+   gap; matching it keeps the spacing before the next section consistent. */
+.devopness-api-reference .devopness-permissions-card {
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.75rem;
+  background: var(--color-fd-card);
+}
+
+.devopness-api-reference .devopness-permissions-row {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-fd-border);
+}
+
+.devopness-api-reference .devopness-permissions-row:last-child {
+  border-bottom: 0;
+}
+
+.devopness-api-reference .devopness-permission-placeholder {
+  padding: 0 0.25rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.25rem;
+  background: var(--color-fd-secondary);
+  color: var(--color-fd-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+}
+
+.devopness-api-reference .devopness-badge,
+.devopness-api-reference .devopness-permission-name {
+  display: inline-flex;
+  align-items: center;
+  height: 1.25rem;
+  padding: 0 0.38rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.devopness-api-reference .devopness-badge {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--color-fd-secondary);
+  color: var(--color-fd-muted-foreground);
+}
+
+.devopness-api-reference .devopness-tone-destructive {
+  color: var(--devopness-delete-fg);
+  background: var(--devopness-delete-bg);
+  border-color: var(--devopness-delete-border);
+}
+
+.devopness-api-reference .devopness-tone-read {
+  color: var(--devopness-post-fg);
+  background: var(--devopness-post-bg);
+  border-color: var(--devopness-post-border);
+}
+
+.devopness-api-reference .devopness-tone-create {
+  color: var(--devopness-get-fg);
+  background: var(--devopness-get-bg);
+  border-color: var(--devopness-get-border);
+}
+
+.devopness-api-reference .devopness-tone-change {
+  color: var(--devopness-put-fg);
+  background: var(--devopness-put-bg);
+  border-color: var(--devopness-put-border);
+}
+
+.devopness-api-reference .devopness-tone-action {
+  color: var(--devopness-action-fg);
+  background: var(--devopness-action-bg);
+  border-color: var(--devopness-action-border);
 }
