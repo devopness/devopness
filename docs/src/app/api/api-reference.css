@@ -90,6 +90,7 @@
    the media type and active crumb with the same badge treatment. */
 .devopness-api-reference div.not-prose.flex.flex-wrap.border-b {
   align-items: center;
+  flex-wrap: nowrap;
   gap: 0.5rem;
   min-height: 2.375rem;
   padding-inline: 1rem;
@@ -100,6 +101,16 @@
   margin: 0;
   padding: 0;
   border-bottom: 0;
+}
+
+/* Fumadocs' `grid-flow-col` utility is absent in this build, so its breadcrumb
+   list stacks vertically unless laid out as a flex row. */
+.devopness-api-reference div.not-prose.flex.flex-wrap.border-b > div.relative > ol:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 100%;
+  min-width: 0;
 }
 
 .devopness-api-reference
