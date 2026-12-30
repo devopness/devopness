@@ -32,3 +32,13 @@ Delete this server in Devopness, not in the cloud provider console. See [Manage 
    > If this action fails, maybe your server status is different from "stopped", if this is the case follow the guide [/docs/servers/stop-server]
 1. Follow the guide [/docs/servers/get-server-status]
    > The server status will be "deleted"
+
+## Using Devopness MCP
+
+Try these prompts in Devopness MCP:
+
+- "Remove the server `api-01` from the Production environment."
+
+## Verify
+
+You're done when the `server:remove` action completes and Get Status reports the server status as `"deleted"`.

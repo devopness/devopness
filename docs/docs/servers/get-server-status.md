@@ -20,6 +20,16 @@ For a server provisioned by Devopness, Get Status asks the cloud provider for th
 1. Wait for the `server:get-status` action to be completed
 1. Check the action logs to see the server's current status
 
+## Using Devopness MCP
+
+Try these prompts in Devopness MCP:
+
+- "Get the status of server `api-01` in the Production environment."
+
+## Verify
+
+You're done when the `server:get-status` action completes and the action logs show the server's current status.
+
 ## Common issues
 
 - **Action fails with `Could not find instance`:** the VM may have been deleted in the cloud provider console while the server still exists in Devopness.

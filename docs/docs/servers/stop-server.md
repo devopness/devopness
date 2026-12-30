@@ -34,4 +34,14 @@ Your server's public IP address will be updated the next time the server is star
 1. Follow the guide [/docs/servers/get-server-status]
    > The server status will be "stopped"
 
+## Using Devopness MCP
+
+Try these prompts in Devopness MCP:
+
+- "Stop server `api-01` in the Production environment."
+
+## Verify
+
+You're done when the `server:stop` action completes and [Get Status](/docs/servers/get-server-status) reports the server status as `"stopped"`.
+
 If Stop fails because the instance cannot be found, see [Common issues](/docs/servers/get-server-status#common-issues) on Get a Server's Status.
