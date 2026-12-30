@@ -71,21 +71,9 @@ jobs:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Dependabot pull_request workflows cannot read repository Actions secrets; the PAT must
-      # be added under Settings > Secrets and variables > Dependabot for auto-merge to work.
-      - name: Require automation token for auto-merge
-        if: steps.eligibility.outputs.eligible == 'true'
-        env:
-          DEVOPNESS_AUTOMATION_PAT: ${{ secrets.DEVOPNESS_AUTOMATION_PAT }}
-        run: |
-          set -euo pipefail
-          if [ -z "${DEVOPNESS_AUTOMATION_PAT}" ]; then
-            echo "::error::DEVOPNESS_AUTOMATION_PAT is missing for this run. Add it as a Dependabot secret (same value as the Actions secret) so eligible Dependabot PRs can enter the merge queue as devopness-automations."
-            exit 1
-          fi
-
-      # GITHUB_TOKEN auto-merge does not start merge_group checks after the merge queue was
-      # enabled on main; the automation PAT matches how humans queue Dependabot PRs today.
+      # Use the automation token so GitHub starts the merge queue checks. Events created with
+      # GITHUB_TOKEN do not trigger workflows. This must be a Dependabot secret, because
+      # Dependabot runs cannot read Actions secrets.
       - name: Enable Auto Merge for Patch or Minor Update
         if: steps.eligibility.outputs.eligible == 'true'
         run: gh pr merge --auto --squash "$PR_URL"
