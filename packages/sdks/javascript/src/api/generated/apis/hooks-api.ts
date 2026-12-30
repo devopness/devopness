@@ -31,6 +31,11 @@ export class HooksApiService extends ApiBaseService {
      * @summary Delete a given hook
      * @param {string} hookId The ID of the hook.
      * @param {HookTypeParam} hookType The type of the hook.
+     * 
+     * @requiredPermissions
+     * - `hook:delete`
+     * - `hook:read`
+     * - `hook:update`
      */
     public async deleteHook(hookId: string, hookType: HookTypeParam): Promise<ApiResponse<void>> {
         if (hookId === null || hookId === undefined) {
@@ -52,6 +57,9 @@ export class HooksApiService extends ApiBaseService {
      * @summary Get a hook by ID
      * @param {string} hookId The ID of the hook.
      * @param {HookTypeParam} hookType The type of the hook.
+     * 
+     * @requiredPermissions
+     * - `hook:read`
      */
     public async getHook(hookId: string, hookType: HookTypeParam): Promise<ApiResponse<Hook>> {
         if (hookId === null || hookId === undefined) {
@@ -95,6 +103,10 @@ export class HooksApiService extends ApiBaseService {
      * @param {string} hookId The ID of the hook.
      * @param {HookTypeParam} hookType The type of the hook.
      * @param {HookUpdate} hookUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `hook:read`
+     * - `hook:update`
      */
     public async updateHook(hookId: string, hookType: HookTypeParam, hookUpdate: HookUpdate): Promise<ApiResponse<void>> {
         if (hookId === null || hookId === undefined) {

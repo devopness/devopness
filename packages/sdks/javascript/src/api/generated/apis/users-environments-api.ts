@@ -29,6 +29,9 @@ export class UsersEnvironmentsApiService extends ApiBaseService {
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
      * @param {number} [subscriptionId] ID of a user subscription to calculate the amount of credits used from that subscription on each user environment. If provided, and being a valid subscription belonging to current user, the \&#39;used_credits\&#39; field will be added to the response.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listUserEnvironments(userId: string, page?: number, perPage?: number, subscriptionId?: number): Promise<ApiResponse<Array<EnvironmentRelation>>> {
         if (userId === null || userId === undefined) {

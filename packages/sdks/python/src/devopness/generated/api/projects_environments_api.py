@@ -38,6 +38,10 @@ class ProjectsEnvironmentsApiService(DevopnessBaseService):
             project_id (int): The ID of the project.
             environment_project_create (Union[EnvironmentProjectCreate, EnvironmentProjectCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `environment:create`
+            - `environment:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -65,6 +69,9 @@ class ProjectsEnvironmentsApiService(DevopnessBaseService):
             project_id (int): The ID of the project.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -109,6 +116,10 @@ class ProjectsEnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
             project_id (int): The ID of the project.
             environment_project_create (Union[EnvironmentProjectCreate, EnvironmentProjectCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `environment:create`
+            - `environment:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -136,6 +147,9 @@ class ProjectsEnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
             project_id (int): The ID of the project.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

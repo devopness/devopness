@@ -31,6 +31,10 @@ export class PipelinesHooksApiService extends ApiBaseService {
      * @param {HookTypeParam} hookType The type of the hook.
      * @param {number} pipelineId The ID of the pipeline that will be executed by the created action
      * @param {HookPipelineCreate} hookPipelineCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `hook:create`
+     * - `hook:read`
      */
     public async addPipelineHook(hookType: HookTypeParam, pipelineId: number, hookPipelineCreate: HookPipelineCreate): Promise<ApiResponse<Hook>> {
         if (hookType === null || hookType === undefined) {
@@ -57,6 +61,11 @@ export class PipelinesHooksApiService extends ApiBaseService {
      * @param {number} pipelineId The ID of the pipeline.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:read` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async listPipelineHooks(pipelineId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<HookRelation>>> {
         if (pipelineId === null || pipelineId === undefined) {

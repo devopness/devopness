@@ -42,6 +42,11 @@ class PipelinesApiService(DevopnessBaseService):
             resource_type (str): The resource type to add a pipeline to.
             pipeline_create (Union[PipelineCreate, PipelineCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -66,6 +71,11 @@ class PipelinesApiService(DevopnessBaseService):
         Attributes:
             pipeline_id (int): The ID of the pipeline.
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -89,6 +99,11 @@ class PipelinesApiService(DevopnessBaseService):
 
         Attributes:
             pipeline_id (int): The ID of the pipeline.
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -119,6 +134,11 @@ class PipelinesApiService(DevopnessBaseService):
             resource_type (str): The resource type to get pipelines from.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -157,6 +177,11 @@ class PipelinesApiService(DevopnessBaseService):
             pipeline_id (int): The ID of the pipeline.
             pipeline_update (Union[PipelineUpdate, PipelineUpdatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -194,6 +219,11 @@ class PipelinesApiServiceAsync(DevopnessBaseServiceAsync):
             resource_type (str): The resource type to add a pipeline to.
             pipeline_create (Union[PipelineCreate, PipelineCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -218,6 +248,11 @@ class PipelinesApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             pipeline_id (int): The ID of the pipeline.
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -241,6 +276,11 @@ class PipelinesApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             pipeline_id (int): The ID of the pipeline.
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -271,6 +311,11 @@ class PipelinesApiServiceAsync(DevopnessBaseServiceAsync):
             resource_type (str): The resource type to get pipelines from.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -308,6 +353,11 @@ class PipelinesApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             pipeline_id (int): The ID of the pipeline.
             pipeline_update (Union[PipelineUpdate, PipelineUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

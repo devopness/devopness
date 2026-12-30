@@ -30,6 +30,10 @@ export class RolesApiService extends ApiBaseService {
      * @summary Create a role to a given organization
      * @param {string} organizationId The numeric ID or URL Slug of an organization.
      * @param {RoleOrganizationCreate} roleOrganizationCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `role:create`
+     * - `role:read`
      */
     public async addOrganizationRole(organizationId: string, roleOrganizationCreate: RoleOrganizationCreate): Promise<ApiResponse<Role>> {
         if (organizationId === null || organizationId === undefined) {
@@ -50,6 +54,11 @@ export class RolesApiService extends ApiBaseService {
      * 
      * @summary Delete a given role
      * @param {number} roleId The ID of a role.
+     * 
+     * @requiredPermissions
+     * - `role:delete`
+     * - `role:read`
+     * - `role:update`
      */
     public async deleteRole(roleId: number): Promise<ApiResponse<void>> {
         if (roleId === null || roleId === undefined) {
@@ -66,6 +75,9 @@ export class RolesApiService extends ApiBaseService {
      * 
      * @summary Get a role by ID
      * @param {number} roleId The ID of a role.
+     * 
+     * @requiredPermissions
+     * - `role:read`
      */
     public async getRole(roleId: number): Promise<ApiResponse<Role>> {
         if (roleId === null || roleId === undefined) {
@@ -84,6 +96,9 @@ export class RolesApiService extends ApiBaseService {
      * @param {string} organizationId The numeric ID or URL Slug of an organization.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `role:read`
      */
     public async listOrganizationRoles(organizationId: string, page?: number, perPage?: number): Promise<ApiResponse<Array<RoleRelation>>> {
         if (organizationId === null || organizationId === undefined) {
@@ -106,6 +121,10 @@ export class RolesApiService extends ApiBaseService {
      * @summary Update an existing role
      * @param {number} roleId The ID of a role.
      * @param {RoleUpdate} roleUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `role:read`
+     * - `role:update`
      */
     public async updateRole(roleId: number, roleUpdate: RoleUpdate): Promise<ApiResponse<void>> {
         if (roleId === null || roleId === undefined) {

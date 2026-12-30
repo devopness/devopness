@@ -1,0 +1,16 @@
+{{#vendorExtensions.x-devopness-permissions}}
+     * 
+     * @requiredPermissions
+{{#entries}}
+     * - `{{{name}}}`{{#is_dynamic}} (dynamic){{/is_dynamic}}
+{{/entries}}
+{{#has_dynamic}}
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
+{{/has_dynamic}}
+{{/vendorExtensions.x-devopness-permissions}}
+{{#vendorExtensions.x-devopness-no-rbac-permissions}}
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
+{{/vendorExtensions.x-devopness-no-rbac-permissions}}

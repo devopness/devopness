@@ -37,7 +37,7 @@ export class {{classname}}Service extends ApiBaseService {
      * @param {{=<% %>=}}{<%&dataType%>}<%={{ }}=%> {{^required}}[{{/required}}{{paramName}}{{^required}}]{{/required}} {{description}}
         {{/isHeaderParam}}
      {{/allParams}}
-     */
+{{>apiMethodPermissions}}     */
     public async {{nickname}}({{#allParams}}{{^isHeaderParam}}{{paramName}}{{^required}}?{{/required}}: {{{dataType}}}{{^-last}}, {{/-last}}{{/isHeaderParam}}{{/allParams}}): Promise<ApiResponse<{{#returnType}}{{{returnType}}}{{/returnType}}{{^returnType}}void{{/returnType}}>> {
     {{#allParams}}
     {{^isHeaderParam}}

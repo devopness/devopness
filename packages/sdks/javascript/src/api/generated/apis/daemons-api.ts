@@ -35,6 +35,10 @@ export class DaemonsApiService extends ApiBaseService {
      * @summary Add a Daemon to the given environment
      * @param {number} environmentId The ID of the environment.
      * @param {DaemonEnvironmentCreate} daemonEnvironmentCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `daemon:create`
+     * - `daemon:read`
      */
     public async addEnvironmentDaemon(environmentId: number, daemonEnvironmentCreate: DaemonEnvironmentCreate): Promise<ApiResponse<Daemon>> {
         if (environmentId === null || environmentId === undefined) {
@@ -55,6 +59,11 @@ export class DaemonsApiService extends ApiBaseService {
      * 
      * @summary Delete a given Daemon
      * @param {number} daemonId The ID of the daemon.
+     * 
+     * @requiredPermissions
+     * - `daemon:delete`
+     * - `daemon:read`
+     * - `daemon:update`
      */
     public async deleteDaemon(daemonId: number): Promise<ApiResponse<void>> {
         if (daemonId === null || daemonId === undefined) {
@@ -72,6 +81,10 @@ export class DaemonsApiService extends ApiBaseService {
      * @summary Deploy a Daemon
      * @param {number} daemonId The ID of the daemon.
      * @param {DaemonDeploy} daemonDeploy A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `daemon:deploy`
+     * - `daemon:read`
      */
     public async deployDaemon(daemonId: number, daemonDeploy: DaemonDeploy): Promise<ApiResponse<void>> {
         if (daemonId === null || daemonId === undefined) {
@@ -92,6 +105,9 @@ export class DaemonsApiService extends ApiBaseService {
      * 
      * @summary Get a Daemon by ID
      * @param {number} daemonId The ID of the daemon.
+     * 
+     * @requiredPermissions
+     * - `daemon:read`
      */
     public async getDaemon(daemonId: number): Promise<ApiResponse<Daemon>> {
         if (daemonId === null || daemonId === undefined) {
@@ -109,6 +125,10 @@ export class DaemonsApiService extends ApiBaseService {
      * @summary Get current status of a daemon
      * @param {number} daemonId The ID of the daemon.
      * @param {DaemonGetStatus} daemonGetStatus A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `daemon:get_status`
+     * - `daemon:read`
      */
     public async getStatusDaemon(daemonId: number, daemonGetStatus: DaemonGetStatus): Promise<ApiResponse<void>> {
         if (daemonId === null || daemonId === undefined) {
@@ -131,6 +151,9 @@ export class DaemonsApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `daemon:read`
      */
     public async listEnvironmentDaemons(environmentId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<DaemonRelation>>> {
         if (environmentId === null || environmentId === undefined) {
@@ -153,6 +176,10 @@ export class DaemonsApiService extends ApiBaseService {
      * @summary Restart a Daemon
      * @param {number} daemonId The ID of the daemon.
      * @param {DaemonRestart} daemonRestart A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `daemon:read`
+     * - `daemon:restart`
      */
     public async restartDaemon(daemonId: number, daemonRestart: DaemonRestart): Promise<ApiResponse<void>> {
         if (daemonId === null || daemonId === undefined) {
@@ -174,6 +201,11 @@ export class DaemonsApiService extends ApiBaseService {
      * @summary Start a Daemon
      * @param {number} daemonId The ID of the daemon.
      * @param {DaemonStart} daemonStart A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `daemon:read`
+     * - `daemon:start`
+     * - `daemon:update`
      */
     public async startDaemon(daemonId: number, daemonStart: DaemonStart): Promise<ApiResponse<void>> {
         if (daemonId === null || daemonId === undefined) {
@@ -195,6 +227,11 @@ export class DaemonsApiService extends ApiBaseService {
      * @summary Stop a Daemon
      * @param {number} daemonId The ID of the daemon.
      * @param {DaemonStop} daemonStop A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `daemon:read`
+     * - `daemon:stop`
+     * - `daemon:update`
      */
     public async stopDaemon(daemonId: number, daemonStop: DaemonStop): Promise<ApiResponse<void>> {
         if (daemonId === null || daemonId === undefined) {
@@ -216,6 +253,10 @@ export class DaemonsApiService extends ApiBaseService {
      * @summary Update an existing Daemon
      * @param {number} daemonId The ID of the daemon.
      * @param {DaemonUpdate} daemonUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `daemon:read`
+     * - `daemon:update`
      */
     public async updateDaemon(daemonId: number, daemonUpdate: DaemonUpdate): Promise<ApiResponse<void>> {
         if (daemonId === null || daemonId === undefined) {

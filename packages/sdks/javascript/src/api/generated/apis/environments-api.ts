@@ -27,6 +27,11 @@ export class EnvironmentsApiService extends ApiBaseService {
      * 
      * @summary Archive an environment
      * @param {number} environmentId The ID of the environment.
+     * 
+     * @requiredPermissions
+     * - `environment:archive`
+     * - `environment:read`
+     * - `environment:update`
      */
     public async archiveEnvironment(environmentId: number): Promise<ApiResponse<void>> {
         if (environmentId === null || environmentId === undefined) {
@@ -43,6 +48,11 @@ export class EnvironmentsApiService extends ApiBaseService {
      * 
      * @summary Delete a given environment
      * @param {number} environmentId The ID of the environment.
+     * 
+     * @requiredPermissions
+     * - `environment:delete`
+     * - `environment:read`
+     * - `environment:update`
      */
     public async deleteEnvironment(environmentId: number): Promise<ApiResponse<void>> {
         if (environmentId === null || environmentId === undefined) {
@@ -59,6 +69,9 @@ export class EnvironmentsApiService extends ApiBaseService {
      * 
      * @summary Get an environment by ID
      * @param {number} environmentId The ID of the environment.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getEnvironment(environmentId: number): Promise<ApiResponse<Environment>> {
         if (environmentId === null || environmentId === undefined) {
@@ -75,6 +88,11 @@ export class EnvironmentsApiService extends ApiBaseService {
      * 
      * @summary Unarchive an environment
      * @param {number} environmentId The ID of the environment.
+     * 
+     * @requiredPermissions
+     * - `environment:read`
+     * - `environment:unarchive`
+     * - `environment:update`
      */
     public async unarchiveEnvironment(environmentId: number): Promise<ApiResponse<void>> {
         if (environmentId === null || environmentId === undefined) {
@@ -92,6 +110,10 @@ export class EnvironmentsApiService extends ApiBaseService {
      * @summary Update a given environment
      * @param {number} environmentId The ID of the environment.
      * @param {EnvironmentUpdate} environmentUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `environment:read`
+     * - `environment:update`
      */
     public async updateEnvironment(environmentId: number, environmentUpdate: EnvironmentUpdate): Promise<ApiResponse<void>> {
         if (environmentId === null || environmentId === undefined) {

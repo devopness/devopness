@@ -31,6 +31,11 @@ export class PipelinesApiService extends ApiBaseService {
      * @param {number} resourceId The resource ID.
      * @param {string} resourceType The resource type to add a pipeline to.
      * @param {PipelineCreate} pipelineCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async addPipeline(resourceId: number, resourceType: string, pipelineCreate: PipelineCreate): Promise<ApiResponse<Pipeline>> {
         if (resourceId === null || resourceId === undefined) {
@@ -55,6 +60,11 @@ export class PipelinesApiService extends ApiBaseService {
      * 
      * @summary Delete a given Pipeline
      * @param {number} pipelineId The ID of the pipeline.
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async deletePipeline(pipelineId: number): Promise<ApiResponse<void>> {
         if (pipelineId === null || pipelineId === undefined) {
@@ -71,6 +81,11 @@ export class PipelinesApiService extends ApiBaseService {
      * 
      * @summary Get a Pipeline by ID
      * @param {number} pipelineId The ID of the pipeline.
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:read` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async getPipeline(pipelineId: number): Promise<ApiResponse<Pipeline>> {
         if (pipelineId === null || pipelineId === undefined) {
@@ -90,6 +105,11 @@ export class PipelinesApiService extends ApiBaseService {
      * @param {string} resourceType The resource type to get pipelines from.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:read` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async listPipelinesByResourceType(resourceId: number, resourceType: string, page?: number, perPage?: number): Promise<ApiResponse<Array<PipelineRelation>>> {
         if (resourceId === null || resourceId === undefined) {
@@ -116,6 +136,11 @@ export class PipelinesApiService extends ApiBaseService {
      * @summary Update an existing Pipeline
      * @param {number} pipelineId The ID of the pipeline.
      * @param {PipelineUpdate} pipelineUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async updatePipeline(pipelineId: number, pipelineUpdate: PipelineUpdate): Promise<ApiResponse<void>> {
         if (pipelineId === null || pipelineId === undefined) {

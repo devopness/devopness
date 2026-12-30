@@ -38,6 +38,12 @@ class TeamsInvitationsApiService(DevopnessBaseService):
             team_id (int): The ID of the team.
             invitation_team_create (Union[InvitationTeamCreate, InvitationTeamCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `team:create_invitation`
+            - `team:read`
+            - `team:read_invitation`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -65,6 +71,10 @@ class TeamsInvitationsApiService(DevopnessBaseService):
             team_id (int): The ID of the team.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_invitation`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -109,6 +119,12 @@ class TeamsInvitationsApiServiceAsync(DevopnessBaseServiceAsync):
             team_id (int): The ID of the team.
             invitation_team_create (Union[InvitationTeamCreate, InvitationTeamCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `team:create_invitation`
+            - `team:read`
+            - `team:read_invitation`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -136,6 +152,10 @@ class TeamsInvitationsApiServiceAsync(DevopnessBaseServiceAsync):
             team_id (int): The ID of the team.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_invitation`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

@@ -26,6 +26,10 @@ class SubnetsApiService(DevopnessBaseService):
         Attributes:
             subnet_id (int): The ID of the subnet.
 
+        ## Required Permissions:
+            - `network:read`
+            - `network:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -49,6 +53,9 @@ class SubnetsApiService(DevopnessBaseService):
 
         Attributes:
             subnet_id (int): The ID of the subnet.
+
+        ## Required Permissions:
+            - `network:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -77,6 +84,9 @@ class SubnetsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `network:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -116,6 +126,10 @@ class SubnetsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             subnet_id (int): The ID of the subnet.
 
+        ## Required Permissions:
+            - `network:read`
+            - `network:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -139,6 +153,9 @@ class SubnetsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             subnet_id (int): The ID of the subnet.
+
+        ## Required Permissions:
+            - `network:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -167,6 +184,9 @@ class SubnetsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `network:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

@@ -39,6 +39,10 @@ class ApplicationsVariablesApiService(DevopnessBaseService):
             application_id (int): The ID of the application.
             variable_application_create (Union[VariableApplicationCreate, VariableApplicationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `application:read`
+            - `application:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -74,6 +78,9 @@ class ApplicationsVariablesApiService(DevopnessBaseService):
             application_id (int): The ID of the application.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `application:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -126,6 +133,10 @@ class ApplicationsVariablesApiServiceAsync(DevopnessBaseServiceAsync):
             application_id (int): The ID of the application.
             variable_application_create (Union[VariableApplicationCreate, VariableApplicationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `application:read`
+            - `application:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -161,6 +172,9 @@ class ApplicationsVariablesApiServiceAsync(DevopnessBaseServiceAsync):
             application_id (int): The ID of the application.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `application:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

@@ -39,6 +39,11 @@ class PipelinesStepsApiService(DevopnessBaseService):
             pipeline_id (int): The ID of the pipeline.
             step_pipeline_create (Union[StepPipelineCreate, StepPipelineCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -65,6 +70,11 @@ class PipelinesStepsApiService(DevopnessBaseService):
             pipeline_id (int): The ID of the pipeline.
             step_id (int): The ID of the step.
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -90,6 +100,11 @@ class PipelinesStepsApiService(DevopnessBaseService):
         Attributes:
             pipeline_id (int): The ID of the pipeline.
             step_id (int): The ID of the step.
+
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -121,6 +136,11 @@ class PipelinesStepsApiService(DevopnessBaseService):
             pipeline_id (int): The ID of the pipeline.
             step_id (int): The ID of the step.
             step_pipeline_update (Union[StepPipelineUpdate, StepPipelineUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -157,6 +177,11 @@ class PipelinesStepsApiServiceAsync(DevopnessBaseServiceAsync):
             pipeline_id (int): The ID of the pipeline.
             step_pipeline_create (Union[StepPipelineCreate, StepPipelineCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -183,6 +208,11 @@ class PipelinesStepsApiServiceAsync(DevopnessBaseServiceAsync):
             pipeline_id (int): The ID of the pipeline.
             step_id (int): The ID of the step.
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -208,6 +238,11 @@ class PipelinesStepsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             pipeline_id (int): The ID of the pipeline.
             step_id (int): The ID of the step.
+
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -239,6 +274,11 @@ class PipelinesStepsApiServiceAsync(DevopnessBaseServiceAsync):
             pipeline_id (int): The ID of the pipeline.
             step_id (int): The ID of the step.
             step_pipeline_update (Union[StepPipelineUpdate, StepPipelineUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

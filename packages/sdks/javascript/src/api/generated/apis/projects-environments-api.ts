@@ -29,6 +29,10 @@ export class ProjectsEnvironmentsApiService extends ApiBaseService {
      * @summary Create a new environment on the current project
      * @param {number} projectId The ID of the project.
      * @param {EnvironmentProjectCreate} environmentProjectCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `environment:create`
+     * - `environment:read`
      */
     public async addProjectEnvironment(projectId: number, environmentProjectCreate: EnvironmentProjectCreate): Promise<ApiResponse<Environment>> {
         if (projectId === null || projectId === undefined) {
@@ -51,6 +55,9 @@ export class ProjectsEnvironmentsApiService extends ApiBaseService {
      * @param {number} projectId The ID of the project.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listProjectEnvironments(projectId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<EnvironmentRelation>>> {
         if (projectId === null || projectId === undefined) {

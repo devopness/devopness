@@ -29,6 +29,9 @@ export class ActionsApiService extends ApiBaseService {
      * 
      * @summary Get an action by ID
      * @param {number} actionId The ID of the action.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getAction(actionId: number): Promise<ApiResponse<Action>> {
         if (actionId === null || actionId === undefined) {
@@ -47,6 +50,9 @@ export class ActionsApiService extends ApiBaseService {
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
      * @param {ListActionsFilterParameter} [filter] Filter the results using the available fields. Multiple filters can be combined.  Example: &#x60;?filter[organization_id]&#x3D;123&amp;filter[project_id]&#x3D;456&#x60;
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listActions(page?: number, perPage?: number, filter?: ListActionsFilterParameter): Promise<ApiResponse<Array<ActionRelation>>> {
         let queryString = parseQueryString({
@@ -68,6 +74,9 @@ export class ActionsApiService extends ApiBaseService {
      * @param {string} resourceType The resource type to get related actions.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listActionsByResourceType(resourceId: number, resourceType: string, page?: number, perPage?: number): Promise<ApiResponse<Array<ActionRelation>>> {
         if (resourceId === null || resourceId === undefined) {
@@ -96,6 +105,9 @@ export class ActionsApiService extends ApiBaseService {
      * @param {string} targetResourceType The resource type of the action target on which this action will be executed to perform operations on the action resource.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listActionsByTargetResourceType(targetResourceId: number, targetResourceType: string, page?: number, perPage?: number): Promise<ApiResponse<Array<ActionRelation>>> {
         if (targetResourceId === null || targetResourceId === undefined) {
@@ -121,6 +133,9 @@ export class ActionsApiService extends ApiBaseService {
      * 
      * @summary Retry an action
      * @param {number} actionId The ID of the action.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async retryAction(actionId: number): Promise<ApiResponse<ActionRetryResponse>> {
         if (actionId === null || actionId === undefined) {

@@ -44,6 +44,10 @@ class VirtualHostsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             virtual_host_environment_create (Union[VirtualHostEnvironmentCreate, VirtualHostEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `virtual-host:create`
+            - `virtual-host:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -67,6 +71,11 @@ class VirtualHostsApiService(DevopnessBaseService):
 
         Attributes:
             virtual_host_id (int): The ID of the virtual host.
+
+        ## Required Permissions:
+            - `virtual-host:delete`
+            - `virtual-host:read`
+            - `virtual-host:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -97,6 +106,10 @@ class VirtualHostsApiService(DevopnessBaseService):
             virtual_host_id (int): The ID of the virtual host.
             virtual_host_deploy (Union[VirtualHostDeploy, VirtualHostDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `virtual-host:deploy`
+            - `virtual-host:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -126,6 +139,10 @@ class VirtualHostsApiService(DevopnessBaseService):
             virtual_host_id (int): The ID of the virtual host.
             virtual_host_get_status (Union[VirtualHostGetStatus, VirtualHostGetStatusPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `virtual-host:get_status`
+            - `virtual-host:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -149,6 +166,9 @@ class VirtualHostsApiService(DevopnessBaseService):
 
         Attributes:
             virtual_host_id (int): The ID of the virtual host.
+
+        ## Required Permissions:
+            - `virtual-host:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -177,6 +197,9 @@ class VirtualHostsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `virtual-host:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -215,6 +238,10 @@ class VirtualHostsApiService(DevopnessBaseService):
             virtual_host_id (int): The ID of the virtual host.
             virtual_host_update (Union[VirtualHostUpdate, VirtualHostUpdatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `virtual-host:read`
+            - `virtual-host:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -250,6 +277,10 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             virtual_host_environment_create (Union[VirtualHostEnvironmentCreate, VirtualHostEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `virtual-host:create`
+            - `virtual-host:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -273,6 +304,11 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             virtual_host_id (int): The ID of the virtual host.
+
+        ## Required Permissions:
+            - `virtual-host:delete`
+            - `virtual-host:read`
+            - `virtual-host:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -303,6 +339,10 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
             virtual_host_id (int): The ID of the virtual host.
             virtual_host_deploy (Union[VirtualHostDeploy, VirtualHostDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `virtual-host:deploy`
+            - `virtual-host:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -332,6 +372,10 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
             virtual_host_id (int): The ID of the virtual host.
             virtual_host_get_status (Union[VirtualHostGetStatus, VirtualHostGetStatusPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `virtual-host:get_status`
+            - `virtual-host:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -355,6 +399,9 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             virtual_host_id (int): The ID of the virtual host.
+
+        ## Required Permissions:
+            - `virtual-host:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -383,6 +430,9 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `virtual-host:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -420,6 +470,10 @@ class VirtualHostsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             virtual_host_id (int): The ID of the virtual host.
             virtual_host_update (Union[VirtualHostUpdate, VirtualHostUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `virtual-host:read`
+            - `virtual-host:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

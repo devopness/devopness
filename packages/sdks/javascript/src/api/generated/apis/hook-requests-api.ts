@@ -26,6 +26,9 @@ export class HookRequestsApiService extends ApiBaseService {
      * 
      * @summary Get a hook request by ID
      * @param {string} hookRequestId The ID of the hook request.
+     * 
+     * @requiredPermissions
+     * - `hook:read`
      */
     public async getHookRequest(hookRequestId: string): Promise<ApiResponse<HookRequest>> {
         if (hookRequestId === null || hookRequestId === undefined) {

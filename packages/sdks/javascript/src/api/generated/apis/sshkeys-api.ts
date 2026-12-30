@@ -31,6 +31,10 @@ export class SSHKeysApiService extends ApiBaseService {
      * @summary Create an SSH key and link it to the given environment
      * @param {number} environmentId The ID of the environment.
      * @param {SshKeyEnvironmentCreate} sshKeyEnvironmentCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `ssh-key:create`
+     * - `ssh-key:read`
      */
     public async addEnvironmentSshKey(environmentId: number, sshKeyEnvironmentCreate: SshKeyEnvironmentCreate): Promise<ApiResponse<SshKey>> {
         if (environmentId === null || environmentId === undefined) {
@@ -51,6 +55,11 @@ export class SSHKeysApiService extends ApiBaseService {
      * 
      * @summary Delete a given SSH key
      * @param {number} sshKeyId The ID of the ssh key.
+     * 
+     * @requiredPermissions
+     * - `ssh-key:delete`
+     * - `ssh-key:read`
+     * - `ssh-key:update`
      */
     public async deleteSshKey(sshKeyId: number): Promise<ApiResponse<void>> {
         if (sshKeyId === null || sshKeyId === undefined) {
@@ -68,6 +77,10 @@ export class SSHKeysApiService extends ApiBaseService {
      * @summary Deploy a SSH Key
      * @param {number} sshKeyId The ID of the ssh key.
      * @param {SshKeyDeploy} sshKeyDeploy A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `ssh-key:deploy`
+     * - `ssh-key:read`
      */
     public async deploySshKey(sshKeyId: number, sshKeyDeploy: SshKeyDeploy): Promise<ApiResponse<void>> {
         if (sshKeyId === null || sshKeyId === undefined) {
@@ -88,6 +101,9 @@ export class SSHKeysApiService extends ApiBaseService {
      * 
      * @summary Get a SSH key by ID
      * @param {number} sshKeyId The ID of the ssh key.
+     * 
+     * @requiredPermissions
+     * - `ssh-key:read`
      */
     public async getSshKey(sshKeyId: number): Promise<ApiResponse<SshKey>> {
         if (sshKeyId === null || sshKeyId === undefined) {
@@ -106,6 +122,9 @@ export class SSHKeysApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `ssh-key:read`
      */
     public async listEnvironmentSshKeys(environmentId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<SshKeyRelation>>> {
         if (environmentId === null || environmentId === undefined) {
@@ -128,6 +147,10 @@ export class SSHKeysApiService extends ApiBaseService {
      * @summary Update an existing SSH key
      * @param {number} sshKeyId The ID of the ssh key.
      * @param {SshKeyUpdate} sshKeyUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `ssh-key:read`
+     * - `ssh-key:update`
      */
     public async updateSshKey(sshKeyId: number, sshKeyUpdate: SshKeyUpdate): Promise<ApiResponse<void>> {
         if (sshKeyId === null || sshKeyId === undefined) {

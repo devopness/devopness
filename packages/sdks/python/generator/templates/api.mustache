@@ -25,6 +25,7 @@ class {{classname}}Service(DevopnessBaseService):
         {{/summary}}
 
         {{>api_method_description_args}}
+{{>api_method_permissions}}
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -67,6 +68,7 @@ class {{classname}}ServiceAsync(DevopnessBaseServiceAsync):
         {{/summary}}
 
         {{>api_method_description_args}}
+{{>api_method_permissions}}
 
         Raises:
             DevopnessApiError: If an API request error occurs.

@@ -44,6 +44,9 @@ class EnvironmentsActionsApiService(DevopnessBaseService):
             per_page (Optional[int]): Number of items returned per page
             filter (Optional[Union[ListEnvironmentActionsFilterParameter, ListEnvironmentActionsFilterParameterPlain,]]): Filter the results using the available fields. Multiple filters can be combined.  Example: &#x60;?filter[resource_type]&#x3D;application&amp;filter[resource_id]&#x3D;321&#x60;
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -88,6 +91,9 @@ class EnvironmentsActionsApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
             filter (Optional[Union[ListEnvironmentActionsByResourceTypeFilterParameter, ListEnvironmentActionsByResourceTypeFilterParameterPlain,]]): Filter the results using the available fields. Multiple filters can be combined.  Example: &#x60;?filter[resource_id]&#x3D;321&amp;filter[status]&#x3D;in-progress&#x60;
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -138,6 +144,9 @@ class EnvironmentsActionsApiServiceAsync(DevopnessBaseServiceAsync):
             per_page (Optional[int]): Number of items returned per page
             filter (Optional[Union[ListEnvironmentActionsFilterParameter, ListEnvironmentActionsFilterParameterPlain,]]): Filter the results using the available fields. Multiple filters can be combined.  Example: &#x60;?filter[resource_type]&#x3D;application&amp;filter[resource_id]&#x3D;321&#x60;
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -182,6 +191,9 @@ class EnvironmentsActionsApiServiceAsync(DevopnessBaseServiceAsync):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
             filter (Optional[Union[ListEnvironmentActionsByResourceTypeFilterParameter, ListEnvironmentActionsByResourceTypeFilterParameterPlain,]]): Filter the results using the available fields. Multiple filters can be combined.  Example: &#x60;?filter[resource_id]&#x3D;321&amp;filter[status]&#x3D;in-progress&#x60;
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

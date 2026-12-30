@@ -31,6 +31,10 @@ export class NetworkRulesApiService extends ApiBaseService {
      * @summary Add a Network Rule to the given environment
      * @param {number} environmentId The ID of the environment.
      * @param {NetworkRuleEnvironmentCreate} networkRuleEnvironmentCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `network-rule:create`
+     * - `network-rule:read`
      */
     public async addEnvironmentNetworkRule(environmentId: number, networkRuleEnvironmentCreate: NetworkRuleEnvironmentCreate): Promise<ApiResponse<NetworkRule>> {
         if (environmentId === null || environmentId === undefined) {
@@ -51,6 +55,11 @@ export class NetworkRulesApiService extends ApiBaseService {
      * 
      * @summary Delete a given Network Rule
      * @param {number} networkRuleId The ID of the network rule.
+     * 
+     * @requiredPermissions
+     * - `network-rule:delete`
+     * - `network-rule:read`
+     * - `network-rule:update`
      */
     public async deleteNetworkRule(networkRuleId: number): Promise<ApiResponse<void>> {
         if (networkRuleId === null || networkRuleId === undefined) {
@@ -68,6 +77,10 @@ export class NetworkRulesApiService extends ApiBaseService {
      * @summary Deploy a Network Rule
      * @param {number} networkRuleId The ID of the network rule.
      * @param {NetworkRuleDeploy} networkRuleDeploy A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `network-rule:deploy`
+     * - `network-rule:read`
      */
     public async deployNetworkRule(networkRuleId: number, networkRuleDeploy: NetworkRuleDeploy): Promise<ApiResponse<void>> {
         if (networkRuleId === null || networkRuleId === undefined) {
@@ -88,6 +101,9 @@ export class NetworkRulesApiService extends ApiBaseService {
      * 
      * @summary Get a Network Rule by ID
      * @param {number} networkRuleId The ID of the network rule.
+     * 
+     * @requiredPermissions
+     * - `network-rule:read`
      */
     public async getNetworkRule(networkRuleId: number): Promise<ApiResponse<NetworkRule>> {
         if (networkRuleId === null || networkRuleId === undefined) {
@@ -106,6 +122,9 @@ export class NetworkRulesApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `network-rule:read`
      */
     public async listEnvironmentNetworkRules(environmentId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<NetworkRuleRelation>>> {
         if (environmentId === null || environmentId === undefined) {
@@ -128,6 +147,10 @@ export class NetworkRulesApiService extends ApiBaseService {
      * @summary Update an existing Network Rule
      * @param {number} networkRuleId The ID of the network rule.
      * @param {NetworkRuleUpdate} networkRuleUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `network-rule:read`
+     * - `network-rule:update`
      */
     public async updateNetworkRule(networkRuleId: number, networkRuleUpdate: NetworkRuleUpdate): Promise<ApiResponse<void>> {
         if (networkRuleId === null || networkRuleId === undefined) {

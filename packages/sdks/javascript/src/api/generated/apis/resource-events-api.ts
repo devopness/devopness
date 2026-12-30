@@ -28,6 +28,9 @@ export class ResourceEventsApiService extends ApiBaseService {
      * @summary Process event for a resource
      * @param {string} resourceId The resource ID.
      * @param {string} resourceType The resource type to create events for.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async addResourceEvent(resourceId: string, resourceType: string): Promise<ApiResponse<ResourceEvent>> {
         if (resourceId === null || resourceId === undefined) {
@@ -51,6 +54,9 @@ export class ResourceEventsApiService extends ApiBaseService {
      * @param {string} resourceType The resource type to get related events.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listResourceEventsByResourceType(resourceId: number, resourceType: string, page?: number, perPage?: number): Promise<ApiResponse<Array<ResourceEventRelation>>> {
         if (resourceId === null || resourceId === undefined) {

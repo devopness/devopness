@@ -30,6 +30,10 @@ export class SSLCertificatesApiService extends ApiBaseService {
      * @summary Create a new ssl certificate
      * @param {number} environmentId The ID of the environment.
      * @param {SslCertificateEnvironmentCreate} sslCertificateEnvironmentCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `ssl-certificate:create`
+     * - `ssl-certificate:read`
      */
     public async addEnvironmentSslCertificate(environmentId: number, sslCertificateEnvironmentCreate: SslCertificateEnvironmentCreate): Promise<ApiResponse<SslCertificate>> {
         if (environmentId === null || environmentId === undefined) {
@@ -50,6 +54,10 @@ export class SSLCertificatesApiService extends ApiBaseService {
      * 
      * @summary Delete a given SSL Certificate
      * @param {number} sslCertificateId The ID of the ssl certificate.
+     * 
+     * @requiredPermissions
+     * - `ssl-certificate:read`
+     * - `ssl-certificate:update`
      */
     public async deleteSslCertificate(sslCertificateId: number): Promise<ApiResponse<void>> {
         if (sslCertificateId === null || sslCertificateId === undefined) {
@@ -67,6 +75,10 @@ export class SSLCertificatesApiService extends ApiBaseService {
      * @summary Deploy a SSL Certificate
      * @param {number} sslCertificateId The ID of the ssl certificate.
      * @param {SslCertificateDeploy} sslCertificateDeploy A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `ssl-certificate:deploy`
+     * - `ssl-certificate:read`
      */
     public async deploySslCertificate(sslCertificateId: number, sslCertificateDeploy: SslCertificateDeploy): Promise<ApiResponse<void>> {
         if (sslCertificateId === null || sslCertificateId === undefined) {
@@ -87,6 +99,9 @@ export class SSLCertificatesApiService extends ApiBaseService {
      * 
      * @summary Get details of a single SSL certificate
      * @param {number} sslCertificateId The ID of the ssl certificate.
+     * 
+     * @requiredPermissions
+     * - `ssl-certificate:read`
      */
     public async getSslCertificate(sslCertificateId: number): Promise<ApiResponse<SslCertificate>> {
         if (sslCertificateId === null || sslCertificateId === undefined) {
@@ -105,6 +120,9 @@ export class SSLCertificatesApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `ssl-certificate:read`
      */
     public async listEnvironmentSslCertificates(environmentId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<SslCertificateRelation>>> {
         if (environmentId === null || environmentId === undefined) {

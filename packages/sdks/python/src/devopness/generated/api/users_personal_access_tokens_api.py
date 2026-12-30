@@ -39,6 +39,9 @@ class UsersPersonalAccessTokensApiService(DevopnessBaseService):
         Attributes:
             personal_access_token_user_create (Union[PersonalAccessTokenUserCreate, PersonalAccessTokenUserCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -62,6 +65,9 @@ class UsersPersonalAccessTokensApiService(DevopnessBaseService):
 
         Attributes:
             personal_access_token_id (str): The ID of the personal access token.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -88,6 +94,9 @@ class UsersPersonalAccessTokensApiService(DevopnessBaseService):
         Attributes:
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -121,6 +130,9 @@ class UsersPersonalAccessTokensApiService(DevopnessBaseService):
         Attributes:
             personal_access_token_id (str): The ID of the personal access token.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -149,6 +161,9 @@ class UsersPersonalAccessTokensApiService(DevopnessBaseService):
         Attributes:
             personal_access_token_id (str): The ID of the personal access token.
             personal_access_token_user_rotate (Union[PersonalAccessTokenUserRotate, PersonalAccessTokenUserRotatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -183,6 +198,9 @@ class UsersPersonalAccessTokensApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             personal_access_token_user_create (Union[PersonalAccessTokenUserCreate, PersonalAccessTokenUserCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -206,6 +224,9 @@ class UsersPersonalAccessTokensApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             personal_access_token_id (str): The ID of the personal access token.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -232,6 +253,9 @@ class UsersPersonalAccessTokensApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -267,6 +291,9 @@ class UsersPersonalAccessTokensApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             personal_access_token_id (str): The ID of the personal access token.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -295,6 +322,9 @@ class UsersPersonalAccessTokensApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             personal_access_token_id (str): The ID of the personal access token.
             personal_access_token_user_rotate (Union[PersonalAccessTokenUserRotate, PersonalAccessTokenUserRotatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
