@@ -31,6 +31,9 @@ export class SearchApiService extends ApiBaseService {
      * @param {SearchResourceType} resourceType The resource family to search.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listSearchResources(organizationId: string, q: string, resourceType: SearchResourceType, page?: number, perPage?: number): Promise<ApiResponse<Array<SearchResourceRelation>>> {
         if (organizationId === null || organizationId === undefined) {

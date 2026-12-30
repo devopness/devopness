@@ -45,6 +45,10 @@ class PipelinesHooksApiService(DevopnessBaseService):
             pipeline_id (int): The ID of the pipeline that will be executed by the created action
             hook_pipeline_create (Union[HookPipelineCreate, HookPipelineCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `hook:create`
+            - `hook:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -72,6 +76,11 @@ class PipelinesHooksApiService(DevopnessBaseService):
             pipeline_id (int): The ID of the pipeline.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -121,6 +130,10 @@ class PipelinesHooksApiServiceAsync(DevopnessBaseServiceAsync):
             pipeline_id (int): The ID of the pipeline that will be executed by the created action
             hook_pipeline_create (Union[HookPipelineCreate, HookPipelineCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `hook:create`
+            - `hook:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -148,6 +161,11 @@ class PipelinesHooksApiServiceAsync(DevopnessBaseServiceAsync):
             pipeline_id (int): The ID of the pipeline.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

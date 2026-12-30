@@ -29,6 +29,9 @@ export class HooksRequestsApiService extends ApiBaseService {
      * @param {HookTypeParam} hookType The type of the hook.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `hook:read`
      */
     public async listHookRequestsByHookType(hookId: string, hookType: HookTypeParam, page?: number, perPage?: number): Promise<ApiResponse<Array<RequestRelation>>> {
         if (hookId === null || hookId === undefined) {

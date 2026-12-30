@@ -41,6 +41,9 @@ class ProjectsAPITokensApiService(DevopnessBaseService):
             project_id (int): The ID of the project.
             api_token_project_create (Union[ApiTokenProjectCreate, ApiTokenProjectCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -66,6 +69,9 @@ class ProjectsAPITokensApiService(DevopnessBaseService):
         Attributes:
             project_id (int): The ID of the project.
             token_id (str): The ID of the token.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -94,6 +100,9 @@ class ProjectsAPITokensApiService(DevopnessBaseService):
             project_id (int): The ID of the project.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -129,6 +138,9 @@ class ProjectsAPITokensApiService(DevopnessBaseService):
             project_id (int): The ID of the project.
             token_id (str): The ID of the token.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -159,6 +171,9 @@ class ProjectsAPITokensApiService(DevopnessBaseService):
             project_id (int): The ID of the project.
             token_id (str): The ID of the token.
             api_token_project_rotate (Union[ApiTokenProjectRotate, ApiTokenProjectRotatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -195,6 +210,9 @@ class ProjectsAPITokensApiServiceAsync(DevopnessBaseServiceAsync):
             project_id (int): The ID of the project.
             api_token_project_create (Union[ApiTokenProjectCreate, ApiTokenProjectCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -220,6 +238,9 @@ class ProjectsAPITokensApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             project_id (int): The ID of the project.
             token_id (str): The ID of the token.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -248,6 +269,9 @@ class ProjectsAPITokensApiServiceAsync(DevopnessBaseServiceAsync):
             project_id (int): The ID of the project.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -283,6 +307,9 @@ class ProjectsAPITokensApiServiceAsync(DevopnessBaseServiceAsync):
             project_id (int): The ID of the project.
             token_id (str): The ID of the token.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -313,6 +340,9 @@ class ProjectsAPITokensApiServiceAsync(DevopnessBaseServiceAsync):
             project_id (int): The ID of the project.
             token_id (str): The ID of the token.
             api_token_project_rotate (Union[ApiTokenProjectRotate, ApiTokenProjectRotatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

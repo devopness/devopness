@@ -37,6 +37,9 @@ class HooksRequestsApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            - `hook:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -83,6 +86,9 @@ class HooksRequestsApiServiceAsync(DevopnessBaseServiceAsync):
             hook_type (Union[HookTypeParam,HookTypeParamPlain,]): The type of the hook.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `hook:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

@@ -29,6 +29,11 @@ export class ResourceLinksApiService extends ApiBaseService {
      * @param {string} childType The resource type of the child resource.
      * @param {number} resourceId The parent resource ID.
      * @param {string} resourceType The resource type of the parent resource.
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async linkResourceLinkToResourceLink(childId: number, childType: string, resourceId: number, resourceType: string): Promise<ApiResponse<void>> {
         if (childId === null || childId === undefined) {
@@ -60,6 +65,11 @@ export class ResourceLinksApiService extends ApiBaseService {
      * @param {string} resourceType The resource type to get linked resources.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:read` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async listResourceLinksByResourceType(resourceId: number, resourceType: string, page?: number, perPage?: number): Promise<ApiResponse<Array<ResourceLinkRelation>>> {
         if (resourceId === null || resourceId === undefined) {
@@ -90,6 +100,11 @@ export class ResourceLinksApiService extends ApiBaseService {
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
      * @param {string} [linkedResourceType] Filter only linked resources of this resource type.
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:read` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async listResourceLinksByResourceTypeAndLinkType(linkType: string, resourceId: number, resourceType: string, page?: number, perPage?: number, linkedResourceType?: string): Promise<ApiResponse<Array<ResourceLinkRelation>>> {
         if (linkType === null || linkType === undefined) {
@@ -123,6 +138,11 @@ export class ResourceLinksApiService extends ApiBaseService {
      * @param {string} childType The resource type of the child resource.
      * @param {number} resourceId The parent resource ID.
      * @param {string} resourceType The resource type of the parent resource.
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async unlinkResourceLinkFromResourceLink(childId: number, childType: string, resourceId: number, resourceType: string): Promise<ApiResponse<void>> {
         if (childId === null || childId === undefined) {

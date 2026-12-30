@@ -37,6 +37,9 @@ export class StaticDataApiService extends ApiBaseService {
     /**
      * 
      * @summary List `Application` resource options
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getStaticApplicationOptions(): Promise<ApiResponse<ApplicationOptions>> {
         const requestUrl = '/static/application-options';
@@ -49,6 +52,9 @@ export class StaticDataApiService extends ApiBaseService {
      * 
      * @summary Get details of a single `Cloud Provider Service`
      * @param {string} cloudProviderServiceCode The cloud provider service code.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getStaticCloudProviderService(cloudProviderServiceCode: string): Promise<ApiResponse<CloudProviderService>> {
         if (cloudProviderServiceCode === null || cloudProviderServiceCode === undefined) {
@@ -64,6 +70,9 @@ export class StaticDataApiService extends ApiBaseService {
     /**
      * 
      * @summary List `Credential` resource options
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getStaticCredentialOptions(): Promise<ApiResponse<CredentialOptions>> {
         const requestUrl = '/static/credential-options';
@@ -75,6 +84,9 @@ export class StaticDataApiService extends ApiBaseService {
     /**
      * 
      * @summary List `CronJob` resource options
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getStaticCronJobOptions(): Promise<ApiResponse<CronJobOptions>> {
         const requestUrl = '/static/cronjob-options';
@@ -86,6 +98,9 @@ export class StaticDataApiService extends ApiBaseService {
     /**
      * 
      * @summary List `Environment` options
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getStaticEnvironmentOptions(): Promise<ApiResponse<EnvironmentOptions>> {
         const requestUrl = '/static/environment-options';
@@ -97,6 +112,9 @@ export class StaticDataApiService extends ApiBaseService {
     /**
      * 
      * @summary List `Network Rule` options
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getStaticNetworkRuleOptions(): Promise<ApiResponse<NetworkRuleOptions>> {
         const requestUrl = '/static/network-rule-options';
@@ -108,6 +126,9 @@ export class StaticDataApiService extends ApiBaseService {
     /**
      * 
      * @summary List `Server` options
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getStaticServerOptions(): Promise<ApiResponse<ServerOptions>> {
         const requestUrl = '/static/server-options';
@@ -119,6 +140,9 @@ export class StaticDataApiService extends ApiBaseService {
     /**
      * 
      * @summary List `Service` resource options
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getStaticServiceOptions(): Promise<ApiResponse<ServiceOptions>> {
         const requestUrl = '/static/service-options';
@@ -130,6 +154,9 @@ export class StaticDataApiService extends ApiBaseService {
     /**
      * 
      * @summary List `User profile` options
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getStaticUserProfileOptions(): Promise<ApiResponse<UserProfileOptions>> {
         const requestUrl = '/static/user-profile-options';
@@ -141,6 +168,9 @@ export class StaticDataApiService extends ApiBaseService {
     /**
      * 
      * @summary List `Virtual Host` options
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getStaticVirtualHostOptions(): Promise<ApiResponse<VirtualHostOptions>> {
         const requestUrl = '/static/virtual-host-options';
@@ -154,6 +184,9 @@ export class StaticDataApiService extends ApiBaseService {
      * @summary List `Billing Plans` options
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listStaticBillingPlansOptions(page?: number, perPage?: number): Promise<ApiResponse<Array<BillingPlansOptionsRelation>>> {
         let queryString = parseQueryString({
@@ -174,6 +207,9 @@ export class StaticDataApiService extends ApiBaseService {
      * @param {string} regionCode The region of the cloud provider to get related instances.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode(cloudProviderServiceCode: string, regionCode: string, page?: number, perPage?: number): Promise<ApiResponse<Array<CloudInstanceRelation>>> {
         if (cloudProviderServiceCode === null || cloudProviderServiceCode === undefined) {
@@ -200,6 +236,9 @@ export class StaticDataApiService extends ApiBaseService {
      * @summary List available `Role` permissions
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listStaticPermissions(page?: number, perPage?: number): Promise<ApiResponse<Array<PermissionRelation>>> {
         let queryString = parseQueryString({
@@ -218,6 +257,9 @@ export class StaticDataApiService extends ApiBaseService {
      * @summary List available resource types
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listStaticResourceTypes(page?: number, perPage?: number): Promise<ApiResponse<Array<ResourceTypeRelation>>> {
         let queryString = parseQueryString({

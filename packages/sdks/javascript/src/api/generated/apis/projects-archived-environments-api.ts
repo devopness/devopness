@@ -28,6 +28,9 @@ export class ProjectsArchivedEnvironmentsApiService extends ApiBaseService {
      * @param {number} projectId The ID of the project.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listProjectArchivedEnvironments(projectId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<ArchivedEnvironmentRelation>>> {
         if (projectId === null || projectId === undefined) {

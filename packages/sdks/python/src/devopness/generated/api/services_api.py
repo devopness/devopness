@@ -52,6 +52,10 @@ class ServicesApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             service_environment_create (Union[ServiceEnvironmentCreate, ServiceEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:create`
+            - `service:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -75,6 +79,11 @@ class ServicesApiService(DevopnessBaseService):
 
         Attributes:
             service_id (int): The ID of the service.
+
+        ## Required Permissions:
+            - `service:delete`
+            - `service:read`
+            - `service:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -105,6 +114,10 @@ class ServicesApiService(DevopnessBaseService):
             service_id (int): The ID of the service.
             service_deploy (Union[ServiceDeploy, ServiceDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:deploy`
+            - `service:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -128,6 +141,9 @@ class ServicesApiService(DevopnessBaseService):
 
         Attributes:
             service_id (int): The ID of the service.
+
+        ## Required Permissions:
+            - `service:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -158,6 +174,10 @@ class ServicesApiService(DevopnessBaseService):
             service_id (int): The ID of the service.
             service_get_status (Union[ServiceGetStatus, ServiceGetStatusPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:get_status`
+            - `service:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -185,6 +205,9 @@ class ServicesApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `service:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -223,6 +246,10 @@ class ServicesApiService(DevopnessBaseService):
             service_id (int): The ID of the service.
             service_reload (Union[ServiceReload, ServiceReloadPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:read`
+            - `service:reload`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -251,6 +278,10 @@ class ServicesApiService(DevopnessBaseService):
         Attributes:
             service_id (int): The ID of the service.
             service_restart (Union[ServiceRestart, ServiceRestartPlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `service:read`
+            - `service:restart`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -281,6 +312,10 @@ class ServicesApiService(DevopnessBaseService):
             service_id (int): The ID of the service.
             service_start (Union[ServiceStart, ServiceStartPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:read`
+            - `service:start`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -310,6 +345,10 @@ class ServicesApiService(DevopnessBaseService):
             service_id (int): The ID of the service.
             service_stop (Union[ServiceStop, ServiceStopPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:read`
+            - `service:stop`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -338,6 +377,10 @@ class ServicesApiService(DevopnessBaseService):
         Attributes:
             service_id (int): The ID of the service.
             service_update (Union[ServiceUpdate, ServiceUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `service:read`
+            - `service:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -374,6 +417,10 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             service_environment_create (Union[ServiceEnvironmentCreate, ServiceEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:create`
+            - `service:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -397,6 +444,11 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             service_id (int): The ID of the service.
+
+        ## Required Permissions:
+            - `service:delete`
+            - `service:read`
+            - `service:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -427,6 +479,10 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
             service_id (int): The ID of the service.
             service_deploy (Union[ServiceDeploy, ServiceDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:deploy`
+            - `service:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -450,6 +506,9 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             service_id (int): The ID of the service.
+
+        ## Required Permissions:
+            - `service:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -480,6 +539,10 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
             service_id (int): The ID of the service.
             service_get_status (Union[ServiceGetStatus, ServiceGetStatusPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:get_status`
+            - `service:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -507,6 +570,9 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `service:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -545,6 +611,10 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
             service_id (int): The ID of the service.
             service_reload (Union[ServiceReload, ServiceReloadPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:read`
+            - `service:reload`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -573,6 +643,10 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             service_id (int): The ID of the service.
             service_restart (Union[ServiceRestart, ServiceRestartPlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `service:read`
+            - `service:restart`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -603,6 +677,10 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
             service_id (int): The ID of the service.
             service_start (Union[ServiceStart, ServiceStartPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:read`
+            - `service:start`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -632,6 +710,10 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
             service_id (int): The ID of the service.
             service_stop (Union[ServiceStop, ServiceStopPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `service:read`
+            - `service:stop`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -660,6 +742,10 @@ class ServicesApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             service_id (int): The ID of the service.
             service_update (Union[ServiceUpdate, ServiceUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `service:read`
+            - `service:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

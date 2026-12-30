@@ -29,6 +29,11 @@ export class PipelinesStepsApiService extends ApiBaseService {
      * @summary Add a step to a pipeline
      * @param {number} pipelineId The ID of the pipeline.
      * @param {StepPipelineCreate} stepPipelineCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async addPipelineStep(pipelineId: number, stepPipelineCreate: StepPipelineCreate): Promise<ApiResponse<Step>> {
         if (pipelineId === null || pipelineId === undefined) {
@@ -50,6 +55,11 @@ export class PipelinesStepsApiService extends ApiBaseService {
      * @summary Link a step to a Pipeline
      * @param {number} pipelineId The ID of the pipeline.
      * @param {number} stepId The ID of the step.
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async linkStepToPipeline(pipelineId: number, stepId: number): Promise<ApiResponse<void>> {
         if (pipelineId === null || pipelineId === undefined) {
@@ -71,6 +81,11 @@ export class PipelinesStepsApiService extends ApiBaseService {
      * @summary Unlink a step from a Pipeline
      * @param {number} pipelineId The ID of the pipeline.
      * @param {number} stepId The ID of the step.
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async unlinkStepFromPipeline(pipelineId: number, stepId: number): Promise<ApiResponse<void>> {
         if (pipelineId === null || pipelineId === undefined) {
@@ -93,6 +108,11 @@ export class PipelinesStepsApiService extends ApiBaseService {
      * @param {number} pipelineId The ID of the pipeline.
      * @param {number} stepId The ID of the step.
      * @param {StepPipelineUpdate} stepPipelineUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async updatePipelineStep(pipelineId: number, stepId: number, stepPipelineUpdate: StepPipelineUpdate): Promise<ApiResponse<void>> {
         if (pipelineId === null || pipelineId === undefined) {

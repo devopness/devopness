@@ -40,6 +40,10 @@ class SSLCertificatesApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             ssl_certificate_environment_create (Union[SslCertificateEnvironmentCreate, SslCertificateEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `ssl-certificate:create`
+            - `ssl-certificate:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -63,6 +67,10 @@ class SSLCertificatesApiService(DevopnessBaseService):
 
         Attributes:
             ssl_certificate_id (int): The ID of the ssl certificate.
+
+        ## Required Permissions:
+            - `ssl-certificate:read`
+            - `ssl-certificate:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -93,6 +101,10 @@ class SSLCertificatesApiService(DevopnessBaseService):
             ssl_certificate_id (int): The ID of the ssl certificate.
             ssl_certificate_deploy (Union[SslCertificateDeploy, SslCertificateDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `ssl-certificate:deploy`
+            - `ssl-certificate:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -116,6 +128,9 @@ class SSLCertificatesApiService(DevopnessBaseService):
 
         Attributes:
             ssl_certificate_id (int): The ID of the ssl certificate.
+
+        ## Required Permissions:
+            - `ssl-certificate:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -144,6 +159,9 @@ class SSLCertificatesApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `ssl-certificate:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -188,6 +206,10 @@ class SSLCertificatesApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             ssl_certificate_environment_create (Union[SslCertificateEnvironmentCreate, SslCertificateEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `ssl-certificate:create`
+            - `ssl-certificate:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -211,6 +233,10 @@ class SSLCertificatesApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             ssl_certificate_id (int): The ID of the ssl certificate.
+
+        ## Required Permissions:
+            - `ssl-certificate:read`
+            - `ssl-certificate:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -241,6 +267,10 @@ class SSLCertificatesApiServiceAsync(DevopnessBaseServiceAsync):
             ssl_certificate_id (int): The ID of the ssl certificate.
             ssl_certificate_deploy (Union[SslCertificateDeploy, SslCertificateDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `ssl-certificate:deploy`
+            - `ssl-certificate:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -264,6 +294,9 @@ class SSLCertificatesApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             ssl_certificate_id (int): The ID of the ssl certificate.
+
+        ## Required Permissions:
+            - `ssl-certificate:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -292,6 +325,9 @@ class SSLCertificatesApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `ssl-certificate:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

@@ -30,6 +30,9 @@ export class UsersPersonalAccessTokensApiService extends ApiBaseService {
      * 
      * @summary Create a new personal access token for the authenticated user.
      * @param {PersonalAccessTokenUserCreate} personalAccessTokenUserCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async addUserPersonalAccessToken(personalAccessTokenUserCreate: PersonalAccessTokenUserCreate): Promise<ApiResponse<PersonalAccessToken>> {
         if (personalAccessTokenUserCreate === null || personalAccessTokenUserCreate === undefined) {
@@ -46,6 +49,9 @@ export class UsersPersonalAccessTokensApiService extends ApiBaseService {
      * 
      * @summary Get details of a specific personal access token.
      * @param {string} personalAccessTokenId The ID of the personal access token.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getUserPersonalAccessToken(personalAccessTokenId: string): Promise<ApiResponse<PersonalAccessToken>> {
         if (personalAccessTokenId === null || personalAccessTokenId === undefined) {
@@ -63,6 +69,9 @@ export class UsersPersonalAccessTokensApiService extends ApiBaseService {
      * @summary List the personal access tokens of authenticated user.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listUserPersonalAccessTokens(page?: number, perPage?: number): Promise<ApiResponse<Array<PersonalAccessTokenRelation>>> {
         let queryString = parseQueryString({
@@ -80,6 +89,9 @@ export class UsersPersonalAccessTokensApiService extends ApiBaseService {
      * 
      * @summary Revoke a specific personal access token.
      * @param {string} personalAccessTokenId The ID of the personal access token.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async revokeUserPersonalAccessToken(personalAccessTokenId: string): Promise<ApiResponse<void>> {
         if (personalAccessTokenId === null || personalAccessTokenId === undefined) {
@@ -97,6 +109,9 @@ export class UsersPersonalAccessTokensApiService extends ApiBaseService {
      * @summary Rotate a specific personal access token.
      * @param {string} personalAccessTokenId The ID of the personal access token.
      * @param {PersonalAccessTokenUserRotate} personalAccessTokenUserRotate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async rotateUserPersonalAccessToken(personalAccessTokenId: string, personalAccessTokenUserRotate: PersonalAccessTokenUserRotate): Promise<ApiResponse<PersonalAccessTokenRotateResponse>> {
         if (personalAccessTokenId === null || personalAccessTokenId === undefined) {

@@ -50,6 +50,10 @@ class DaemonsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             daemon_environment_create (Union[DaemonEnvironmentCreate, DaemonEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `daemon:create`
+            - `daemon:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -73,6 +77,11 @@ class DaemonsApiService(DevopnessBaseService):
 
         Attributes:
             daemon_id (int): The ID of the daemon.
+
+        ## Required Permissions:
+            - `daemon:delete`
+            - `daemon:read`
+            - `daemon:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -103,6 +112,10 @@ class DaemonsApiService(DevopnessBaseService):
             daemon_id (int): The ID of the daemon.
             daemon_deploy (Union[DaemonDeploy, DaemonDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `daemon:deploy`
+            - `daemon:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -126,6 +139,9 @@ class DaemonsApiService(DevopnessBaseService):
 
         Attributes:
             daemon_id (int): The ID of the daemon.
+
+        ## Required Permissions:
+            - `daemon:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -156,6 +172,10 @@ class DaemonsApiService(DevopnessBaseService):
             daemon_id (int): The ID of the daemon.
             daemon_get_status (Union[DaemonGetStatus, DaemonGetStatusPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `daemon:get_status`
+            - `daemon:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -183,6 +203,9 @@ class DaemonsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `daemon:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -221,6 +244,10 @@ class DaemonsApiService(DevopnessBaseService):
             daemon_id (int): The ID of the daemon.
             daemon_restart (Union[DaemonRestart, DaemonRestartPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `daemon:read`
+            - `daemon:restart`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -249,6 +276,11 @@ class DaemonsApiService(DevopnessBaseService):
         Attributes:
             daemon_id (int): The ID of the daemon.
             daemon_start (Union[DaemonStart, DaemonStartPlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `daemon:read`
+            - `daemon:start`
+            - `daemon:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -279,6 +311,11 @@ class DaemonsApiService(DevopnessBaseService):
             daemon_id (int): The ID of the daemon.
             daemon_stop (Union[DaemonStop, DaemonStopPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `daemon:read`
+            - `daemon:stop`
+            - `daemon:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -307,6 +344,10 @@ class DaemonsApiService(DevopnessBaseService):
         Attributes:
             daemon_id (int): The ID of the daemon.
             daemon_update (Union[DaemonUpdate, DaemonUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `daemon:read`
+            - `daemon:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -343,6 +384,10 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             daemon_environment_create (Union[DaemonEnvironmentCreate, DaemonEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `daemon:create`
+            - `daemon:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -366,6 +411,11 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             daemon_id (int): The ID of the daemon.
+
+        ## Required Permissions:
+            - `daemon:delete`
+            - `daemon:read`
+            - `daemon:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -396,6 +446,10 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
             daemon_id (int): The ID of the daemon.
             daemon_deploy (Union[DaemonDeploy, DaemonDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `daemon:deploy`
+            - `daemon:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -419,6 +473,9 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             daemon_id (int): The ID of the daemon.
+
+        ## Required Permissions:
+            - `daemon:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -449,6 +506,10 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
             daemon_id (int): The ID of the daemon.
             daemon_get_status (Union[DaemonGetStatus, DaemonGetStatusPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `daemon:get_status`
+            - `daemon:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -476,6 +537,9 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `daemon:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -514,6 +578,10 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
             daemon_id (int): The ID of the daemon.
             daemon_restart (Union[DaemonRestart, DaemonRestartPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `daemon:read`
+            - `daemon:restart`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -542,6 +610,11 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             daemon_id (int): The ID of the daemon.
             daemon_start (Union[DaemonStart, DaemonStartPlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `daemon:read`
+            - `daemon:start`
+            - `daemon:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -572,6 +645,11 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
             daemon_id (int): The ID of the daemon.
             daemon_stop (Union[DaemonStop, DaemonStopPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `daemon:read`
+            - `daemon:stop`
+            - `daemon:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -600,6 +678,10 @@ class DaemonsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             daemon_id (int): The ID of the daemon.
             daemon_update (Union[DaemonUpdate, DaemonUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `daemon:read`
+            - `daemon:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

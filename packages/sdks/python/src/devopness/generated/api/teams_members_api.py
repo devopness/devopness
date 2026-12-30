@@ -28,6 +28,12 @@ class TeamsMembersApiService(DevopnessBaseService):
             team_id (int): The ID of the team.
             user_id (int): The ID of the user.
 
+        ## Required Permissions:
+            - `team:delete_member`
+            - `team:read`
+            - `team:read_member`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -53,6 +59,10 @@ class TeamsMembersApiService(DevopnessBaseService):
         Attributes:
             team_id (int): The ID of the team.
             user_id (int): The ID of the user.
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_member`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -81,6 +91,10 @@ class TeamsMembersApiService(DevopnessBaseService):
             team_id (int): The ID of the team.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_member`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -122,6 +136,12 @@ class TeamsMembersApiServiceAsync(DevopnessBaseServiceAsync):
             team_id (int): The ID of the team.
             user_id (int): The ID of the user.
 
+        ## Required Permissions:
+            - `team:delete_member`
+            - `team:read`
+            - `team:read_member`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -147,6 +167,10 @@ class TeamsMembersApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             team_id (int): The ID of the team.
             user_id (int): The ID of the user.
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_member`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -175,6 +199,10 @@ class TeamsMembersApiServiceAsync(DevopnessBaseServiceAsync):
             team_id (int): The ID of the team.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_member`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

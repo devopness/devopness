@@ -36,6 +36,10 @@ export class TeamsApiService extends ApiBaseService {
      * @summary Add a team to the given organization
      * @param {string} organizationId The numeric ID or URL Slug of an organization.
      * @param {TeamOrganizationCreate} teamOrganizationCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `team:create`
+     * - `team:read`
      */
     public async addOrganizationTeam(organizationId: string, teamOrganizationCreate: TeamOrganizationCreate): Promise<ApiResponse<Team>> {
         if (organizationId === null || organizationId === undefined) {
@@ -56,6 +60,11 @@ export class TeamsApiService extends ApiBaseService {
      * 
      * @summary Delete a given team
      * @param {number} teamId The ID of the team.
+     * 
+     * @requiredPermissions
+     * - `team:delete`
+     * - `team:read`
+     * - `team:update`
      */
     public async deleteTeam(teamId: number): Promise<ApiResponse<void>> {
         if (teamId === null || teamId === undefined) {
@@ -72,6 +81,9 @@ export class TeamsApiService extends ApiBaseService {
      * 
      * @summary Get a team by ID
      * @param {number} teamId The ID of the team.
+     * 
+     * @requiredPermissions
+     * - `team:read`
      */
     public async getTeam(teamId: number): Promise<ApiResponse<Team>> {
         if (teamId === null || teamId === undefined) {
@@ -90,6 +102,12 @@ export class TeamsApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} teamId The ID of the team.
      * @param {TeamEnvironmentLink} teamEnvironmentLink A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `team:create_membership`
+     * - `team:read`
+     * - `team:read_membership`
+     * - `team:update`
      */
     public async linkTeamToEnvironment(environmentId: number, teamId: number, teamEnvironmentLink: TeamEnvironmentLink): Promise<ApiResponse<void>> {
         if (environmentId === null || environmentId === undefined) {
@@ -116,6 +134,12 @@ export class TeamsApiService extends ApiBaseService {
      * @param {string} organizationId The ID of the organization.
      * @param {number} teamId The ID of the team.
      * @param {TeamOrganizationLink} teamOrganizationLink A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `team:create_membership`
+     * - `team:read`
+     * - `team:read_membership`
+     * - `team:update`
      */
     public async linkTeamToOrganization(organizationId: string, teamId: number, teamOrganizationLink: TeamOrganizationLink): Promise<ApiResponse<void>> {
         if (organizationId === null || organizationId === undefined) {
@@ -142,6 +166,12 @@ export class TeamsApiService extends ApiBaseService {
      * @param {number} projectId The ID of the project.
      * @param {number} teamId The ID of the team.
      * @param {TeamProjectLink} teamProjectLink A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `team:create_membership`
+     * - `team:read`
+     * - `team:read_membership`
+     * - `team:update`
      */
     public async linkTeamToProject(projectId: number, teamId: number, teamProjectLink: TeamProjectLink): Promise<ApiResponse<void>> {
         if (projectId === null || projectId === undefined) {
@@ -168,6 +198,10 @@ export class TeamsApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `team:read`
+     * - `team:read_membership`
      */
     public async listEnvironmentTeamMemberships(environmentId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<TeamMembershipRelation>>> {
         if (environmentId === null || environmentId === undefined) {
@@ -191,6 +225,10 @@ export class TeamsApiService extends ApiBaseService {
      * @param {string} organizationId The ID of the organization.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `team:read`
+     * - `team:read_membership`
      */
     public async listOrganizationTeamMemberships(organizationId: string, page?: number, perPage?: number): Promise<ApiResponse<Array<TeamMembershipRelation>>> {
         if (organizationId === null || organizationId === undefined) {
@@ -214,6 +252,9 @@ export class TeamsApiService extends ApiBaseService {
      * @param {string} organizationId The numeric ID or URL Slug of an organization.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `team:read`
      */
     public async listOrganizationTeams(organizationId: string, page?: number, perPage?: number): Promise<ApiResponse<Array<TeamRelation>>> {
         if (organizationId === null || organizationId === undefined) {
@@ -237,6 +278,10 @@ export class TeamsApiService extends ApiBaseService {
      * @param {number} projectId The ID of the project.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `team:read`
+     * - `team:read_membership`
      */
     public async listProjectTeamMemberships(projectId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<TeamMembershipRelation>>> {
         if (projectId === null || projectId === undefined) {
@@ -261,6 +306,10 @@ export class TeamsApiService extends ApiBaseService {
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
      * @param {TeamMembershipFilterBy} [filterBy] Returns only memberships associated with the given link type.
+     * 
+     * @requiredPermissions
+     * - `team:read`
+     * - `team:read_membership`
      */
     public async listTeamMemberships(teamId: number, page?: number, perPage?: number, filterBy?: TeamMembershipFilterBy): Promise<ApiResponse<Array<MembershipRelation>>> {
         if (teamId === null || teamId === undefined) {
@@ -284,6 +333,12 @@ export class TeamsApiService extends ApiBaseService {
      * @summary Unlink the given team from an environment
      * @param {number} environmentId The ID of the environment.
      * @param {number} teamId The ID of the team.
+     * 
+     * @requiredPermissions
+     * - `team:delete_membership`
+     * - `team:read`
+     * - `team:read_membership`
+     * - `team:update`
      */
     public async unlinkTeamFromEnvironment(environmentId: number, teamId: number): Promise<ApiResponse<void>> {
         if (environmentId === null || environmentId === undefined) {
@@ -305,6 +360,12 @@ export class TeamsApiService extends ApiBaseService {
      * @summary Unlink the given team from an organization
      * @param {string} organizationId The ID of the organization.
      * @param {number} teamId The ID of the team.
+     * 
+     * @requiredPermissions
+     * - `team:delete_membership`
+     * - `team:read`
+     * - `team:read_membership`
+     * - `team:update`
      */
     public async unlinkTeamFromOrganization(organizationId: string, teamId: number): Promise<ApiResponse<void>> {
         if (organizationId === null || organizationId === undefined) {
@@ -326,6 +387,12 @@ export class TeamsApiService extends ApiBaseService {
      * @summary Unlink the given team from a project
      * @param {number} projectId The ID of the project.
      * @param {number} teamId The ID of the team.
+     * 
+     * @requiredPermissions
+     * - `team:delete_membership`
+     * - `team:read`
+     * - `team:read_membership`
+     * - `team:update`
      */
     public async unlinkTeamFromProject(projectId: number, teamId: number): Promise<ApiResponse<void>> {
         if (projectId === null || projectId === undefined) {
@@ -347,6 +414,10 @@ export class TeamsApiService extends ApiBaseService {
      * @summary Update an existing team
      * @param {number} teamId The ID of the team.
      * @param {TeamUpdate} teamUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `team:read`
+     * - `team:update`
      */
     public async updateTeam(teamId: number, teamUpdate: TeamUpdate): Promise<ApiResponse<void>> {
         if (teamId === null || teamId === undefined) {

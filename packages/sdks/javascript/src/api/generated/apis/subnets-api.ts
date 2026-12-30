@@ -27,6 +27,10 @@ export class SubnetsApiService extends ApiBaseService {
      * 
      * @summary Delete a given subnet
      * @param {number} subnetId The ID of the subnet.
+     * 
+     * @requiredPermissions
+     * - `network:read`
+     * - `network:update`
      */
     public async deleteSubnet(subnetId: number): Promise<ApiResponse<void>> {
         if (subnetId === null || subnetId === undefined) {
@@ -43,6 +47,9 @@ export class SubnetsApiService extends ApiBaseService {
      * 
      * @summary Get a subnet by ID
      * @param {number} subnetId The ID of the subnet.
+     * 
+     * @requiredPermissions
+     * - `network:read`
      */
     public async getSubnet(subnetId: number): Promise<ApiResponse<Subnet>> {
         if (subnetId === null || subnetId === undefined) {
@@ -61,6 +68,9 @@ export class SubnetsApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `network:read`
      */
     public async listEnvironmentSubnets(environmentId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<SubnetRelation>>> {
         if (environmentId === null || environmentId === undefined) {

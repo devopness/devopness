@@ -31,6 +31,9 @@ export class ProjectsAPITokensApiService extends ApiBaseService {
      * @summary Create a new API token for specific project.
      * @param {number} projectId The ID of the project.
      * @param {ApiTokenProjectCreate} apiTokenProjectCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async addProjectApiToken(projectId: number, apiTokenProjectCreate: ApiTokenProjectCreate): Promise<ApiResponse<ApiToken>> {
         if (projectId === null || projectId === undefined) {
@@ -52,6 +55,9 @@ export class ProjectsAPITokensApiService extends ApiBaseService {
      * @summary Get details of a specific project API token.
      * @param {number} projectId The ID of the project.
      * @param {string} tokenId The ID of the token.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getProjectApiToken(projectId: number, tokenId: string): Promise<ApiResponse<ApiToken>> {
         if (projectId === null || projectId === undefined) {
@@ -74,6 +80,9 @@ export class ProjectsAPITokensApiService extends ApiBaseService {
      * @param {number} projectId The ID of the project.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listProjectApiTokens(projectId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<ApiTokenRelation>>> {
         if (projectId === null || projectId === undefined) {
@@ -96,6 +105,9 @@ export class ProjectsAPITokensApiService extends ApiBaseService {
      * @summary Revoke a specific project API token.
      * @param {number} projectId The ID of the project.
      * @param {string} tokenId The ID of the token.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async revokeProjectApiToken(projectId: number, tokenId: string): Promise<ApiResponse<void>> {
         if (projectId === null || projectId === undefined) {
@@ -118,6 +130,9 @@ export class ProjectsAPITokensApiService extends ApiBaseService {
      * @param {number} projectId The ID of the project.
      * @param {string} tokenId The ID of the token.
      * @param {ApiTokenProjectRotate} apiTokenProjectRotate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async rotateProjectApiToken(projectId: number, tokenId: string, apiTokenProjectRotate: ApiTokenProjectRotate): Promise<ApiResponse<ApiTokenRotateResponse>> {
         if (projectId === null || projectId === undefined) {

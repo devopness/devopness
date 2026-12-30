@@ -40,6 +40,10 @@ class NetworksApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             network_environment_create (Union[NetworkEnvironmentCreate, NetworkEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `network:create`
+            - `network:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -63,6 +67,11 @@ class NetworksApiService(DevopnessBaseService):
 
         Attributes:
             network_id (int): The ID of the network.
+
+        ## Required Permissions:
+            - `network:delete`
+            - `network:read`
+            - `network:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -88,6 +97,9 @@ class NetworksApiService(DevopnessBaseService):
         Attributes:
             network_id (int): The ID of the network.
 
+        ## Required Permissions:
+            - `network:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -111,6 +123,10 @@ class NetworksApiService(DevopnessBaseService):
 
         Attributes:
             network_id (int): The ID of the network.
+
+        ## Required Permissions:
+            - `network:get_status`
+            - `network:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -145,6 +161,9 @@ class NetworksApiService(DevopnessBaseService):
             include_default_network (Optional[bool]): If true, include a &#39;default&#39; network in the list.
             provider_name (Optional[str]): Filter by network&#39;s cloud provider.
             region (Optional[str]): Filter by network&#39;s region.
+
+        ## Required Permissions:
+            - `network:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -186,6 +205,10 @@ class NetworksApiService(DevopnessBaseService):
             network_id (int): The ID of the network.
             network_update (Union[NetworkUpdate, NetworkUpdatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `network:read`
+            - `network:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -221,6 +244,10 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             network_environment_create (Union[NetworkEnvironmentCreate, NetworkEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `network:create`
+            - `network:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -244,6 +271,11 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             network_id (int): The ID of the network.
+
+        ## Required Permissions:
+            - `network:delete`
+            - `network:read`
+            - `network:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -269,6 +301,9 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             network_id (int): The ID of the network.
 
+        ## Required Permissions:
+            - `network:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -292,6 +327,10 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             network_id (int): The ID of the network.
+
+        ## Required Permissions:
+            - `network:get_status`
+            - `network:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -326,6 +365,9 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
             include_default_network (Optional[bool]): If true, include a &#39;default&#39; network in the list.
             provider_name (Optional[str]): Filter by network&#39;s cloud provider.
             region (Optional[str]): Filter by network&#39;s region.
+
+        ## Required Permissions:
+            - `network:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -366,6 +408,10 @@ class NetworksApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             network_id (int): The ID of the network.
             network_update (Union[NetworkUpdate, NetworkUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `network:read`
+            - `network:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

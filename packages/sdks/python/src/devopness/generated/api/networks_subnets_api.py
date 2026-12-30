@@ -38,6 +38,10 @@ class NetworksSubnetsApiService(DevopnessBaseService):
             network_id (int): The ID of the network.
             subnet_network_create (Union[SubnetNetworkCreate, SubnetNetworkCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `network:read`
+            - `network:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -69,6 +73,9 @@ class NetworksSubnetsApiService(DevopnessBaseService):
             per_page (Optional[int]): Number of items returned per page
             region (Optional[str]): Filter by subnet&#39;s region.
             zone (Optional[str]): Filter by subnet&#39;s zone.
+
+        ## Required Permissions:
+            - `network:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -115,6 +122,10 @@ class NetworksSubnetsApiServiceAsync(DevopnessBaseServiceAsync):
             network_id (int): The ID of the network.
             subnet_network_create (Union[SubnetNetworkCreate, SubnetNetworkCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `network:read`
+            - `network:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -146,6 +157,9 @@ class NetworksSubnetsApiServiceAsync(DevopnessBaseServiceAsync):
             per_page (Optional[int]): Number of items returned per page
             region (Optional[str]): Filter by subnet&#39;s region.
             zone (Optional[str]): Filter by subnet&#39;s zone.
+
+        ## Required Permissions:
+            - `network:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

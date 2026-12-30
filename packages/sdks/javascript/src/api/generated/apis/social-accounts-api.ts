@@ -29,6 +29,9 @@ export class SocialAccountsApiService extends ApiBaseService {
      * 
      * @summary Add a social account
      * @param {SocialAccountCreate} socialAccountCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async addSocialAccount(socialAccountCreate: SocialAccountCreate): Promise<ApiResponse<SocialAccount>> {
         if (socialAccountCreate === null || socialAccountCreate === undefined) {
@@ -45,6 +48,9 @@ export class SocialAccountsApiService extends ApiBaseService {
      * 
      * @summary Delete a given social account
      * @param {number} socialAccountId The ID of the social account.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async deleteSocialAccount(socialAccountId: number): Promise<ApiResponse<void>> {
         if (socialAccountId === null || socialAccountId === undefined) {
@@ -61,6 +67,9 @@ export class SocialAccountsApiService extends ApiBaseService {
      * 
      * @summary Get a social account by provider name
      * @param {string} socialAccountProvider The social account provider name.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getSocialAccount(socialAccountProvider: string): Promise<ApiResponse<SocialAccount>> {
         if (socialAccountProvider === null || socialAccountProvider === undefined) {
@@ -77,6 +86,9 @@ export class SocialAccountsApiService extends ApiBaseService {
      * 
      * @summary Get status of a social account
      * @param {string} socialAccountProvider The social account provider name.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getSocialAccountStatus(socialAccountProvider: string): Promise<ApiResponse<SocialAccountStatus>> {
         if (socialAccountProvider === null || socialAccountProvider === undefined) {
@@ -94,6 +106,9 @@ export class SocialAccountsApiService extends ApiBaseService {
      * @summary Return a list of all social accounts of the current user
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listSocialAccounts(page?: number, perPage?: number): Promise<ApiResponse<Array<SocialAccountRelation>>> {
         let queryString = parseQueryString({
