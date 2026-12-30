@@ -9,6 +9,8 @@
 const fs = require("fs");
 const path = require("path");
 
+const { normalizeDocsOpenApiSpec } = require("./normalize-docs-openapi-spec");
+
 const inputFilePath = process.argv[2]
   ? path.resolve(process.argv[2])
   : path.join(__dirname, "./../../docs/build/spec.json");
@@ -152,6 +154,11 @@ function main() {
   readDescriptionFiles(descriptionsDir, descriptionByPath, descriptionByName);
 
   const output = inlineDescriptions(input, descriptionByPath, descriptionByName);
+
+  // Fumadocs reads schema titles to label object types; moving component
+  // nullability to its references prevents nested `object | null | null` unions.
+  normalizeDocsOpenApiSpec(output);
+
   const outputJson = `${JSON.stringify(output, null, 2)}\n`;
 
   fs.mkdirSync(path.dirname(outputFilePath), { recursive: true });
