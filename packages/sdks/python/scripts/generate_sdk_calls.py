@@ -39,17 +39,17 @@ OUTPUT_PATH = SDK_ROOT / "SDK_CALLS.txt"
 HTTP_METHODS = ("get", "post", "put", "patch", "delete", "head", "options", "trace")
 
 
-def normalize_path(path):
+def normalize_path(path: str) -> str:
     """Replace path parameter placeholders with a stable marker for matching."""
     return re.sub(r"\{[^}]+\}", "{}", path)
 
 
-def shape_key(method, path):
+def shape_key(method: str, path: str) -> str:
     """Build the lookup key used to match generated methods to spec operations."""
     return f"{method.upper()} {normalize_path(path)}"
 
 
-def read_spec():
+def read_spec() -> dict[str, dict[str, str]]:
     """Read the shared spec and index operations by HTTP method and path shape."""
     spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
     by_shape = {}
@@ -73,7 +73,7 @@ def read_spec():
     return by_shape
 
 
-def split_top_level(text):
+def split_top_level(text: str) -> list[str]:
     """Split a parameter list on commas that are outside brackets."""
     parts = []
     depth = 0
@@ -94,7 +94,7 @@ def split_top_level(text):
     return parts
 
 
-def read_call_prefixes():
+def read_call_prefixes() -> tuple[dict[str, str], dict[str, str]]:
     """Map each generated API class to its call prefix on `devopness`."""
     api_module_by_class = {}
     service_by_api = {}
@@ -168,7 +168,7 @@ def read_call_prefixes():
     return api_module_by_class, prefix_by_api
 
 
-def normalize_signature(text):
+def normalize_signature(text: str) -> str:
     """Rewrite `Union[A, B,]` as `A | B` and remove spaces after commas in generics.
 
     Argument lists in SDK_CALLS.txt are separated by `, `, so type annotations
@@ -202,14 +202,23 @@ def normalize_signature(text):
     return "".join(result).strip()
 
 
-def parse_method(block, spec_by_shape, prefix):
+def parse_method(
+    block: str, spec_by_shape: dict[str, dict[str, str]], prefix: str
+) -> dict[str, str] | None:
     """Parse one generated Python method block and resolve its spec operation."""
-    signature = re.search(r"^    (?:async )?def (\w+)\(([\s\S]*?)\)\s*->", block, re.MULTILINE)
+    signature = re.search(
+        r"^    (?:async )?def (\w+)\(([\s\S]*?)\)\s*->",
+        block,
+        re.MULTILINE,
+    )
     if not signature:
         return None
     method_name = signature.group(1)
 
-    endpoint_match = re.search(r"endpoint_parts = \[\s*(?:f)?[\"']([^\"']+)[\"']", block)
+    endpoint_match = re.search(
+        r"endpoint_parts = \[\s*(?:f)?[\"']([^\"']+)[\"']",
+        block,
+    )
     if not endpoint_match:
         raise ValueError(f"Missing endpoint_parts in generated method {method_name}")
 
@@ -217,7 +226,11 @@ def parse_method(block, spec_by_shape, prefix):
     if not verb_match or verb_match.group(1) not in HTTP_METHODS:
         raise ValueError(f"Missing HTTP method in generated method {method_name}")
 
-    endpoint_shape = re.sub(r"\{encode_path_parameter\([^)]+\)\}", "{}", endpoint_match.group(1))
+    endpoint_shape = re.sub(
+        r"\{encode_path_parameter\([^)]+\)\}",
+        "{}",
+        endpoint_match.group(1),
+    )
     endpoint_shape = normalize_path(endpoint_shape)
     key = shape_key(verb_match.group(1), endpoint_shape)
     spec = spec_by_shape.get(key)
@@ -253,7 +266,9 @@ def parse_method(block, spec_by_shape, prefix):
         annotation = name_match.group(2).strip()
         default = name_match.group(3)
 
-        is_optional = default is not None or "Optional[" in annotation or "| None" in annotation
+        is_optional = (
+            default is not None or "Optional[" in annotation or "| None" in annotation
+        )
         required = "0" if is_optional else "1"
 
         if name in path_param_names:
@@ -272,7 +287,7 @@ def parse_method(block, spec_by_shape, prefix):
     }
 
 
-def main():
+def main() -> None:
     """Generate SDK_CALLS.txt from the generated services and the shared spec."""
     spec_by_shape = read_spec()
     api_module_by_class, prefix_by_api = read_call_prefixes()

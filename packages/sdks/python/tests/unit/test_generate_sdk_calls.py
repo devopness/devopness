@@ -36,7 +36,16 @@ def test_entries_use_five_field_semicolon_format():
 
         operation_id, method, path, call, args = fields
         assert re.fullmatch(r"\w+", operation_id)
-        assert method in {"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "TRACE"}
+        assert method in {
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "HEAD",
+            "OPTIONS",
+            "TRACE",
+        }
         assert path.startswith("/")
         assert call.startswith("devopness.")
         assert operation_id not in seen
@@ -56,5 +65,8 @@ def test_indexes_top_level_nested_and_query_arguments():
         by_operation["addEnvironmentApplication"]
         == "addEnvironmentApplication;POST;/environments/{environment_id}/applications;devopness.applications.add_environment_application;environment_id:path:1:int, application_environment_create:body:1:ApplicationEnvironmentCreate | ApplicationEnvironmentCreatePlain"
     )
-    assert "devopness.teams.invitations.accept_team_invitation" in by_operation["acceptTeamInvitation"]
+    assert (
+        "devopness.teams.invitations.accept_team_invitation"
+        in by_operation["acceptTeamInvitation"]
+    )
     assert "token:query:0:str | None" in by_operation["acceptTeamInvitation"]

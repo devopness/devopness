@@ -13,7 +13,7 @@ import openapi_generator_cli
 SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))
 
 sys.path.insert(0, SCRIPT_DIR)
-from generate_sdk_calls import main as generate_sdk_calls  # noqa: E402
+from generate_sdk_calls import main as generate_sdk_calls  # ruff: ignore[module-import-not-at-top-of-file]
 
 SDK_ROOT_DIR = os.path.join(SCRIPT_DIR, "..")
 GENERATED_DIR = os.path.join(SDK_ROOT_DIR, "src", "devopness", "generated")
