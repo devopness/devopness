@@ -265,6 +265,13 @@
   color: var(--color-fd-muted-foreground);
 }
 
+/* Generated examples such as activation tokens are long unbroken strings; let
+   them wrap inside property rows so they cannot overflow the parameter card. */
+.devopness-api-reference div.group\/property code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* Nudge the smaller 12 px type badge up to match the 13 px property name's
    optical center, measured from the rendered bounding boxes. */
 .devopness-api-reference div.not-prose.flex.flex-wrap > span[data-type] {
