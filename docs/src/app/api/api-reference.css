@@ -152,8 +152,9 @@
   min-width: 0;
 }
 
-/* Style the media type label and schema breadcrumb crumbs as compact badges so
-   they match the rest of the API reference's badge system. */
+/* Style the media type label and every breadcrumb crumb as compact badges;
+   Fumadocs renders previous crumbs as plain buttons while only the active crumb
+   gets a styled span, which made their heights and baselines disagree. */
 .devopness-api-reference
   div.not-prose.flex.flex-wrap.border-b
   > div:first-child
@@ -161,9 +162,9 @@
 .devopness-api-reference
   div.not-prose.flex.flex-wrap.border-b
   > div.relative
-  ol
+  > ol:first-child
   > li
-  > span[aria-current="page"] {
+  > :is(button, span[aria-current="page"]) {
   display: inline-flex;
   align-items: center;
   height: 1.375rem;
