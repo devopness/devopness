@@ -143,7 +143,7 @@
 }
 
 /* Hide the repeated `application/json` media type chip to free header space;
-   non-default media types are rendered by `MediaTypeNotice` instead. */
+   Fumadocs already renders its own selector for non-default media types. */
 .devopness-api-reference div.not-prose.flex.flex-wrap.border-b > div:first-child {
   display: none;
 }
@@ -360,29 +360,6 @@
 }
 
 /* === App-owned permissions and badges ================================== */
-
-/* Container for non-default media types reported by `MediaTypeNotice`, which
-   replaces the repeated `application/json` chip in Fumadocs' schema header. */
-.devopness-api-reference .devopness-media-types {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin-bottom: 0.75rem;
-}
-
-.devopness-api-reference .devopness-media-type {
-  display: inline-flex;
-  align-items: center;
-  height: 1.375rem;
-  padding: 0 0.5rem;
-  border: 1px solid var(--color-fd-border);
-  border-radius: 0.375rem;
-  background: var(--color-fd-secondary);
-  color: var(--color-fd-muted-foreground);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.75rem;
-  line-height: 1;
-}
 
 /* Card, rows and spacing for the RBAC section injected by
    `EndpointPermissions`; Fumadocs has no equivalent component. */
