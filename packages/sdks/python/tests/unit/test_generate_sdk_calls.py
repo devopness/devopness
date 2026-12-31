@@ -6,7 +6,7 @@ from pathlib import Path
 INDEX_PATH = Path(__file__).resolve().parents[2] / "SDK_CALLS.txt"
 
 
-def read_index():
+def read_index() -> tuple[list[str], list[str]]:
     """Return all header and entry lines from the generated index."""
     lines = INDEX_PATH.read_text(encoding="utf-8").strip().split("\n")
     header = [line for line in lines if line.startswith("#")]
@@ -14,7 +14,7 @@ def read_index():
     return header, entries
 
 
-def test_header_documents_llms_map_and_model_imports():
+def test_header_documents_llms_map_and_model_imports() -> None:
     """The header explains the purpose and where to find models."""
     header, _ = read_index()
     joined = "\n".join(header)
@@ -24,7 +24,7 @@ def test_header_documents_llms_map_and_model_imports():
     assert "operationId;METHOD;path;call;args" in joined
 
 
-def test_entries_use_five_field_semicolon_format():
+def test_entries_use_five_field_semicolon_format() -> None:
     """Every line has the documented five-field format and unique operationId."""
     _, entries = read_index()
     assert len(entries) == 230
@@ -56,7 +56,7 @@ def test_entries_use_five_field_semicolon_format():
                 assert re.fullmatch(r"\w+:(path|query|body):[01]:.+", arg)
 
 
-def test_indexes_top_level_nested_and_query_arguments():
+def test_indexes_top_level_nested_and_query_arguments() -> None:
     """Well-known operations resolve to their real SDK call paths."""
     _, entries = read_index()
     by_operation = {line.split(";")[0]: line for line in entries}
