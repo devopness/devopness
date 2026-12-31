@@ -155,7 +155,7 @@
   .devopness-api-reference div.not-prose.flex.flex-wrap.border-b {
     flex-wrap: wrap;
     gap: 0.25rem;
-    padding-block: 0.25rem;
+    padding: 0.25rem 0.75rem;
   }
 
   .devopness-api-reference div.not-prose.flex.flex-wrap.border-b > div {
@@ -169,7 +169,6 @@
 
   .devopness-api-reference div.not-prose.flex.flex-wrap.border-b > div:last-child {
     flex-basis: 100%;
-    padding-inline: 0.375rem;
   }
 
   .devopness-api-reference label:has(input[aria-label="Filter Properties"]) {
