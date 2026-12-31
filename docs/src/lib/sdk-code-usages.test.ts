@@ -47,14 +47,14 @@ describe("generateSdkCodeSamples", () => {
 
     const [js, python, pythonAsync] = samples ?? [];
     expect(js?.source).toContain(
-      'import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";',
+      'import { DevopnessApiClient, SdkModels, SdkServices } from "@devopness/sdk-js";',
     );
     expect(js?.source).toContain('const apiToken = "{YOUR_DEVOPNESS_PAT_HERE}";');
     expect(js?.source).toContain('const environmentId = "environmentId";');
     expect(js?.source).toContain(
       "const applicationEnvironmentCreate: SdkModels.ApplicationEnvironmentCreate = {};",
     );
-    expect(js?.source).toContain("const config = { apiToken };");
+    expect(js?.source).toContain("const config: SdkServices.ConfigurationOptions = { apiToken };");
     expect(js?.source).toContain("const devopness = new DevopnessApiClient(config);");
     expect(js?.source).toContain("await devopness.applications.addEnvironmentApplication(");
 

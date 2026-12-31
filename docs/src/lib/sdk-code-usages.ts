@@ -37,12 +37,12 @@ const BUILTIN_TYPES = new Set([
 ]);
 
 /** Copy-and-paste template for the JavaScript/TypeScript SDK. */
-const JS_TEMPLATE = `import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";
+const JS_TEMPLATE = `import { DevopnessApiClient, SdkModels, SdkServices } from "@devopness/sdk-js";
 
 [PAT]
 [ARGS]
 
-const config = { apiToken };
+const config: SdkServices.ConfigurationOptions = { apiToken };
 const devopness = new DevopnessApiClient(config);
 
 const response = await [CALL]([ARG_NAMES]);
