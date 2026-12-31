@@ -1,9 +1,12 @@
+import * as fs from 'fs';
+import * as path from 'path';
+
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const { normalizeDocsOpenApiSpec } = require('../utils/normalize-docs-openapi-spec') as {
-  normalizeDocsOpenApiSpec: (document: any) => any;
+const { preprocessDocsSpec } = require('../utils/preprocess-docs-spec') as {
+  preprocessDocsSpec: (document: any, inputFilePath?: string) => any;
 };
 
-describe('normalizeDocsOpenApiSpec', () => {
+describe('preprocessDocsSpec', () => {
   test('adds component titles and moves component nullability to its references', () => {
     const spec = {
       openapi: '3.0.0',
@@ -26,7 +29,7 @@ describe('normalizeDocsOpenApiSpec', () => {
       },
     };
 
-    const result = normalizeDocsOpenApiSpec(spec);
+    const result = preprocessDocsSpec(spec);
     const schemas = result.components.schemas;
 
     expect(schemas.NullableModel).toEqual({
@@ -69,7 +72,7 @@ describe('normalizeDocsOpenApiSpec', () => {
       },
     };
 
-    const result = normalizeDocsOpenApiSpec(spec);
+    const result = preprocessDocsSpec(spec);
     const props = result.components.schemas.Wrapper.properties;
 
     expect(props.latest).toEqual({
@@ -97,8 +100,31 @@ describe('normalizeDocsOpenApiSpec', () => {
       },
     };
 
-    const result = normalizeDocsOpenApiSpec(spec).components.schemas.Item;
+    const result = preprocessDocsSpec(spec).components.schemas.Item;
     expect(result.title).toBe('Item');
     expect(result.properties.label).toEqual({ type: 'string', nullable: true });
+  });
+
+  test('inlines exact description references from the descriptions folder', () => {
+    const spec = {
+      openapi: '3.0.0',
+      info: {
+        title: 'Devopness API',
+        description: { $ref: '../spec/descriptions/delete-server.md' },
+      },
+      paths: {
+        '/example': {
+          get: {
+            description: { $ref: '../spec/descriptions/accept-team-invitation.md' },
+          },
+        },
+      },
+    };
+
+    const result = preprocessDocsSpec(spec, '/repo/docs/build/spec.json');
+    expect(result.info.description).toBe(
+      fs.readFileSync(path.join(__dirname, '../../docs/spec/descriptions/delete-server.md'), 'utf8'),
+    );
+    expect(result.paths['/example'].get.description).toBe('');
   });
 });
