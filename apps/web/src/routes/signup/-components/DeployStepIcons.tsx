@@ -1,65 +1,99 @@
+import { useCallback, useEffect, useRef } from 'react'
+
 import CloudOutlined from '@mui/icons-material/CloudOutlined'
 import RocketLaunchOutlined from '@mui/icons-material/RocketLaunchOutlined'
 import SettingsOutlined from '@mui/icons-material/SettingsOutlined'
-import github from 'src/assets/images/icons_svgs/github-white.svg'
+import { iconLoader } from '@devopness/ui-react'
 import styled, { keyframes } from 'styled-components'
 
+// All effects share a 12-second clock with the path.
+const at = (seconds: number) => `${(seconds / 12) * 100}%`
+
 const tilt = keyframes`
-  0%, 12%, 100% { transform: none; }
-  3%, 7% { transform: rotate(-14deg); }
+  0%, ${at(1.2)}, 100% { transform: none; }
+  ${at(0.15)}, ${at(0.75)} { transform: rotate(-12deg); }
+  ${at(0.45)}, ${at(1.05)} { transform: rotate(12deg); }
+`
+
+const hat = keyframes`
+  0%, 100% { opacity: 0; transform: scale(0.3); }
+  ${at(0.35)}, ${at(2.4)} { opacity: 1; transform: none; }
+  ${at(3.1)} { opacity: 0; transform: none; }
 `
 
 const rise = keyframes`
   0%, 100% { opacity: 0; transform: none; }
-  4% { opacity: 1; }
-  20% { opacity: 0; transform: translate(var(--drift), -80px); }
+  ${at(0.3)} { opacity: 1; }
+  ${at(1.92)} { opacity: 1; transform: translate(var(--drift), -84px); }
+  ${at(2.4)} { opacity: 0; transform: translate(var(--drift), -112px); }
+`
+
+const cloudRise = keyframes`
+  0%, 100% { opacity: 0; transform: none; }
+  ${at(0.25)}, ${at(1.6)} { opacity: 1; transform: translate(var(--drift), -16px); }
+  ${at(2.3)} { opacity: 0; transform: translate(var(--drift), -44px); }
 `
 
 const confetti = keyframes`
   0%, 100% { opacity: 0; transform: none; }
   2% { opacity: 1; }
-  10% { opacity: 0; transform: translate(var(--drift), -36px) rotate(180deg); }
+  ${at(0.7)} { opacity: 0; transform: translate(var(--drift), -36px) rotate(180deg); }
 `
 
+const cablePath = 'M 0 50 C 4 2 32 -24 50 0'
+
 const wire = keyframes`
-  0%, 100% { opacity: 0; stroke-dashoffset: 100; }
-  5% { opacity: 1; stroke-dashoffset: 0; }
-  11% { opacity: 0; stroke-dashoffset: 0; }
+  0% { opacity: 1; stroke-dashoffset: 100; }
+  ${at(0.6)}, ${at(1.6)} { opacity: 1; stroke-dashoffset: 0; }
+  ${at(2.3)}, 100% { opacity: 0; stroke-dashoffset: 0; }
+`
+
+const current = keyframes`
+  0%, ${at(0.7)} { opacity: 0; stroke-dashoffset: 0; }
+  ${at(0.72)} { opacity: 1; stroke-dashoffset: 0; }
+  ${at(1.6)} { opacity: 1; stroke-dashoffset: -14; }
+  ${at(2.3)}, 100% { opacity: 0; stroke-dashoffset: -24; }
 `
 
 const spark = keyframes`
-  0%, 100% { opacity: 0; }
-  5% { opacity: 1; transform: scale(1.4); }
-  10% { opacity: 0; transform: scale(0.4); }
+  0%, ${at(0.6)}, 100% { opacity: 0; transform: scale(0.2); }
+  ${at(0.76)} { opacity: 1; transform: scale(1.4); }
+  ${at(1)} { opacity: 0; transform: scale(1); }
 `
 
-const slide = keyframes`
-  0%, 10%, 100% { transform: none; }
-  4% { transform: translateX(var(--shift)); }
+const plug = keyframes`
+  0%, ${at(0.55)}, 100% { opacity: 0; }
+  ${at(0.65)}, ${at(1.6)} { opacity: 1; }
+  ${at(2.3)} { opacity: 0; }
 `
 
 const turn = keyframes`
   0%, 100% { opacity: 0; transform: none; }
-  3% { opacity: 1; }
-  12% { opacity: 0; transform: rotate(var(--turn)); }
+  ${at(0.25)} { opacity: 1; }
+  ${at(1.6)} { opacity: 1; transform: rotate(var(--turn)); }
+  ${at(2.3)} { opacity: 0; transform: rotate(var(--turn)); }
 `
 
 const bounce = keyframes`
-  0%, 10%, 100% { transform: none; }
-  3% { transform: translateY(-6px); }
-  6% { transform: translateY(2px); }
+  0%, ${at(0.5)}, ${at(1)}, 100% { transform: none; }
+  ${at(0.2)}, ${at(0.7)} { transform: translateY(-3px) scale(0.92, 1.08); }
+  ${at(0.35)}, ${at(0.85)} { transform: scale(1.08, 0.92); }
 `
 
 const light = keyframes`
-  0%, 12%, 100% { background: white; }
-  3%, 7% { background: #79f4a2; }
-  5% { background: #e1ffed; }
+  0%, ${at(2.3)}, 100% { background: white; }
+  ${at(0.12)}, ${at(1.6)} { background: #9eedbb; }
+`
+
+const blink = keyframes`
+  0%, ${at(0.4)}, ${at(0.7)}, ${at(1)}, ${at(1.3)}, 100% { background: #9eedbb; }
+  ${at(0.55)}, ${at(0.85)}, ${at(1.15)} { background: #2e374e; }
 `
 
 const stack = keyframes`
-  0%, 100% { opacity: 0; transform: translateY(8px); }
-  4%, 8% { opacity: 1; transform: none; }
-  14% { opacity: 0; transform: translateY(-18px); }
+  0%, 100% { opacity: 0; transform: translateX(40px) rotate(20deg); }
+  ${at(0.35)}, ${at(1.6)} { opacity: 1; transform: none; }
+  ${at(2.3)} { opacity: 0; transform: translateY(-12px); }
 `
 
 const launch = keyframes`
@@ -172,53 +206,34 @@ const Icon = styled.span`
   }
 
   .cable {
-    bottom: 24px;
-    left: 24px;
-    width: 76px;
-    height: 58px;
+    /* Follow the distance between the two tiles as the scene scales. */
+    bottom: calc(50% + 14px);
+    left: calc(50% + 20px);
+    width: calc(23.25cqw - 43px);
+    height: calc(20.07cqw - 30px);
     overflow: visible;
     opacity: 1;
   }
 
   .cable path,
-  .cable polygon {
+  .cable polygon,
+  .cable rect {
     opacity: 0;
-    transform-origin: 73px 3px;
-  }
-
-  .control {
-    position: relative;
-    width: 22px;
-    height: 2px;
-    background: currentColor;
-  }
-
-  .control::before {
-    content: '';
-    position: absolute;
-    inset: -3px auto auto 8px;
-    width: 6px;
-    height: 8px;
-    border-radius: 2px;
-    background: currentColor;
-    --shift: -6px;
-  }
-
-  .control:first-child::before {
-    --shift: 6px;
+    transform-box: fill-box;
+    transform-origin: center;
   }
 
   .gear {
     color: #d89512;
     left: -36px;
     top: -12px;
-    --turn: 180deg;
+    --turn: 480deg;
   }
 
   .gear + .gear {
     left: 38px;
     top: -21px;
-    --turn: -180deg;
+    --turn: -720deg;
   }
 
   .cloud {
@@ -253,7 +268,9 @@ const Icon = styled.span`
 
   .blade.effect {
     background: #537e8c;
-    border-color: #537e8c;
+    width: 32px;
+    height: 8px;
+    border: 1px solid #2e374e;
     top: -44px;
   }
 
@@ -285,7 +302,7 @@ const Icon = styled.span`
     .confetti,
     .cable path,
     .cable polygon,
-    .control::before,
+    .cable rect,
     .gear,
     .cloud,
     .cloud-icon,
@@ -304,11 +321,13 @@ const Icon = styled.span`
       animation-name: ${tilt};
     }
     .hat {
-      animation-name: ${spark};
+      animation-name: ${hat};
     }
-    .balloon,
-    .cloud {
+    .balloon {
       animation-name: ${rise};
+    }
+    .cloud {
+      animation-name: ${cloudRise};
     }
     .confetti {
       animation-name: ${confetti};
@@ -317,14 +336,18 @@ const Icon = styled.span`
       animation-name: ${wire};
       animation-timing-function: linear;
     }
+    .cable .current {
+      animation-name: ${current};
+    }
     .cable polygon {
       animation-name: ${spark};
     }
-    .control::before {
-      animation-name: ${slide};
+    .cable rect {
+      animation-name: ${plug};
     }
     .gear {
       animation-name: ${turn};
+      animation-timing-function: linear;
     }
     .cloud-icon {
       animation-name: ${bounce};
@@ -335,11 +358,14 @@ const Icon = styled.span`
     .blade.effect {
       animation-name: ${stack};
     }
+    .blade.effect::before {
+      animation-name: ${blink};
+    }
     .blade.effect:nth-child(4) {
-      animation-delay: calc(var(--start) + 0.12s);
+      animation-delay: calc(var(--start) + 0.1s);
     }
     .blade.effect:nth-child(5) {
-      animation-delay: calc(var(--start) + 0.24s);
+      animation-delay: calc(var(--start) + 0.2s);
     }
     .rocket {
       animation-name: ${launch};
@@ -376,30 +402,46 @@ function AccountIcon() {
   )
 }
 
-function GitHubIcon() {
+function GitRepoIcon() {
   return (
     <Icon aria-hidden="true">
-      <img
-        src={github}
-        alt=""
-        width={24}
-        height={24}
-      />
+      {iconLoader('branch', 24)}
       <svg
         className="effect cable"
-        viewBox="0 0 76 58"
+        viewBox="0 0 50 50"
+        preserveAspectRatio="none"
         fill="none"
       >
         <path
-          d="M 0 58 Q 21 7 76 2"
+          d={cablePath}
+          pathLength="100"
+          stroke="#2e374e"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray="100"
+        />
+        <path
+          className="current"
+          d={cablePath}
           pathLength="100"
           stroke="#fab01c"
           strokeWidth="3"
-          strokeDasharray="100"
+          strokeLinecap="round"
+          strokeDasharray="2 12"
+        />
+        <rect
+          x={45}
+          y={-4}
+          width={10}
+          height={8}
+          rx={2}
+          fill="#2e374e"
+          transform="rotate(40 50 0)"
         />
         <polygon
-          points="73,-6 75,1 82,3 75,5 73,12 71,5 64,3 71,1"
-          fill="#ffce33"
+          points="57,-7 59,-2 64,0 59,2 57,7 55,2 50,0 55,-2"
+          fill="#fab01c"
+          stroke="#2e374e"
         />
       </svg>
     </Icon>
@@ -409,8 +451,7 @@ function GitHubIcon() {
 function AppIcon() {
   return (
     <Icon aria-hidden="true">
-      <span className="control" />
-      <span className="control" />
+      {iconLoader('devices', 24, '#2e374e')}
       <SettingsOutlined className="effect gear" />
       <SettingsOutlined className="effect gear" />
     </Icon>
@@ -448,31 +489,51 @@ function ServerIcon() {
 }
 
 function PublishIcon() {
+  const rocket = useRef<SVGSVGElement>(null)
+
+  const updateDestination = useCallback(() => {
+    const flight = rocket.current
+    const heading = flight?.closest('main')?.querySelector('.cl-headerTitle')
+    if (!flight || !heading || !flight.parentElement) return
+
+    // Measure the stationary icon, even when the rocket is already in flight.
+    const origin = flight.parentElement.getBoundingClientRect()
+    const destination = heading.getBoundingClientRect()
+    flight.style.setProperty(
+      '--flight-x',
+      `${destination.left - origin.left - 28}px`
+    )
+    flight.style.setProperty('--flight-y', `${destination.top - origin.top}px`)
+  }, [])
+
+  useEffect(() => {
+    const main = rocket.current?.closest('main')
+    if (!main) return
+
+    const observer = new ResizeObserver(updateDestination)
+    observer.observe(main)
+    const heading = main.querySelector('.cl-headerTitle')
+    if (heading) observer.observe(heading)
+    window.addEventListener('resize', updateDestination)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', updateDestination)
+    }
+  }, [updateDestination])
+
   return (
     <Icon aria-hidden="true">
       <RocketLaunchOutlined className="rocket" />
       <i className="effect smoke" />
       <RocketLaunchOutlined
+        ref={rocket}
         className="effect flight"
-        onAnimationStart={({ currentTarget }) => {
-          const heading = currentTarget
-            .closest('main')
-            ?.querySelector('.cl-headerTitle')
-          if (!heading) return
-          const origin = currentTarget.getBoundingClientRect()
-          const destination = heading.getBoundingClientRect()
-          currentTarget.style.setProperty(
-            '--flight-x',
-            `${destination.left - origin.left - 28}px`
-          )
-          currentTarget.style.setProperty(
-            '--flight-y',
-            `${destination.top - origin.top}px`
-          )
-        }}
+        onAnimationStart={updateDestination}
+        onAnimationIteration={updateDestination}
       />
     </Icon>
   )
 }
 
-export { AccountIcon, AppIcon, CloudIcon, GitHubIcon, PublishIcon, ServerIcon }
+export { AccountIcon, AppIcon, CloudIcon, GitRepoIcon, PublishIcon, ServerIcon }

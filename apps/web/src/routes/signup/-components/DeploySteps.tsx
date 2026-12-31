@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 
 import { getColor, getFont } from '@devopness/ui-react'
 import boyOnClouds from 'src/assets/images/boy-on-clouds.svg'
@@ -9,38 +9,39 @@ import {
   AccountIcon,
   AppIcon,
   CloudIcon,
-  GitHubIcon,
+  GitRepoIcon,
   PublishIcon,
   ServerIcon,
 } from './DeployStepIcons'
 
 const steps = [
   {
-    label: 'Account',
+    label: 'Sign up',
     title: 'Create your account',
     description: "Your Devopness account. You're creating it now.",
     icon: AccountIcon,
     color: getColor('purple.800'),
-    position: ['7%', '48%'],
+    position: ['6.91%', '47.61%'],
     start: 0,
   },
   {
-    label: 'GitHub',
-    title: 'Connect your GitHub repository',
-    description: "Choose the repository with your app's code.",
-    icon: GitHubIcon,
+    label: 'Git repo',
+    title: 'Connect your Git repository',
+    description:
+      "Choose the repository with your app's code from GitHub, GitLab or Bitbucket.",
+    icon: GitRepoIcon,
     color: '#2e374e',
     position: ['11.4%', '23%'],
     start: 1.7,
   },
   {
-    label: 'App',
+    label: 'App setup',
     title: 'Set up the application',
     description:
       "Choose your repository, your app's language, and how your app is built.",
     icon: AppIcon,
     color: '#fab01c',
-    position: ['34.6%', '6.7%'],
+    position: ['34.65%', '6.74%'],
     start: 2.3,
   },
   {
@@ -50,7 +51,7 @@ const steps = [
       'Create an account with a cloud provider, add a payment method, and connect it to Devopness.',
     icon: CloudIcon,
     color: '#016ee9',
-    position: ['65.4%', '6.7%'],
+    position: ['65.35%', '6.74%'],
     start: 4,
   },
   {
@@ -64,13 +65,13 @@ const steps = [
     start: 5.7,
   },
   {
-    label: 'Publish',
-    title: 'Publish your app',
+    label: 'Deploy',
+    title: 'Deploy your app',
     description:
       'Devopness copies your code to your server and starts your app. In about 2 minutes, it is online.',
     icon: PublishIcon,
-    color: '#388951',
-    position: ['93%', '48%'],
+    color: '#57b261',
+    position: ['93.09%', '47.61%'],
     start: 7.4,
   },
 ]
@@ -81,14 +82,14 @@ const trace = keyframes`
   19.2% { stroke-dashoffset: 60; }
   33.3% { stroke-dashoffset: 40; }
   47.5% { stroke-dashoffset: 23; }
-  61.7%, 93% { stroke-dashoffset: 0; opacity: 1; }
+  61.7%, 93.3333% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 `
 
 const colorStep = (start: number) => keyframes`
-  0%, ${(start / 12) * 100}% { filter: grayscale(1) opacity(0.65); }
-  ${((start + 0.25) / 12) * 100}%, 93% { filter: none; }
-  100% { filter: grayscale(1) opacity(0.65); }
+  0%, ${(start / 12) * 100}% { filter: grayscale(1); }
+  ${((start + 0.25) / 12) * 100}%, 93.3333% { filter: none; }
+  100% { filter: grayscale(1); }
 `
 
 const float = keyframes`
@@ -97,17 +98,21 @@ const float = keyframes`
 
 const Scene = styled.div`
   position: relative;
+  container-type: inline-size;
   width: min(400px, 80%, 68svh);
   aspect-ratio: 504 / 622;
   margin: auto;
-  background: url(${desk}) center / contain no-repeat;
 
   > img {
     position: absolute;
-    top: calc(100% * 72 / 622);
+    top: 0;
     left: 0;
     width: 100%;
     height: auto;
+  }
+
+  .character {
+    top: calc(100% * 72 / 622);
 
     @media (prefers-reduced-motion: no-preference) {
       animation: ${float} 3.2s ease-in-out infinite;
@@ -181,8 +186,8 @@ const Step = styled.li<{ $start: number; $color: string }>`
     align-self: center;
   }
 
-  .App {
-    color: #2e374e;
+  .tile.replay {
+    display: none;
   }
 
   .label {
@@ -200,7 +205,17 @@ const Step = styled.li<{ $start: number; $color: string }>`
       animation: ${({ $start }) => colorStep($start)} 12s ease-in-out infinite;
     }
 
-    button[aria-expanded='true'] .tile {
+    /* Keep the original animation in sync with the path during a replay. */
+    button[aria-expanded='true'] .tile:not(.replay) {
+      visibility: hidden;
+    }
+
+    .tile.replay {
+      display: grid;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      translate: -50% 0;
       --start: 0s;
       --repeat: 1;
       animation: none;
@@ -210,11 +225,11 @@ const Step = styled.li<{ $start: number; $color: string }>`
 
 const Tip = styled.span`
   position: absolute;
-  top: calc(48% + 64px);
+  top: calc(23% + 56px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(290px, 100%);
-  padding: 10px 14px;
+  width: min(216px, 100%);
+  padding: 8px 16px;
   background: white;
   border: 1px solid #c7cdda;
   box-shadow: 0 6px 22px #2e374e24;
@@ -250,12 +265,35 @@ const Tip = styled.span`
 
 function DeploySteps() {
   const id = useId()
-  const [active, setActive] = useState<number | null>(null)
+  const [hovered, setHovered] = useState<number | null>(null)
+  const [focused, setFocused] = useState<number | null>(null)
+  const active = hovered ?? focused
   const arc = 'M 35 296 A 222 222 0 1 1 469 296'
+
+  useEffect(() => {
+    if (active === null) return
+
+    function dismiss(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setHovered(null)
+        setFocused(null)
+      }
+    }
+
+    document.addEventListener('keydown', dismiss)
+    return () => document.removeEventListener('keydown', dismiss)
+  }, [active])
 
   return (
     <Scene>
       <img
+        src={desk}
+        width={504}
+        height={622}
+        alt=""
+      />
+      <img
+        className="character"
         src={boyOnClouds}
         width={504}
         height={290}
@@ -301,28 +339,30 @@ function DeploySteps() {
               key={label}
               $color={color}
               $start={start}
-              onMouseEnter={() => setActive(index)}
-              onMouseLeave={() => setActive(null)}
-              onFocus={() => setActive(index)}
-              onBlur={() => setActive(null)}
-              onKeyDown={(event) => {
-                if (event.key === 'Escape') setActive(null)
-              }}
+              onMouseEnter={() => setHovered(index)}
+              onMouseLeave={() => setHovered(null)}
+              onFocus={() => setFocused(index)}
+              onBlur={() => setFocused(null)}
             >
               <button
                 type="button"
                 style={{ left: position[0], top: position[1] }}
                 aria-label={`Step ${index + 1} of 6: ${title}`}
                 aria-describedby={`${id}-${index}`}
-                onClick={() => setActive(index)}
+                onClick={(event) => event.currentTarget.focus()}
                 aria-expanded={active === index}
               >
-                <span
-                  key={active === index ? 'replay' : 'cycle'}
-                  className={`tile ${label}`}
-                >
+                <span className="tile">
                   <Icon />
                 </span>
+                {active === index && (
+                  <span
+                    className="tile replay"
+                    aria-hidden="true"
+                  >
+                    <Icon />
+                  </span>
+                )}
                 <span className="label">{label}</span>
               </button>
               <Tip
