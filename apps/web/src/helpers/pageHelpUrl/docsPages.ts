@@ -116,6 +116,7 @@ const DOCS_PAGE_PATHS: ReadonlySet<string> = new Set([
   'servers/add-digitalocean-server',
   'servers/add-existing-server',
   'servers/add-gcp-server',
+  'servers/add-hetzner-server',
   'servers/add-server',
   'servers/check-server-provision-logs',
   'servers/delete-cloudprovider-server',
