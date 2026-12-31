@@ -24,7 +24,7 @@ codeUsages.add("curl", curl);
  */
 export const OpenAPIPage = createOpenAPIPage({
   codeUsages,
-  generateCodeSamples: ({ operation }) => generateSdkCodeUsages(operation.operationId),
+  generateCodeSamples: (options) => generateSdkCodeUsages(options),
   // Keep schema headers focused on the examples; generated TS types add noise.
   generateTypeScriptDefinitions: false,
   // Disabled until the playground can clone free-form JSON bodies safely.

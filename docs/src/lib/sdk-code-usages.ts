@@ -1,4 +1,6 @@
+import { dereference, sample } from "@fumadocs/json-schema";
 import type { InlineCodeUsageGenerator } from "fumadocs-openapi/requests/generators";
+import { getRaw } from "@scalar/json-magic/magic-proxy";
 
 import jsCallsTxt from "../_data/sdk-js-calls.txt?raw";
 import pythonCallsTxt from "../_data/sdk-python-calls.txt?raw";
@@ -15,6 +17,21 @@ export interface SdkCallEntry {
 export type SdkCodeSample = Pick<InlineCodeUsageGenerator, "id" | "lang" | "label"> & {
   source: string;
 };
+
+/** Operation fields needed to build example values, matching the cURL generator's input. */
+export interface CodeSampleOperation {
+  operationId?: string;
+  parameters?: unknown[];
+  requestBody?: unknown;
+}
+
+/** Options passed by `createOpenAPIPage().generateCodeSamples`. */
+export interface CodeSampleOptions {
+  path: string;
+  operation: CodeSampleOperation;
+  method: string;
+  pathItem?: CodeSampleOperation;
+}
 
 /** Placeholder for the personal access token used inline in client config. */
 const PAT_PLACEHOLDER = "{YOUR_DEVOPNESS_PAT_HERE}";
@@ -150,31 +167,119 @@ function modelForType(type: string, plain: boolean): string | undefined {
   return members.find((member) => /^[A-Z]\w*$/.test(member) && !BUILTIN_TYPES.has(member));
 }
 
+/** Example values for one operation, derived the same way as the cURL generator. */
+interface ExampleValues {
+  parameters: Record<string, unknown>;
+  body?: unknown;
+}
+
 /**
- * Return an explicit type annotation and empty literal for non-primitive args.
+ * Pick the first explicit example value from a dereferenced OpenAPI node.
  *
- * @param type - Generated type annotation from the SDK signature.
- * @param python - Whether the target language is Python.
- * @returns Type annotation and initial value, or undefined for primitives.
+ * @param node - Parameter or media type object resolved through the magic proxy.
+ * @returns Raw example value, or undefined.
  */
-function typedPlaceholder(
-  type: string,
-  python: boolean,
-): { annotation: string; value: string } | undefined {
-  const model = modelForType(type, python);
-  if (model) {
-    return { annotation: python ? model : `SdkModels.${model}`, value: "{}" };
+function pickExample(node: Record<string, unknown>): unknown {
+  if (Object.hasOwn(node, "example")) {
+    return getRaw(node.example);
   }
-  if (/^dict\b/.test(type) || /^Record\b/.test(type)) {
-    return {
-      annotation: python ? "dict[str, object]" : "Record<string, unknown>",
-      value: "{}",
-    };
-  }
-  if (/^list\b/.test(type) || /^Array\b/.test(type) || type.endsWith("[]")) {
-    return { annotation: python ? "list[object]" : "unknown[]", value: "[]" };
+  const examples = node.examples;
+  if (examples && typeof examples === "object") {
+    for (const item of Object.values(examples)) {
+      const dereferenced = dereference(item);
+      if (dereferenced && typeof dereferenced === "object") {
+        const value = Object.hasOwn(dereferenced, "dataValue")
+          ? getRaw(dereferenced.dataValue)
+          : getRaw(dereferenced.value);
+        if (value !== undefined) return value;
+      }
+    }
   }
   return undefined;
+}
+
+/**
+ * Build parameter and body example values using `@fumadocs/json-schema`'s
+ * `sample()`, the same data model used by the cURL examples.
+ *
+ * @param options - Operation fields from `createOpenAPIPage`.
+ * @returns Parameter examples keyed by `in:name` and the body example.
+ */
+function exampleValuesFor(options: CodeSampleOptions): ExampleValues {
+  const parameters: Record<string, unknown> = {};
+  const list = [...(options.operation.parameters ?? []), ...(options.pathItem?.parameters ?? [])];
+
+  for (const raw of list) {
+    const param = dereference(raw) as Record<string, unknown>;
+    if (!param || typeof param !== "object") continue;
+    const location = String(param.in);
+    const name = String(param.name);
+    const key = `${location}:${name}`;
+    if (Object.hasOwn(parameters, key)) continue;
+
+    const explicit = pickExample(param);
+    const schema = param.schema ? dereference(param.schema) : undefined;
+    const value =
+      explicit !== undefined
+        ? explicit
+        : schema && typeof schema === "object"
+          ? sample(schema)
+          : undefined;
+    if (value !== undefined) parameters[key] = value;
+  }
+
+  const requestBody = dereference(options.operation.requestBody) as Record<string, unknown>;
+  let body: unknown;
+  if (requestBody && typeof requestBody === "object") {
+    const content = requestBody.content as Record<string, unknown> | undefined;
+    if (content && typeof content === "object") {
+      const mediaType =
+        "application/json" in content ? "application/json" : Object.keys(content)[0];
+      if (mediaType) {
+        const media = dereference(content[mediaType]) as Record<string, unknown>;
+        if (media && typeof media === "object") {
+          const explicit = pickExample(media);
+          const schema = media.schema ? dereference(media.schema) : undefined;
+          body =
+            explicit !== undefined
+              ? explicit
+              : schema && typeof schema === "object"
+                ? sample(schema, { skipReadOnly: true, skipNonRequired: true })
+                : undefined;
+        }
+      }
+    }
+  }
+
+  return { parameters, body };
+}
+
+/**
+ * Format a JSON value as an indented source literal for JS/TS or Python.
+ *
+ * @param value - Example value.
+ * @param python - Whether the target language is Python.
+ * @param indent - Prefix for nested lines.
+ * @returns Source literal.
+ */
+function formatValue(value: unknown, python: boolean, indent: string): string {
+  if (value === null) return python ? "None" : "null";
+  if (value === true) return python ? "True" : "true";
+  if (value === false) return python ? "False" : "false";
+  if (Array.isArray(value)) {
+    if (value.length === 0) return "[]";
+    const items = value.map((item) => `${indent}${formatValue(item, python, indent)}`);
+    return `[\n${items.join(",\n")}\n]`;
+  }
+  if (typeof value === "object") {
+    const entries = Object.entries(value);
+    if (entries.length === 0) return "{}";
+    const lines = entries.map(
+      ([key, item]) => `${indent}${JSON.stringify(key)}: ${formatValue(item, python, indent)}`,
+    );
+    return `{\n${lines.join(",\n")}\n}`;
+  }
+  return JSON.stringify(value);
 }
 
 /**
@@ -198,65 +303,63 @@ function renderTemplate(template: string, sections: Record<string, string>): str
  * @param call - Full SDK call path.
  * @param names - Argument names in signature order.
  * @param indent - Indentation for argument lines.
- * @param closeIndent - Indentation for the closing parenthesis.
- * @param prefix - Optional `await ` prefix.
  * @returns Formatted call expression.
  */
-function formatCall(
-  call: string,
-  names: string[],
-  indent: string,
-  closeIndent: string,
-  prefix = "",
-): string {
-  if (names.length === 0) return `${prefix}${call}()`;
+function formatCall(call: string, names: string[], indent: string): string {
+  if (names.length === 0) return `${call}()`;
   const lines = names.map((name) => `${indent}${name},`);
-  return `${prefix}${call}(\n${lines.join("\n")}\n${closeIndent})`;
+  return `${call}(\n${lines.join("\n")}\n)`;
 }
 
 /**
- * Pick a type-appropriate placeholder value for scalar arguments.
+ * Convert a generated camelCase argument name to the spec's snake_case name.
  *
- * @param type - Generated type from the SDK signature.
- * @param name - Argument name used as the string placeholder.
- * @param python - Whether the target language is Python.
- * @returns Literal placeholder value.
+ * @param name - Generated argument name.
+ * @returns Snake-case parameter name.
  */
-function scalarValue(type: string, name: string, python: boolean): string {
-  const base = type.replace(/\s*\|\s*(None|null)/g, "").trim();
-  if (base === "int" || base === "number") return "1";
-  if (base === "float") return "1.0";
-  if (base === "bool" || base === "boolean") return python ? "False" : "false";
-  return `"${name}"`;
+function toSnakeCase(name: string): string {
+  return name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
+}
+
+/**
+ * Find the example value matching a generated SDK argument.
+ *
+ * @param arg - Parsed SDK argument.
+ * @param values - Operation example values.
+ * @returns Example value, or undefined.
+ */
+function valueForArg(arg: ParsedArg, values: ExampleValues): unknown {
+  if (arg.location === "body") return values.body;
+  const key = `${arg.location}:${toSnakeCase(arg.name)}`;
+  if (Object.hasOwn(values.parameters, key)) return values.parameters[key];
+  const directKey = `${arg.location}:${arg.name}`;
+  return values.parameters[directKey];
 }
 
 /**
  * Build the JavaScript/TypeScript SDK example for one operation.
  *
  * @param entry - Parsed JS SDK call entry.
- * @returns Copy-and-paste code with typed variables.
+ * @param values - Example values shared with the cURL generator.
+ * @returns Copy-and-paste code with valid typed values.
  */
-function buildJsSnippet(entry: SdkCallEntry): string {
+function buildJsSnippet(entry: SdkCallEntry, values: ExampleValues): string {
   const args = parseArgs(entry.args);
   const names = args.map((arg) => arg.name);
   const argsSection = args
     .map((arg) => {
-      const typed = typedPlaceholder(arg.type, false);
-      if (typed) {
-        // Assert the placeholder instead of inventing enum or required-field values.
-        const value =
-          arg.location === "body"
-            ? `{} as ${typed.annotation}`
-            : `"${arg.name}" as ${typed.annotation}`;
-        return `const ${arg.name} = ${value};`;
-      }
-      return `const ${arg.name}: ${arg.type} = ${scalarValue(arg.type, arg.name, false)};`;
+      const model = modelForType(arg.type, false);
+      const annotation = model ? `SdkModels.${model}` : arg.type;
+      const example = valueForArg(arg, values);
+      const value =
+        example !== undefined ? formatValue(example, false, "  ") : JSON.stringify(arg.name);
+      return `const ${arg.name}: ${annotation} = ${value};`;
     })
     .join("\n");
 
   return renderTemplate(JS_TEMPLATE, {
     ARGS: argsSection,
-    CALL: formatCall(entry.call, names, "  ", "", "await "),
+    CALL: `await ${formatCall(entry.call, names, "  ")}`,
   });
 }
 
@@ -264,15 +367,15 @@ function buildJsSnippet(entry: SdkCallEntry): string {
  * Build the synchronous Python SDK example for one operation.
  *
  * @param entry - Parsed Python SDK call entry.
- * @returns Copy-and-paste code with typed variables.
+ * @param values - Example values shared with the cURL generator.
+ * @returns Copy-and-paste code with valid typed values.
  */
-function buildPythonSnippet(entry: SdkCallEntry): string {
+function buildPythonSnippet(entry: SdkCallEntry, values: ExampleValues): string {
   const args = parseArgs(entry.args);
   const names = args.map((arg) => arg.name);
   const models = Array.from(
     new Set(
       args
-        .filter((arg) => arg.location === "body")
         .map((arg) => modelForType(arg.type, true))
         .filter((model): model is string => model !== undefined),
     ),
@@ -280,21 +383,19 @@ function buildPythonSnippet(entry: SdkCallEntry): string {
 
   const argsSection = args
     .map((arg) => {
-      const typed = typedPlaceholder(arg.type, true);
-      if (typed) {
-        if (arg.location === "body") {
-          return `${arg.name}: ${typed.annotation} = {}`;
-        }
-        return `${arg.name} = "${arg.name}"`;
-      }
-      return `${arg.name}: ${arg.type} = ${scalarValue(arg.type, arg.name, true)}`;
+      const model = modelForType(arg.type, true);
+      const annotation = model ?? arg.type;
+      const example = valueForArg(arg, values);
+      const value =
+        example !== undefined ? formatValue(example, true, "    ") : JSON.stringify(arg.name);
+      return `${arg.name}: ${annotation} = ${value}`;
     })
     .join("\n");
 
   return renderTemplate(PYTHON_TEMPLATE, {
     MODEL_IMPORTS: models.length > 0 ? `from devopness.models import ${models.join(", ")}` : "",
     ARGS: argsSection,
-    CALL: formatCall(entry.call, names, "    ", ""),
+    CALL: formatCall(entry.call, names, "    "),
   });
 }
 
@@ -303,11 +404,20 @@ function buildPythonSnippet(entry: SdkCallEntry): string {
  *
  * A failure while rendering one SDK tab emits a warning and skips that tab.
  *
- * @param operationId - Operation ID from the OpenAPI document.
+ * @param options - Operation fields from `createOpenAPIPage`.
  * @returns Static code usage generators, or an empty list when none could be built.
  */
-export function generateSdkCodeUsages(operationId: string | undefined): SdkCodeSample[] {
+export function generateSdkCodeUsages(options: CodeSampleOptions): SdkCodeSample[] {
+  const operationId = options.operation.operationId;
   if (!operationId) return [];
+
+  let values: ExampleValues;
+  try {
+    values = exampleValuesFor(options);
+  } catch (error) {
+    console.warn(`[SDK code usages] Cannot build example values for ${operationId}:`, error);
+    return [];
+  }
 
   const samples: SdkCodeSample[] = [];
   const candidates = [
@@ -334,7 +444,7 @@ export function generateSdkCodeUsages(operationId: string | undefined): SdkCodeS
         id: candidate.id,
         lang: candidate.lang,
         label: candidate.label,
-        source: candidate.build(candidate.entry),
+        source: candidate.build(candidate.entry, values),
       });
     } catch (error) {
       console.warn(`[SDK code usages] Skipping ${candidate.label} for ${operationId}:`, error);

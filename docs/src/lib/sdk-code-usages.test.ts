@@ -1,6 +1,65 @@
 import { describe, expect, it } from "vitest";
 
-import { generateSdkCodeUsages, parseSdkCalls } from "@/lib/sdk-code-usages";
+import {
+  generateSdkCodeUsages,
+  parseSdkCalls,
+  type CodeSampleOptions,
+} from "@/lib/sdk-code-usages";
+
+const addApplicationOptions: CodeSampleOptions = {
+  path: "/environments/{environment_id}/applications",
+  method: "post",
+  operation: {
+    operationId: "addEnvironmentApplication",
+    parameters: [
+      {
+        in: "path",
+        name: "environment_id",
+        example: 123,
+        schema: { type: "integer" },
+      },
+    ],
+    requestBody: {
+      content: {
+        "application/json": {
+          schema: {
+            type: "object",
+            required: [
+              "name",
+              "engine_version",
+              "framework",
+              "programming_language",
+              "repository",
+              "credential_id",
+              "default_branch",
+            ],
+            properties: {
+              name: { type: "string" },
+              engine_version: { type: "string" },
+              framework: { type: "string" },
+              programming_language: { type: "string" },
+              repository: { type: "string" },
+              credential_id: { type: "integer" },
+              default_branch: { type: "string" },
+            },
+          },
+        },
+      },
+    },
+  },
+};
+
+const getHookOptions: CodeSampleOptions = {
+  path: "/hooks/{hook_type}/{hook_id}",
+  method: "get",
+  operation: {
+    operationId: "getHook",
+    parameters: [
+      { in: "path", name: "hook_type", schema: { type: "string", enum: ["incoming", "outgoing"] } },
+      { in: "path", name: "hook_id", example: "hook-123", schema: { type: "string" } },
+    ],
+  },
+};
 
 describe("parseSdkCalls", () => {
   it("parses headers and semicolon-separated entries", () => {
@@ -36,66 +95,84 @@ describe("parseSdkCalls", () => {
 });
 
 describe("generateSdkCodeUsages", () => {
-  it("returns the JS/TS and Python tabs with typed args, inline PAT and multiline calls", () => {
-    const samples = generateSdkCodeUsages("addEnvironmentApplication");
-    expect(samples?.map((sample) => sample.label)).toEqual(["JS/TS SDK", "Python SDK"]);
-    expect(new Set(samples?.map((sample) => sample.id)).size).toBe(2);
+  it("returns the JS/TS and Python tabs with cURL example values and valid typed variables", () => {
+    const samples = generateSdkCodeUsages(addApplicationOptions);
+    expect(samples.map((sample) => sample.label)).toEqual(["JS/TS SDK", "Python SDK"]);
+    expect(new Set(samples.map((sample) => sample.id)).size).toBe(2);
 
-    const [js, python] = samples ?? [];
-    expect(js?.source).toContain(
-      'import { DevopnessApiClient, SdkModels, SdkServices } from "@devopness/sdk-js";',
-    );
-    expect(js?.source).toContain(
+    const [js, python] = samples;
+    expect(js.source).toContain(
       'const config: SdkServices.ConfigurationOptions = { apiToken: "{YOUR_DEVOPNESS_PAT_HERE}" };',
     );
-    expect(js?.source).toContain("const devopness = new DevopnessApiClient(config);");
-    expect(js?.source).toContain("const environmentId: number = 1;");
-    expect(js?.source).toContain(
-      "const applicationEnvironmentCreate = {} as SdkModels.ApplicationEnvironmentCreate;",
+    expect(js.source).toContain("const devopness = new DevopnessApiClient(config);");
+    expect(js.source).toContain("const environmentId: number = 123;");
+    expect(js.source).toContain(
+      "const applicationEnvironmentCreate: SdkModels.ApplicationEnvironmentCreate = {\n" +
+        '  "name": "string",\n' +
+        '  "engine_version": "string",\n' +
+        '  "framework": "string",\n' +
+        '  "programming_language": "string",\n' +
+        '  "repository": "string",\n' +
+        '  "credential_id": 0,\n' +
+        '  "default_branch": "string"\n' +
+        "};",
     );
-    expect(js?.source).toContain(
+    expect(js.source).toContain(
       "const response = await devopness.applications.addEnvironmentApplication(\n" +
         "  environmentId,\n" +
         "  applicationEnvironmentCreate,\n" +
         ");",
     );
-    expect(js?.source.indexOf("new DevopnessApiClient")).toBeLessThan(
-      js?.source.indexOf("const environmentId"),
+    expect(js.source.indexOf("new DevopnessApiClient")).toBeLessThan(
+      js.source.indexOf("const environmentId"),
     );
+    expect(js.source).not.toContain(" as ");
 
-    expect(python?.source).toContain(
+    expect(python.source).toContain(
       "from devopness.models import ApplicationEnvironmentCreatePlain",
     );
-    expect(python?.source).toContain('api_token="{YOUR_DEVOPNESS_PAT_HERE}"');
-    expect(python?.source).toContain("devopness = DevopnessClient(config)");
-    expect(python?.source).toContain("environment_id: int = 1");
-    expect(python?.source).toContain(
-      "application_environment_create: ApplicationEnvironmentCreatePlain = {}",
+    expect(python.source).toContain('api_token="{YOUR_DEVOPNESS_PAT_HERE}"');
+    expect(python.source).toContain("environment_id: int = 123");
+    expect(python.source).toContain(
+      "application_environment_create: ApplicationEnvironmentCreatePlain = {\n" +
+        '    "name": "string",\n' +
+        '    "engine_version": "string",\n' +
+        '    "framework": "string",\n' +
+        '    "programming_language": "string",\n' +
+        '    "repository": "string",\n' +
+        '    "credential_id": 0,\n' +
+        '    "default_branch": "string"\n' +
+        "}",
     );
-    expect(python?.source).toContain(
+    expect(python.source).toContain(
       "response = devopness.applications.add_environment_application(\n" +
         "    environment_id,\n" +
         "    application_environment_create,\n" +
         ")",
     );
-    expect(python?.source.indexOf("DevopnessClient(config)")).toBeLessThan(
-      python?.source.indexOf("environment_id:"),
+    expect(python.source.indexOf("DevopnessClient(config)")).toBeLessThan(
+      python.source.indexOf("environment_id:"),
     );
   });
 
-  it("keeps enum and required-field placeholders explicit", () => {
-    const samples = generateSdkCodeUsages("getHook");
-    const jsSource = samples?.find((sample) => sample.id === "sdk-js")?.source ?? "";
-    const pythonSource = samples?.find((sample) => sample.id === "sdk-python")?.source ?? "";
+  it("uses allowed enum values from the cURL data model", () => {
+    const samples = generateSdkCodeUsages(getHookOptions);
+    const js = samples.find((sample) => sample.id === "sdk-js")?.source ?? "";
+    const python = samples.find((sample) => sample.id === "sdk-python")?.source ?? "";
 
-    expect(jsSource).toContain('const hookType = "hookType" as SdkModels.HookTypeParam;');
-    expect(jsSource).not.toContain("SdkModels.HookTypeParam = {}");
-    expect(pythonSource).toContain('hook_type = "hook_type"');
-    expect(pythonSource).not.toContain("HookTypeParamPlain = {}");
+    expect(js).toContain('const hookType: SdkModels.HookTypeParam = "incoming";');
+    expect(js).toContain('const hookId: string = "hook-123";');
+    expect(python).toContain('hook_type: HookTypeParamPlain = "incoming"');
+    expect(python).toContain('hook_id: str = "hook-123"');
   });
 
   it("returns no samples for operations not exposed by the SDKs", () => {
-    expect(generateSdkCodeUsages("nonExistentOperation")).toEqual([]);
-    expect(generateSdkCodeUsages(undefined)).toEqual([]);
+    expect(
+      generateSdkCodeUsages({
+        path: "/x",
+        method: "get",
+        operation: { operationId: "nonExistentOperation" },
+      }),
+    ).toEqual([]);
   });
 });
