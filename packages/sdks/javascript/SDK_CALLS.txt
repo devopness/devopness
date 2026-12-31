@@ -8,237 +8,237 @@
 # Models: SdkModels.<ModelName> (exported from src/api/generated/models)
 #
 # Format: operationId;METHOD;path;call;args[name:in:required:type, ...]
-acceptTeamInvitation;POST;/team-invitations/{team_invitation_id}/accept;devopnessApi.teamInvitations.acceptTeamInvitation;teamInvitationId:path:1:string, token:query:0:string
-addApplicationDeployment;POST;/applications/{application_id}/deployments;devopnessApi.applications.addApplicationDeployment;applicationId:path:1:number, deploymentApplicationCreate:body:1:DeploymentApplicationCreate
-addApplicationVariable;POST;/applications/{application_id}/variables;devopnessApi.applications.addApplicationVariable;applicationId:path:1:number, variableApplicationCreate:body:1:VariableApplicationCreate
-addEnvironmentApplication;POST;/environments/{environment_id}/applications;devopnessApi.applications.addEnvironmentApplication;environmentId:path:1:number, applicationEnvironmentCreate:body:1:ApplicationEnvironmentCreate
-addEnvironmentCronJob;POST;/environments/{environment_id}/cron-jobs;devopnessApi.cronjobs.addEnvironmentCronJob;environmentId:path:1:number, cronJobEnvironmentCreate:body:1:CronJobEnvironmentCreate
-addEnvironmentDaemon;POST;/environments/{environment_id}/daemons;devopnessApi.daemons.addEnvironmentDaemon;environmentId:path:1:number, daemonEnvironmentCreate:body:1:DaemonEnvironmentCreate
-addEnvironmentNetwork;POST;/environments/{environment_id}/networks;devopnessApi.networks.addEnvironmentNetwork;environmentId:path:1:number, networkEnvironmentCreate:body:1:NetworkEnvironmentCreate
-addEnvironmentNetworkRule;POST;/environments/{environment_id}/network-rules;devopnessApi.networkRules.addEnvironmentNetworkRule;environmentId:path:1:number, networkRuleEnvironmentCreate:body:1:NetworkRuleEnvironmentCreate
-addEnvironmentServer;POST;/environments/{environment_id}/servers;devopnessApi.servers.addEnvironmentServer;environmentId:path:1:number, serverEnvironmentCreate:body:1:ServerEnvironmentCreate
-addEnvironmentService;POST;/environments/{environment_id}/services;devopnessApi.services.addEnvironmentService;environmentId:path:1:number, serviceEnvironmentCreate:body:1:ServiceEnvironmentCreate
-addEnvironmentSshKey;POST;/environments/{environment_id}/ssh-keys;devopnessApi.sshKeys.addEnvironmentSshKey;environmentId:path:1:number, sshKeyEnvironmentCreate:body:1:SshKeyEnvironmentCreate
-addEnvironmentSslCertificate;POST;/environments/{environment_id}/ssl-certificates;devopnessApi.sslCertificates.addEnvironmentSslCertificate;environmentId:path:1:number, sslCertificateEnvironmentCreate:body:1:SslCertificateEnvironmentCreate
-addEnvironmentVirtualHost;POST;/environments/{environment_id}/virtual-hosts;devopnessApi.virtualHosts.addEnvironmentVirtualHost;environmentId:path:1:number, virtualHostEnvironmentCreate:body:1:VirtualHostEnvironmentCreate
-addNetworkSubnet;POST;/networks/{network_id}/subnets;devopnessApi.networks.subnets.addNetworkSubnet;networkId:path:1:number, subnetNetworkCreate:body:1:SubnetNetworkCreate
-addOrganization;POST;/organizations;devopnessApi.organizations.addOrganization;organizationCreate:body:1:OrganizationCreate
-addOrganizationCredential;POST;/organizations/{organization_id}/credentials;devopnessApi.credentials.addOrganizationCredential;organizationId:path:1:string, credentialOrganizationCreate:body:1:CredentialOrganizationCreate
-addOrganizationProject;POST;/organizations/{organization_id}/projects;devopnessApi.projects.addOrganizationProject;organizationId:path:1:string, projectOrganizationCreate:body:1:ProjectOrganizationCreate
-addOrganizationRole;POST;/organizations/{organization_id}/roles;devopnessApi.roles.addOrganizationRole;organizationId:path:1:string, roleOrganizationCreate:body:1:RoleOrganizationCreate
-addOrganizationTeam;POST;/organizations/{organization_id}/teams;devopnessApi.teams.addOrganizationTeam;organizationId:path:1:string, teamOrganizationCreate:body:1:TeamOrganizationCreate
-addPipeline;POST;/pipelines/{resource_type}/{resource_id};devopnessApi.pipelines.addPipeline;resourceId:path:1:number, resourceType:path:1:string, pipelineCreate:body:1:PipelineCreate
-addPipelineAction;POST;/pipelines/{pipeline_id}/actions;devopnessApi.pipelines.actions.addPipelineAction;pipelineId:path:1:number, actionPipelineCreate:body:1:ActionPipelineCreate
-addPipelineHook;POST;/pipelines/{pipeline_id}/hooks/{hook_type};devopnessApi.pipelines.hooks.addPipelineHook;hookType:path:1:HookTypeParam, pipelineId:path:1:number, hookPipelineCreate:body:1:HookPipelineCreate
-addPipelineStep;POST;/pipelines/{pipeline_id}/steps;devopnessApi.pipelines.steps.addPipelineStep;pipelineId:path:1:number, stepPipelineCreate:body:1:StepPipelineCreate
-addProject;POST;/projects;devopnessApi.projects.addProject;
-addProjectApiToken;POST;/projects/{project_id}/tokens;devopnessApi.apiTokens.addProjectApiToken;projectId:path:1:number, apiTokenProjectCreate:body:1:ApiTokenProjectCreate
-addProjectEnvironment;POST;/projects/{project_id}/environments;devopnessApi.projects.environments.addProjectEnvironment;projectId:path:1:number, environmentProjectCreate:body:1:EnvironmentProjectCreate
-addResourceEvent;POST;/events/{resource_type}/{resource_id};devopnessApi.resourceEvents.addResourceEvent;resourceId:path:1:string, resourceType:path:1:string
-addServiceVariable;POST;/services/{service_id}/variables;devopnessApi.services.variables.addServiceVariable;serviceId:path:1:number, variableServiceCreate:body:1:VariableServiceCreate
-addSocialAccount;POST;/social-accounts;devopnessApi.socialAccounts.addSocialAccount;socialAccountCreate:body:1:SocialAccountCreate
-addTeamInvitation;POST;/teams/{team_id}/invitations;devopnessApi.teams.invitations.addTeamInvitation;teamId:path:1:number, invitationTeamCreate:body:1:InvitationTeamCreate
-addUser;POST;/users;devopnessApi.users.addUser;
-addUserPersonalAccessToken;POST;/users/personal-access-tokens;devopnessApi.apiTokens.addUserPersonalAccessToken;personalAccessTokenUserCreate:body:1:PersonalAccessTokenUserCreate
-addVariable;POST;/variables/{resource_type}/{resource_id};devopnessApi.variables.addVariable;resourceId:path:1:number, resourceType:path:1:string, variableCreate:body:1:VariableCreate
-applyTemplateEnvironmentApplication;POST;/environments/{environment_id}/applications/apply-template;devopnessApi.applications.applyTemplateEnvironmentApplication;environmentId:path:1:number, applicationEnvironmentApplyTemplate:body:1:ApplicationEnvironmentApplyTemplate
-archiveEnvironment;POST;/environments/{environment_id}/archive;devopnessApi.environments.archiveEnvironment;environmentId:path:1:number
-connectServer;POST;/servers/{server_id}/connect/{activation_token};devopnessApi.servers.connectServer;activationToken:path:1:string, serverId:path:1:number
-deleteApplication;DELETE;/applications/{application_id};devopnessApi.applications.deleteApplication;applicationId:path:1:number
-deleteCredential;DELETE;/credentials/{credential_id};devopnessApi.credentials.deleteCredential;credentialId:path:1:number
-deleteCronJob;DELETE;/cron-jobs/{cron_job_id};devopnessApi.cronjobs.deleteCronJob;cronJobId:path:1:number
-deleteDaemon;DELETE;/daemons/{daemon_id};devopnessApi.daemons.deleteDaemon;daemonId:path:1:number
-deleteEnvironment;DELETE;/environments/{environment_id};devopnessApi.environments.deleteEnvironment;environmentId:path:1:number
-deleteHook;DELETE;/hooks/{hook_type}/{hook_id};devopnessApi.hooks.deleteHook;hookId:path:1:string, hookType:path:1:HookTypeParam
-deleteNetwork;DELETE;/networks/{network_id};devopnessApi.networks.deleteNetwork;networkId:path:1:number
-deleteNetworkRule;DELETE;/network-rules/{network_rule_id};devopnessApi.networkRules.deleteNetworkRule;networkRuleId:path:1:number
-deleteOrganization;DELETE;/organizations/{organization_id};devopnessApi.organizations.deleteOrganization;organizationId:path:1:string
-deletePipeline;DELETE;/pipelines/{pipeline_id};devopnessApi.pipelines.deletePipeline;pipelineId:path:1:number
-deleteProject;DELETE;/projects/{project_id};devopnessApi.projects.deleteProject;projectId:path:1:number
-deleteRole;DELETE;/roles/{role_id};devopnessApi.roles.deleteRole;roleId:path:1:number
-deleteServer;DELETE;/servers/{server_id};devopnessApi.servers.deleteServer;serverId:path:1:number, destroyServerDisks:query:0:boolean
-deleteService;DELETE;/services/{service_id};devopnessApi.services.deleteService;serviceId:path:1:number
-deleteSocialAccount;DELETE;/social-accounts/{social_account_id};devopnessApi.socialAccounts.deleteSocialAccount;socialAccountId:path:1:number
-deleteSshKey;DELETE;/ssh-keys/{ssh_key_id};devopnessApi.sshKeys.deleteSshKey;sshKeyId:path:1:number
-deleteSslCertificate;DELETE;/ssl-certificates/{ssl_certificate_id};devopnessApi.sslCertificates.deleteSslCertificate;sslCertificateId:path:1:number
-deleteSubnet;DELETE;/subnets/{subnet_id};devopnessApi.subnets.deleteSubnet;subnetId:path:1:number
-deleteTeam;DELETE;/teams/{team_id};devopnessApi.teams.deleteTeam;teamId:path:1:number
-deleteTeamInvitation;DELETE;/team-invitations/{team_invitation_id};devopnessApi.teamInvitations.deleteTeamInvitation;teamInvitationId:path:1:string
-deleteTeamMember;DELETE;/teams/{team_id}/members/{user_id};devopnessApi.teams.members.deleteTeamMember;teamId:path:1:number, userId:path:1:number
-deleteVariable;DELETE;/variables/{variable_id};devopnessApi.variables.deleteVariable;variableId:path:1:number
-deleteVirtualHost;DELETE;/virtual-hosts/{virtual_host_id};devopnessApi.virtualHosts.deleteVirtualHost;virtualHostId:path:1:number
-deployCronJob;POST;/cron-jobs/{cron_job_id}/deploy;devopnessApi.cronjobs.deployCronJob;cronJobId:path:1:number, cronJobDeploy:body:1:CronJobDeploy
-deployDaemon;POST;/daemons/{daemon_id}/deploy;devopnessApi.daemons.deployDaemon;daemonId:path:1:number, daemonDeploy:body:1:DaemonDeploy
-deployNetworkRule;POST;/network-rules/{network_rule_id}/deploy;devopnessApi.networkRules.deployNetworkRule;networkRuleId:path:1:number, networkRuleDeploy:body:1:NetworkRuleDeploy
-deployServer;POST;/servers/{server_id}/deploy;devopnessApi.servers.deployServer;serverId:path:1:number
-deployService;POST;/services/{service_id}/deploy;devopnessApi.services.deployService;serviceId:path:1:number, serviceDeploy:body:1:ServiceDeploy
-deploySshKey;POST;/ssh-keys/{ssh_key_id}/deploy;devopnessApi.sshKeys.deploySshKey;sshKeyId:path:1:number, sshKeyDeploy:body:1:SshKeyDeploy
-deploySslCertificate;POST;/ssl-certificates/{ssl_certificate_id}/deploy;devopnessApi.sslCertificates.deploySslCertificate;sslCertificateId:path:1:number, sslCertificateDeploy:body:1:SslCertificateDeploy
-deployVirtualHost;POST;/virtual-hosts/{virtual_host_id}/deploy;devopnessApi.virtualHosts.deployVirtualHost;virtualHostId:path:1:number, virtualHostDeploy:body:1:VirtualHostDeploy
-getAction;GET;/actions/{action_id};devopnessApi.actions.getAction;actionId:path:1:number
-getActionLog;GET;/actions/{action_id}/targets/{action_target_id}/steps/{action_step_order}/logs;devopnessApi.logs.getActionLog;actionId:path:1:number, actionStepOrder:path:1:number, actionTargetId:path:1:number
-getApplication;GET;/applications/{application_id};devopnessApi.applications.getApplication;applicationId:path:1:number
-getCredential;GET;/credentials/{credential_id};devopnessApi.credentials.getCredential;credentialId:path:1:number
-getCredentialRepository;GET;/credentials/{credential_id}/repositories/{repository_owner}/{repository_name};devopnessApi.credentials.repositories.getCredentialRepository;credentialId:path:1:number, repositoryName:path:1:string, repositoryOwner:path:1:string
-getCronJob;GET;/cron-jobs/{cron_job_id};devopnessApi.cronjobs.getCronJob;cronJobId:path:1:number
-getDaemon;GET;/daemons/{daemon_id};devopnessApi.daemons.getDaemon;daemonId:path:1:number
-getEnvironment;GET;/environments/{environment_id};devopnessApi.environments.getEnvironment;environmentId:path:1:number
-getEnvironmentCredentialSettings;GET;/environments/{environment_id}/credentials/{provider_code}/settings;devopnessApi.credentials.getEnvironmentCredentialSettings;environmentId:path:1:number, providerCode:path:1:string, state:query:0:string
-getHook;GET;/hooks/{hook_type}/{hook_id};devopnessApi.hooks.getHook;hookId:path:1:string, hookType:path:1:HookTypeParam
-getHookRequest;GET;/hook-requests/{hook_request_id};devopnessApi.hookRequests.getHookRequest;hookRequestId:path:1:string
-getNetwork;GET;/networks/{network_id};devopnessApi.networks.getNetwork;networkId:path:1:number
-getNetworkRule;GET;/network-rules/{network_rule_id};devopnessApi.networkRules.getNetworkRule;networkRuleId:path:1:number
-getOrganization;GET;/organizations/{organization_id};devopnessApi.organizations.getOrganization;organizationId:path:1:string
-getOrganizationCredentialSettings;GET;/organizations/{organization_id}/credentials/{provider_code}/settings;devopnessApi.credentials.getOrganizationCredentialSettings;organizationId:path:1:string, providerCode:path:1:string, state:query:0:string
-getPipeline;GET;/pipelines/{pipeline_id};devopnessApi.pipelines.getPipeline;pipelineId:path:1:number
-getProject;GET;/projects/{project_id};devopnessApi.projects.getProject;projectId:path:1:number
-getProjectApiToken;GET;/projects/{project_id}/tokens/{token_id};devopnessApi.apiTokens.getProjectApiToken;projectId:path:1:number, tokenId:path:1:string
-getRole;GET;/roles/{role_id};devopnessApi.roles.getRole;roleId:path:1:number
-getServer;GET;/servers/{server_id};devopnessApi.servers.getServer;serverId:path:1:number
-getServerCommands;GET;/servers/{server_id}/commands;devopnessApi.servers.getServerCommands;serverId:path:1:number
-getService;GET;/services/{service_id};devopnessApi.services.getService;serviceId:path:1:number
-getSocialAccount;GET;/social-accounts/{social_account_provider};devopnessApi.socialAccounts.getSocialAccount;socialAccountProvider:path:1:string
-getSocialAccountStatus;GET;/social-accounts/{social_account_provider}/status;devopnessApi.socialAccounts.getSocialAccountStatus;socialAccountProvider:path:1:string
-getSshKey;GET;/ssh-keys/{ssh_key_id};devopnessApi.sshKeys.getSshKey;sshKeyId:path:1:number
-getSslCertificate;GET;/ssl-certificates/{ssl_certificate_id};devopnessApi.sslCertificates.getSslCertificate;sslCertificateId:path:1:number
-getStaticApplicationOptions;GET;/static/application-options;devopnessApi.static.getStaticApplicationOptions;
-getStaticCloudProviderService;GET;/static/cloud-provider-service-options/{cloud_provider_service_code};devopnessApi.static.getStaticCloudProviderService;cloudProviderServiceCode:path:1:string
-getStaticCredentialOptions;GET;/static/credential-options;devopnessApi.static.getStaticCredentialOptions;
-getStaticCronJobOptions;GET;/static/cronjob-options;devopnessApi.static.getStaticCronJobOptions;
-getStaticEnvironmentOptions;GET;/static/environment-options;devopnessApi.static.getStaticEnvironmentOptions;
-getStaticNetworkRuleOptions;GET;/static/network-rule-options;devopnessApi.static.getStaticNetworkRuleOptions;
-getStaticServerOptions;GET;/static/server-options;devopnessApi.static.getStaticServerOptions;
-getStaticServiceOptions;GET;/static/service-options;devopnessApi.static.getStaticServiceOptions;
-getStaticUserProfileOptions;GET;/static/user-profile-options;devopnessApi.static.getStaticUserProfileOptions;
-getStaticVirtualHostOptions;GET;/static/virtual-host-options;devopnessApi.static.getStaticVirtualHostOptions;
-getStatusCredential;POST;/credentials/{credential_id}/get-status;devopnessApi.credentials.getStatusCredential;credentialId:path:1:number
-getStatusDaemon;POST;/daemons/{daemon_id}/get-status;devopnessApi.daemons.getStatusDaemon;daemonId:path:1:number, daemonGetStatus:body:1:DaemonGetStatus
-getStatusNetwork;POST;/networks/{network_id}/get-status;devopnessApi.networks.getStatusNetwork;networkId:path:1:number
-getStatusServer;POST;/servers/{server_id}/get-status;devopnessApi.servers.getStatusServer;serverId:path:1:number
-getStatusService;POST;/services/{service_id}/get-status;devopnessApi.services.getStatusService;serviceId:path:1:number, serviceGetStatus:body:1:ServiceGetStatus
-getStatusVirtualHost;POST;/virtual-hosts/{virtual_host_id}/get-status;devopnessApi.virtualHosts.getStatusVirtualHost;virtualHostId:path:1:number, virtualHostGetStatus:body:1:VirtualHostGetStatus
-getSubnet;GET;/subnets/{subnet_id};devopnessApi.subnets.getSubnet;subnetId:path:1:number
-getTeam;GET;/teams/{team_id};devopnessApi.teams.getTeam;teamId:path:1:number
-getTeamMember;GET;/teams/{team_id}/members/{user_id};devopnessApi.teams.members.getTeamMember;teamId:path:1:number, userId:path:1:number
-getUser;GET;/users/{user_id};devopnessApi.users.getUser;userId:path:1:string
-getUserActivity;GET;/users/{user_id}/activity;devopnessApi.users.getUserActivity;userId:path:1:string
-getUserBilling;GET;/users/billing;devopnessApi.users.getUserBilling;
-getUserLogout;GET;/users/logout;devopnessApi.users.getUserLogout;
-getUserMe;GET;/users/me;devopnessApi.users.getUserMe;
-getUserPersonalAccessToken;GET;/users/personal-access-tokens/{personal_access_token_id};devopnessApi.apiTokens.getUserPersonalAccessToken;personalAccessTokenId:path:1:string
-getUserUrls;GET;/users/urls;devopnessApi.users.getUserUrls;
-getVariable;GET;/variables/{variable_id};devopnessApi.variables.getVariable;variableId:path:1:number
-getVirtualHost;GET;/virtual-hosts/{virtual_host_id};devopnessApi.virtualHosts.getVirtualHost;virtualHostId:path:1:number
-linkCredentialToEnvironment;POST;/environments/{environment_id}/credentials/{credential_id}/link;devopnessApi.credentials.linkCredentialToEnvironment;credentialId:path:1:number, environmentId:path:1:number
-linkResourceLinkToResourceLink;POST;/resource-links/{resource_type}/{resource_id}/{child_type}/{child_id}/link;devopnessApi.resourceLinks.linkResourceLinkToResourceLink;childId:path:1:number, childType:path:1:string, resourceId:path:1:number, resourceType:path:1:string
-linkStepToPipeline;POST;/pipelines/{pipeline_id}/steps/{step_id}/link;devopnessApi.pipelines.steps.linkStepToPipeline;pipelineId:path:1:number, stepId:path:1:number
-linkTeamToEnvironment;POST;/environments/{environment_id}/teams/{team_id}/link;devopnessApi.teams.linkTeamToEnvironment;environmentId:path:1:number, teamId:path:1:number, teamEnvironmentLink:body:1:TeamEnvironmentLink
-linkTeamToOrganization;POST;/organizations/{organization_id}/teams/{team_id}/link;devopnessApi.teams.linkTeamToOrganization;organizationId:path:1:string, teamId:path:1:number, teamOrganizationLink:body:1:TeamOrganizationLink
-linkTeamToProject;POST;/projects/{project_id}/teams/{team_id}/link;devopnessApi.teams.linkTeamToProject;projectId:path:1:number, teamId:path:1:number, teamProjectLink:body:1:TeamProjectLink
-listActions;GET;/actions;devopnessApi.actions.listActions;page:query:0:number, perPage:query:0:number, filter:query:0:ListActionsFilterParameter
-listActionsByResourceType;GET;/actions/{resource_type}/{resource_id};devopnessApi.actions.listActionsByResourceType;resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number
-listActionsByTargetResourceType;GET;/actions/targets/{target_resource_type}/{target_resource_id};devopnessApi.actions.listActionsByTargetResourceType;targetResourceId:path:1:number, targetResourceType:path:1:string, page:query:0:number, perPage:query:0:number
-listApplicationHooks;GET;/applications/{application_id}/hooks;devopnessApi.applications.listApplicationHooks;applicationId:path:1:number, page:query:0:number, perPage:query:0:number
-listApplicationVariables;GET;/applications/{application_id}/variables;devopnessApi.applications.listApplicationVariables;applicationId:path:1:number, page:query:0:number, perPage:query:0:number
-listCredentialRepositories;GET;/credentials/{credential_id}/repositories;devopnessApi.credentials.repositories.listCredentialRepositories;credentialId:path:1:number, page:query:0:number, perPage:query:0:number
-listEnvironmentActions;GET;/environments/{environment_id}/actions;devopnessApi.environments.actions.listEnvironmentActions;environmentId:path:1:number, page:query:0:number, perPage:query:0:number, filter:query:0:ListEnvironmentActionsFilterParameter
-listEnvironmentActionsByResourceType;GET;/environments/{environment_id}/actions/{resource_type};devopnessApi.environments.actions.listEnvironmentActionsByResourceType;environmentId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number, filter:query:0:ListEnvironmentActionsByResourceTypeFilterParameter
-listEnvironmentApplications;GET;/environments/{environment_id}/applications;devopnessApi.applications.listEnvironmentApplications;environmentId:path:1:number, page:query:0:number, perPage:query:0:number, filter:query:0:ListEnvironmentApplicationsFilterParameter
-listEnvironmentCredentials;GET;/environments/{environment_id}/credentials;devopnessApi.credentials.listEnvironmentCredentials;environmentId:path:1:number, page:query:0:number, perPage:query:0:number, providerCode:query:0:ProviderCode, providerType:query:0:ProviderType
-listEnvironmentCronJobs;GET;/environments/{environment_id}/cron-jobs;devopnessApi.cronjobs.listEnvironmentCronJobs;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
-listEnvironmentDaemons;GET;/environments/{environment_id}/daemons;devopnessApi.daemons.listEnvironmentDaemons;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
-listEnvironmentNetworkRules;GET;/environments/{environment_id}/network-rules;devopnessApi.networkRules.listEnvironmentNetworkRules;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
-listEnvironmentNetworks;GET;/environments/{environment_id}/networks;devopnessApi.networks.listEnvironmentNetworks;environmentId:path:1:number, page:query:0:number, perPage:query:0:number, includeDefaultNetwork:query:0:boolean, providerName:query:0:string, region:query:0:string
-listEnvironmentServers;GET;/environments/{environment_id}/servers;devopnessApi.servers.listEnvironmentServers;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
-listEnvironmentServices;GET;/environments/{environment_id}/services;devopnessApi.services.listEnvironmentServices;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
-listEnvironmentSshKeys;GET;/environments/{environment_id}/ssh-keys;devopnessApi.sshKeys.listEnvironmentSshKeys;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
-listEnvironmentSslCertificates;GET;/environments/{environment_id}/ssl-certificates;devopnessApi.sslCertificates.listEnvironmentSslCertificates;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
-listEnvironmentSubnets;GET;/environments/{environment_id}/subnets;devopnessApi.subnets.listEnvironmentSubnets;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
-listEnvironmentTeamMemberships;GET;/environments/{environment_id}/team-memberships;devopnessApi.teams.listEnvironmentTeamMemberships;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
-listEnvironmentVirtualHosts;GET;/environments/{environment_id}/virtual-hosts;devopnessApi.virtualHosts.listEnvironmentVirtualHosts;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
-listHookRequestsByHookType;GET;/hooks/{hook_type}/{hook_id}/requests;devopnessApi.hooks.requests.listHookRequestsByHookType;hookId:path:1:string, hookType:path:1:HookTypeParam, page:query:0:number, perPage:query:0:number
-listNetworkSubnets;GET;/networks/{network_id}/subnets;devopnessApi.networks.subnets.listNetworkSubnets;networkId:path:1:number, page:query:0:number, perPage:query:0:number, region:query:0:string, zone:query:0:string
-listOrganizationCredentials;GET;/organizations/{organization_id}/credentials;devopnessApi.credentials.listOrganizationCredentials;organizationId:path:1:string, page:query:0:number, perPage:query:0:number, providerCode:query:0:ProviderCode, providerType:query:0:ProviderType
-listOrganizationRoles;GET;/organizations/{organization_id}/roles;devopnessApi.roles.listOrganizationRoles;organizationId:path:1:string, page:query:0:number, perPage:query:0:number
-listOrganizationTeamMemberships;GET;/organizations/{organization_id}/team-memberships;devopnessApi.teams.listOrganizationTeamMemberships;organizationId:path:1:string, page:query:0:number, perPage:query:0:number
-listOrganizationTeams;GET;/organizations/{organization_id}/teams;devopnessApi.teams.listOrganizationTeams;organizationId:path:1:string, page:query:0:number, perPage:query:0:number
-listOrganizations;GET;/organizations;devopnessApi.organizations.listOrganizations;page:query:0:number, perPage:query:0:number
-listPipelineActions;GET;/pipelines/{pipeline_id}/actions;devopnessApi.pipelines.actions.listPipelineActions;pipelineId:path:1:number, page:query:0:number, perPage:query:0:number
-listPipelineHooks;GET;/pipelines/{pipeline_id}/hooks;devopnessApi.pipelines.hooks.listPipelineHooks;pipelineId:path:1:number, page:query:0:number, perPage:query:0:number
-listPipelinesByResourceType;GET;/pipelines/{resource_type}/{resource_id};devopnessApi.pipelines.listPipelinesByResourceType;resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number
-listProjectActionsByResourceType;GET;/projects/{project_id}/actions/{resource_type};devopnessApi.projects.actions.listProjectActionsByResourceType;projectId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number
-listProjectApiTokens;GET;/projects/{project_id}/tokens;devopnessApi.apiTokens.listProjectApiTokens;projectId:path:1:number, page:query:0:number, perPage:query:0:number
-listProjectArchivedEnvironments;GET;/projects/{project_id}/environments/archived;devopnessApi.projects.archivedEnvironments.listProjectArchivedEnvironments;projectId:path:1:number, page:query:0:number, perPage:query:0:number
-listProjectEnvironments;GET;/projects/{project_id}/environments;devopnessApi.projects.environments.listProjectEnvironments;projectId:path:1:number, page:query:0:number, perPage:query:0:number
-listProjectTeamMemberships;GET;/projects/{project_id}/team-memberships;devopnessApi.teams.listProjectTeamMemberships;projectId:path:1:number, page:query:0:number, perPage:query:0:number
-listProjects;GET;/projects;devopnessApi.projects.listProjects;page:query:0:number, perPage:query:0:number, owner:query:0:string
-listResourceEventsByResourceType;GET;/events/{resource_type}/{resource_id};devopnessApi.resourceEvents.listResourceEventsByResourceType;resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number
-listResourceLinksByResourceType;GET;/resource-links/{resource_type}/{resource_id};devopnessApi.resourceLinks.listResourceLinksByResourceType;resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number
-listResourceLinksByResourceTypeAndLinkType;GET;/resource-links/{resource_type}/{resource_id}/{link_type};devopnessApi.resourceLinks.listResourceLinksByResourceTypeAndLinkType;linkType:path:1:string, resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number, linkedResourceType:query:0:string
-listSearchResources;GET;/search;devopnessApi.search.listSearchResources;organizationId:query:1:string, q:query:1:string, resourceType:query:1:SearchResourceType, page:query:0:number, perPage:query:0:number
-listServiceVariables;GET;/services/{service_id}/variables;devopnessApi.services.variables.listServiceVariables;serviceId:path:1:number, page:query:0:number, perPage:query:0:number
-listSocialAccounts;GET;/social-accounts;devopnessApi.socialAccounts.listSocialAccounts;page:query:0:number, perPage:query:0:number
-listStaticBillingPlansOptions;GET;/static/billing-plans-options;devopnessApi.static.listStaticBillingPlansOptions;page:query:0:number, perPage:query:0:number
-listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode;GET;/static/cloud-provider-service-options/{cloud_provider_service_code}/regions/{region_code}/instances;devopnessApi.static.listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode;cloudProviderServiceCode:path:1:string, regionCode:path:1:string, page:query:0:number, perPage:query:0:number
-listStaticPermissions;GET;/static/permissions;devopnessApi.static.listStaticPermissions;page:query:0:number, perPage:query:0:number
-listStaticResourceTypes;GET;/static/resource-types;devopnessApi.static.listStaticResourceTypes;page:query:0:number, perPage:query:0:number
-listTeamInvitations;GET;/teams/{team_id}/invitations;devopnessApi.teams.invitations.listTeamInvitations;teamId:path:1:number, page:query:0:number, perPage:query:0:number
-listTeamMembers;GET;/teams/{team_id}/members;devopnessApi.teams.members.listTeamMembers;teamId:path:1:number, page:query:0:number, perPage:query:0:number
-listTeamMemberships;GET;/teams/{team_id}/memberships;devopnessApi.teams.listTeamMemberships;teamId:path:1:number, page:query:0:number, perPage:query:0:number, filterBy:query:0:TeamMembershipFilterBy
-listUserEnvironments;GET;/users/{user_id}/environments;devopnessApi.users.environments.listUserEnvironments;userId:path:1:string, page:query:0:number, perPage:query:0:number, subscriptionId:query:0:number
-listUserPersonalAccessTokens;GET;/users/personal-access-tokens;devopnessApi.apiTokens.listUserPersonalAccessTokens;page:query:0:number, perPage:query:0:number
-listUserProjects;GET;/users/{user_id}/projects;devopnessApi.users.projects.listUserProjects;userId:path:1:string, page:query:0:number, perPage:query:0:number, subscriptionId:query:0:number
-listUserTeamInvitations;GET;/users/team-invitations;devopnessApi.users.teamInvitations.listUserTeamInvitations;page:query:0:number, perPage:query:0:number
-listVariablesByResourceType;GET;/variables/{resource_type}/{resource_id};devopnessApi.variables.listVariablesByResourceType;resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number, includeVirtualVariables:query:0:boolean, variableTarget:query:0:string
-loginUser;POST;/users/login;devopnessApi.users.loginUser;
-refreshTokenUser;POST;/users/refresh-token;devopnessApi.users.refreshTokenUser;userRefreshToken:body:1:UserRefreshToken
-rejectTeamInvitation;POST;/team-invitations/{team_invitation_id}/reject;devopnessApi.teamInvitations.rejectTeamInvitation;teamInvitationId:path:1:string
-reloadService;POST;/services/{service_id}/reload;devopnessApi.services.reloadService;serviceId:path:1:number, serviceReload:body:1:ServiceReload
-resendVerificationUser;POST;/users/account/resend-verification;devopnessApi.users.resendVerificationUser;userResendVerification:body:1:UserResendVerification
-resetUserPassword;POST;/users/password/reset;devopnessApi.users.passwords.resetUserPassword;passwordUserReset:body:1:PasswordUserReset
-restartDaemon;POST;/daemons/{daemon_id}/restart;devopnessApi.daemons.restartDaemon;daemonId:path:1:number, daemonRestart:body:1:DaemonRestart
-restartServer;POST;/servers/{server_id}/restart;devopnessApi.servers.restartServer;serverId:path:1:number
-restartService;POST;/services/{service_id}/restart;devopnessApi.services.restartService;serviceId:path:1:number, serviceRestart:body:1:ServiceRestart
-retryAction;POST;/actions/{action_id}/retry;devopnessApi.actions.retryAction;actionId:path:1:number
-revokeProjectApiToken;DELETE;/projects/{project_id}/tokens/{token_id}/revoke;devopnessApi.apiTokens.revokeProjectApiToken;projectId:path:1:number, tokenId:path:1:string
-revokeUserPersonalAccessToken;DELETE;/users/personal-access-tokens/{personal_access_token_id}/revoke;devopnessApi.apiTokens.revokeUserPersonalAccessToken;personalAccessTokenId:path:1:string
-rotateKeyServer;POST;/servers/{server_id}/rotate-key;devopnessApi.servers.rotateKeyServer;serverId:path:1:number
-rotateProjectApiToken;POST;/projects/{project_id}/tokens/{token_id}/rotate;devopnessApi.apiTokens.rotateProjectApiToken;projectId:path:1:number, tokenId:path:1:string, apiTokenProjectRotate:body:1:ApiTokenProjectRotate
-rotateUserPersonalAccessToken;POST;/users/personal-access-tokens/{personal_access_token_id}/rotate;devopnessApi.apiTokens.rotateUserPersonalAccessToken;personalAccessTokenId:path:1:string, personalAccessTokenUserRotate:body:1:PersonalAccessTokenUserRotate
-runCommandServer;POST;/servers/{server_id}/run-command;devopnessApi.servers.runCommandServer;serverId:path:1:number, serverRunCommand:body:1:ServerRunCommand
-sendResetLinkUserPassword;POST;/users/password/send-reset-link;devopnessApi.users.passwords.sendResetLinkUserPassword;
-startDaemon;POST;/daemons/{daemon_id}/start;devopnessApi.daemons.startDaemon;daemonId:path:1:number, daemonStart:body:1:DaemonStart
-startServer;POST;/servers/{server_id}/start;devopnessApi.servers.startServer;serverId:path:1:number
-startService;POST;/services/{service_id}/start;devopnessApi.services.startService;serviceId:path:1:number, serviceStart:body:1:ServiceStart
-stopDaemon;POST;/daemons/{daemon_id}/stop;devopnessApi.daemons.stopDaemon;daemonId:path:1:number, daemonStop:body:1:DaemonStop
-stopServer;POST;/servers/{server_id}/stop;devopnessApi.servers.stopServer;serverId:path:1:number
-stopService;POST;/services/{service_id}/stop;devopnessApi.services.stopService;serviceId:path:1:number, serviceStop:body:1:ServiceStop
-triggerHook;POST;/hooks/{hook_id}/trigger;devopnessApi.hooks.triggerHook;hookId:path:1:string, hookTriggerPayload:body:1:HookTriggerPayload
-unarchiveEnvironment;POST;/environments/{environment_id}/unarchive;devopnessApi.environments.unarchiveEnvironment;environmentId:path:1:number
-unlinkCredentialFromEnvironment;DELETE;/environments/{environment_id}/credentials/{credential_id}/unlink;devopnessApi.credentials.unlinkCredentialFromEnvironment;credentialId:path:1:number, environmentId:path:1:number
-unlinkResourceLinkFromResourceLink;DELETE;/resource-links/{resource_type}/{resource_id}/{child_type}/{child_id}/unlink;devopnessApi.resourceLinks.unlinkResourceLinkFromResourceLink;childId:path:1:number, childType:path:1:string, resourceId:path:1:number, resourceType:path:1:string
-unlinkStepFromPipeline;DELETE;/pipelines/{pipeline_id}/steps/{step_id}/unlink;devopnessApi.pipelines.steps.unlinkStepFromPipeline;pipelineId:path:1:number, stepId:path:1:number
-unlinkTeamFromEnvironment;DELETE;/environments/{environment_id}/teams/{team_id}/unlink;devopnessApi.teams.unlinkTeamFromEnvironment;environmentId:path:1:number, teamId:path:1:number
-unlinkTeamFromOrganization;DELETE;/organizations/{organization_id}/teams/{team_id}/unlink;devopnessApi.teams.unlinkTeamFromOrganization;organizationId:path:1:string, teamId:path:1:number
-unlinkTeamFromProject;DELETE;/projects/{project_id}/teams/{team_id}/unlink;devopnessApi.teams.unlinkTeamFromProject;projectId:path:1:number, teamId:path:1:number
-updateApplication;PUT;/applications/{application_id};devopnessApi.applications.updateApplication;applicationId:path:1:number, applicationUpdate:body:1:ApplicationUpdate
-updateCredential;PUT;/credentials/{credential_id};devopnessApi.credentials.updateCredential;credentialId:path:1:number, credentialUpdate:body:1:CredentialUpdate
-updateCronJob;PUT;/cron-jobs/{cron_job_id};devopnessApi.cronjobs.updateCronJob;cronJobId:path:1:number, cronJobUpdate:body:1:CronJobUpdate
-updateDaemon;PUT;/daemons/{daemon_id};devopnessApi.daemons.updateDaemon;daemonId:path:1:number, daemonUpdate:body:1:DaemonUpdate
-updateEnvironment;PUT;/environments/{environment_id};devopnessApi.environments.updateEnvironment;environmentId:path:1:number, environmentUpdate:body:1:EnvironmentUpdate
-updateHook;PUT;/hooks/{hook_type}/{hook_id};devopnessApi.hooks.updateHook;hookId:path:1:string, hookType:path:1:HookTypeParam, hookUpdate:body:1:HookUpdate
-updateNetwork;PUT;/networks/{network_id};devopnessApi.networks.updateNetwork;networkId:path:1:number, networkUpdate:body:1:NetworkUpdate
-updateNetworkRule;PUT;/network-rules/{network_rule_id};devopnessApi.networkRules.updateNetworkRule;networkRuleId:path:1:number, networkRuleUpdate:body:1:NetworkRuleUpdate
-updateOrganization;PUT;/organizations/{organization_id};devopnessApi.organizations.updateOrganization;organizationId:path:1:string, organizationUpdate:body:1:OrganizationUpdate
-updatePipeline;PUT;/pipelines/{pipeline_id};devopnessApi.pipelines.updatePipeline;pipelineId:path:1:number, pipelineUpdate:body:1:PipelineUpdate
-updatePipelineStep;PUT;/pipelines/{pipeline_id}/steps/{step_id};devopnessApi.pipelines.steps.updatePipelineStep;pipelineId:path:1:number, stepId:path:1:number, stepPipelineUpdate:body:1:StepPipelineUpdate
-updateProject;PUT;/projects/{project_id};devopnessApi.projects.updateProject;projectId:path:1:number, projectUpdate:body:1:ProjectUpdate
-updateRole;PUT;/roles/{role_id};devopnessApi.roles.updateRole;roleId:path:1:number, roleUpdate:body:1:RoleUpdate
-updateServer;PUT;/servers/{server_id};devopnessApi.servers.updateServer;serverId:path:1:number, serverUpdate:body:1:ServerUpdate
-updateService;PUT;/services/{service_id};devopnessApi.services.updateService;serviceId:path:1:number, serviceUpdate:body:1:ServiceUpdate
-updateSshKey;PUT;/ssh-keys/{ssh_key_id};devopnessApi.sshKeys.updateSshKey;sshKeyId:path:1:number, sshKeyUpdate:body:1:SshKeyUpdate
-updateTeam;PUT;/teams/{team_id};devopnessApi.teams.updateTeam;teamId:path:1:number, teamUpdate:body:1:TeamUpdate
-updateUser;PUT;/users/{user_id};devopnessApi.users.updateUser;userId:path:1:string
-updateVariable;PUT;/variables/{variable_id};devopnessApi.variables.updateVariable;variableId:path:1:number, variableUpdate:body:1:VariableUpdate
-updateVirtualHost;PUT;/virtual-hosts/{virtual_host_id};devopnessApi.virtualHosts.updateVirtualHost;virtualHostId:path:1:number, virtualHostUpdate:body:1:VirtualHostUpdate
-verifyUser;POST;/users/account/verify;devopnessApi.users.verifyUser;
+acceptTeamInvitation;POST;/team-invitations/{team_invitation_id}/accept;devopness.teamInvitations.acceptTeamInvitation;teamInvitationId:path:1:string, token:query:0:string
+addApplicationDeployment;POST;/applications/{application_id}/deployments;devopness.applications.addApplicationDeployment;applicationId:path:1:number, deploymentApplicationCreate:body:1:DeploymentApplicationCreate
+addApplicationVariable;POST;/applications/{application_id}/variables;devopness.applications.addApplicationVariable;applicationId:path:1:number, variableApplicationCreate:body:1:VariableApplicationCreate
+addEnvironmentApplication;POST;/environments/{environment_id}/applications;devopness.applications.addEnvironmentApplication;environmentId:path:1:number, applicationEnvironmentCreate:body:1:ApplicationEnvironmentCreate
+addEnvironmentCronJob;POST;/environments/{environment_id}/cron-jobs;devopness.cronjobs.addEnvironmentCronJob;environmentId:path:1:number, cronJobEnvironmentCreate:body:1:CronJobEnvironmentCreate
+addEnvironmentDaemon;POST;/environments/{environment_id}/daemons;devopness.daemons.addEnvironmentDaemon;environmentId:path:1:number, daemonEnvironmentCreate:body:1:DaemonEnvironmentCreate
+addEnvironmentNetwork;POST;/environments/{environment_id}/networks;devopness.networks.addEnvironmentNetwork;environmentId:path:1:number, networkEnvironmentCreate:body:1:NetworkEnvironmentCreate
+addEnvironmentNetworkRule;POST;/environments/{environment_id}/network-rules;devopness.networkRules.addEnvironmentNetworkRule;environmentId:path:1:number, networkRuleEnvironmentCreate:body:1:NetworkRuleEnvironmentCreate
+addEnvironmentServer;POST;/environments/{environment_id}/servers;devopness.servers.addEnvironmentServer;environmentId:path:1:number, serverEnvironmentCreate:body:1:ServerEnvironmentCreate
+addEnvironmentService;POST;/environments/{environment_id}/services;devopness.services.addEnvironmentService;environmentId:path:1:number, serviceEnvironmentCreate:body:1:ServiceEnvironmentCreate
+addEnvironmentSshKey;POST;/environments/{environment_id}/ssh-keys;devopness.sshKeys.addEnvironmentSshKey;environmentId:path:1:number, sshKeyEnvironmentCreate:body:1:SshKeyEnvironmentCreate
+addEnvironmentSslCertificate;POST;/environments/{environment_id}/ssl-certificates;devopness.sslCertificates.addEnvironmentSslCertificate;environmentId:path:1:number, sslCertificateEnvironmentCreate:body:1:SslCertificateEnvironmentCreate
+addEnvironmentVirtualHost;POST;/environments/{environment_id}/virtual-hosts;devopness.virtualHosts.addEnvironmentVirtualHost;environmentId:path:1:number, virtualHostEnvironmentCreate:body:1:VirtualHostEnvironmentCreate
+addNetworkSubnet;POST;/networks/{network_id}/subnets;devopness.networks.subnets.addNetworkSubnet;networkId:path:1:number, subnetNetworkCreate:body:1:SubnetNetworkCreate
+addOrganization;POST;/organizations;devopness.organizations.addOrganization;organizationCreate:body:1:OrganizationCreate
+addOrganizationCredential;POST;/organizations/{organization_id}/credentials;devopness.credentials.addOrganizationCredential;organizationId:path:1:string, credentialOrganizationCreate:body:1:CredentialOrganizationCreate
+addOrganizationProject;POST;/organizations/{organization_id}/projects;devopness.projects.addOrganizationProject;organizationId:path:1:string, projectOrganizationCreate:body:1:ProjectOrganizationCreate
+addOrganizationRole;POST;/organizations/{organization_id}/roles;devopness.roles.addOrganizationRole;organizationId:path:1:string, roleOrganizationCreate:body:1:RoleOrganizationCreate
+addOrganizationTeam;POST;/organizations/{organization_id}/teams;devopness.teams.addOrganizationTeam;organizationId:path:1:string, teamOrganizationCreate:body:1:TeamOrganizationCreate
+addPipeline;POST;/pipelines/{resource_type}/{resource_id};devopness.pipelines.addPipeline;resourceId:path:1:number, resourceType:path:1:string, pipelineCreate:body:1:PipelineCreate
+addPipelineAction;POST;/pipelines/{pipeline_id}/actions;devopness.pipelines.actions.addPipelineAction;pipelineId:path:1:number, actionPipelineCreate:body:1:ActionPipelineCreate
+addPipelineHook;POST;/pipelines/{pipeline_id}/hooks/{hook_type};devopness.pipelines.hooks.addPipelineHook;hookType:path:1:HookTypeParam, pipelineId:path:1:number, hookPipelineCreate:body:1:HookPipelineCreate
+addPipelineStep;POST;/pipelines/{pipeline_id}/steps;devopness.pipelines.steps.addPipelineStep;pipelineId:path:1:number, stepPipelineCreate:body:1:StepPipelineCreate
+addProject;POST;/projects;devopness.projects.addProject;
+addProjectApiToken;POST;/projects/{project_id}/tokens;devopness.apiTokens.addProjectApiToken;projectId:path:1:number, apiTokenProjectCreate:body:1:ApiTokenProjectCreate
+addProjectEnvironment;POST;/projects/{project_id}/environments;devopness.projects.environments.addProjectEnvironment;projectId:path:1:number, environmentProjectCreate:body:1:EnvironmentProjectCreate
+addResourceEvent;POST;/events/{resource_type}/{resource_id};devopness.resourceEvents.addResourceEvent;resourceId:path:1:string, resourceType:path:1:string
+addServiceVariable;POST;/services/{service_id}/variables;devopness.services.variables.addServiceVariable;serviceId:path:1:number, variableServiceCreate:body:1:VariableServiceCreate
+addSocialAccount;POST;/social-accounts;devopness.socialAccounts.addSocialAccount;socialAccountCreate:body:1:SocialAccountCreate
+addTeamInvitation;POST;/teams/{team_id}/invitations;devopness.teams.invitations.addTeamInvitation;teamId:path:1:number, invitationTeamCreate:body:1:InvitationTeamCreate
+addUser;POST;/users;devopness.users.addUser;
+addUserPersonalAccessToken;POST;/users/personal-access-tokens;devopness.apiTokens.addUserPersonalAccessToken;personalAccessTokenUserCreate:body:1:PersonalAccessTokenUserCreate
+addVariable;POST;/variables/{resource_type}/{resource_id};devopness.variables.addVariable;resourceId:path:1:number, resourceType:path:1:string, variableCreate:body:1:VariableCreate
+applyTemplateEnvironmentApplication;POST;/environments/{environment_id}/applications/apply-template;devopness.applications.applyTemplateEnvironmentApplication;environmentId:path:1:number, applicationEnvironmentApplyTemplate:body:1:ApplicationEnvironmentApplyTemplate
+archiveEnvironment;POST;/environments/{environment_id}/archive;devopness.environments.archiveEnvironment;environmentId:path:1:number
+connectServer;POST;/servers/{server_id}/connect/{activation_token};devopness.servers.connectServer;activationToken:path:1:string, serverId:path:1:number
+deleteApplication;DELETE;/applications/{application_id};devopness.applications.deleteApplication;applicationId:path:1:number
+deleteCredential;DELETE;/credentials/{credential_id};devopness.credentials.deleteCredential;credentialId:path:1:number
+deleteCronJob;DELETE;/cron-jobs/{cron_job_id};devopness.cronjobs.deleteCronJob;cronJobId:path:1:number
+deleteDaemon;DELETE;/daemons/{daemon_id};devopness.daemons.deleteDaemon;daemonId:path:1:number
+deleteEnvironment;DELETE;/environments/{environment_id};devopness.environments.deleteEnvironment;environmentId:path:1:number
+deleteHook;DELETE;/hooks/{hook_type}/{hook_id};devopness.hooks.deleteHook;hookId:path:1:string, hookType:path:1:HookTypeParam
+deleteNetwork;DELETE;/networks/{network_id};devopness.networks.deleteNetwork;networkId:path:1:number
+deleteNetworkRule;DELETE;/network-rules/{network_rule_id};devopness.networkRules.deleteNetworkRule;networkRuleId:path:1:number
+deleteOrganization;DELETE;/organizations/{organization_id};devopness.organizations.deleteOrganization;organizationId:path:1:string
+deletePipeline;DELETE;/pipelines/{pipeline_id};devopness.pipelines.deletePipeline;pipelineId:path:1:number
+deleteProject;DELETE;/projects/{project_id};devopness.projects.deleteProject;projectId:path:1:number
+deleteRole;DELETE;/roles/{role_id};devopness.roles.deleteRole;roleId:path:1:number
+deleteServer;DELETE;/servers/{server_id};devopness.servers.deleteServer;serverId:path:1:number, destroyServerDisks:query:0:boolean
+deleteService;DELETE;/services/{service_id};devopness.services.deleteService;serviceId:path:1:number
+deleteSocialAccount;DELETE;/social-accounts/{social_account_id};devopness.socialAccounts.deleteSocialAccount;socialAccountId:path:1:number
+deleteSshKey;DELETE;/ssh-keys/{ssh_key_id};devopness.sshKeys.deleteSshKey;sshKeyId:path:1:number
+deleteSslCertificate;DELETE;/ssl-certificates/{ssl_certificate_id};devopness.sslCertificates.deleteSslCertificate;sslCertificateId:path:1:number
+deleteSubnet;DELETE;/subnets/{subnet_id};devopness.subnets.deleteSubnet;subnetId:path:1:number
+deleteTeam;DELETE;/teams/{team_id};devopness.teams.deleteTeam;teamId:path:1:number
+deleteTeamInvitation;DELETE;/team-invitations/{team_invitation_id};devopness.teamInvitations.deleteTeamInvitation;teamInvitationId:path:1:string
+deleteTeamMember;DELETE;/teams/{team_id}/members/{user_id};devopness.teams.members.deleteTeamMember;teamId:path:1:number, userId:path:1:number
+deleteVariable;DELETE;/variables/{variable_id};devopness.variables.deleteVariable;variableId:path:1:number
+deleteVirtualHost;DELETE;/virtual-hosts/{virtual_host_id};devopness.virtualHosts.deleteVirtualHost;virtualHostId:path:1:number
+deployCronJob;POST;/cron-jobs/{cron_job_id}/deploy;devopness.cronjobs.deployCronJob;cronJobId:path:1:number, cronJobDeploy:body:1:CronJobDeploy
+deployDaemon;POST;/daemons/{daemon_id}/deploy;devopness.daemons.deployDaemon;daemonId:path:1:number, daemonDeploy:body:1:DaemonDeploy
+deployNetworkRule;POST;/network-rules/{network_rule_id}/deploy;devopness.networkRules.deployNetworkRule;networkRuleId:path:1:number, networkRuleDeploy:body:1:NetworkRuleDeploy
+deployServer;POST;/servers/{server_id}/deploy;devopness.servers.deployServer;serverId:path:1:number
+deployService;POST;/services/{service_id}/deploy;devopness.services.deployService;serviceId:path:1:number, serviceDeploy:body:1:ServiceDeploy
+deploySshKey;POST;/ssh-keys/{ssh_key_id}/deploy;devopness.sshKeys.deploySshKey;sshKeyId:path:1:number, sshKeyDeploy:body:1:SshKeyDeploy
+deploySslCertificate;POST;/ssl-certificates/{ssl_certificate_id}/deploy;devopness.sslCertificates.deploySslCertificate;sslCertificateId:path:1:number, sslCertificateDeploy:body:1:SslCertificateDeploy
+deployVirtualHost;POST;/virtual-hosts/{virtual_host_id}/deploy;devopness.virtualHosts.deployVirtualHost;virtualHostId:path:1:number, virtualHostDeploy:body:1:VirtualHostDeploy
+getAction;GET;/actions/{action_id};devopness.actions.getAction;actionId:path:1:number
+getActionLog;GET;/actions/{action_id}/targets/{action_target_id}/steps/{action_step_order}/logs;devopness.logs.getActionLog;actionId:path:1:number, actionStepOrder:path:1:number, actionTargetId:path:1:number
+getApplication;GET;/applications/{application_id};devopness.applications.getApplication;applicationId:path:1:number
+getCredential;GET;/credentials/{credential_id};devopness.credentials.getCredential;credentialId:path:1:number
+getCredentialRepository;GET;/credentials/{credential_id}/repositories/{repository_owner}/{repository_name};devopness.credentials.repositories.getCredentialRepository;credentialId:path:1:number, repositoryName:path:1:string, repositoryOwner:path:1:string
+getCronJob;GET;/cron-jobs/{cron_job_id};devopness.cronjobs.getCronJob;cronJobId:path:1:number
+getDaemon;GET;/daemons/{daemon_id};devopness.daemons.getDaemon;daemonId:path:1:number
+getEnvironment;GET;/environments/{environment_id};devopness.environments.getEnvironment;environmentId:path:1:number
+getEnvironmentCredentialSettings;GET;/environments/{environment_id}/credentials/{provider_code}/settings;devopness.credentials.getEnvironmentCredentialSettings;environmentId:path:1:number, providerCode:path:1:string, state:query:0:string
+getHook;GET;/hooks/{hook_type}/{hook_id};devopness.hooks.getHook;hookId:path:1:string, hookType:path:1:HookTypeParam
+getHookRequest;GET;/hook-requests/{hook_request_id};devopness.hookRequests.getHookRequest;hookRequestId:path:1:string
+getNetwork;GET;/networks/{network_id};devopness.networks.getNetwork;networkId:path:1:number
+getNetworkRule;GET;/network-rules/{network_rule_id};devopness.networkRules.getNetworkRule;networkRuleId:path:1:number
+getOrganization;GET;/organizations/{organization_id};devopness.organizations.getOrganization;organizationId:path:1:string
+getOrganizationCredentialSettings;GET;/organizations/{organization_id}/credentials/{provider_code}/settings;devopness.credentials.getOrganizationCredentialSettings;organizationId:path:1:string, providerCode:path:1:string, state:query:0:string
+getPipeline;GET;/pipelines/{pipeline_id};devopness.pipelines.getPipeline;pipelineId:path:1:number
+getProject;GET;/projects/{project_id};devopness.projects.getProject;projectId:path:1:number
+getProjectApiToken;GET;/projects/{project_id}/tokens/{token_id};devopness.apiTokens.getProjectApiToken;projectId:path:1:number, tokenId:path:1:string
+getRole;GET;/roles/{role_id};devopness.roles.getRole;roleId:path:1:number
+getServer;GET;/servers/{server_id};devopness.servers.getServer;serverId:path:1:number
+getServerCommands;GET;/servers/{server_id}/commands;devopness.servers.getServerCommands;serverId:path:1:number
+getService;GET;/services/{service_id};devopness.services.getService;serviceId:path:1:number
+getSocialAccount;GET;/social-accounts/{social_account_provider};devopness.socialAccounts.getSocialAccount;socialAccountProvider:path:1:string
+getSocialAccountStatus;GET;/social-accounts/{social_account_provider}/status;devopness.socialAccounts.getSocialAccountStatus;socialAccountProvider:path:1:string
+getSshKey;GET;/ssh-keys/{ssh_key_id};devopness.sshKeys.getSshKey;sshKeyId:path:1:number
+getSslCertificate;GET;/ssl-certificates/{ssl_certificate_id};devopness.sslCertificates.getSslCertificate;sslCertificateId:path:1:number
+getStaticApplicationOptions;GET;/static/application-options;devopness.static.getStaticApplicationOptions;
+getStaticCloudProviderService;GET;/static/cloud-provider-service-options/{cloud_provider_service_code};devopness.static.getStaticCloudProviderService;cloudProviderServiceCode:path:1:string
+getStaticCredentialOptions;GET;/static/credential-options;devopness.static.getStaticCredentialOptions;
+getStaticCronJobOptions;GET;/static/cronjob-options;devopness.static.getStaticCronJobOptions;
+getStaticEnvironmentOptions;GET;/static/environment-options;devopness.static.getStaticEnvironmentOptions;
+getStaticNetworkRuleOptions;GET;/static/network-rule-options;devopness.static.getStaticNetworkRuleOptions;
+getStaticServerOptions;GET;/static/server-options;devopness.static.getStaticServerOptions;
+getStaticServiceOptions;GET;/static/service-options;devopness.static.getStaticServiceOptions;
+getStaticUserProfileOptions;GET;/static/user-profile-options;devopness.static.getStaticUserProfileOptions;
+getStaticVirtualHostOptions;GET;/static/virtual-host-options;devopness.static.getStaticVirtualHostOptions;
+getStatusCredential;POST;/credentials/{credential_id}/get-status;devopness.credentials.getStatusCredential;credentialId:path:1:number
+getStatusDaemon;POST;/daemons/{daemon_id}/get-status;devopness.daemons.getStatusDaemon;daemonId:path:1:number, daemonGetStatus:body:1:DaemonGetStatus
+getStatusNetwork;POST;/networks/{network_id}/get-status;devopness.networks.getStatusNetwork;networkId:path:1:number
+getStatusServer;POST;/servers/{server_id}/get-status;devopness.servers.getStatusServer;serverId:path:1:number
+getStatusService;POST;/services/{service_id}/get-status;devopness.services.getStatusService;serviceId:path:1:number, serviceGetStatus:body:1:ServiceGetStatus
+getStatusVirtualHost;POST;/virtual-hosts/{virtual_host_id}/get-status;devopness.virtualHosts.getStatusVirtualHost;virtualHostId:path:1:number, virtualHostGetStatus:body:1:VirtualHostGetStatus
+getSubnet;GET;/subnets/{subnet_id};devopness.subnets.getSubnet;subnetId:path:1:number
+getTeam;GET;/teams/{team_id};devopness.teams.getTeam;teamId:path:1:number
+getTeamMember;GET;/teams/{team_id}/members/{user_id};devopness.teams.members.getTeamMember;teamId:path:1:number, userId:path:1:number
+getUser;GET;/users/{user_id};devopness.users.getUser;userId:path:1:string
+getUserActivity;GET;/users/{user_id}/activity;devopness.users.getUserActivity;userId:path:1:string
+getUserBilling;GET;/users/billing;devopness.users.getUserBilling;
+getUserLogout;GET;/users/logout;devopness.users.getUserLogout;
+getUserMe;GET;/users/me;devopness.users.getUserMe;
+getUserPersonalAccessToken;GET;/users/personal-access-tokens/{personal_access_token_id};devopness.apiTokens.getUserPersonalAccessToken;personalAccessTokenId:path:1:string
+getUserUrls;GET;/users/urls;devopness.users.getUserUrls;
+getVariable;GET;/variables/{variable_id};devopness.variables.getVariable;variableId:path:1:number
+getVirtualHost;GET;/virtual-hosts/{virtual_host_id};devopness.virtualHosts.getVirtualHost;virtualHostId:path:1:number
+linkCredentialToEnvironment;POST;/environments/{environment_id}/credentials/{credential_id}/link;devopness.credentials.linkCredentialToEnvironment;credentialId:path:1:number, environmentId:path:1:number
+linkResourceLinkToResourceLink;POST;/resource-links/{resource_type}/{resource_id}/{child_type}/{child_id}/link;devopness.resourceLinks.linkResourceLinkToResourceLink;childId:path:1:number, childType:path:1:string, resourceId:path:1:number, resourceType:path:1:string
+linkStepToPipeline;POST;/pipelines/{pipeline_id}/steps/{step_id}/link;devopness.pipelines.steps.linkStepToPipeline;pipelineId:path:1:number, stepId:path:1:number
+linkTeamToEnvironment;POST;/environments/{environment_id}/teams/{team_id}/link;devopness.teams.linkTeamToEnvironment;environmentId:path:1:number, teamId:path:1:number, teamEnvironmentLink:body:1:TeamEnvironmentLink
+linkTeamToOrganization;POST;/organizations/{organization_id}/teams/{team_id}/link;devopness.teams.linkTeamToOrganization;organizationId:path:1:string, teamId:path:1:number, teamOrganizationLink:body:1:TeamOrganizationLink
+linkTeamToProject;POST;/projects/{project_id}/teams/{team_id}/link;devopness.teams.linkTeamToProject;projectId:path:1:number, teamId:path:1:number, teamProjectLink:body:1:TeamProjectLink
+listActions;GET;/actions;devopness.actions.listActions;page:query:0:number, perPage:query:0:number, filter:query:0:ListActionsFilterParameter
+listActionsByResourceType;GET;/actions/{resource_type}/{resource_id};devopness.actions.listActionsByResourceType;resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number
+listActionsByTargetResourceType;GET;/actions/targets/{target_resource_type}/{target_resource_id};devopness.actions.listActionsByTargetResourceType;targetResourceId:path:1:number, targetResourceType:path:1:string, page:query:0:number, perPage:query:0:number
+listApplicationHooks;GET;/applications/{application_id}/hooks;devopness.applications.listApplicationHooks;applicationId:path:1:number, page:query:0:number, perPage:query:0:number
+listApplicationVariables;GET;/applications/{application_id}/variables;devopness.applications.listApplicationVariables;applicationId:path:1:number, page:query:0:number, perPage:query:0:number
+listCredentialRepositories;GET;/credentials/{credential_id}/repositories;devopness.credentials.repositories.listCredentialRepositories;credentialId:path:1:number, page:query:0:number, perPage:query:0:number
+listEnvironmentActions;GET;/environments/{environment_id}/actions;devopness.environments.actions.listEnvironmentActions;environmentId:path:1:number, page:query:0:number, perPage:query:0:number, filter:query:0:ListEnvironmentActionsFilterParameter
+listEnvironmentActionsByResourceType;GET;/environments/{environment_id}/actions/{resource_type};devopness.environments.actions.listEnvironmentActionsByResourceType;environmentId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number, filter:query:0:ListEnvironmentActionsByResourceTypeFilterParameter
+listEnvironmentApplications;GET;/environments/{environment_id}/applications;devopness.applications.listEnvironmentApplications;environmentId:path:1:number, page:query:0:number, perPage:query:0:number, filter:query:0:ListEnvironmentApplicationsFilterParameter
+listEnvironmentCredentials;GET;/environments/{environment_id}/credentials;devopness.credentials.listEnvironmentCredentials;environmentId:path:1:number, page:query:0:number, perPage:query:0:number, providerCode:query:0:ProviderCode, providerType:query:0:ProviderType
+listEnvironmentCronJobs;GET;/environments/{environment_id}/cron-jobs;devopness.cronjobs.listEnvironmentCronJobs;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
+listEnvironmentDaemons;GET;/environments/{environment_id}/daemons;devopness.daemons.listEnvironmentDaemons;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
+listEnvironmentNetworkRules;GET;/environments/{environment_id}/network-rules;devopness.networkRules.listEnvironmentNetworkRules;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
+listEnvironmentNetworks;GET;/environments/{environment_id}/networks;devopness.networks.listEnvironmentNetworks;environmentId:path:1:number, page:query:0:number, perPage:query:0:number, includeDefaultNetwork:query:0:boolean, providerName:query:0:string, region:query:0:string
+listEnvironmentServers;GET;/environments/{environment_id}/servers;devopness.servers.listEnvironmentServers;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
+listEnvironmentServices;GET;/environments/{environment_id}/services;devopness.services.listEnvironmentServices;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
+listEnvironmentSshKeys;GET;/environments/{environment_id}/ssh-keys;devopness.sshKeys.listEnvironmentSshKeys;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
+listEnvironmentSslCertificates;GET;/environments/{environment_id}/ssl-certificates;devopness.sslCertificates.listEnvironmentSslCertificates;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
+listEnvironmentSubnets;GET;/environments/{environment_id}/subnets;devopness.subnets.listEnvironmentSubnets;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
+listEnvironmentTeamMemberships;GET;/environments/{environment_id}/team-memberships;devopness.teams.listEnvironmentTeamMemberships;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
+listEnvironmentVirtualHosts;GET;/environments/{environment_id}/virtual-hosts;devopness.virtualHosts.listEnvironmentVirtualHosts;environmentId:path:1:number, page:query:0:number, perPage:query:0:number
+listHookRequestsByHookType;GET;/hooks/{hook_type}/{hook_id}/requests;devopness.hooks.requests.listHookRequestsByHookType;hookId:path:1:string, hookType:path:1:HookTypeParam, page:query:0:number, perPage:query:0:number
+listNetworkSubnets;GET;/networks/{network_id}/subnets;devopness.networks.subnets.listNetworkSubnets;networkId:path:1:number, page:query:0:number, perPage:query:0:number, region:query:0:string, zone:query:0:string
+listOrganizationCredentials;GET;/organizations/{organization_id}/credentials;devopness.credentials.listOrganizationCredentials;organizationId:path:1:string, page:query:0:number, perPage:query:0:number, providerCode:query:0:ProviderCode, providerType:query:0:ProviderType
+listOrganizationRoles;GET;/organizations/{organization_id}/roles;devopness.roles.listOrganizationRoles;organizationId:path:1:string, page:query:0:number, perPage:query:0:number
+listOrganizationTeamMemberships;GET;/organizations/{organization_id}/team-memberships;devopness.teams.listOrganizationTeamMemberships;organizationId:path:1:string, page:query:0:number, perPage:query:0:number
+listOrganizationTeams;GET;/organizations/{organization_id}/teams;devopness.teams.listOrganizationTeams;organizationId:path:1:string, page:query:0:number, perPage:query:0:number
+listOrganizations;GET;/organizations;devopness.organizations.listOrganizations;page:query:0:number, perPage:query:0:number
+listPipelineActions;GET;/pipelines/{pipeline_id}/actions;devopness.pipelines.actions.listPipelineActions;pipelineId:path:1:number, page:query:0:number, perPage:query:0:number
+listPipelineHooks;GET;/pipelines/{pipeline_id}/hooks;devopness.pipelines.hooks.listPipelineHooks;pipelineId:path:1:number, page:query:0:number, perPage:query:0:number
+listPipelinesByResourceType;GET;/pipelines/{resource_type}/{resource_id};devopness.pipelines.listPipelinesByResourceType;resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number
+listProjectActionsByResourceType;GET;/projects/{project_id}/actions/{resource_type};devopness.projects.actions.listProjectActionsByResourceType;projectId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number
+listProjectApiTokens;GET;/projects/{project_id}/tokens;devopness.apiTokens.listProjectApiTokens;projectId:path:1:number, page:query:0:number, perPage:query:0:number
+listProjectArchivedEnvironments;GET;/projects/{project_id}/environments/archived;devopness.projects.archivedEnvironments.listProjectArchivedEnvironments;projectId:path:1:number, page:query:0:number, perPage:query:0:number
+listProjectEnvironments;GET;/projects/{project_id}/environments;devopness.projects.environments.listProjectEnvironments;projectId:path:1:number, page:query:0:number, perPage:query:0:number
+listProjectTeamMemberships;GET;/projects/{project_id}/team-memberships;devopness.teams.listProjectTeamMemberships;projectId:path:1:number, page:query:0:number, perPage:query:0:number
+listProjects;GET;/projects;devopness.projects.listProjects;page:query:0:number, perPage:query:0:number, owner:query:0:string
+listResourceEventsByResourceType;GET;/events/{resource_type}/{resource_id};devopness.resourceEvents.listResourceEventsByResourceType;resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number
+listResourceLinksByResourceType;GET;/resource-links/{resource_type}/{resource_id};devopness.resourceLinks.listResourceLinksByResourceType;resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number
+listResourceLinksByResourceTypeAndLinkType;GET;/resource-links/{resource_type}/{resource_id}/{link_type};devopness.resourceLinks.listResourceLinksByResourceTypeAndLinkType;linkType:path:1:string, resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number, linkedResourceType:query:0:string
+listSearchResources;GET;/search;devopness.search.listSearchResources;organizationId:query:1:string, q:query:1:string, resourceType:query:1:SearchResourceType, page:query:0:number, perPage:query:0:number
+listServiceVariables;GET;/services/{service_id}/variables;devopness.services.variables.listServiceVariables;serviceId:path:1:number, page:query:0:number, perPage:query:0:number
+listSocialAccounts;GET;/social-accounts;devopness.socialAccounts.listSocialAccounts;page:query:0:number, perPage:query:0:number
+listStaticBillingPlansOptions;GET;/static/billing-plans-options;devopness.static.listStaticBillingPlansOptions;page:query:0:number, perPage:query:0:number
+listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode;GET;/static/cloud-provider-service-options/{cloud_provider_service_code}/regions/{region_code}/instances;devopness.static.listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode;cloudProviderServiceCode:path:1:string, regionCode:path:1:string, page:query:0:number, perPage:query:0:number
+listStaticPermissions;GET;/static/permissions;devopness.static.listStaticPermissions;page:query:0:number, perPage:query:0:number
+listStaticResourceTypes;GET;/static/resource-types;devopness.static.listStaticResourceTypes;page:query:0:number, perPage:query:0:number
+listTeamInvitations;GET;/teams/{team_id}/invitations;devopness.teams.invitations.listTeamInvitations;teamId:path:1:number, page:query:0:number, perPage:query:0:number
+listTeamMembers;GET;/teams/{team_id}/members;devopness.teams.members.listTeamMembers;teamId:path:1:number, page:query:0:number, perPage:query:0:number
+listTeamMemberships;GET;/teams/{team_id}/memberships;devopness.teams.listTeamMemberships;teamId:path:1:number, page:query:0:number, perPage:query:0:number, filterBy:query:0:TeamMembershipFilterBy
+listUserEnvironments;GET;/users/{user_id}/environments;devopness.users.environments.listUserEnvironments;userId:path:1:string, page:query:0:number, perPage:query:0:number, subscriptionId:query:0:number
+listUserPersonalAccessTokens;GET;/users/personal-access-tokens;devopness.apiTokens.listUserPersonalAccessTokens;page:query:0:number, perPage:query:0:number
+listUserProjects;GET;/users/{user_id}/projects;devopness.users.projects.listUserProjects;userId:path:1:string, page:query:0:number, perPage:query:0:number, subscriptionId:query:0:number
+listUserTeamInvitations;GET;/users/team-invitations;devopness.users.teamInvitations.listUserTeamInvitations;page:query:0:number, perPage:query:0:number
+listVariablesByResourceType;GET;/variables/{resource_type}/{resource_id};devopness.variables.listVariablesByResourceType;resourceId:path:1:number, resourceType:path:1:string, page:query:0:number, perPage:query:0:number, includeVirtualVariables:query:0:boolean, variableTarget:query:0:string
+loginUser;POST;/users/login;devopness.users.loginUser;
+refreshTokenUser;POST;/users/refresh-token;devopness.users.refreshTokenUser;userRefreshToken:body:1:UserRefreshToken
+rejectTeamInvitation;POST;/team-invitations/{team_invitation_id}/reject;devopness.teamInvitations.rejectTeamInvitation;teamInvitationId:path:1:string
+reloadService;POST;/services/{service_id}/reload;devopness.services.reloadService;serviceId:path:1:number, serviceReload:body:1:ServiceReload
+resendVerificationUser;POST;/users/account/resend-verification;devopness.users.resendVerificationUser;userResendVerification:body:1:UserResendVerification
+resetUserPassword;POST;/users/password/reset;devopness.users.passwords.resetUserPassword;passwordUserReset:body:1:PasswordUserReset
+restartDaemon;POST;/daemons/{daemon_id}/restart;devopness.daemons.restartDaemon;daemonId:path:1:number, daemonRestart:body:1:DaemonRestart
+restartServer;POST;/servers/{server_id}/restart;devopness.servers.restartServer;serverId:path:1:number
+restartService;POST;/services/{service_id}/restart;devopness.services.restartService;serviceId:path:1:number, serviceRestart:body:1:ServiceRestart
+retryAction;POST;/actions/{action_id}/retry;devopness.actions.retryAction;actionId:path:1:number
+revokeProjectApiToken;DELETE;/projects/{project_id}/tokens/{token_id}/revoke;devopness.apiTokens.revokeProjectApiToken;projectId:path:1:number, tokenId:path:1:string
+revokeUserPersonalAccessToken;DELETE;/users/personal-access-tokens/{personal_access_token_id}/revoke;devopness.apiTokens.revokeUserPersonalAccessToken;personalAccessTokenId:path:1:string
+rotateKeyServer;POST;/servers/{server_id}/rotate-key;devopness.servers.rotateKeyServer;serverId:path:1:number
+rotateProjectApiToken;POST;/projects/{project_id}/tokens/{token_id}/rotate;devopness.apiTokens.rotateProjectApiToken;projectId:path:1:number, tokenId:path:1:string, apiTokenProjectRotate:body:1:ApiTokenProjectRotate
+rotateUserPersonalAccessToken;POST;/users/personal-access-tokens/{personal_access_token_id}/rotate;devopness.apiTokens.rotateUserPersonalAccessToken;personalAccessTokenId:path:1:string, personalAccessTokenUserRotate:body:1:PersonalAccessTokenUserRotate
+runCommandServer;POST;/servers/{server_id}/run-command;devopness.servers.runCommandServer;serverId:path:1:number, serverRunCommand:body:1:ServerRunCommand
+sendResetLinkUserPassword;POST;/users/password/send-reset-link;devopness.users.passwords.sendResetLinkUserPassword;
+startDaemon;POST;/daemons/{daemon_id}/start;devopness.daemons.startDaemon;daemonId:path:1:number, daemonStart:body:1:DaemonStart
+startServer;POST;/servers/{server_id}/start;devopness.servers.startServer;serverId:path:1:number
+startService;POST;/services/{service_id}/start;devopness.services.startService;serviceId:path:1:number, serviceStart:body:1:ServiceStart
+stopDaemon;POST;/daemons/{daemon_id}/stop;devopness.daemons.stopDaemon;daemonId:path:1:number, daemonStop:body:1:DaemonStop
+stopServer;POST;/servers/{server_id}/stop;devopness.servers.stopServer;serverId:path:1:number
+stopService;POST;/services/{service_id}/stop;devopness.services.stopService;serviceId:path:1:number, serviceStop:body:1:ServiceStop
+triggerHook;POST;/hooks/{hook_id}/trigger;devopness.hooks.triggerHook;hookId:path:1:string, hookTriggerPayload:body:1:HookTriggerPayload
+unarchiveEnvironment;POST;/environments/{environment_id}/unarchive;devopness.environments.unarchiveEnvironment;environmentId:path:1:number
+unlinkCredentialFromEnvironment;DELETE;/environments/{environment_id}/credentials/{credential_id}/unlink;devopness.credentials.unlinkCredentialFromEnvironment;credentialId:path:1:number, environmentId:path:1:number
+unlinkResourceLinkFromResourceLink;DELETE;/resource-links/{resource_type}/{resource_id}/{child_type}/{child_id}/unlink;devopness.resourceLinks.unlinkResourceLinkFromResourceLink;childId:path:1:number, childType:path:1:string, resourceId:path:1:number, resourceType:path:1:string
+unlinkStepFromPipeline;DELETE;/pipelines/{pipeline_id}/steps/{step_id}/unlink;devopness.pipelines.steps.unlinkStepFromPipeline;pipelineId:path:1:number, stepId:path:1:number
+unlinkTeamFromEnvironment;DELETE;/environments/{environment_id}/teams/{team_id}/unlink;devopness.teams.unlinkTeamFromEnvironment;environmentId:path:1:number, teamId:path:1:number
+unlinkTeamFromOrganization;DELETE;/organizations/{organization_id}/teams/{team_id}/unlink;devopness.teams.unlinkTeamFromOrganization;organizationId:path:1:string, teamId:path:1:number
+unlinkTeamFromProject;DELETE;/projects/{project_id}/teams/{team_id}/unlink;devopness.teams.unlinkTeamFromProject;projectId:path:1:number, teamId:path:1:number
+updateApplication;PUT;/applications/{application_id};devopness.applications.updateApplication;applicationId:path:1:number, applicationUpdate:body:1:ApplicationUpdate
+updateCredential;PUT;/credentials/{credential_id};devopness.credentials.updateCredential;credentialId:path:1:number, credentialUpdate:body:1:CredentialUpdate
+updateCronJob;PUT;/cron-jobs/{cron_job_id};devopness.cronjobs.updateCronJob;cronJobId:path:1:number, cronJobUpdate:body:1:CronJobUpdate
+updateDaemon;PUT;/daemons/{daemon_id};devopness.daemons.updateDaemon;daemonId:path:1:number, daemonUpdate:body:1:DaemonUpdate
+updateEnvironment;PUT;/environments/{environment_id};devopness.environments.updateEnvironment;environmentId:path:1:number, environmentUpdate:body:1:EnvironmentUpdate
+updateHook;PUT;/hooks/{hook_type}/{hook_id};devopness.hooks.updateHook;hookId:path:1:string, hookType:path:1:HookTypeParam, hookUpdate:body:1:HookUpdate
+updateNetwork;PUT;/networks/{network_id};devopness.networks.updateNetwork;networkId:path:1:number, networkUpdate:body:1:NetworkUpdate
+updateNetworkRule;PUT;/network-rules/{network_rule_id};devopness.networkRules.updateNetworkRule;networkRuleId:path:1:number, networkRuleUpdate:body:1:NetworkRuleUpdate
+updateOrganization;PUT;/organizations/{organization_id};devopness.organizations.updateOrganization;organizationId:path:1:string, organizationUpdate:body:1:OrganizationUpdate
+updatePipeline;PUT;/pipelines/{pipeline_id};devopness.pipelines.updatePipeline;pipelineId:path:1:number, pipelineUpdate:body:1:PipelineUpdate
+updatePipelineStep;PUT;/pipelines/{pipeline_id}/steps/{step_id};devopness.pipelines.steps.updatePipelineStep;pipelineId:path:1:number, stepId:path:1:number, stepPipelineUpdate:body:1:StepPipelineUpdate
+updateProject;PUT;/projects/{project_id};devopness.projects.updateProject;projectId:path:1:number, projectUpdate:body:1:ProjectUpdate
+updateRole;PUT;/roles/{role_id};devopness.roles.updateRole;roleId:path:1:number, roleUpdate:body:1:RoleUpdate
+updateServer;PUT;/servers/{server_id};devopness.servers.updateServer;serverId:path:1:number, serverUpdate:body:1:ServerUpdate
+updateService;PUT;/services/{service_id};devopness.services.updateService;serviceId:path:1:number, serviceUpdate:body:1:ServiceUpdate
+updateSshKey;PUT;/ssh-keys/{ssh_key_id};devopness.sshKeys.updateSshKey;sshKeyId:path:1:number, sshKeyUpdate:body:1:SshKeyUpdate
+updateTeam;PUT;/teams/{team_id};devopness.teams.updateTeam;teamId:path:1:number, teamUpdate:body:1:TeamUpdate
+updateUser;PUT;/users/{user_id};devopness.users.updateUser;userId:path:1:string
+updateVariable;PUT;/variables/{variable_id};devopness.variables.updateVariable;variableId:path:1:number, variableUpdate:body:1:VariableUpdate
+updateVirtualHost;PUT;/virtual-hosts/{virtual_host_id};devopness.virtualHosts.updateVirtualHost;virtualHostId:path:1:number, virtualHostUpdate:body:1:VirtualHostUpdate
+verifyUser;POST;/users/account/verify;devopness.users.verifyUser;

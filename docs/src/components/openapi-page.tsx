@@ -2,13 +2,12 @@
 
 import { createCodeUsageGeneratorRegistry } from "fumadocs-openapi/requests/generators";
 import { curl } from "fumadocs-openapi/requests/generators/curl";
-import { javascript } from "fumadocs-openapi/requests/generators/javascript";
-import { python } from "fumadocs-openapi/requests/generators/python";
 import { createOpenAPIPage } from "fumadocs-openapi/ui";
 
 import { EndpointExamples } from "@/components/endpoint-examples";
 import { EndpointPermissions } from "@/components/endpoint-permissions";
 import { getOperationPermissionEntries, hasOperationAuthHeader } from "@/lib/openapi-metadata";
+import { generateSdkCodeSamples } from "@/lib/sdk-code-usages";
 
 /**
  * Registry of example code tabs shown in the API docs.
@@ -19,16 +18,13 @@ import { getOperationPermissionEntries, hasOperationAuthHeader } from "@/lib/ope
 const codeUsages = createCodeUsageGeneratorRegistry();
 
 codeUsages.add("curl", curl);
-// TODO: Add custom generators so these examples use the Devopness SDK
-// instead of raw JS and Python.
-codeUsages.add("js", javascript);
-codeUsages.add("python", python);
 
 /**
  * Client wrapper for the generated OpenAPI page component.
  */
 export const OpenAPIPage = createOpenAPIPage({
   codeUsages,
+  generateCodeSamples: ({ operation }) => generateSdkCodeSamples(operation.operationId),
   // Keep schema headers focused on the examples; generated TS types add noise.
   generateTypeScriptDefinitions: false,
   // Disabled until the playground can clone free-form JSON bodies safely.

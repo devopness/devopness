@@ -25,7 +25,7 @@ describe('SDK_CALLS.txt', () => {
       expect(operationId).toMatch(/^\w+$/);
       expect(method).toMatch(/^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|TRACE)$/);
       expect(path.startsWith('/')).toBe(true);
-      expect(call.startsWith('devopnessApi.')).toBe(true);
+      expect(call.startsWith('devopness.')).toBe(true);
       expect(seen.has(operationId)).toBe(false);
       seen.add(operationId);
 
@@ -46,13 +46,13 @@ describe('SDK_CALLS.txt', () => {
     );
 
     expect(byOperation.get('addEnvironmentApplication')).toBe(
-      'addEnvironmentApplication;POST;/environments/{environment_id}/applications;devopnessApi.applications.addEnvironmentApplication;environmentId:path:1:number, applicationEnvironmentCreate:body:1:ApplicationEnvironmentCreate',
+      'addEnvironmentApplication;POST;/environments/{environment_id}/applications;devopness.applications.addEnvironmentApplication;environmentId:path:1:number, applicationEnvironmentCreate:body:1:ApplicationEnvironmentCreate',
     );
     expect(byOperation.get('acceptTeamInvitation')).toContain(
-      'devopnessApi.teamInvitations.acceptTeamInvitation;teamInvitationId:path:1:string, token:query:0:string',
+      'devopness.teamInvitations.acceptTeamInvitation;teamInvitationId:path:1:string, token:query:0:string',
     );
     expect(byOperation.get('deleteCloudProviderCredential')).toContain(
-      'devopnessApi.credentials.repositories.',
+      'devopness.credentials.repositories.',
     );
   });
 });

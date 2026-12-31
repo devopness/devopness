@@ -96,10 +96,10 @@ function readSpec() {
 }
 
 /**
- * Map each generated API class to its call prefix on `devopnessApi`.
+ * Map each generated API class to its call prefix on `devopness`.
  *
  * The mapping is read from the service wrappers, including nested properties
- * such as `devopnessApi.credentials.repositories`.
+ * such as `devopness.credentials.repositories`.
  *
  * @returns {{ apiFileByClass: Map<string, string>, prefixByApi: Map<string, string> }}
  */
@@ -157,7 +157,7 @@ function readCallPrefixes() {
     if (!property) {
       throw new Error(`Service ${serviceName} is not exposed on DevopnessApiClient`);
     }
-    prefixByApi.set(apiClass, `devopnessApi.${property}`);
+    prefixByApi.set(apiClass, `devopness.${property}`);
   }
 
   for (const [apiClass, nested] of nestedServiceByApi) {
@@ -165,7 +165,7 @@ function readCallPrefixes() {
     if (!parentProperty) {
       throw new Error(`Service ${nested.serviceName} is not exposed on DevopnessApiClient`);
     }
-    prefixByApi.set(apiClass, `devopnessApi.${parentProperty}.${nested.property}`);
+    prefixByApi.set(apiClass, `devopness.${parentProperty}.${nested.property}`);
   }
 
   return { apiFileByClass, prefixByApi };
@@ -176,7 +176,7 @@ function readCallPrefixes() {
  *
  * @param {string} block - Method block starting with `public async`.
  * @param {Map<string, SpecOperation>} specByShape - Spec operations keyed by shape.
- * @param {string} prefix - Call prefix on `devopnessApi`.
+ * @param {string} prefix - Call prefix on `devopness`.
  * @returns {{ operationId: string, method: string, path: string, call: string, args: string } | null}
  */
 function parseMethod(block, specByShape, prefix) {
