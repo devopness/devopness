@@ -14,13 +14,12 @@ export interface SdkCallEntry {
 /** A static, copy-and-paste SDK code example shown in the API reference. */
 export type SdkCodeSample = Pick<InlineCodeUsageGenerator, "id" | "lang" | "label" | "source">;
 
-/** Placeholder for the personal access token used in all examples. */
+/** Placeholder for the personal access token used inline in client config. */
 const PAT_PLACEHOLDER = "{YOUR_DEVOPNESS_PAT_HERE}";
 
 /** Labels shown in the API reference language selector. */
 const JS_LABEL = "JS/TS SDK";
 const PYTHON_LABEL = "Python SDK";
-const PYTHON_ASYNC_LABEL = "Python SDK (async)";
 
 /** Built-in type names that are not SDK models. */
 const BUILTIN_TYPES = new Set([
@@ -39,13 +38,14 @@ const BUILTIN_TYPES = new Set([
 /** Copy-and-paste template for the JavaScript/TypeScript SDK. */
 const JS_TEMPLATE = `import { DevopnessApiClient, SdkModels, SdkServices } from "@devopness/sdk-js";
 
-[PAT]
-[ARGS]
-
-const config: SdkServices.ConfigurationOptions = { apiToken };
+const config: SdkServices.ConfigurationOptions = {
+  apiToken: "${PAT_PLACEHOLDER}",
+};
 const devopness = new DevopnessApiClient(config);
 
-const response = await [CALL]([ARG_NAMES]);
+[ARGS]
+
+const response = [CALL];
 
 console.log(response.data);`;
 
@@ -53,34 +53,14 @@ console.log(response.data);`;
 const PYTHON_TEMPLATE = `from devopness import DevopnessClient, DevopnessClientConfig
 [MODEL_IMPORTS]
 
-[PAT]
-[ARGS]
-
-config = DevopnessClientConfig(api_token=api_token)
+config = DevopnessClientConfig(api_token="${PAT_PLACEHOLDER}")
 devopness = DevopnessClient(config)
 
-response = [CALL]([ARG_NAMES])
-
-print(response.data)`;
-
-/** Copy-and-paste template for the asynchronous Python SDK. */
-const PYTHON_ASYNC_TEMPLATE = `import asyncio
-from devopness import DevopnessClientAsync, DevopnessClientConfig
-[MODEL_IMPORTS]
-
-
-async def main():
-[PAT]
 [ARGS]
 
-    config = DevopnessClientConfig(api_token=api_token)
-    async with DevopnessClientAsync(config) as devopness:
-        response = await [CALL]([ARG_NAMES])
+response = [CALL]
 
-        print(response.data)
-
-
-asyncio.run(main())`;
+print(response.data)`;
 
 /**
  * Parse an `SDK_CALLS.txt` file into an operationId-keyed map.
@@ -213,6 +193,44 @@ function renderTemplate(template: string, sections: Record<string, string>): str
 }
 
 /**
+ * Format an SDK call expression, breaking arguments onto separate lines.
+ *
+ * @param call - Full SDK call path.
+ * @param names - Argument names in signature order.
+ * @param indent - Indentation for argument lines.
+ * @param closeIndent - Indentation for the closing parenthesis.
+ * @param prefix - Optional `await ` prefix.
+ * @returns Formatted call expression.
+ */
+function formatCall(
+  call: string,
+  names: string[],
+  indent: string,
+  closeIndent: string,
+  prefix = "",
+): string {
+  if (names.length === 0) return `${prefix}${call}()`;
+  const lines = names.map((name) => `${indent}${name},`);
+  return `${prefix}${call}(\n${lines.join("\n")}\n${closeIndent})`;
+}
+
+/**
+ * Pick a type-appropriate placeholder value for scalar arguments.
+ *
+ * @param type - Generated type from the SDK signature.
+ * @param name - Argument name used as the string placeholder.
+ * @param python - Whether the target language is Python.
+ * @returns Literal placeholder value.
+ */
+function scalarValue(type: string, name: string, python: boolean): string {
+  const base = type.replace(/\s*\|\s*(None|null)/g, "").trim();
+  if (base === "int" || base === "number") return "1";
+  if (base === "float") return "1.0";
+  if (base === "bool" || base === "boolean") return python ? "False" : "false";
+  return `"${name}"`;
+}
+
+/**
  * Build the JavaScript/TypeScript SDK example for one operation.
  *
  * @param entry - Parsed JS SDK call entry.
@@ -220,34 +238,30 @@ function renderTemplate(template: string, sections: Record<string, string>): str
  */
 function buildJsSnippet(entry: SdkCallEntry): string {
   const args = parseArgs(entry.args);
+  const names = args.map((arg) => arg.name);
   const argsSection = args
     .map((arg) => {
       const typed = typedPlaceholder(arg.type, false);
-      if (typed) {
-        return `const ${arg.name}: ${typed.annotation} = ${typed.value};`;
-      }
-      return `const ${arg.name} = "${arg.name}";`;
+      const value = typed ? typed.value : scalarValue(arg.type, arg.name, false);
+      return `const ${arg.name}: ${typed ? typed.annotation : arg.type} = ${value};`;
     })
     .join("\n");
 
   return renderTemplate(JS_TEMPLATE, {
-    PAT: `const apiToken = "${PAT_PLACEHOLDER}";`,
     ARGS: argsSection,
-    CALL: entry.call,
-    ARG_NAMES: args.map((arg) => arg.name).join(", "),
+    CALL: formatCall(entry.call, names, "  ", "", "await "),
   });
 }
 
 /**
- * Build the Python SDK example for one operation, sync or async.
+ * Build the synchronous Python SDK example for one operation.
  *
  * @param entry - Parsed Python SDK call entry.
- * @param asyncMode - Whether to render the async client variant.
  * @returns Copy-and-paste code with typed variables.
  */
-function buildPythonSnippet(entry: SdkCallEntry, asyncMode: boolean): string {
+function buildPythonSnippet(entry: SdkCallEntry): string {
   const args = parseArgs(entry.args);
-  const indent = asyncMode ? "    " : "";
+  const names = args.map((arg) => arg.name);
   const models = Array.from(
     new Set(
       args
@@ -259,19 +273,16 @@ function buildPythonSnippet(entry: SdkCallEntry, asyncMode: boolean): string {
   const argsSection = args
     .map((arg) => {
       const typed = typedPlaceholder(arg.type, true);
-      if (typed) {
-        return `${indent}${arg.name}: ${typed.annotation} = ${typed.value}`;
-      }
-      return `${indent}${arg.name} = "${arg.name}"`;
+      const annotation = typed ? typed.annotation : arg.type;
+      const value = typed ? typed.value : scalarValue(arg.type, arg.name, true);
+      return `${arg.name}: ${annotation} = ${value}`;
     })
     .join("\n");
 
-  return renderTemplate(asyncMode ? PYTHON_ASYNC_TEMPLATE : PYTHON_TEMPLATE, {
+  return renderTemplate(PYTHON_TEMPLATE, {
     MODEL_IMPORTS: models.length > 0 ? `from devopness.models import ${models.join(", ")}` : "",
-    PAT: `${indent}api_token = "${PAT_PLACEHOLDER}"`,
     ARGS: argsSection,
-    CALL: entry.call,
-    ARG_NAMES: args.map((arg) => arg.name).join(", "),
+    CALL: formatCall(entry.call, names, "    ", ""),
   });
 }
 
@@ -283,7 +294,7 @@ function buildPythonSnippet(entry: SdkCallEntry, asyncMode: boolean): string {
  * @param operationId - Operation ID from the OpenAPI document.
  * @returns Static code usage generators, or an empty list when none could be built.
  */
-export function generateSdkCodeSamples(operationId: string | undefined): SdkCodeSample[] {
+export function generateSdkCodeUsages(operationId: string | undefined): SdkCodeSample[] {
   if (!operationId) return [];
 
   const samples: SdkCodeSample[] = [];
@@ -300,14 +311,7 @@ export function generateSdkCodeSamples(operationId: string | undefined): SdkCode
       label: PYTHON_LABEL,
       lang: "python",
       entry: pythonCalls[operationId],
-      build: (entry: SdkCallEntry) => buildPythonSnippet(entry, false),
-    },
-    {
-      id: "sdk-python-async",
-      label: PYTHON_ASYNC_LABEL,
-      lang: "python",
-      entry: pythonCalls[operationId],
-      build: (entry: SdkCallEntry) => buildPythonSnippet(entry, true),
+      build: buildPythonSnippet,
     },
   ];
 

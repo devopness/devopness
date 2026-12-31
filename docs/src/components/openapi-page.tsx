@@ -7,7 +7,7 @@ import { createOpenAPIPage } from "fumadocs-openapi/ui";
 import { EndpointExamples } from "@/components/endpoint-examples";
 import { EndpointPermissions } from "@/components/endpoint-permissions";
 import { getOperationPermissionEntries, hasOperationAuthHeader } from "@/lib/openapi-metadata";
-import { generateSdkCodeSamples } from "@/lib/sdk-code-usages";
+import { generateSdkCodeUsages } from "@/lib/sdk-code-usages";
 
 /**
  * Registry of example code tabs shown in the API docs.
@@ -24,7 +24,7 @@ codeUsages.add("curl", curl);
  */
 export const OpenAPIPage = createOpenAPIPage({
   codeUsages,
-  generateCodeSamples: ({ operation }) => generateSdkCodeSamples(operation.operationId),
+  generateCodeSamples: ({ operation }) => generateSdkCodeUsages(operation.operationId),
   // Keep schema headers focused on the examples; generated TS types add noise.
   generateTypeScriptDefinitions: false,
   // Disabled until the playground can clone free-form JSON bodies safely.

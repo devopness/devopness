@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { generateSdkCodeSamples, parseSdkCalls } from "@/lib/sdk-code-usages";
+import { generateSdkCodeUsages, parseSdkCalls } from "@/lib/sdk-code-usages";
 
 describe("parseSdkCalls", () => {
   it("parses headers and semicolon-separated entries", () => {
@@ -35,54 +35,56 @@ describe("parseSdkCalls", () => {
   });
 });
 
-describe("generateSdkCodeSamples", () => {
-  it("returns the three SDK tabs with PAT placeholder and typed model variables", () => {
-    const samples = generateSdkCodeSamples("addEnvironmentApplication");
-    expect(samples?.map((sample) => sample.label)).toEqual([
-      "JS/TS SDK",
-      "Python SDK",
-      "Python SDK (async)",
-    ]);
-    expect(new Set(samples?.map((sample) => sample.id)).size).toBe(3);
+describe("generateSdkCodeUsages", () => {
+  it("returns the JS/TS and Python tabs with typed args, inline PAT and multiline calls", () => {
+    const samples = generateSdkCodeUsages("addEnvironmentApplication");
+    expect(samples?.map((sample) => sample.label)).toEqual(["JS/TS SDK", "Python SDK"]);
+    expect(new Set(samples?.map((sample) => sample.id)).size).toBe(2);
 
-    const [js, python, pythonAsync] = samples ?? [];
+    const [js, python] = samples ?? [];
+    const jsSource = String(js?.source ?? "");
+    const pythonSource = String(python?.source ?? "");
     expect(js?.source).toContain(
       'import { DevopnessApiClient, SdkModels, SdkServices } from "@devopness/sdk-js";',
     );
-    expect(js?.source).toContain('const apiToken = "{YOUR_DEVOPNESS_PAT_HERE}";');
-    expect(js?.source).toContain('const environmentId = "environmentId";');
+    expect(js?.source).toContain('apiToken: "{YOUR_DEVOPNESS_PAT_HERE}"');
+    expect(js?.source).toContain("const devopness = new DevopnessApiClient(config);");
+    expect(js?.source).toContain("const environmentId: number = 1;");
     expect(js?.source).toContain(
       "const applicationEnvironmentCreate: SdkModels.ApplicationEnvironmentCreate = {};",
     );
-    expect(js?.source).toContain("const config: SdkServices.ConfigurationOptions = { apiToken };");
-    expect(js?.source).toContain("const devopness = new DevopnessApiClient(config);");
-    expect(js?.source).toContain("await devopness.applications.addEnvironmentApplication(");
+    expect(js?.source).toContain(
+      "const response = await devopness.applications.addEnvironmentApplication(\n" +
+        "  environmentId,\n" +
+        "  applicationEnvironmentCreate,\n" +
+        ");",
+    );
+    expect(jsSource.indexOf("new DevopnessApiClient")).toBeLessThan(
+      jsSource.indexOf("const environmentId"),
+    );
 
     expect(python?.source).toContain(
       "from devopness.models import ApplicationEnvironmentCreatePlain",
     );
-    expect(python?.source).toContain('api_token = "{YOUR_DEVOPNESS_PAT_HERE}"');
-    expect(python?.source).toContain('environment_id = "environment_id"');
+    expect(python?.source).toContain('api_token="{YOUR_DEVOPNESS_PAT_HERE}"');
+    expect(python?.source).toContain("devopness = DevopnessClient(config)");
+    expect(python?.source).toContain("environment_id: int = 1");
     expect(python?.source).toContain(
       "application_environment_create: ApplicationEnvironmentCreatePlain = {}",
     );
-    expect(python?.source).toContain("DevopnessClientConfig(api_token=api_token)");
-    expect(python?.source).toContain("devopness = DevopnessClient(config)");
-    expect(python?.source).not.toContain("with DevopnessClient");
-    expect(python?.source).toContain("devopness.applications.add_environment_application(");
-
-    expect(pythonAsync?.source).toContain(
-      "from devopness.models import ApplicationEnvironmentCreatePlain",
+    expect(python?.source).toContain(
+      "response = devopness.applications.add_environment_application(\n" +
+        "    environment_id,\n" +
+        "    application_environment_create,\n" +
+        ")",
     );
-    expect(pythonAsync?.source).toContain("DevopnessClientConfig(api_token=api_token)");
-    expect(pythonAsync?.source).toContain(
-      "await devopness.applications.add_environment_application(",
+    expect(pythonSource.indexOf("DevopnessClient(config)")).toBeLessThan(
+      pythonSource.indexOf("environment_id:"),
     );
-    expect(pythonAsync?.source).toContain("asyncio.run(main())");
   });
 
   it("returns no samples for operations not exposed by the SDKs", () => {
-    expect(generateSdkCodeSamples("nonExistentOperation")).toEqual([]);
-    expect(generateSdkCodeSamples(undefined)).toEqual([]);
+    expect(generateSdkCodeUsages("nonExistentOperation")).toEqual([]);
+    expect(generateSdkCodeUsages(undefined)).toEqual([]);
   });
 });
