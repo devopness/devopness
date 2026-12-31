@@ -97,7 +97,7 @@
     "jest-environment-jsdom": "^30.5.2",
     "jest-fail-on-console": "^3.3.4",
     "jest-fixed-jsdom": "^0.0.11",
-    "minimatch": "^11.0.20",
+    "minimatch": "^11.0.28",
     "msw": "^3.0.13",
     "process": "^0.11.10",
     "ts-jest": "^29.4.16",
@@ -107,11 +107,11 @@
     "util": "^0.12.5",
     "vite": "^8.4.6",
     "vite-plugin-node-polyfills": "^0.28.0",
-    "vite-plus": "^1.11.1"
+    "vite-plus": "^1.12.0"
   },
   "resolutions": {
     "glob": "14.0.9",
-    "minimatch": "11.0.10",
+    "minimatch": "11.0.28",
     "styled-components": "^6.1.19"
   },
   "alias": {
