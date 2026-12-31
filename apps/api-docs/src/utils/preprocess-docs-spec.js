@@ -198,11 +198,23 @@ function normalizeComponentSchemas(document) {
 }
 
 const HTTP_METHODS = new Set(["get", "put", "post", "delete", "options", "head", "patch", "trace"]);
+const PARAMETER_REF_PREFIX = "#/components/parameters/";
+
+/** Resolve a local parameter reference to its shared component definition. */
+function resolveParameter(param, document) {
+  if (!param || typeof param.$ref !== "string" || !param.$ref.startsWith(PARAMETER_REF_PREFIX)) {
+    return param;
+  }
+  const components = document.components;
+  const parameters = components && typeof components === "object" ? components.parameters : undefined;
+  const name = decodeURIComponent(param.$ref.slice(PARAMETER_REF_PREFIX.length));
+  return parameters && typeof parameters === "object" ? parameters[name] : undefined;
+}
 
 /**
  * Copy parameter-level examples onto their inline schema so the docs Schema UI
  * displays them: it builds parameter cards from `param.schema` alone and ignores
- * OpenAPI 3.0's `param.example`.
+ * OpenAPI 3.0's `param.example`, including for shared component parameters.
  */
 function copyParameterExamplesToSchema(document) {
   const paths = document && typeof document === "object" ? document.paths : undefined;
@@ -217,7 +229,8 @@ function copyParameterExamplesToSchema(document) {
       }
       if (!Array.isArray(operation.parameters)) continue;
 
-      for (const param of operation.parameters) {
+      for (const parameterRef of operation.parameters) {
+        const param = resolveParameter(parameterRef, document);
         if (!param || typeof param !== "object" || param.example === undefined) continue;
         const schema = param.schema;
         if (!schema || typeof schema !== "object" || Array.isArray(schema) || schema.examples) {

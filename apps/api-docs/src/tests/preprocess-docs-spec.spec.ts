@@ -140,6 +140,31 @@ describe('preprocessDocsSpec', () => {
     expect(params[3].schema.examples).toBeUndefined();
   });
 
+  test('resolves shared component parameter references when copying examples', () => {
+    const spec = {
+      paths: {
+        '/actions': {
+          get: {
+            parameters: [
+              { $ref: '#/components/parameters/pageNumber' },
+              { $ref: '#/components/parameters/pageSize' },
+            ],
+          },
+        },
+      },
+      components: {
+        parameters: {
+          pageNumber: { in: 'query', name: 'page', example: 1, schema: { type: 'integer', minimum: 1 } },
+          pageSize: { in: 'query', name: 'per_page', example: 25, schema: { type: 'integer', maximum: 100 } },
+        },
+      },
+    };
+
+    const result = preprocessDocsSpec(spec);
+    expect(result.components.parameters.pageNumber.schema.examples).toEqual([1]);
+    expect(result.components.parameters.pageSize.schema.examples).toEqual([25]);
+  });
+
   test('inlines exact description references from the descriptions folder', () => {
     const spec = {
       openapi: '3.0.0',
