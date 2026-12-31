@@ -119,7 +119,9 @@ function readCallPrefixes() {
     const serviceName = file.replace(/\.ts$/, "");
     const content = readFileSync(join(SERVICES_DIR, file), "utf8");
 
-    for (const match of content.matchAll(/import \{ (\w+) \} from "\.\.\/api\/generated\/apis\/([\w-]+)";/g)) {
+    for (const match of content.matchAll(
+      /import \{ (\w+) \} from "\.\.\/api\/generated\/apis\/([\w-]+)";/g,
+    )) {
       apiFileByClass.set(match[1], match[2]);
     }
 
@@ -288,7 +290,9 @@ function main() {
         missing.push(spec.operationId);
       }
     }
-    throw new Error(`Generated ${lines.size} call paths for ${specByShape.size} operations. Missing: ${missing.join(", ")}`);
+    throw new Error(
+      `Generated ${lines.size} call paths for ${specByShape.size} operations. Missing: ${missing.join(", ")}`,
+    );
   }
 
   const sortedIds = Array.from(lines.keys()).sort();
