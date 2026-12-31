@@ -242,8 +242,15 @@ function buildJsSnippet(entry: SdkCallEntry): string {
   const argsSection = args
     .map((arg) => {
       const typed = typedPlaceholder(arg.type, false);
-      const value = typed ? typed.value : scalarValue(arg.type, arg.name, false);
-      return `const ${arg.name}: ${typed ? typed.annotation : arg.type} = ${value};`;
+      if (typed) {
+        // Assert the placeholder instead of inventing enum or required-field values.
+        const value =
+          arg.location === "body"
+            ? `{} as ${typed.annotation}`
+            : `"${arg.name}" as ${typed.annotation}`;
+        return `const ${arg.name} = ${value};`;
+      }
+      return `const ${arg.name}: ${arg.type} = ${scalarValue(arg.type, arg.name, false)};`;
     })
     .join("\n");
 
@@ -265,6 +272,7 @@ function buildPythonSnippet(entry: SdkCallEntry): string {
   const models = Array.from(
     new Set(
       args
+        .filter((arg) => arg.location === "body")
         .map((arg) => modelForType(arg.type, true))
         .filter((model): model is string => model !== undefined),
     ),
@@ -273,9 +281,13 @@ function buildPythonSnippet(entry: SdkCallEntry): string {
   const argsSection = args
     .map((arg) => {
       const typed = typedPlaceholder(arg.type, true);
-      const annotation = typed ? typed.annotation : arg.type;
-      const value = typed ? typed.value : scalarValue(arg.type, arg.name, true);
-      return `${arg.name}: ${annotation} = ${value}`;
+      if (typed) {
+        if (arg.location === "body") {
+          return `${arg.name}: ${typed.annotation} = {}`;
+        }
+        return `${arg.name} = "${arg.name}"`;
+      }
+      return `${arg.name}: ${arg.type} = ${scalarValue(arg.type, arg.name, true)}`;
     })
     .join("\n");
 

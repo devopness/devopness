@@ -51,7 +51,7 @@ describe("generateSdkCodeUsages", () => {
     expect(js?.source).toContain("const devopness = new DevopnessApiClient(config);");
     expect(js?.source).toContain("const environmentId: number = 1;");
     expect(js?.source).toContain(
-      "const applicationEnvironmentCreate: SdkModels.ApplicationEnvironmentCreate = {};",
+      "const applicationEnvironmentCreate = {} as SdkModels.ApplicationEnvironmentCreate;",
     );
     expect(js?.source).toContain(
       "const response = await devopness.applications.addEnvironmentApplication(\n" +
@@ -81,6 +81,17 @@ describe("generateSdkCodeUsages", () => {
     expect(python?.source.indexOf("DevopnessClient(config)")).toBeLessThan(
       python?.source.indexOf("environment_id:"),
     );
+  });
+
+  it("keeps enum and required-field placeholders explicit", () => {
+    const samples = generateSdkCodeUsages("getHook");
+    const jsSource = samples?.find((sample) => sample.id === "sdk-js")?.source ?? "";
+    const pythonSource = samples?.find((sample) => sample.id === "sdk-python")?.source ?? "";
+
+    expect(jsSource).toContain('const hookType = "hookType" as SdkModels.HookTypeParam;');
+    expect(jsSource).not.toContain("SdkModels.HookTypeParam = {}");
+    expect(pythonSource).toContain('hook_type = "hook_type"');
+    expect(pythonSource).not.toContain("HookTypeParamPlain = {}");
   });
 
   it("returns no samples for operations not exposed by the SDKs", () => {

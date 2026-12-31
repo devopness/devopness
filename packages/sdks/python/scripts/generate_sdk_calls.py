@@ -226,11 +226,13 @@ def parse_method(block, spec_by_shape, prefix):
             f"No spec operation for generated method {method_name} at {endpoint_shape}"
         )
 
-    path_args = re.findall(r"encode_path_parameter\((\w+)\)", endpoint_match.group(1))
-    path_placeholders = re.findall(r"\{[^}]+\}", spec["path"])
-    path_param_by_arg = {}
-    for arg_name, placeholder in zip(path_args, path_placeholders, strict=True):
-        path_param_by_arg[arg_name] = placeholder.strip("{}")
+    # Map spec path placeholders to generated snake_case argument names. Reading
+    # the spec rather than `encode_path_parameter` calls tolerates both f-string
+    # endpoints and `.format(...)` endpoints produced by OpenAPI Generator.
+    path_param_names = set()
+    for placeholder in re.findall(r"\{[^}]+\}", spec["path"]):
+        snake_name = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", placeholder.strip("{}"))
+        path_param_names.add(snake_name.lower())
 
     query_param_by_arg = {}
     query_match = re.search(r"parse_query_string\(\s*\{([\s\S]*?)\}\s*\)", block)
@@ -254,7 +256,7 @@ def parse_method(block, spec_by_shape, prefix):
         is_optional = default is not None or "Optional[" in annotation or "| None" in annotation
         required = "0" if is_optional else "1"
 
-        if name in path_param_by_arg:
+        if name in path_param_names:
             args.append(f"{name}:path:{required}:{annotation}")
         elif name in query_param_by_arg:
             args.append(f"{name}:query:{required}:{annotation}")

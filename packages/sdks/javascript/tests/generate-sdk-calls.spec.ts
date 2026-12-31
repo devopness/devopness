@@ -51,7 +51,7 @@ describe("SDK_CALLS.txt", () => {
     expect(byOperation.get("acceptTeamInvitation")).toContain(
       "devopness.teamInvitations.acceptTeamInvitation;teamInvitationId:path:1:string, token:query:0:string",
     );
-    expect(byOperation.get("deleteCloudProviderCredential")).toContain(
+    expect(byOperation.get("getCredentialRepository")).toContain(
       "devopness.credentials.repositories.",
     );
   });
