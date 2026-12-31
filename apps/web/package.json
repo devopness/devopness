@@ -100,7 +100,7 @@
     "minimatch": "^11.0.20",
     "msw": "^3.0.13",
     "process": "^0.11.10",
-    "ts-jest": "^29.4.15",
+    "ts-jest": "^29.4.16",
     "typescript": "~7.1.2",
     "typescript6": "npm:typescript@6.0.3",
     "url": "^0.11.4",
