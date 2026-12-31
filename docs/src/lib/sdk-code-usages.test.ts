@@ -166,6 +166,38 @@ describe("generateSdkCodeUsages", () => {
     expect(python).toContain('hook_id: str = "hook-123"');
   });
 
+  it("uses built-in Python generics in triggerHook without typing imports", () => {
+    const samples = generateSdkCodeUsages({
+      path: "/hooks/{hook_id}/trigger",
+      method: "post",
+      operation: {
+        operationId: "triggerHook",
+        parameters: [
+          {
+            in: "path",
+            name: "hook_id",
+            example: "2ab973e1-9528-4d67-aff0-209d74975830",
+            schema: { type: "string" },
+          },
+        ],
+        requestBody: {
+          content: {
+            "application/json": {
+              schema: { type: "object", additionalProperties: true },
+            },
+          },
+        },
+      },
+    });
+    const python = samples.find((sample) => sample.id === "sdk-python")?.source ?? "";
+
+    expect(python).toContain('hook_id: str = "2ab973e1-9528-4d67-aff0-209d74975830"');
+    expect(python).toContain("request_body: dict[str, object] = {}");
+    expect(python).toContain("response = devopness.hooks.trigger_hook(\n");
+    expect(python).not.toContain("Dict[");
+    expect(python).not.toContain("from typing import");
+  });
+
   it("returns no samples for operations not exposed by the SDKs", () => {
     expect(
       generateSdkCodeUsages({

@@ -54,6 +54,15 @@ const BUILTIN_TYPES = new Set([
   "str",
 ]);
 
+/** Capitalized `typing` generics emitted by openapi-generator, mapped to built-ins. */
+const PYTHON_BUILTIN_GENERICS: Record<string, string> = {
+  Dict: "dict",
+  List: "list",
+  Set: "set",
+  Tuple: "tuple",
+  Type: "type",
+};
+
 /** Copy-and-paste template for the JavaScript/TypeScript SDK. */
 const JS_TEMPLATE = `import { DevopnessApiClient, SdkModels, SdkServices } from "@devopness/sdk-js";
 
@@ -365,6 +374,38 @@ function buildJsSnippet(entry: SdkCallEntry, values: ExampleValues): string {
 }
 
 /**
+ * Rewrite generated `typing` annotations into built-in PEP 585 syntax.
+ *
+ * The generated examples do not import `typing`, so capitalized generics such
+ * as `Dict[str,object]` would raise `NameError` when copied and run.
+ *
+ * @param type - Generated type annotation from the Python SDK signature.
+ * @returns Annotation that needs no `typing` imports.
+ */
+function pythonAnnotation(type: string): string {
+  return type
+    .replace(
+      /\b(Dict|List|Set|Tuple|Type)\[/g,
+      (_, name: string) => `${PYTHON_BUILTIN_GENERICS[name]}[`,
+    )
+    .replace(
+      /\[([^[\]]+)\]/g,
+      (_, args: string) =>
+        `[${args
+          .split(",")
+          .map((part) => part.trim())
+          .join(", ")}]`,
+    )
+    .replace(/\bOptional\[([^[\]]+)\]/g, "$1 | None")
+    .replace(/\bUnion\[([^[\]]+)\]/g, (_, union: string) =>
+      union
+        .split(",")
+        .map((part) => part.trim())
+        .join(" | "),
+    );
+}
+
+/**
  * Build the synchronous Python SDK example for one operation.
  *
  * @param entry - Parsed Python SDK call entry.
@@ -385,7 +426,7 @@ function buildPythonSnippet(entry: SdkCallEntry, values: ExampleValues): string 
   const argsSection = args
     .map((arg) => {
       const model = modelForType(arg.type, true);
-      const annotation = model ?? arg.type;
+      const annotation = pythonAnnotation(model ?? arg.type);
       const example = valueForArg(arg, values);
       const value =
         example !== undefined ? formatValue(example, true, "    ") : JSON.stringify(arg.name);
