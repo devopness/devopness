@@ -197,6 +197,53 @@ function normalizeComponentSchemas(document) {
   return document;
 }
 
+const HTTP_METHODS = new Set(["get", "put", "post", "delete", "options", "head", "patch", "trace"]);
+const PARAMETER_REF_PREFIX = "#/components/parameters/";
+
+/** Resolve a local parameter reference to its shared component definition. */
+function resolveParameter(param, document) {
+  if (!param || typeof param.$ref !== "string" || !param.$ref.startsWith(PARAMETER_REF_PREFIX)) {
+    return param;
+  }
+  const components = document.components;
+  const parameters = components && typeof components === "object" ? components.parameters : undefined;
+  const name = decodeURIComponent(param.$ref.slice(PARAMETER_REF_PREFIX.length));
+  return parameters && typeof parameters === "object" ? parameters[name] : undefined;
+}
+
+/**
+ * Copy parameter-level examples onto their inline schema so the docs Schema UI
+ * displays them: it builds parameter cards from `param.schema` alone and ignores
+ * OpenAPI 3.0's `param.example`, including for shared component parameters.
+ */
+function copyParameterExamplesToSchema(document) {
+  const paths = document && typeof document === "object" ? document.paths : undefined;
+  if (!paths || typeof paths !== "object") return document;
+
+  for (const pathItem of Object.values(paths)) {
+    if (!pathItem || typeof pathItem !== "object") continue;
+
+    for (const [method, operation] of Object.entries(pathItem)) {
+      if (!HTTP_METHODS.has(method.toLowerCase()) || !operation || typeof operation !== "object") {
+        continue;
+      }
+      if (!Array.isArray(operation.parameters)) continue;
+
+      for (const parameterRef of operation.parameters) {
+        const param = resolveParameter(parameterRef, document);
+        if (!param || typeof param !== "object" || param.example === undefined) continue;
+        const schema = param.schema;
+        if (!schema || typeof schema !== "object" || Array.isArray(schema) || schema.examples) {
+          continue;
+        }
+        schema.examples = [param.example];
+      }
+    }
+  }
+
+  return document;
+}
+
 /** Preprocess a parsed spec for the docs app. */
 function preprocessDocsSpec(input, inputFilePath = "") {
   const descriptionByPath = new Map();
@@ -204,7 +251,7 @@ function preprocessDocsSpec(input, inputFilePath = "") {
 
   readDescriptionFiles(descriptionsDir, descriptionByPath, descriptionByName);
   const output = inlineDescriptions(input, inputFilePath, descriptionByPath, descriptionByName);
-  return normalizeComponentSchemas(output);
+  return copyParameterExamplesToSchema(normalizeComponentSchemas(output));
 }
 
 function main() {

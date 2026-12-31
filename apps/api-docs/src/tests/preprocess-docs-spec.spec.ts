@@ -105,6 +105,66 @@ describe('preprocessDocsSpec', () => {
     expect(result.properties.label).toEqual({ type: 'string', nullable: true });
   });
 
+  test('copies parameter examples onto inline schemas for the docs Schema UI', () => {
+    const spec = {
+      paths: {
+        '/variables/{resource_type}/{resource_id}': {
+          post: {
+            parameters: [
+              { $ref: '#/components/parameters/authHeader' },
+              {
+                in: 'path',
+                name: 'resource_id',
+                example: 123,
+                schema: { type: 'integer', minimum: 1 },
+              },
+              {
+                in: 'path',
+                name: 'resource_type',
+                example: 'server',
+                schema: { type: 'string', examples: ['application'] },
+              },
+              { in: 'query', name: 'page', schema: { type: 'integer' } },
+            ],
+          },
+        },
+      },
+    };
+
+    const result = preprocessDocsSpec(spec);
+    const params = result.paths['/variables/{resource_type}/{resource_id}'].post.parameters;
+
+    expect(params[0]).toEqual({ $ref: '#/components/parameters/authHeader' });
+    expect(params[1].schema.examples).toEqual([123]);
+    expect(params[2].schema.examples).toEqual(['application']);
+    expect(params[3].schema.examples).toBeUndefined();
+  });
+
+  test('resolves shared component parameter references when copying examples', () => {
+    const spec = {
+      paths: {
+        '/actions': {
+          get: {
+            parameters: [
+              { $ref: '#/components/parameters/pageNumber' },
+              { $ref: '#/components/parameters/pageSize' },
+            ],
+          },
+        },
+      },
+      components: {
+        parameters: {
+          pageNumber: { in: 'query', name: 'page', example: 1, schema: { type: 'integer', minimum: 1 } },
+          pageSize: { in: 'query', name: 'per_page', example: 25, schema: { type: 'integer', maximum: 100 } },
+        },
+      },
+    };
+
+    const result = preprocessDocsSpec(spec);
+    expect(result.components.parameters.pageNumber.schema.examples).toEqual([1]);
+    expect(result.components.parameters.pageSize.schema.examples).toEqual([25]);
+  });
+
   test('inlines exact description references from the descriptions folder', () => {
     const spec = {
       openapi: '3.0.0',
