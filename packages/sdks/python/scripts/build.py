@@ -5,11 +5,15 @@
 
 import os
 import shutil
+import sys
 from glob import glob
 
 import openapi_generator_cli
 
 SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))
+
+sys.path.insert(0, SCRIPT_DIR)
+from generate_sdk_calls import main as generate_sdk_calls  # noqa: E402
 
 SDK_ROOT_DIR = os.path.join(SCRIPT_DIR, "..")
 GENERATED_DIR = os.path.join(SDK_ROOT_DIR, "src", "devopness", "generated")
@@ -113,3 +117,4 @@ if __name__ == "__main__":
     run_openapi_generator()
     export_sdk_models()
     remove_openapi_generator_cache()
+    generate_sdk_calls()
