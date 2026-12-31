@@ -12,7 +12,9 @@ export interface SdkCallEntry {
 }
 
 /** A static, copy-and-paste SDK code example shown in the API reference. */
-export type SdkCodeSample = Pick<InlineCodeUsageGenerator, "id" | "lang" | "label" | "source">;
+export type SdkCodeSample = Pick<InlineCodeUsageGenerator, "id" | "lang" | "label"> & {
+  source: string;
+};
 
 /** Placeholder for the personal access token used inline in client config. */
 const PAT_PLACEHOLDER = "{YOUR_DEVOPNESS_PAT_HERE}";
@@ -38,9 +40,7 @@ const BUILTIN_TYPES = new Set([
 /** Copy-and-paste template for the JavaScript/TypeScript SDK. */
 const JS_TEMPLATE = `import { DevopnessApiClient, SdkModels, SdkServices } from "@devopness/sdk-js";
 
-const config: SdkServices.ConfigurationOptions = {
-  apiToken: "${PAT_PLACEHOLDER}",
-};
+const config: SdkServices.ConfigurationOptions = { apiToken: "${PAT_PLACEHOLDER}" };
 const devopness = new DevopnessApiClient(config);
 
 [ARGS]

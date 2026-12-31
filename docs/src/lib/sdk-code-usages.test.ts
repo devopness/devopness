@@ -42,12 +42,12 @@ describe("generateSdkCodeUsages", () => {
     expect(new Set(samples?.map((sample) => sample.id)).size).toBe(2);
 
     const [js, python] = samples ?? [];
-    const jsSource = String(js?.source ?? "");
-    const pythonSource = String(python?.source ?? "");
     expect(js?.source).toContain(
       'import { DevopnessApiClient, SdkModels, SdkServices } from "@devopness/sdk-js";',
     );
-    expect(js?.source).toContain('apiToken: "{YOUR_DEVOPNESS_PAT_HERE}"');
+    expect(js?.source).toContain(
+      'const config: SdkServices.ConfigurationOptions = { apiToken: "{YOUR_DEVOPNESS_PAT_HERE}" };',
+    );
     expect(js?.source).toContain("const devopness = new DevopnessApiClient(config);");
     expect(js?.source).toContain("const environmentId: number = 1;");
     expect(js?.source).toContain(
@@ -59,8 +59,8 @@ describe("generateSdkCodeUsages", () => {
         "  applicationEnvironmentCreate,\n" +
         ");",
     );
-    expect(jsSource.indexOf("new DevopnessApiClient")).toBeLessThan(
-      jsSource.indexOf("const environmentId"),
+    expect(js?.source.indexOf("new DevopnessApiClient")).toBeLessThan(
+      js?.source.indexOf("const environmentId"),
     );
 
     expect(python?.source).toContain(
@@ -78,8 +78,8 @@ describe("generateSdkCodeUsages", () => {
         "    application_environment_create,\n" +
         ")",
     );
-    expect(pythonSource.indexOf("DevopnessClient(config)")).toBeLessThan(
-      pythonSource.indexOf("environment_id:"),
+    expect(python?.source.indexOf("DevopnessClient(config)")).toBeLessThan(
+      python?.source.indexOf("environment_id:"),
     );
   });
 
