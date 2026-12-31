@@ -92,7 +92,9 @@ jobs:
           if git diff --quiet -- packages/sdks/javascript && [ -z "$(git status --porcelain --untracked-files=all -- packages/sdks/javascript)" ]; then
             exit 0
           fi
-          echo "Generated SDK JavaScript output differs from the committed files."
+          echo "Generated SDK JavaScript output differs from the committed files:"
+          git status --short --untracked-files=all -- packages/sdks/javascript
+          git diff --stat -- packages/sdks/javascript
           echo "Fork pull requests cannot auto-commit. Regenerate locally and push the result."
           exit 1
 

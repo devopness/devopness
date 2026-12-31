@@ -15588,19 +15588,22 @@
             "nullable": true
           },
           "action_data": {
-            "$ref": "#/components/schemas/ActionData"
+            "$ref": "#/components/schemas/ActionData",
+            "nullable": true
           },
           "triggered_from": {
             "$ref": "#/components/schemas/ActionTriggeredFrom"
           },
           "parent": {
-            "$ref": "#/components/schemas/RelatedAction"
+            "$ref": "#/components/schemas/RelatedAction",
+            "nullable": true
           },
           "children": {
             "$ref": "#/components/schemas/RelatedActionList"
           },
           "triggered_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "resource": {
             "$ref": "#/components/schemas/ActionResource"
@@ -15609,13 +15612,16 @@
             "$ref": "#/components/schemas/ActionSummary"
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "targets": {
             "$ref": "#/components/schemas/ActionTargetList"
@@ -15671,17 +15677,19 @@
           "completed_at",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Action"
       },
       "ActionData": {
         "description": "Data related to action resource.",
-        "nullable": true,
         "type": "object",
         "oneOf": [
           {
-            "$ref": "#/components/schemas/ActionDeploymentData"
+            "$ref": "#/components/schemas/ActionDeploymentData",
+            "nullable": true
           }
-        ]
+        ],
+        "title": "ActionData"
       },
       "ActionDeploymentCommit": {
         "type": "object",
@@ -15744,7 +15752,8 @@
           "url",
           "clone_url",
           "download_url"
-        ]
+        ],
+        "title": "ActionDeploymentCommit"
       },
       "ActionDeploymentContent": {
         "type": "object",
@@ -15783,11 +15792,11 @@
           "repository",
           "provider_name",
           "pipeline_id"
-        ]
+        ],
+        "title": "ActionDeploymentContent"
       },
       "ActionDeploymentData": {
         "type": "object",
-        "nullable": true,
         "properties": {
           "release_name": {
             "type": "string",
@@ -15805,25 +15814,31 @@
           "release_name",
           "commit",
           "deployment"
-        ]
+        ],
+        "title": "ActionDeploymentData"
       },
       "ActionHookRequest": {
         "type": "object",
         "description": "The incoming and outgoing hook request linked to this action",
         "properties": {
           "incoming": {
-            "$ref": "#/components/schemas/HookRequestRelation"
+            "$ref": "#/components/schemas/HookRequestRelation",
+            "nullable": true
           },
           "outgoing": {
-            "$ref": "#/components/schemas/HookRequestRelation"
+            "$ref": "#/components/schemas/HookRequestRelation",
+            "nullable": true
           }
-        }
+        },
+        "title": "ActionHookRequest"
       },
       "ActionList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ActionRelation"
-        }
+          "$ref": "#/components/schemas/ActionRelation",
+          "nullable": true
+        },
+        "title": "ActionList"
       },
       "ActionPipelineCreate": {
         "type": "object",
@@ -15844,7 +15859,8 @@
             "example": "main",
             "type": "string"
           }
-        }
+        },
+        "title": "ActionPipelineCreate"
       },
       "ActionRelation": {
         "type": "object",
@@ -15890,7 +15906,8 @@
             "nullable": true
           },
           "action_data": {
-            "$ref": "#/components/schemas/ActionData"
+            "$ref": "#/components/schemas/ActionData",
+            "nullable": true
           },
           "triggered_from": {
             "$ref": "#/components/schemas/ActionTriggeredFrom"
@@ -15899,13 +15916,16 @@
             "$ref": "#/components/schemas/ActionResource"
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "summary": {
             "$ref": "#/components/schemas/ActionSummary"
@@ -15956,11 +15976,10 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "ActionRelation"
       },
       "ActionRelationShallow": {
         "type": "object",
-        "nullable": true,
         "properties": {
           "id": {
             "type": "integer",
@@ -15997,7 +16016,8 @@
             "example": "https://devopness.com/actions/567819876"
           },
           "action_data": {
-            "$ref": "#/components/schemas/ActionData"
+            "$ref": "#/components/schemas/ActionData",
+            "nullable": true
           },
           "triggered_from": {
             "$ref": "#/components/schemas/ActionTriggeredFrom"
@@ -16044,7 +16064,8 @@
           "completed_at",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "ActionRelationShallow"
       },
       "ActionResource": {
         "type": "object",
@@ -16112,7 +16133,8 @@
           "id",
           "type",
           "type_human_readable"
-        ]
+        ],
+        "title": "ActionResource"
       },
       "ActionRetryResponse": {
         "type": "object",
@@ -16170,19 +16192,22 @@
             "nullable": true
           },
           "action_data": {
-            "$ref": "#/components/schemas/ActionData"
+            "$ref": "#/components/schemas/ActionData",
+            "nullable": true
           },
           "triggered_from": {
             "$ref": "#/components/schemas/ActionTriggeredFrom"
           },
           "parent": {
-            "$ref": "#/components/schemas/RelatedAction"
+            "$ref": "#/components/schemas/RelatedAction",
+            "nullable": true
           },
           "children": {
             "$ref": "#/components/schemas/RelatedActionList"
           },
           "triggered_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "resource": {
             "$ref": "#/components/schemas/ActionResource"
@@ -16191,13 +16216,16 @@
             "$ref": "#/components/schemas/ActionSummary"
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "targets": {
             "$ref": "#/components/schemas/ActionTargetList"
@@ -16253,7 +16281,8 @@
           "completed_at",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "ActionRetryResponse"
       },
       "ActionStatus": {
         "type": "string",
@@ -16267,7 +16296,8 @@
           "completed",
           "failed"
         ],
-        "example": "in-progress"
+        "example": "in-progress",
+        "title": "ActionStatus"
       },
       "ActionStatusReasonCode": {
         "type": "string",
@@ -16283,11 +16313,11 @@
           "SKIPPED",
           "WAITING_CONCURRENCY_PIPELINE",
           "WAITING_CONCURRENCY_TARGET"
-        ]
+        ],
+        "title": "ActionStatusReasonCode"
       },
       "ActionStep": {
         "type": "object",
-        "nullable": true,
         "description": "Action step executed on server",
         "properties": {
           "id": {
@@ -16372,14 +16402,17 @@
           "name",
           "order",
           "status"
-        ]
+        ],
+        "title": "ActionStep"
       },
       "ActionStepList": {
         "description": "The list of action steps",
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ActionStep"
-        }
+          "$ref": "#/components/schemas/ActionStep",
+          "nullable": true
+        },
+        "title": "ActionStepList"
       },
       "ActionSummary": {
         "type": "object",
@@ -16390,7 +16423,8 @@
         },
         "required": [
           "targets"
-        ]
+        ],
+        "title": "ActionSummary"
       },
       "ActionSummaryTarget": {
         "type": "object",
@@ -16427,7 +16461,8 @@
           "in_progress",
           "completed",
           "failed"
-        ]
+        ],
+        "title": "ActionSummaryTarget"
       },
       "ActionTarget": {
         "type": "object",
@@ -16478,13 +16513,15 @@
             "example": 5
           },
           "current_step": {
-            "$ref": "#/components/schemas/ActionStep"
+            "$ref": "#/components/schemas/ActionStep",
+            "nullable": true
           },
           "steps": {
             "$ref": "#/components/schemas/ActionStepList"
           },
           "resource_data": {
-            "$ref": "#/components/schemas/ActionTargetData"
+            "$ref": "#/components/schemas/ActionTargetData",
+            "nullable": true
           },
           "started_at": {
             "type": "string",
@@ -16524,11 +16561,11 @@
           "resource_data",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "ActionTarget"
       },
       "ActionTargetCredentialData": {
         "type": "object",
-        "nullable": true,
         "properties": {
           "id": {
             "description": "The unique id of the credential",
@@ -16564,33 +16601,37 @@
           "provider_code",
           "provider_name",
           "provider_name_human_readable"
-        ]
+        ],
+        "title": "ActionTargetCredentialData"
       },
       "ActionTargetData": {
         "type": "object",
-        "nullable": true,
         "oneOf": [
           {
-            "$ref": "#/components/schemas/ActionTargetCredentialData"
+            "$ref": "#/components/schemas/ActionTargetCredentialData",
+            "nullable": true
           },
           {
-            "$ref": "#/components/schemas/ActionTargetNetworkData"
+            "$ref": "#/components/schemas/ActionTargetNetworkData",
+            "nullable": true
           },
           {
-            "$ref": "#/components/schemas/ActionTargetServerData"
+            "$ref": "#/components/schemas/ActionTargetServerData",
+            "nullable": true
           }
-        ]
+        ],
+        "title": "ActionTargetData"
       },
       "ActionTargetList": {
         "type": "array",
         "description": "List of actions dispatched to cloud resource targets",
         "items": {
           "$ref": "#/components/schemas/ActionTarget"
-        }
+        },
+        "title": "ActionTargetList"
       },
       "ActionTargetLogStep": {
         "type": "object",
-        "nullable": true,
         "properties": {
           "order": {
             "type": "integer",
@@ -16622,11 +16663,11 @@
           "started_at",
           "completed_at",
           "output"
-        ]
+        ],
+        "title": "ActionTargetLogStep"
       },
       "ActionTargetNetworkData": {
         "type": "object",
-        "nullable": true,
         "properties": {
           "id": {
             "description": "The unique id of the network",
@@ -16656,11 +16697,11 @@
           "id",
           "name",
           "provision_input"
-        ]
+        ],
+        "title": "ActionTargetNetworkData"
       },
       "ActionTargetServerData": {
         "type": "object",
-        "nullable": true,
         "properties": {
           "id": {
             "description": "The unique id of the server",
@@ -16694,7 +16735,8 @@
             "example": 22
           },
           "os_version_code": {
-            "$ref": "#/components/schemas/CloudOsVersionCode"
+            "$ref": "#/components/schemas/CloudOsVersionCode",
+            "nullable": true
           },
           "provision_input": {
             "$ref": "#/components/schemas/ServerProvisionInput"
@@ -16709,7 +16751,8 @@
           "ssh_port",
           "os_version_code",
           "provision_input"
-        ]
+        ],
+        "title": "ActionTargetServerData"
       },
       "ActionTriggerType": {
         "type": "string",
@@ -16718,7 +16761,8 @@
         "enum": [
           "hook",
           "manual"
-        ]
+        ],
+        "title": "ActionTriggerType"
       },
       "ActionTriggeredFrom": {
         "type": "object",
@@ -16776,7 +16820,8 @@
           "user_id",
           "hook_id",
           "hook_request_id"
-        ]
+        ],
+        "title": "ActionTriggeredFrom"
       },
       "ActionType": {
         "type": "string",
@@ -16795,7 +16840,8 @@
           "start",
           "stop"
         ],
-        "example": "deploy"
+        "example": "deploy",
+        "title": "ActionType"
       },
       "ApiError": {
         "type": "object",
@@ -16832,7 +16878,8 @@
         },
         "required": [
           "message"
-        ]
+        ],
+        "title": "ApiError"
       },
       "ApiToken": {
         "type": "object",
@@ -16860,10 +16907,12 @@
             "$ref": "#/components/schemas/ApiTokenStatus"
           },
           "role": {
-            "$ref": "#/components/schemas/RoleRelation"
+            "$ref": "#/components/schemas/RoleRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "last_used_at": {
             "description": "Last time the Token was used",
@@ -16906,13 +16955,16 @@
           "revoked_at",
           "updated_at",
           "created_at"
-        ]
+        ],
+        "title": "ApiToken"
       },
       "ApiTokenList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ApiTokenRelation"
-        }
+          "$ref": "#/components/schemas/ApiTokenRelation",
+          "nullable": true
+        },
+        "title": "ApiTokenList"
       },
       "ApiTokenProjectCreate": {
         "type": "object",
@@ -16937,7 +16989,8 @@
           "name",
           "role_id",
           "expires_at"
-        ]
+        ],
+        "title": "ApiTokenProjectCreate"
       },
       "ApiTokenProjectRotate": {
         "type": "object",
@@ -16956,7 +17009,8 @@
         "required": [
           "id",
           "expires_at"
-        ]
+        ],
+        "title": "ApiTokenProjectRotate"
       },
       "ApiTokenRelation": {
         "type": "object",
@@ -16978,7 +17032,8 @@
             "$ref": "#/components/schemas/ApiTokenStatus"
           },
           "role": {
-            "$ref": "#/components/schemas/RoleRelation"
+            "$ref": "#/components/schemas/RoleRelation",
+            "nullable": true
           },
           "last_used_at": {
             "description": "Last time the Token was used",
@@ -17020,7 +17075,7 @@
           "updated_at",
           "created_at"
         ],
-        "nullable": true
+        "title": "ApiTokenRelation"
       },
       "ApiTokenRotateResponse": {
         "type": "object",
@@ -17048,10 +17103,12 @@
             "$ref": "#/components/schemas/ApiTokenStatus"
           },
           "role": {
-            "$ref": "#/components/schemas/RoleRelation"
+            "$ref": "#/components/schemas/RoleRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "last_used_at": {
             "description": "Last time the Token was used",
@@ -17094,7 +17151,8 @@
           "revoked_at",
           "updated_at",
           "created_at"
-        ]
+        ],
+        "title": "ApiTokenRotateResponse"
       },
       "ApiTokenStatus": {
         "type": "string",
@@ -17104,7 +17162,8 @@
           "expired",
           "revoked"
         ],
-        "example": "active"
+        "example": "active",
+        "title": "ApiTokenStatus"
       },
       "ApiTokenType": {
         "type": "string",
@@ -17113,7 +17172,8 @@
           "personal_access_token",
           "project_api_token"
         ],
-        "example": "personal_access_token"
+        "example": "personal_access_token",
+        "title": "ApiTokenType"
       },
       "ApiTokenTypePrefix": {
         "type": "string",
@@ -17122,7 +17182,8 @@
           "devopness_pat",
           "devopness_proj"
         ],
-        "example": "devopness_pat"
+        "example": "devopness_pat",
+        "title": "ApiTokenTypePrefix"
       },
       "Application": {
         "type": "object",
@@ -17220,19 +17281,22 @@
             "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "last_deployments": {
             "$ref": "#/components/schemas/ApplicationLastDeployments"
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "servers": {
             "$ref": "#/components/schemas/ServerList"
           },
           "credential": {
-            "$ref": "#/components/schemas/CredentialRelation"
+            "$ref": "#/components/schemas/CredentialRelation",
+            "nullable": true
           },
           "services": {
             "$ref": "#/components/schemas/ServiceList"
@@ -17287,7 +17351,8 @@
           "daemons",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Application"
       },
       "ApplicationApplyTemplateResponse": {
         "type": "object",
@@ -17385,19 +17450,22 @@
             "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "last_deployments": {
             "$ref": "#/components/schemas/ApplicationLastDeployments"
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "servers": {
             "$ref": "#/components/schemas/ServerList"
           },
           "credential": {
-            "$ref": "#/components/schemas/CredentialRelation"
+            "$ref": "#/components/schemas/CredentialRelation",
+            "nullable": true
           },
           "services": {
             "$ref": "#/components/schemas/ServiceList"
@@ -17452,7 +17520,8 @@
           "daemons",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "ApplicationApplyTemplateResponse"
       },
       "ApplicationEnvironmentApplyTemplate": {
         "type": "object",
@@ -17478,7 +17547,8 @@
         },
         "required": [
           "template_inputs"
-        ]
+        ],
+        "title": "ApplicationEnvironmentApplyTemplate"
       },
       "ApplicationEnvironmentCreate": {
         "type": "object",
@@ -17550,7 +17620,8 @@
           "repository",
           "credential_id",
           "default_branch"
-        ]
+        ],
+        "title": "ApplicationEnvironmentCreate"
       },
       "ApplicationLastDeployments": {
         "description": "Latest deployment created to application and the more recent completed deployment",
@@ -17566,13 +17637,16 @@
             "nullable": true,
             "description": "The most recent application deployment, that was successfully completed"
           }
-        }
+        },
+        "title": "ApplicationLastDeployments"
       },
       "ApplicationList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ApplicationRelation"
-        }
+          "$ref": "#/components/schemas/ApplicationRelation",
+          "nullable": true
+        },
+        "title": "ApplicationList"
       },
       "ApplicationOptions": {
         "type": "object",
@@ -17595,11 +17669,11 @@
           "language_runtimes",
           "script_runners",
           "templates"
-        ]
+        ],
+        "title": "ApplicationOptions"
       },
       "ApplicationPipeline": {
         "type": "object",
-        "nullable": true,
         "properties": {
           "id": {
             "type": "integer",
@@ -17615,7 +17689,8 @@
         "required": [
           "id",
           "name"
-        ]
+        ],
+        "title": "ApplicationPipeline"
       },
       "ApplicationRelation": {
         "type": "object",
@@ -17750,7 +17825,7 @@
           "install_dependencies_command",
           "build_command"
         ],
-        "nullable": true
+        "title": "ApplicationRelation"
       },
       "ApplicationUpdate": {
         "type": "object",
@@ -17823,13 +17898,16 @@
           "framework",
           "programming_language",
           "default_branch"
-        ]
+        ],
+        "title": "ApplicationUpdate"
       },
       "ArchivedEnvironmentList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ArchivedEnvironmentRelation"
-        }
+          "$ref": "#/components/schemas/ArchivedEnvironmentRelation",
+          "nullable": true
+        },
+        "title": "ArchivedEnvironmentList"
       },
       "ArchivedEnvironmentRelation": {
         "type": "object",
@@ -17883,7 +17961,8 @@
             "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           }
         },
         "required": [
@@ -17897,7 +17976,7 @@
           "archived_at",
           "project"
         ],
-        "nullable": true
+        "title": "ArchivedEnvironmentRelation"
       },
       "BillingPlan": {
         "type": "object",
@@ -17928,20 +18007,24 @@
             "description": "The billing period of the billing plan",
             "example": "1 monthly"
           }
-        }
+        },
+        "title": "BillingPlan"
       },
       "BillingPlanList": {
         "type": "array",
         "description": "The list of plans available for billing",
         "items": {
           "$ref": "#/components/schemas/BillingPlan"
-        }
+        },
+        "title": "BillingPlanList"
       },
       "BillingPlansOptionsList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/BillingPlansOptionsRelation"
-        }
+          "$ref": "#/components/schemas/BillingPlansOptionsRelation",
+          "nullable": true
+        },
+        "title": "BillingPlansOptionsList"
       },
       "BillingPlansOptionsRelation": {
         "type": "object",
@@ -17966,7 +18049,7 @@
           "hint",
           "plans"
         ],
-        "nullable": true
+        "title": "BillingPlansOptionsRelation"
       },
       "BlueprintService": {
         "type": "object",
@@ -17991,20 +18074,24 @@
         "required": [
           "type",
           "version"
-        ]
+        ],
+        "title": "BlueprintService"
       },
       "BlueprintServiceList": {
         "type": "array",
         "description": "The service names and their respective versions for a blueprint.",
         "items": {
           "$ref": "#/components/schemas/BlueprintService"
-        }
+        },
+        "title": "BlueprintServiceList"
       },
       "CloudInstanceList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/CloudInstanceRelation"
-        }
+          "$ref": "#/components/schemas/CloudInstanceRelation",
+          "nullable": true
+        },
+        "title": "CloudInstanceList"
       },
       "CloudInstanceRelation": {
         "type": "object",
@@ -18073,11 +18160,10 @@
           "vcpus",
           "memory"
         ],
-        "nullable": true
+        "title": "CloudInstanceRelation"
       },
       "CloudOsVersionCode": {
         "type": "string",
-        "nullable": true,
         "description": "The Operating System distribution and version used in the server/virtual machine instance",
         "example": "ubuntu_26_04",
         "enum": [
@@ -18087,7 +18173,8 @@
           "ubuntu_22_04",
           "ubuntu_24_04",
           "ubuntu_26_04"
-        ]
+        ],
+        "title": "CloudOsVersionCode"
       },
       "CloudProvider": {
         "type": "object",
@@ -18121,7 +18208,8 @@
           "code",
           "name",
           "logo_url"
-        ]
+        ],
+        "title": "CloudProvider"
       },
       "CloudProviderCode": {
         "type": "string",
@@ -18133,7 +18221,8 @@
           "gcp",
           "hetzner"
         ],
-        "example": "aws"
+        "example": "aws",
+        "title": "CloudProviderCode"
       },
       "CloudProviderInputSettings": {
         "type": "object",
@@ -18180,14 +18269,16 @@
           "default_value",
           "sensitive",
           "validation"
-        ]
+        ],
+        "title": "CloudProviderInputSettings"
       },
       "CloudProviderInputSettingsList": {
         "type": "array",
         "description": "Settings of the cloud provider credential",
         "items": {
           "$ref": "#/components/schemas/CloudProviderInputSettings"
-        }
+        },
+        "title": "CloudProviderInputSettingsList"
       },
       "CloudProviderPropertyType": {
         "type": "string",
@@ -18196,7 +18287,8 @@
           "text",
           "integer",
           "boolean"
-        ]
+        ],
+        "title": "CloudProviderPropertyType"
       },
       "CloudProviderPropertyValidation": {
         "type": "object",
@@ -18233,7 +18325,8 @@
           "min",
           "max",
           "allowed_values"
-        ]
+        ],
+        "title": "CloudProviderPropertyValidation"
       },
       "CloudProviderRelation": {
         "type": "object",
@@ -18262,7 +18355,8 @@
           "name",
           "hint",
           "logo_url"
-        ]
+        ],
+        "title": "CloudProviderRelation"
       },
       "CloudProviderService": {
         "type": "object",
@@ -18288,7 +18382,8 @@
         "required": [
           "code",
           "name"
-        ]
+        ],
+        "title": "CloudProviderService"
       },
       "CloudProviderServiceCode": {
         "type": "string",
@@ -18301,13 +18396,15 @@
           "hetzner-hcloud",
           "self-hosted-custom"
         ],
-        "example": "aws-ec2"
+        "example": "aws-ec2",
+        "title": "CloudProviderServiceCode"
       },
       "CloudProviderServiceList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/CloudProviderService"
-        }
+        },
+        "title": "CloudProviderServiceList"
       },
       "CloudProviderServiceRegion": {
         "type": "object",
@@ -18334,13 +18431,15 @@
           "name",
           "hint",
           "zones"
-        ]
+        ],
+        "title": "CloudProviderServiceRegion"
       },
       "CloudProviderServiceRegionList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/CloudProviderServiceRegion"
-        }
+        },
+        "title": "CloudProviderServiceRegionList"
       },
       "CloudProviderServiceRegionZones": {
         "type": "array",
@@ -18352,7 +18451,8 @@
           "us-east-1a",
           "us-east-1b",
           "us-east-1c"
-        ]
+        ],
+        "title": "CloudProviderServiceRegionZones"
       },
       "CloudProviderServiceResourceType": {
         "type": "object",
@@ -18391,13 +18491,15 @@
           "devopness_resource_type",
           "scope",
           "input_settings"
-        ]
+        ],
+        "title": "CloudProviderServiceResourceType"
       },
       "CloudProviderServiceResourceTypeList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/CloudProviderServiceResourceType"
-        }
+        },
+        "title": "CloudProviderServiceResourceTypeList"
       },
       "CloudProviderServiceResourceTypeScope": {
         "type": "string",
@@ -18407,7 +18509,8 @@
           "region",
           "zone"
         ],
-        "example": "region"
+        "example": "region",
+        "title": "CloudProviderServiceResourceTypeScope"
       },
       "CloudProviderSettings": {
         "type": "object",
@@ -18423,7 +18526,8 @@
         "required": [
           "input_settings",
           "cloud_services"
-        ]
+        ],
+        "title": "CloudProviderSettings"
       },
       "CloudProviderSettingsList": {
         "type": "object",
@@ -18432,7 +18536,8 @@
           "credential": {
             "$ref": "#/components/schemas/CloudProviderInputSettingsList"
           }
-        }
+        },
+        "title": "CloudProviderSettingsList"
       },
       "CloudResourceInstanceSpec": {
         "type": "object",
@@ -18452,7 +18557,8 @@
         "required": [
           "memory",
           "vcpus"
-        ]
+        ],
+        "title": "CloudResourceInstanceSpec"
       },
       "CloudResourceType": {
         "type": "string",
@@ -18462,13 +18568,15 @@
           "network",
           "server",
           "subnet"
-        ]
+        ],
+        "title": "CloudResourceType"
       },
       "CloudResourceTypeList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/CloudResourceType"
-        }
+        },
+        "title": "CloudResourceTypeList"
       },
       "CloudServiceSettingsAwsEc2": {
         "type": "object",
@@ -18498,7 +18606,8 @@
             "example": 32
           },
           "os_version_code": {
-            "$ref": "#/components/schemas/CloudOsVersionCode"
+            "$ref": "#/components/schemas/CloudOsVersionCode",
+            "nullable": true
           }
         },
         "required": [
@@ -18506,7 +18615,8 @@
           "instance_type",
           "storage_size",
           "os_version_code"
-        ]
+        ],
+        "title": "CloudServiceSettingsAwsEc2"
       },
       "CloudServiceSettingsAzureRm": {
         "type": "object",
@@ -18536,7 +18646,8 @@
             "example": 30
           },
           "os_version_code": {
-            "$ref": "#/components/schemas/CloudOsVersionCode"
+            "$ref": "#/components/schemas/CloudOsVersionCode",
+            "nullable": true
           }
         },
         "required": [
@@ -18544,7 +18655,8 @@
           "instance_type",
           "storage_size",
           "os_version_code"
-        ]
+        ],
+        "title": "CloudServiceSettingsAzureRm"
       },
       "CloudServiceSettingsDigitalOceanDroplet": {
         "type": "object",
@@ -18569,14 +18681,16 @@
             "nullable": true
           },
           "os_version_code": {
-            "$ref": "#/components/schemas/CloudOsVersionCode"
+            "$ref": "#/components/schemas/CloudOsVersionCode",
+            "nullable": true
           }
         },
         "required": [
           "instance_type",
           "region",
           "os_version_code"
-        ]
+        ],
+        "title": "CloudServiceSettingsDigitalOceanDroplet"
       },
       "CloudServiceSettingsGcpGce": {
         "type": "object",
@@ -18601,14 +18715,16 @@
             "nullable": true
           },
           "os_version_code": {
-            "$ref": "#/components/schemas/CloudOsVersionCode"
+            "$ref": "#/components/schemas/CloudOsVersionCode",
+            "nullable": true
           }
         },
         "required": [
           "instance_type",
           "region",
           "os_version_code"
-        ]
+        ],
+        "title": "CloudServiceSettingsGcpGce"
       },
       "CloudServiceSettingsHetznerHcloud": {
         "type": "object",
@@ -18638,7 +18754,8 @@
             "example": 30
           },
           "os_version_code": {
-            "$ref": "#/components/schemas/CloudOsVersionCode"
+            "$ref": "#/components/schemas/CloudOsVersionCode",
+            "nullable": true
           }
         },
         "required": [
@@ -18646,13 +18763,15 @@
           "instance_type",
           "storage_size",
           "os_version_code"
-        ]
+        ],
+        "title": "CloudServiceSettingsHetznerHcloud"
       },
       "CloudServiceSettingsSelfHostedCustom": {
         "type": "object",
         "properties": {
           "os_version_code": {
-            "$ref": "#/components/schemas/CloudOsVersionCode"
+            "$ref": "#/components/schemas/CloudOsVersionCode",
+            "nullable": true
           },
           "instance_spec": {
             "$ref": "#/components/schemas/CloudResourceInstanceSpec",
@@ -18661,7 +18780,8 @@
         },
         "required": [
           "os_version_code"
-        ]
+        ],
+        "title": "CloudServiceSettingsSelfHostedCustom"
       },
       "Commit": {
         "type": "object",
@@ -18715,7 +18835,8 @@
           "url",
           "author_email",
           "author_name"
-        ]
+        ],
+        "title": "Commit"
       },
       "Credential": {
         "type": "object",
@@ -18759,13 +18880,16 @@
             "type": "boolean"
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelationShallow"
+            "$ref": "#/components/schemas/ActionRelationShallow",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -18790,7 +18914,8 @@
           "created_by_user",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Credential"
       },
       "CredentialAws": {
         "type": "object",
@@ -18809,7 +18934,8 @@
         "required": [
           "access_key_id",
           "secret_access_key"
-        ]
+        ],
+        "title": "CredentialAws"
       },
       "CredentialAzure": {
         "type": "object",
@@ -18840,7 +18966,8 @@
           "subscription_id",
           "client_id",
           "client_secret"
-        ]
+        ],
+        "title": "CredentialAzure"
       },
       "CredentialDigitalOcean": {
         "type": "object",
@@ -18853,7 +18980,8 @@
         },
         "required": [
           "api_token"
-        ]
+        ],
+        "title": "CredentialDigitalOcean"
       },
       "CredentialGoogleCloud": {
         "type": "object",
@@ -18866,7 +18994,8 @@
         },
         "required": [
           "service_account_key"
-        ]
+        ],
+        "title": "CredentialGoogleCloud"
       },
       "CredentialHetzner": {
         "type": "object",
@@ -18879,7 +19008,8 @@
         },
         "required": [
           "api_token"
-        ]
+        ],
+        "title": "CredentialHetzner"
       },
       "CredentialInputSettings": {
         "type": "object",
@@ -18910,13 +19040,16 @@
         },
         "required": [
           "credential"
-        ]
+        ],
+        "title": "CredentialInputSettings"
       },
       "CredentialList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/CredentialRelation"
-        }
+          "$ref": "#/components/schemas/CredentialRelation",
+          "nullable": true
+        },
+        "title": "CredentialList"
       },
       "CredentialOptions": {
         "type": "object",
@@ -18931,7 +19064,8 @@
         "required": [
           "provider_types",
           "supported_providers"
-        ]
+        ],
+        "title": "CredentialOptions"
       },
       "CredentialOrganizationCreate": {
         "type": "object",
@@ -18962,7 +19096,8 @@
           "provider_type",
           "active",
           "settings"
-        ]
+        ],
+        "title": "CredentialOrganizationCreate"
       },
       "CredentialProvider": {
         "type": "object",
@@ -19002,14 +19137,16 @@
           "hint",
           "type",
           "type_human_readable"
-        ]
+        ],
+        "title": "CredentialProvider"
       },
       "CredentialProviderList": {
         "type": "array",
         "description": "The list of supported credential providers",
         "items": {
           "$ref": "#/components/schemas/CredentialProvider"
-        }
+        },
+        "title": "CredentialProviderList"
       },
       "CredentialProviderType": {
         "type": "object",
@@ -19033,14 +19170,16 @@
         "required": [
           "type",
           "type_human_readable"
-        ]
+        ],
+        "title": "CredentialProviderType"
       },
       "CredentialProviderTypeList": {
         "type": "array",
         "description": "The list of credential provider types",
         "items": {
           "$ref": "#/components/schemas/CredentialProviderType"
-        }
+        },
+        "title": "CredentialProviderTypeList"
       },
       "CredentialRelation": {
         "type": "object",
@@ -19082,10 +19221,12 @@
             "type": "boolean"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelationShallow"
+            "$ref": "#/components/schemas/ActionRelationShallow",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -19109,7 +19250,7 @@
           "active",
           "created_by_user"
         ],
-        "nullable": true
+        "title": "CredentialRelation"
       },
       "CredentialSetting": {
         "type": "object",
@@ -19130,7 +19271,8 @@
           "provider",
           "organization_id",
           "settings"
-        ]
+        ],
+        "title": "CredentialSetting"
       },
       "CredentialSourceProvider": {
         "type": "object",
@@ -19156,7 +19298,8 @@
         },
         "required": [
           "auth_type"
-        ]
+        ],
+        "title": "CredentialSourceProvider"
       },
       "CredentialUpdate": {
         "type": "object",
@@ -19178,7 +19321,8 @@
         "required": [
           "id",
           "name"
-        ]
+        ],
+        "title": "CredentialUpdate"
       },
       "Credits": {
         "type": "object",
@@ -19199,7 +19343,8 @@
             "description": "Total credits available to use to perform actions",
             "example": 150
           }
-        }
+        },
+        "title": "Credits"
       },
       "CronJob": {
         "type": "object",
@@ -19238,19 +19383,24 @@
             "type": "boolean"
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelation"
+            "$ref": "#/components/schemas/ActionRelation",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "application": {
-            "$ref": "#/components/schemas/ApplicationRelation"
+            "$ref": "#/components/schemas/ApplicationRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "servers": {
             "$ref": "#/components/schemas/ServerList"
@@ -19282,7 +19432,8 @@
           "servers",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "CronJob"
       },
       "CronJobDeploy": {
         "type": "object",
@@ -19290,7 +19441,8 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "CronJobDeploy"
       },
       "CronJobEnvironmentCreate": {
         "type": "object",
@@ -19329,13 +19481,16 @@
           "command",
           "pattern",
           "run_as_user"
-        ]
+        ],
+        "title": "CronJobEnvironmentCreate"
       },
       "CronJobList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/CronJobRelation"
-        }
+          "$ref": "#/components/schemas/CronJobRelation",
+          "nullable": true
+        },
+        "title": "CronJobList"
       },
       "CronJobOptions": {
         "type": "object",
@@ -19346,7 +19501,8 @@
         },
         "required": [
           "frequencies"
-        ]
+        ],
+        "title": "CronJobOptions"
       },
       "CronJobPattern": {
         "description": "A translation of the cron expression to a readable string indicating its execution frequency.",
@@ -19361,7 +19517,8 @@
           "Yearly",
           "Custom"
         ],
-        "example": "Every minute"
+        "example": "Every minute",
+        "title": "CronJobPattern"
       },
       "CronJobRelation": {
         "type": "object",
@@ -19400,13 +19557,16 @@
             "type": "boolean"
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelationShallow"
+            "$ref": "#/components/schemas/ActionRelationShallow",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "application": {
-            "$ref": "#/components/schemas/ApplicationRelation"
+            "$ref": "#/components/schemas/ApplicationRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -19428,7 +19588,7 @@
           "pattern_human_readable",
           "is_auto_generated"
         ],
-        "nullable": true
+        "title": "CronJobRelation"
       },
       "CronJobUpdate": {
         "type": "object",
@@ -19470,7 +19630,8 @@
           "name",
           "command",
           "run_as_user"
-        ]
+        ],
+        "title": "CronJobUpdate"
       },
       "Daemon": {
         "type": "object",
@@ -19512,22 +19673,27 @@
             "type": "boolean"
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelation"
+            "$ref": "#/components/schemas/ActionRelation",
+            "nullable": true
           },
           "application": {
-            "$ref": "#/components/schemas/ApplicationRelation"
+            "$ref": "#/components/schemas/ApplicationRelation",
+            "nullable": true
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "servers": {
             "$ref": "#/components/schemas/ServerList"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -19556,7 +19722,8 @@
           "created_by_user",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Daemon"
       },
       "DaemonDeploy": {
         "type": "object",
@@ -19569,7 +19736,8 @@
             "example": "Deploying after updating the daemon configuration.",
             "type": "string"
           }
-        }
+        },
+        "title": "DaemonDeploy"
       },
       "DaemonEnvironmentCreate": {
         "type": "object",
@@ -19616,7 +19784,8 @@
           "working_directory",
           "run_as_user",
           "name"
-        ]
+        ],
+        "title": "DaemonEnvironmentCreate"
       },
       "DaemonGetStatus": {
         "type": "object",
@@ -19629,13 +19798,16 @@
             "example": "Deploying after updating the daemon configuration.",
             "type": "string"
           }
-        }
+        },
+        "title": "DaemonGetStatus"
       },
       "DaemonList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/DaemonRelation"
-        }
+          "$ref": "#/components/schemas/DaemonRelation",
+          "nullable": true
+        },
+        "title": "DaemonList"
       },
       "DaemonRelation": {
         "type": "object",
@@ -19677,13 +19849,16 @@
             "type": "boolean"
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelationShallow"
+            "$ref": "#/components/schemas/ActionRelationShallow",
+            "nullable": true
           },
           "application": {
-            "$ref": "#/components/schemas/ApplicationRelation"
+            "$ref": "#/components/schemas/ApplicationRelation",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -19706,7 +19881,7 @@
           "is_auto_generated",
           "application"
         ],
-        "nullable": true
+        "title": "DaemonRelation"
       },
       "DaemonRestart": {
         "type": "object",
@@ -19719,7 +19894,8 @@
             "example": "Deploying after updating the daemon configuration.",
             "type": "string"
           }
-        }
+        },
+        "title": "DaemonRestart"
       },
       "DaemonStart": {
         "type": "object",
@@ -19732,7 +19908,8 @@
             "example": "Deploying after updating the daemon configuration.",
             "type": "string"
           }
-        }
+        },
+        "title": "DaemonStart"
       },
       "DaemonStop": {
         "type": "object",
@@ -19745,7 +19922,8 @@
             "example": "Deploying after updating the daemon configuration.",
             "type": "string"
           }
-        }
+        },
+        "title": "DaemonStop"
       },
       "DaemonUpdate": {
         "type": "object",
@@ -19795,7 +19973,8 @@
           "working_directory",
           "run_as_user",
           "name"
-        ]
+        ],
+        "title": "DaemonUpdate"
       },
       "DeploymentApplicationCreate": {
         "type": "object",
@@ -19829,7 +20008,8 @@
         },
         "required": [
           "type"
-        ]
+        ],
+        "title": "DeploymentApplicationCreate"
       },
       "DeploymentDefaultStep": {
         "type": "object",
@@ -19850,13 +20030,15 @@
           "value",
           "human_readable",
           "hint"
-        ]
+        ],
+        "title": "DeploymentDefaultStep"
       },
       "DeploymentDefaultStepList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/DeploymentDefaultStep"
-        }
+        },
+        "title": "DeploymentDefaultStepList"
       },
       "DeploymentType": {
         "type": "string",
@@ -19866,7 +20048,8 @@
           "redeploy",
           "rollback"
         ],
-        "example": "deploy"
+        "example": "deploy",
+        "title": "DeploymentType"
       },
       "Environment": {
         "type": "object",
@@ -19910,7 +20093,8 @@
             "$ref": "#/components/schemas/RolePermissions"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -19935,7 +20119,8 @@
           "created_by_user",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Environment"
       },
       "EnvironmentLink": {
         "type": "object",
@@ -19965,19 +20150,23 @@
         "required": [
           "id",
           "servers"
-        ]
+        ],
+        "title": "EnvironmentLink"
       },
       "EnvironmentLinkList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/EnvironmentLink"
-        }
+        },
+        "title": "EnvironmentLinkList"
       },
       "EnvironmentList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/EnvironmentRelation"
-        }
+          "$ref": "#/components/schemas/EnvironmentRelation",
+          "nullable": true
+        },
+        "title": "EnvironmentList"
       },
       "EnvironmentOptions": {
         "type": "object",
@@ -19988,7 +20177,8 @@
         },
         "required": [
           "types"
-        ]
+        ],
+        "title": "EnvironmentOptions"
       },
       "EnvironmentProjectCreate": {
         "type": "object",
@@ -20010,7 +20200,8 @@
         "required": [
           "type",
           "name"
-        ]
+        ],
+        "title": "EnvironmentProjectCreate"
       },
       "EnvironmentRelation": {
         "type": "object",
@@ -20064,7 +20255,8 @@
             "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           }
         },
         "required": [
@@ -20078,7 +20270,7 @@
           "archived_at",
           "project"
         ],
-        "nullable": true
+        "title": "EnvironmentRelation"
       },
       "EnvironmentType": {
         "description": "Environment's type",
@@ -20088,7 +20280,8 @@
           "production",
           "staging"
         ],
-        "example": "staging"
+        "example": "staging",
+        "title": "EnvironmentType"
       },
       "EnvironmentUpdate": {
         "type": "object",
@@ -20116,12 +20309,14 @@
           "id",
           "type",
           "name"
-        ]
+        ],
+        "title": "EnvironmentUpdate"
       },
       "FieldHint": {
         "description": "Descriptive text to help users to know what data is stored in the field and optional extra information on how to enter data to the field",
         "type": "string",
-        "example": "Some text here describing this field for end users"
+        "example": "Some text here describing this field for end users",
+        "title": "FieldHint"
       },
       "Hook": {
         "type": "object",
@@ -20237,7 +20432,8 @@
             "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -20275,7 +20471,8 @@
           "created_by_user",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Hook"
       },
       "HookIncomingSettings": {
         "type": "object",
@@ -20288,21 +20485,24 @@
               "$ref": "#/components/schemas/HookVariable"
             }
           }
-        }
+        },
+        "title": "HookIncomingSettings"
       },
       "HookIncomingTriggerVariables": {
         "type": "object",
-        "nullable": true,
         "example": {
           "var_name": "value",
           "second_var": "its-a-value"
-        }
+        },
+        "title": "HookIncomingTriggerVariables"
       },
       "HookList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/HookRelation"
-        }
+          "$ref": "#/components/schemas/HookRelation",
+          "nullable": true
+        },
+        "title": "HookList"
       },
       "HookOutgoingRequestHeader": {
         "type": "object",
@@ -20323,7 +20523,8 @@
         "required": [
           "name",
           "value"
-        ]
+        ],
+        "title": "HookOutgoingRequestHeader"
       },
       "HookOutgoingSettings": {
         "type": "object",
@@ -20354,7 +20555,8 @@
               }
             ]
           }
-        }
+        },
+        "title": "HookOutgoingSettings"
       },
       "HookOutgoingTriggerWhenCondition": {
         "type": "object",
@@ -20381,7 +20583,8 @@
         "required": [
           "path",
           "accepted_values"
-        ]
+        ],
+        "title": "HookOutgoingTriggerWhenCondition"
       },
       "HookPipelineCreate": {
         "type": "object",
@@ -20441,7 +20644,8 @@
         },
         "required": [
           "name"
-        ]
+        ],
+        "title": "HookPipelineCreate"
       },
       "HookRelation": {
         "type": "object",
@@ -20565,7 +20769,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "HookRelation"
       },
       "HookRequest": {
         "type": "object",
@@ -20620,7 +20824,8 @@
             "$ref": "#/components/schemas/HookRequestResponseBody"
           },
           "hook": {
-            "$ref": "#/components/schemas/HookRelation"
+            "$ref": "#/components/schemas/HookRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -20648,11 +20853,11 @@
           "hook",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "HookRequest"
       },
       "HookRequestRelation": {
         "type": "object",
-        "nullable": true,
         "properties": {
           "id": {
             "type": "string",
@@ -20712,14 +20917,16 @@
           "action_id",
           "retry_of",
           "ip_address"
-        ]
+        ],
+        "title": "HookRequestRelation"
       },
       "HookRequestRequestBody": {
         "type": "object",
         "description": "The body of the request",
         "example": {
           "message": "Hello World"
-        }
+        },
+        "title": "HookRequestRequestBody"
       },
       "HookRequestRequestHeaders": {
         "type": "object",
@@ -20727,14 +20934,16 @@
         "example": {
           "Content-Type": "application/json",
           "Accept": "application/json"
-        }
+        },
+        "title": "HookRequestRequestHeaders"
       },
       "HookRequestResponseBody": {
         "type": "object",
         "description": "The body of the response",
         "example": {
           "success": true
-        }
+        },
+        "title": "HookRequestResponseBody"
       },
       "HookRequestResponseHeaders": {
         "type": "object",
@@ -20742,7 +20951,8 @@
         "example": {
           "Content-Type": "application/json",
           "Accept": "application/json"
-        }
+        },
+        "title": "HookRequestResponseHeaders"
       },
       "HookSecretAlgorithm": {
         "type": "string",
@@ -20750,7 +20960,8 @@
         "enum": [
           "sha256"
         ],
-        "example": "sha256"
+        "example": "sha256",
+        "title": "HookSecretAlgorithm"
       },
       "HookTriggerPayload": {
         "description": "Free-form JSON payload sent to trigger an incoming hook.",
@@ -20769,7 +20980,8 @@
             "bug",
             "urgent"
           ]
-        }
+        },
+        "title": "HookTriggerPayload"
       },
       "HookTriggerResponse": {
         "type": "object",
@@ -20789,7 +21001,8 @@
         "required": [
           "message",
           "errors"
-        ]
+        ],
+        "title": "HookTriggerResponse"
       },
       "HookTriggerWhen": {
         "type": "object",
@@ -20833,7 +21046,8 @@
               ]
             }
           }
-        }
+        },
+        "title": "HookTriggerWhen"
       },
       "HookType": {
         "type": "string",
@@ -20841,7 +21055,8 @@
         "enum": [
           "in",
           "out"
-        ]
+        ],
+        "title": "HookType"
       },
       "HookTypeParam": {
         "type": "string",
@@ -20849,7 +21064,8 @@
         "enum": [
           "incoming",
           "outgoing"
-        ]
+        ],
+        "title": "HookTypeParam"
       },
       "HookUpdate": {
         "type": "object",
@@ -20915,7 +21131,8 @@
         "required": [
           "id",
           "name"
-        ]
+        ],
+        "title": "HookUpdate"
       },
       "HookVariable": {
         "type": "object",
@@ -20980,7 +21197,8 @@
               "required"
             ]
           }
-        }
+        },
+        "title": "HookVariable"
       },
       "HookVariableType": {
         "type": "string",
@@ -20991,7 +21209,8 @@
           "array",
           "boolean"
         ],
-        "example": "integer"
+        "example": "integer",
+        "title": "HookVariableType"
       },
       "Invitation": {
         "type": "object",
@@ -21031,10 +21250,12 @@
             "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "team": {
-            "$ref": "#/components/schemas/TeamRelation"
+            "$ref": "#/components/schemas/TeamRelation",
+            "nullable": true
           },
           "accepted_at": {
             "description": "The date and time when the invitation was accepted",
@@ -21072,13 +21293,16 @@
           "expires_at",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Invitation"
       },
       "InvitationList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/InvitationRelation"
-        }
+          "$ref": "#/components/schemas/InvitationRelation",
+          "nullable": true
+        },
+        "title": "InvitationList"
       },
       "InvitationRelation": {
         "type": "object",
@@ -21118,13 +21342,16 @@
             "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "team": {
-            "$ref": "#/components/schemas/TeamRelation"
+            "$ref": "#/components/schemas/TeamRelation",
+            "nullable": true
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "accepted_at": {
             "description": "The date and time when the invitation was accepted",
@@ -21164,7 +21391,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "InvitationRelation"
       },
       "InvitationTeamCreate": {
         "type": "object",
@@ -21180,17 +21407,18 @@
         },
         "required": [
           "type"
-        ]
+        ],
+        "title": "InvitationTeamCreate"
       },
       "Language": {
         "type": "string",
-        "nullable": true,
         "description": "The language used to show text given to user",
         "enum": [
           "en",
           "pt"
         ],
-        "example": "en"
+        "example": "en",
+        "title": "Language"
       },
       "LanguageRuntime": {
         "type": "object",
@@ -21231,7 +21459,8 @@
           "name_human_readable",
           "engine_versions",
           "frameworks"
-        ]
+        ],
+        "title": "LanguageRuntime"
       },
       "LanguageRuntimeFramework": {
         "type": "object",
@@ -21254,7 +21483,8 @@
           "name",
           "name_human_readable",
           "defaults"
-        ]
+        ],
+        "title": "LanguageRuntimeFramework"
       },
       "LanguageRuntimeFrameworkCommands": {
         "description": "List of available commands to be chosen by user to be executed when building and deploying an application of a given stack",
@@ -21288,7 +21518,8 @@
               "none"
             ]
           }
-        }
+        },
+        "title": "LanguageRuntimeFrameworkCommands"
       },
       "LanguageRuntimeFrameworkDefaults": {
         "description": "Default values that apply to apps created in devopness using this framework",
@@ -21334,13 +21565,15 @@
             "example": "npm run build",
             "nullable": true
           }
-        }
+        },
+        "title": "LanguageRuntimeFrameworkDefaults"
       },
       "LanguageRuntimeList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/LanguageRuntime"
-        }
+        },
+        "title": "LanguageRuntimeList"
       },
       "LinkedResourceData": {
         "type": "object",
@@ -21399,7 +21632,8 @@
         "required": [
           "id",
           "name"
-        ]
+        ],
+        "title": "LinkedResourceData"
       },
       "LinkedResourceSummaryField": {
         "type": "object",
@@ -21424,23 +21658,27 @@
           "field_name",
           "field_name_human_readable",
           "value"
-        ]
+        ],
+        "title": "LinkedResourceSummaryField"
       },
       "LinkedResourceSummaryFieldList": {
         "description": "The summary of linked resource fields",
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/LinkedResourceSummaryField"
-        }
+        },
+        "title": "LinkedResourceSummaryFieldList"
       },
       "Log": {
         "type": "object",
         "properties": {
           "target": {
-            "$ref": "#/components/schemas/ActionTargetData"
+            "$ref": "#/components/schemas/ActionTargetData",
+            "nullable": true
           },
           "step": {
-            "$ref": "#/components/schemas/ActionTargetLogStep"
+            "$ref": "#/components/schemas/ActionTargetLogStep",
+            "nullable": true
           },
           "updated_at": {
             "description": "The date and time when the requested log record was last updated",
@@ -21453,16 +21691,19 @@
           "target",
           "step",
           "updated_at"
-        ]
+        ],
+        "title": "Log"
       },
       "Member": {
         "type": "object",
         "properties": {
           "user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "team": {
-            "$ref": "#/components/schemas/TeamRelation"
+            "$ref": "#/components/schemas/TeamRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -21480,19 +21721,23 @@
           "team",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Member"
       },
       "MemberList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/MemberRelation"
-        }
+          "$ref": "#/components/schemas/MemberRelation",
+          "nullable": true
+        },
+        "title": "MemberList"
       },
       "MemberRelation": {
         "type": "object",
         "properties": {
           "user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -21510,31 +21755,38 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "MemberRelation"
       },
       "MembershipList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/MembershipRelation"
-        }
+          "$ref": "#/components/schemas/MembershipRelation",
+          "nullable": true
+        },
+        "title": "MembershipList"
       },
       "MembershipRelation": {
         "type": "object",
         "properties": {
           "team": {
-            "$ref": "#/components/schemas/TeamRelation"
+            "$ref": "#/components/schemas/TeamRelation",
+            "nullable": true
           },
           "role": {
-            "$ref": "#/components/schemas/RoleRelation"
+            "$ref": "#/components/schemas/RoleRelation",
+            "nullable": true
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -21556,7 +21808,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "MembershipRelation"
       },
       "Network": {
         "type": "object",
@@ -21585,19 +21837,24 @@
             "$ref": "#/components/schemas/NetworkProvisionInput"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "credential": {
-            "$ref": "#/components/schemas/CredentialRelation"
+            "$ref": "#/components/schemas/CredentialRelation",
+            "nullable": true
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelation"
+            "$ref": "#/components/schemas/ActionRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -21623,7 +21880,8 @@
           "last_action",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Network"
       },
       "NetworkEnvironmentCreate": {
         "type": "object",
@@ -21646,13 +21904,16 @@
           "name",
           "provision_input",
           "credential_id"
-        ]
+        ],
+        "title": "NetworkEnvironmentCreate"
       },
       "NetworkList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/NetworkRelation"
-        }
+          "$ref": "#/components/schemas/NetworkRelation",
+          "nullable": true
+        },
+        "title": "NetworkList"
       },
       "NetworkProvisionInput": {
         "type": "object",
@@ -21668,7 +21929,8 @@
         "required": [
           "cloud_service_code",
           "settings"
-        ]
+        ],
+        "title": "NetworkProvisionInput"
       },
       "NetworkProvisionInputSettings": {
         "type": "object",
@@ -21685,7 +21947,8 @@
           {
             "$ref": "#/components/schemas/NetworkProvisionInputSettingsGcp"
           }
-        ]
+        ],
+        "title": "NetworkProvisionInputSettings"
       },
       "NetworkProvisionInputSettingsAws": {
         "type": "object",
@@ -21709,7 +21972,8 @@
         "required": [
           "region",
           "cidr_block"
-        ]
+        ],
+        "title": "NetworkProvisionInputSettingsAws"
       },
       "NetworkProvisionInputSettingsAzure": {
         "type": "object",
@@ -21733,7 +21997,8 @@
         "required": [
           "region",
           "cidr_block"
-        ]
+        ],
+        "title": "NetworkProvisionInputSettingsAzure"
       },
       "NetworkProvisionInputSettingsDigitalOcean": {
         "type": "object",
@@ -21757,7 +22022,8 @@
         "required": [
           "region",
           "cidr_block"
-        ]
+        ],
+        "title": "NetworkProvisionInputSettingsDigitalOcean"
       },
       "NetworkProvisionInputSettingsGcp": {
         "type": "object",
@@ -21775,7 +22041,8 @@
         },
         "required": [
           "region"
-        ]
+        ],
+        "title": "NetworkProvisionInputSettingsGcp"
       },
       "NetworkRelation": {
         "type": "object",
@@ -21827,7 +22094,8 @@
             "$ref": "#/components/schemas/NetworkProvisionInput"
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelationShallow"
+            "$ref": "#/components/schemas/ActionRelationShallow",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -21851,7 +22119,7 @@
           "name",
           "provision_input"
         ],
-        "nullable": true
+        "title": "NetworkRelation"
       },
       "NetworkRule": {
         "type": "object",
@@ -21888,13 +22156,16 @@
             "type": "boolean"
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelation"
+            "$ref": "#/components/schemas/ActionRelation",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "servers": {
             "$ref": "#/components/schemas/ServerList"
@@ -21924,7 +22195,8 @@
           "servers",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "NetworkRule"
       },
       "NetworkRuleDeploy": {
         "type": "object",
@@ -21932,7 +22204,8 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "NetworkRuleDeploy"
       },
       "NetworkRuleDirection": {
         "type": "string",
@@ -21941,7 +22214,8 @@
           "inbound",
           "outbound"
         ],
-        "example": "inbound"
+        "example": "inbound",
+        "title": "NetworkRuleDirection"
       },
       "NetworkRuleEnvironmentCreate": {
         "type": "object",
@@ -21977,13 +22251,16 @@
           "protocol",
           "cidr_block",
           "port"
-        ]
+        ],
+        "title": "NetworkRuleEnvironmentCreate"
       },
       "NetworkRuleList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/NetworkRuleRelation"
-        }
+          "$ref": "#/components/schemas/NetworkRuleRelation",
+          "nullable": true
+        },
+        "title": "NetworkRuleList"
       },
       "NetworkRuleOptions": {
         "type": "object",
@@ -21998,7 +22275,8 @@
         "required": [
           "directions",
           "protocols"
-        ]
+        ],
+        "title": "NetworkRuleOptions"
       },
       "NetworkRuleProtocol": {
         "type": "string",
@@ -22009,7 +22287,8 @@
           "tcp",
           "udp"
         ],
-        "example": "any"
+        "example": "any",
+        "title": "NetworkRuleProtocol"
       },
       "NetworkRuleRelation": {
         "type": "object",
@@ -22046,7 +22325,8 @@
             "type": "boolean"
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelationShallow"
+            "$ref": "#/components/schemas/ActionRelationShallow",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -22070,7 +22350,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "NetworkRuleRelation"
       },
       "NetworkRuleUpdate": {
         "type": "object",
@@ -22102,7 +22382,8 @@
           "name",
           "direction",
           "cidr_block"
-        ]
+        ],
+        "title": "NetworkRuleUpdate"
       },
       "NetworkUpdate": {
         "type": "object",
@@ -22121,7 +22402,8 @@
         "required": [
           "id",
           "credential_id"
-        ]
+        ],
+        "title": "NetworkUpdate"
       },
       "OperatingSystem": {
         "type": "object",
@@ -22148,7 +22430,8 @@
           "name",
           "hint",
           "supported_versions"
-        ]
+        ],
+        "title": "OperatingSystem"
       },
       "OperatingSystemVersion": {
         "type": "object",
@@ -22169,7 +22452,8 @@
             "example": "22.04"
           },
           "os_version_code": {
-            "$ref": "#/components/schemas/CloudOsVersionCode"
+            "$ref": "#/components/schemas/CloudOsVersionCode",
+            "nullable": true
           },
           "os_version_code_human_readable": {
             "type": "string",
@@ -22200,19 +22484,22 @@
           "released_at",
           "end_standard_support_at",
           "end_of_life_at"
-        ]
+        ],
+        "title": "OperatingSystemVersion"
       },
       "OperatingSystemVersions": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/OperatingSystemVersion"
-        }
+        },
+        "title": "OperatingSystemVersions"
       },
       "OperatingSystems": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/OperatingSystem"
-        }
+        },
+        "title": "OperatingSystems"
       },
       "OperationCustomSettings": {
         "type": "object",
@@ -22232,13 +22519,15 @@
             "description": "Whether the `server:remove` operation will trigger an action or not",
             "example": true
           }
-        }
+        },
+        "title": "OperationCustomSettings"
       },
       "OperationCustomSettingsList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/OperationCustomSettings"
-        }
+        },
+        "title": "OperationCustomSettingsList"
       },
       "Organization": {
         "type": "object",
@@ -22265,7 +22554,8 @@
             "$ref": "#/components/schemas/RolePermissions"
           },
           "owner": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the organization was created",
@@ -22286,7 +22576,8 @@
           "owner",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Organization"
       },
       "OrganizationCreate": {
         "type": "object",
@@ -22304,13 +22595,16 @@
         },
         "required": [
           "name"
-        ]
+        ],
+        "title": "OrganizationCreate"
       },
       "OrganizationList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/OrganizationRelation"
-        }
+          "$ref": "#/components/schemas/OrganizationRelation",
+          "nullable": true
+        },
+        "title": "OrganizationList"
       },
       "OrganizationRelation": {
         "type": "object",
@@ -22334,7 +22628,8 @@
             "$ref": "#/components/schemas/ResourceSummaryList"
           },
           "owner": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the organization was created",
@@ -22354,7 +22649,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "OrganizationRelation"
       },
       "OrganizationUpdate": {
         "type": "object",
@@ -22379,7 +22674,8 @@
           "id",
           "name",
           "url_slug"
-        ]
+        ],
+        "title": "OrganizationUpdate"
       },
       "OsUsers": {
         "description": "The list of the operating system users found in all the servers linked to a project",
@@ -22396,7 +22692,8 @@
           "required": [
             "name"
           ]
-        }
+        },
+        "title": "OsUsers"
       },
       "PasswordResetResponse": {
         "type": "object",
@@ -22409,7 +22706,8 @@
         },
         "required": [
           "message"
-        ]
+        ],
+        "title": "PasswordResetResponse"
       },
       "PasswordUserReset": {
         "type": "object",
@@ -22440,13 +22738,16 @@
           "email",
           "password",
           "password_confirmation"
-        ]
+        ],
+        "title": "PasswordUserReset"
       },
       "PermissionList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/PermissionRelation"
-        }
+          "$ref": "#/components/schemas/PermissionRelation",
+          "nullable": true
+        },
+        "title": "PermissionList"
       },
       "PermissionRelation": {
         "type": "object",
@@ -22470,7 +22771,7 @@
           "human_readable",
           "permissions"
         ],
-        "nullable": true
+        "title": "PermissionRelation"
       },
       "PersonalAccessToken": {
         "type": "object",
@@ -22498,7 +22799,8 @@
             "$ref": "#/components/schemas/ApiTokenStatus"
           },
           "user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "last_used_at": {
             "description": "Last time the Token was used",
@@ -22540,13 +22842,16 @@
           "revoked_at",
           "updated_at",
           "created_at"
-        ]
+        ],
+        "title": "PersonalAccessToken"
       },
       "PersonalAccessTokenList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/PersonalAccessTokenRelation"
-        }
+          "$ref": "#/components/schemas/PersonalAccessTokenRelation",
+          "nullable": true
+        },
+        "title": "PersonalAccessTokenList"
       },
       "PersonalAccessTokenRelation": {
         "type": "object",
@@ -22568,7 +22873,8 @@
             "$ref": "#/components/schemas/ApiTokenStatus"
           },
           "user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "last_used_at": {
             "description": "Last time the Token was used",
@@ -22610,7 +22916,7 @@
           "updated_at",
           "created_at"
         ],
-        "nullable": true
+        "title": "PersonalAccessTokenRelation"
       },
       "PersonalAccessTokenRotateResponse": {
         "type": "object",
@@ -22638,7 +22944,8 @@
             "$ref": "#/components/schemas/ApiTokenStatus"
           },
           "user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "last_used_at": {
             "description": "Last time the Token was used",
@@ -22680,7 +22987,8 @@
           "revoked_at",
           "updated_at",
           "created_at"
-        ]
+        ],
+        "title": "PersonalAccessTokenRotateResponse"
       },
       "PersonalAccessTokenUserCreate": {
         "type": "object",
@@ -22699,7 +23007,8 @@
         "required": [
           "name",
           "expires_at"
-        ]
+        ],
+        "title": "PersonalAccessTokenUserCreate"
       },
       "PersonalAccessTokenUserRotate": {
         "type": "object",
@@ -22718,7 +23027,8 @@
         "required": [
           "id",
           "expires_at"
-        ]
+        ],
+        "title": "PersonalAccessTokenUserRotate"
       },
       "Pipeline": {
         "type": "object",
@@ -22777,13 +23087,15 @@
             "type": "integer"
           },
           "trigger_when": {
-            "$ref": "#/components/schemas/PipelineTriggerWhen"
+            "$ref": "#/components/schemas/PipelineTriggerWhen",
+            "nullable": true
           },
           "steps": {
             "$ref": "#/components/schemas/StepList"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -22813,7 +23125,8 @@
           "created_by_user",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Pipeline"
       },
       "PipelineCreate": {
         "type": "object",
@@ -22834,19 +23147,23 @@
             "type": "integer"
           },
           "trigger_when": {
-            "$ref": "#/components/schemas/PipelineTriggerWhen"
+            "$ref": "#/components/schemas/PipelineTriggerWhen",
+            "nullable": true
           }
         },
         "required": [
           "name",
           "operation"
-        ]
+        ],
+        "title": "PipelineCreate"
       },
       "PipelineList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/PipelineRelation"
-        }
+          "$ref": "#/components/schemas/PipelineRelation",
+          "nullable": true
+        },
+        "title": "PipelineList"
       },
       "PipelineRelation": {
         "type": "object",
@@ -22907,10 +23224,12 @@
             "type": "integer"
           },
           "trigger_when": {
-            "$ref": "#/components/schemas/PipelineTriggerWhen"
+            "$ref": "#/components/schemas/PipelineTriggerWhen",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -22940,7 +23259,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "PipelineRelation"
       },
       "PipelineSettings": {
         "type": "object",
@@ -22961,12 +23280,15 @@
             "example": true
           },
           "stages": {
-            "$ref": "#/components/schemas/PipelineSettingsStageList"
+            "$ref": "#/components/schemas/PipelineSettingsStageList",
+            "nullable": true
           },
           "variables": {
-            "$ref": "#/components/schemas/PipelineSettingsVariableList"
+            "$ref": "#/components/schemas/PipelineSettingsVariableList",
+            "nullable": true
           }
-        }
+        },
+        "title": "PipelineSettings"
       },
       "PipelineSettingsStage": {
         "type": "object",
@@ -22983,15 +23305,16 @@
           "hint": {
             "$ref": "#/components/schemas/FieldHint"
           }
-        }
+        },
+        "title": "PipelineSettingsStage"
       },
       "PipelineSettingsStageList": {
         "description": "The list of pipeline setting stage",
-        "nullable": true,
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/PipelineSettingsStage"
-        }
+        },
+        "title": "PipelineSettingsStageList"
       },
       "PipelineSettingsVariable": {
         "type": "object",
@@ -23016,15 +23339,16 @@
             "type": "boolean",
             "example": true
           }
-        }
+        },
+        "title": "PipelineSettingsVariable"
       },
       "PipelineSettingsVariableList": {
         "description": "The list of pipeline setting variable",
-        "nullable": true,
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/PipelineSettingsVariable"
-        }
+        },
+        "title": "PipelineSettingsVariableList"
       },
       "PipelineStepRunnerName": {
         "type": "string",
@@ -23036,11 +23360,11 @@
           "npm",
           "pip",
           "yarn"
-        ]
+        ],
+        "title": "PipelineStepRunnerName"
       },
       "PipelineTriggerWhen": {
         "type": "object",
-        "nullable": true,
         "properties": {
           "conditions": {
             "type": "array",
@@ -23049,7 +23373,8 @@
               "$ref": "#/components/schemas/TriggerWhenCondition"
             }
           }
-        }
+        },
+        "title": "PipelineTriggerWhen"
       },
       "PipelineUpdate": {
         "type": "object",
@@ -23070,13 +23395,15 @@
             "type": "integer"
           },
           "trigger_when": {
-            "$ref": "#/components/schemas/PipelineTriggerWhen"
+            "$ref": "#/components/schemas/PipelineTriggerWhen",
+            "nullable": true
           }
         },
         "required": [
           "id",
           "name"
-        ]
+        ],
+        "title": "PipelineUpdate"
       },
       "Project": {
         "type": "object",
@@ -23109,13 +23436,15 @@
             "$ref": "#/components/schemas/OsUsers"
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "current_user_permissions": {
             "$ref": "#/components/schemas/RolePermissions"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -23139,13 +23468,16 @@
           "created_by_user",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Project"
       },
       "ProjectList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ProjectRelation"
-        }
+          "$ref": "#/components/schemas/ProjectRelation",
+          "nullable": true
+        },
+        "title": "ProjectList"
       },
       "ProjectOrganizationCreate": {
         "type": "object",
@@ -23168,7 +23500,8 @@
         },
         "required": [
           "name"
-        ]
+        ],
+        "title": "ProjectOrganizationCreate"
       },
       "ProjectRelation": {
         "type": "object",
@@ -23201,10 +23534,12 @@
             "$ref": "#/components/schemas/OsUsers"
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "used_credits": {
             "description": "Number of credits used in the current monthly billing cycle by actions of resources in the project.",
@@ -23233,7 +23568,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "ProjectRelation"
       },
       "ProjectUpdate": {
         "type": "object",
@@ -23262,7 +23597,8 @@
         "required": [
           "id",
           "name"
-        ]
+        ],
+        "title": "ProjectUpdate"
       },
       "ProviderAuthType": {
         "type": "string",
@@ -23272,7 +23608,8 @@
           "application",
           "api_credentials"
         ],
-        "example": "oauth"
+        "example": "oauth",
+        "title": "ProviderAuthType"
       },
       "ProviderCallbackConfig": {
         "type": "object",
@@ -23304,7 +23641,8 @@
           "query_string",
           "required",
           "type"
-        ]
+        ],
+        "title": "ProviderCallbackConfig"
       },
       "ProviderCallbackConfigList": {
         "type": "array",
@@ -23325,7 +23663,8 @@
             "required": true,
             "type": "string"
           }
-        ]
+        ],
+        "title": "ProviderCallbackConfigList"
       },
       "ProviderCode": {
         "type": "string",
@@ -23340,7 +23679,8 @@
           "gitlab",
           "hetzner"
         ],
-        "example": "aws"
+        "example": "aws",
+        "title": "ProviderCode"
       },
       "ProviderInputSettings": {
         "type": "object",
@@ -23408,14 +23748,16 @@
           "validation",
           "default_value",
           "sensitive"
-        ]
+        ],
+        "title": "ProviderInputSettings"
       },
       "ProviderInputSettingsList": {
         "type": "array",
         "description": "The list of input settings for credentials of specific provider",
         "items": {
           "$ref": "#/components/schemas/ProviderInputSettings"
-        }
+        },
+        "title": "ProviderInputSettingsList"
       },
       "ProviderRelation": {
         "type": "object",
@@ -23446,7 +23788,8 @@
           "code_human_readable",
           "code",
           "type"
-        ]
+        ],
+        "title": "ProviderRelation"
       },
       "ProviderSettings": {
         "description": "Settings related to a supported provider",
@@ -23457,7 +23800,8 @@
           {
             "$ref": "#/components/schemas/SourceProviderSettings"
           }
-        ]
+        ],
+        "title": "ProviderSettings"
       },
       "ProviderType": {
         "type": "string",
@@ -23466,7 +23810,8 @@
           "cloud_provider",
           "source_provider"
         ],
-        "example": "cloud_provider"
+        "example": "cloud_provider",
+        "title": "ProviderType"
       },
       "ProviderTypeList": {
         "type": "array",
@@ -23487,12 +23832,12 @@
             "type",
             "type_human_readable"
           ]
-        }
+        },
+        "title": "ProviderTypeList"
       },
       "RelatedAction": {
         "description": "Action related to another action",
         "type": "object",
-        "nullable": true,
         "properties": {
           "id": {
             "description": "The Id of the given action",
@@ -23542,14 +23887,17 @@
           "resource_type",
           "resource_type_human_readable",
           "url_web_permalink"
-        ]
+        ],
+        "title": "RelatedAction"
       },
       "RelatedActionList": {
         "type": "array",
         "description": "List of related actions",
         "items": {
-          "$ref": "#/components/schemas/RelatedAction"
-        }
+          "$ref": "#/components/schemas/RelatedAction",
+          "nullable": true
+        },
+        "title": "RelatedActionList"
       },
       "Repository": {
         "type": "object",
@@ -23588,7 +23936,8 @@
           "html_url",
           "branches",
           "tags"
-        ]
+        ],
+        "title": "Repository"
       },
       "RepositoryBranch": {
         "description": "A repository branch",
@@ -23612,20 +23961,24 @@
           "name",
           "repo_full_name",
           "commit"
-        ]
+        ],
+        "title": "RepositoryBranch"
       },
       "RepositoryBranchList": {
         "description": "List of repository branches",
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/RepositoryBranch"
-        }
+        },
+        "title": "RepositoryBranchList"
       },
       "RepositoryList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/RepositoryRelation"
-        }
+          "$ref": "#/components/schemas/RepositoryRelation",
+          "nullable": true
+        },
+        "title": "RepositoryList"
       },
       "RepositoryRelation": {
         "type": "object",
@@ -23657,7 +24010,7 @@
           "full_name",
           "html_url"
         ],
-        "nullable": true
+        "title": "RepositoryRelation"
       },
       "RepositoryTag": {
         "description": "A repository tag",
@@ -23675,7 +24028,8 @@
         "required": [
           "name",
           "commit"
-        ]
+        ],
+        "title": "RepositoryTag"
       },
       "RepositoryTagCommit": {
         "type": "object",
@@ -23695,20 +24049,24 @@
         "required": [
           "hash",
           "url"
-        ]
+        ],
+        "title": "RepositoryTagCommit"
       },
       "RepositoryTagList": {
         "description": "List of repository tags",
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/RepositoryTag"
-        }
+        },
+        "title": "RepositoryTagList"
       },
       "RequestList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/RequestRelation"
-        }
+          "$ref": "#/components/schemas/RequestRelation",
+          "nullable": true
+        },
+        "title": "RequestList"
       },
       "RequestRelation": {
         "type": "object",
@@ -23760,7 +24118,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "RequestRelation"
       },
       "ResourceEvent": {
         "type": "object",
@@ -23776,20 +24134,24 @@
             "type": "integer"
           },
           "resource_data": {
-            "$ref": "#/components/schemas/Subscription"
+            "$ref": "#/components/schemas/Subscription",
+            "nullable": true
           }
         },
         "required": [
           "resource_type",
           "resource_id",
           "resource_data"
-        ]
+        ],
+        "title": "ResourceEvent"
       },
       "ResourceEventList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ResourceEventRelation"
-        }
+          "$ref": "#/components/schemas/ResourceEventRelation",
+          "nullable": true
+        },
+        "title": "ResourceEventList"
       },
       "ResourceEventRelation": {
         "type": "object",
@@ -23847,14 +24209,15 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "ResourceEventRelation"
       },
       "ResourceIdList": {
         "description": "List of valid resource IDs",
         "type": "array",
         "items": {
           "type": "integer"
-        }
+        },
+        "title": "ResourceIdList"
       },
       "ResourceLinkChild": {
         "type": "object",
@@ -23909,19 +24272,23 @@
           "linked_resource_data",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "ResourceLinkChild"
       },
       "ResourceLinkChildList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ResourceLinkChild"
-        }
+        },
+        "title": "ResourceLinkChildList"
       },
       "ResourceLinkList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ResourceLinkRelation"
-        }
+          "$ref": "#/components/schemas/ResourceLinkRelation",
+          "nullable": true
+        },
+        "title": "ResourceLinkList"
       },
       "ResourceLinkRelation": {
         "type": "object",
@@ -23978,7 +24345,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "ResourceLinkRelation"
       },
       "ResourceOperation": {
         "type": "object",
@@ -23995,14 +24362,16 @@
           "pipeline_settings": {
             "$ref": "#/components/schemas/PipelineSettings"
           }
-        }
+        },
+        "title": "ResourceOperation"
       },
       "ResourceOperationList": {
         "description": "A list of resource operations",
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ResourceOperation"
-        }
+        },
+        "title": "ResourceOperationList"
       },
       "ResourceSummaryItem": {
         "type": "object",
@@ -24048,14 +24417,16 @@
           "resource_type_human_readable",
           "resource_type_human_readable_plural",
           "summary"
-        ]
+        ],
+        "title": "ResourceSummaryItem"
       },
       "ResourceSummaryList": {
         "type": "array",
         "description": "Summary of the resource",
         "items": {
           "$ref": "#/components/schemas/ResourceSummaryItem"
-        }
+        },
+        "title": "ResourceSummaryList"
       },
       "ResourceToBeLinked": {
         "type": "object",
@@ -24074,14 +24445,16 @@
         "required": [
           "resource_type",
           "resource_id"
-        ]
+        ],
+        "title": "ResourceToBeLinked"
       },
       "ResourceToBeLinkedList": {
         "type": "array",
         "description": "The resources to be linked with this resource",
         "items": {
           "$ref": "#/components/schemas/ResourceToBeLinked"
-        }
+        },
+        "title": "ResourceToBeLinkedList"
       },
       "ResourceType": {
         "description": "Type of an infrastructure resource managed through a Devopness environment.",
@@ -24101,13 +24474,16 @@
           "subnet",
           "virtual-host"
         ],
-        "example": "application"
+        "example": "application",
+        "title": "ResourceType"
       },
       "ResourceTypeList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ResourceTypeRelation"
-        }
+          "$ref": "#/components/schemas/ResourceTypeRelation",
+          "nullable": true
+        },
+        "title": "ResourceTypeList"
       },
       "ResourceTypeRelated": {
         "type": "object",
@@ -24131,14 +24507,16 @@
             "description": "If true, the relation with this resource type can be changed manually by the user",
             "example": true
           }
-        }
+        },
+        "title": "ResourceTypeRelated"
       },
       "ResourceTypeRelatedList": {
         "description": "A list of related resources",
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ResourceTypeRelated"
-        }
+        },
+        "title": "ResourceTypeRelatedList"
       },
       "ResourceTypeRelation": {
         "type": "object",
@@ -24174,7 +24552,7 @@
           "can_be_child_of",
           "can_be_parent_of"
         ],
-        "nullable": true
+        "title": "ResourceTypeRelation"
       },
       "Role": {
         "type": "object",
@@ -24203,13 +24581,16 @@
             "$ref": "#/components/schemas/RolePermissions"
           },
           "parent": {
-            "$ref": "#/components/schemas/RoleRelation"
+            "$ref": "#/components/schemas/RoleRelation",
+            "nullable": true
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -24231,13 +24612,16 @@
           "parent",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Role"
       },
       "RoleList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/RoleRelation"
-        }
+          "$ref": "#/components/schemas/RoleRelation",
+          "nullable": true
+        },
+        "title": "RoleList"
       },
       "RoleOrganizationCreate": {
         "type": "object",
@@ -24259,7 +24643,8 @@
         "required": [
           "name",
           "permissions"
-        ]
+        ],
+        "title": "RoleOrganizationCreate"
       },
       "RolePermissions": {
         "description": "The list of permissions granted for this role",
@@ -24270,7 +24655,8 @@
           "application:read",
           "application:create",
           "server:read"
-        ]
+        ],
+        "title": "RolePermissions"
       },
       "RoleRelation": {
         "type": "object",
@@ -24299,10 +24685,12 @@
             "$ref": "#/components/schemas/RolePermissions"
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -24324,7 +24712,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "RoleRelation"
       },
       "RoleUpdate": {
         "type": "object",
@@ -24352,7 +24740,8 @@
           "id",
           "name",
           "permissions"
-        ]
+        ],
+        "title": "RoleUpdate"
       },
       "ScriptRunner": {
         "type": "object",
@@ -24375,19 +24764,23 @@
           "value",
           "human_readable",
           "hint"
-        ]
+        ],
+        "title": "ScriptRunner"
       },
       "ScriptRunnerList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ScriptRunner"
-        }
+        },
+        "title": "ScriptRunnerList"
       },
       "SearchResourceList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/SearchResourceRelation"
-        }
+          "$ref": "#/components/schemas/SearchResourceRelation",
+          "nullable": true
+        },
+        "title": "SearchResourceList"
       },
       "SearchResourceRelation": {
         "type": "object",
@@ -24428,7 +24821,7 @@
           "resource_id",
           "resource_name"
         ],
-        "nullable": true
+        "title": "SearchResourceRelation"
       },
       "SearchResourceType": {
         "type": "string",
@@ -24451,7 +24844,8 @@
           "team",
           "virtual-host"
         ],
-        "example": "project"
+        "example": "project",
+        "title": "SearchResourceType"
       },
       "Server": {
         "type": "object",
@@ -24503,7 +24897,8 @@
             "$ref": "#/components/schemas/OperatingSystemVersion"
           },
           "os_version_code": {
-            "$ref": "#/components/schemas/CloudOsVersionCode"
+            "$ref": "#/components/schemas/CloudOsVersionCode",
+            "nullable": true
           },
           "active": {
             "description": "Tells if the server is active or not",
@@ -24525,19 +24920,24 @@
             "$ref": "#/components/schemas/ServerProvisionInput"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelation"
+            "$ref": "#/components/schemas/ActionRelation",
+            "nullable": true
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "credential": {
-            "$ref": "#/components/schemas/CredentialRelation"
+            "$ref": "#/components/schemas/CredentialRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -24573,7 +24973,8 @@
           "credential",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Server"
       },
       "ServerBlueprint": {
         "type": "object",
@@ -24615,7 +25016,8 @@
             "description": "The date and time when the record was last updated",
             "example": "2019-09-25T13:52:04.000000Z"
           }
-        }
+        },
+        "title": "ServerBlueprint"
       },
       "ServerCloudServiceCode": {
         "type": "string",
@@ -24628,7 +25030,8 @@
           "gcp-gce",
           "hetzner-hcloud",
           "self-hosted-custom"
-        ]
+        ],
+        "title": "ServerCloudServiceCode"
       },
       "ServerCommand": {
         "type": "object",
@@ -24641,7 +25044,8 @@
         },
         "required": [
           "connect_command"
-        ]
+        ],
+        "title": "ServerCommand"
       },
       "ServerEnvironmentCreate": {
         "type": "object",
@@ -24684,13 +25088,16 @@
         "required": [
           "hostname",
           "provision_input"
-        ]
+        ],
+        "title": "ServerEnvironmentCreate"
       },
       "ServerList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ServerRelation"
-        }
+          "$ref": "#/components/schemas/ServerRelation",
+          "nullable": true
+        },
+        "title": "ServerList"
       },
       "ServerOptions": {
         "type": "object",
@@ -24701,7 +25108,8 @@
         },
         "required": [
           "variable_targets"
-        ]
+        ],
+        "title": "ServerOptions"
       },
       "ServerProvisionInput": {
         "type": "object",
@@ -24741,7 +25149,8 @@
         },
         "required": [
           "cloud_service_code"
-        ]
+        ],
+        "title": "ServerProvisionInput"
       },
       "ServerRelation": {
         "type": "object",
@@ -24777,7 +25186,8 @@
             "type": "string"
           },
           "credential": {
-            "$ref": "#/components/schemas/CredentialRelation"
+            "$ref": "#/components/schemas/CredentialRelation",
+            "nullable": true
           },
           "region": {
             "description": "The region in which the server is located",
@@ -24810,7 +25220,8 @@
             "$ref": "#/components/schemas/ServerStatus"
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelationShallow"
+            "$ref": "#/components/schemas/ActionRelationShallow",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -24836,7 +25247,7 @@
           "active",
           "status"
         ],
-        "nullable": true
+        "title": "ServerRelation"
       },
       "ServerRunCommand": {
         "type": "object",
@@ -24860,7 +25271,8 @@
         "required": [
           "command",
           "run_as_user"
-        ]
+        ],
+        "title": "ServerRunCommand"
       },
       "ServerStatus": {
         "type": "string",
@@ -24875,7 +25287,8 @@
           "restarting",
           "running",
           "stopped"
-        ]
+        ],
+        "title": "ServerStatus"
       },
       "ServerUpdate": {
         "type": "object",
@@ -24908,7 +25321,8 @@
         },
         "required": [
           "id"
-        ]
+        ],
+        "title": "ServerUpdate"
       },
       "Service": {
         "type": "object",
@@ -24959,19 +25373,23 @@
             "nullable": true
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "servers": {
             "$ref": "#/components/schemas/ServerList"
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelation"
+            "$ref": "#/components/schemas/ActionRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -25001,7 +25419,8 @@
           "last_action",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Service"
       },
       "ServiceDeploy": {
         "type": "object",
@@ -25009,7 +25428,8 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "ServiceDeploy"
       },
       "ServiceEnvironmentCreate": {
         "type": "object",
@@ -25037,7 +25457,8 @@
         "required": [
           "type",
           "version"
-        ]
+        ],
+        "title": "ServiceEnvironmentCreate"
       },
       "ServiceGetStatus": {
         "type": "object",
@@ -25045,7 +25466,8 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "ServiceGetStatus"
       },
       "ServiceInitialState": {
         "type": "string",
@@ -25055,13 +25477,16 @@
           "started",
           "stopped"
         ],
-        "example": "stopped"
+        "example": "stopped",
+        "title": "ServiceInitialState"
       },
       "ServiceList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ServiceRelation"
-        }
+          "$ref": "#/components/schemas/ServiceRelation",
+          "nullable": true
+        },
+        "title": "ServiceList"
       },
       "ServiceOptions": {
         "type": "object",
@@ -25072,7 +25497,8 @@
         },
         "required": [
           "types"
-        ]
+        ],
+        "title": "ServiceOptions"
       },
       "ServiceRelation": {
         "type": "object",
@@ -25123,7 +25549,8 @@
             "nullable": true
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelationShallow"
+            "$ref": "#/components/schemas/ActionRelationShallow",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -25147,7 +25574,7 @@
           "initial_state",
           "description"
         ],
-        "nullable": true
+        "title": "ServiceRelation"
       },
       "ServiceReload": {
         "type": "object",
@@ -25155,7 +25582,8 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "ServiceReload"
       },
       "ServiceRestart": {
         "type": "object",
@@ -25163,7 +25591,8 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "ServiceRestart"
       },
       "ServiceStart": {
         "type": "object",
@@ -25171,7 +25600,8 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "ServiceStart"
       },
       "ServiceStop": {
         "type": "object",
@@ -25179,7 +25609,8 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "ServiceStop"
       },
       "ServiceType": {
         "type": "string",
@@ -25195,7 +25626,8 @@
           "supervisor",
           "ufw"
         ],
-        "example": "mysql"
+        "example": "mysql",
+        "title": "ServiceType"
       },
       "ServiceUpdate": {
         "type": "object",
@@ -25208,7 +25640,8 @@
         },
         "required": [
           "id"
-        ]
+        ],
+        "title": "ServiceUpdate"
       },
       "SocialAccount": {
         "type": "object",
@@ -25266,7 +25699,8 @@
           "token_expires_at",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "SocialAccount"
       },
       "SocialAccountCreate": {
         "type": "object",
@@ -25283,7 +25717,8 @@
         "required": [
           "provider",
           "callback_code"
-        ]
+        ],
+        "title": "SocialAccountCreate"
       },
       "SocialAccountDisplayableName": {
         "type": "string",
@@ -25296,13 +25731,16 @@
           "GitLab",
           "Google"
         ],
-        "example": "GitHub"
+        "example": "GitHub",
+        "title": "SocialAccountDisplayableName"
       },
       "SocialAccountList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/SocialAccountRelation"
-        }
+          "$ref": "#/components/schemas/SocialAccountRelation",
+          "nullable": true
+        },
+        "title": "SocialAccountList"
       },
       "SocialAccountProvider": {
         "type": "string",
@@ -25315,7 +25753,8 @@
           "gitlab",
           "google"
         ],
-        "example": "github"
+        "example": "github",
+        "title": "SocialAccountProvider"
       },
       "SocialAccountRelation": {
         "type": "object",
@@ -25374,7 +25813,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "SocialAccountRelation"
       },
       "SocialAccountStatus": {
         "type": "object",
@@ -25399,7 +25838,8 @@
           "provider",
           "connected",
           "connect_url"
-        ]
+        ],
+        "title": "SocialAccountStatus"
       },
       "SourceProviderAuthMethodSettings": {
         "type": "object",
@@ -25440,7 +25880,8 @@
         "required": [
           "auth_type",
           "input_settings"
-        ]
+        ],
+        "title": "SourceProviderAuthMethodSettings"
       },
       "SourceProviderDisplayableName": {
         "type": "string",
@@ -25450,7 +25891,8 @@
           "GitHub",
           "GitLab"
         ],
-        "example": "Bitbucket"
+        "example": "Bitbucket",
+        "title": "SourceProviderDisplayableName"
       },
       "SourceProviderName": {
         "type": "string",
@@ -25460,7 +25902,8 @@
           "github",
           "gitlab"
         ],
-        "example": "bitbucket"
+        "example": "bitbucket",
+        "title": "SourceProviderName"
       },
       "SourceProviderSettings": {
         "type": "object",
@@ -25476,7 +25919,8 @@
         },
         "required": [
           "auth_methods"
-        ]
+        ],
+        "title": "SourceProviderSettings"
       },
       "SourceType": {
         "type": "string",
@@ -25486,7 +25930,8 @@
           "branch",
           "commit",
           "tag"
-        ]
+        ],
+        "title": "SourceType"
       },
       "SshKey": {
         "type": "object",
@@ -25522,16 +25967,19 @@
             "type": "string"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "servers": {
             "$ref": "#/components/schemas/ServerList"
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelation"
+            "$ref": "#/components/schemas/ActionRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -25553,7 +26001,8 @@
           "environment",
           "servers",
           "last_action"
-        ]
+        ],
+        "title": "SshKey"
       },
       "SshKeyDeploy": {
         "type": "object",
@@ -25561,7 +26010,8 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "SshKeyDeploy"
       },
       "SshKeyEnvironmentCreate": {
         "type": "object",
@@ -25583,13 +26033,16 @@
         "required": [
           "name",
           "public_key"
-        ]
+        ],
+        "title": "SshKeyEnvironmentCreate"
       },
       "SshKeyList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/SshKeyRelation"
-        }
+          "$ref": "#/components/schemas/SshKeyRelation",
+          "nullable": true
+        },
+        "title": "SshKeyList"
       },
       "SshKeyRelation": {
         "type": "object",
@@ -25625,7 +26078,8 @@
             "type": "string"
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelationShallow"
+            "$ref": "#/components/schemas/ActionRelationShallow",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -25644,7 +26098,7 @@
           "name",
           "fingerprint"
         ],
-        "nullable": true
+        "title": "SshKeyRelation"
       },
       "SshKeyUpdate": {
         "type": "object",
@@ -25663,7 +26117,8 @@
         "required": [
           "id",
           "name"
-        ]
+        ],
+        "title": "SshKeyUpdate"
       },
       "SslCertificate": {
         "type": "object",
@@ -25693,10 +26148,12 @@
             "type": "boolean"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelation"
+            "$ref": "#/components/schemas/ActionRelation",
+            "nullable": true
           },
           "expires_at": {
             "description": "The date and time when this certificate will no longer be valid, down to minute precision",
@@ -25734,7 +26191,8 @@
           "last_renewed_at",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "SslCertificate"
       },
       "SslCertificateDeploy": {
         "type": "object",
@@ -25742,7 +26200,8 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "SslCertificateDeploy"
       },
       "SslCertificateDomainList": {
         "description": "The list of domain names to which the SSL certificate refers to",
@@ -25754,7 +26213,8 @@
         ],
         "items": {
           "type": "string"
-        }
+        },
+        "title": "SslCertificateDomainList"
       },
       "SslCertificateEnvironmentCreate": {
         "type": "object",
@@ -25787,7 +26247,8 @@
         "required": [
           "virtual_host_id",
           "issuer"
-        ]
+        ],
+        "title": "SslCertificateEnvironmentCreate"
       },
       "SslCertificateIssuer": {
         "type": "string",
@@ -25796,13 +26257,16 @@
           "custom",
           "lets-encrypt"
         ],
-        "example": "custom"
+        "example": "custom",
+        "title": "SslCertificateIssuer"
       },
       "SslCertificateList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/SslCertificateRelation"
-        }
+          "$ref": "#/components/schemas/SslCertificateRelation",
+          "nullable": true
+        },
+        "title": "SslCertificateList"
       },
       "SslCertificateRelation": {
         "type": "object",
@@ -25832,7 +26296,8 @@
             "type": "boolean"
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelationShallow"
+            "$ref": "#/components/schemas/ActionRelationShallow",
+            "nullable": true
           },
           "expires_at": {
             "description": "The date and time when this certificate will no longer be valid, down to minute precision",
@@ -25867,7 +26332,7 @@
           "expires_at",
           "last_renewed_at"
         ],
-        "nullable": true
+        "title": "SslCertificateRelation"
       },
       "SslCertificateType": {
         "type": "string",
@@ -25877,7 +26342,8 @@
           "multi-domain",
           "wildcard"
         ],
-        "example": "single-domain"
+        "example": "single-domain",
+        "title": "SslCertificateType"
       },
       "SslCertificateValidationLevel": {
         "type": "string",
@@ -25887,7 +26353,8 @@
           "OV",
           "EV"
         ],
-        "example": "DV"
+        "example": "DV",
+        "title": "SslCertificateValidationLevel"
       },
       "StaticBillingInfo": {
         "type": "object",
@@ -25896,7 +26363,8 @@
           "subscription_plans": {
             "$ref": "#/components/schemas/SubscriptionPlanList"
           }
-        }
+        },
+        "title": "StaticBillingInfo"
       },
       "StaticCloudProviderCode": {
         "description": "The code of the cloud service provider",
@@ -25909,7 +26377,8 @@
           "hetzner",
           "self-hosted"
         ],
-        "example": "aws"
+        "example": "aws",
+        "title": "StaticCloudProviderCode"
       },
       "StaticCronJobFrequency": {
         "type": "object",
@@ -25930,13 +26399,15 @@
           "value",
           "human_readable",
           "hint"
-        ]
+        ],
+        "title": "StaticCronJobFrequency"
       },
       "StaticCronJobFrequencyList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/StaticCronJobFrequency"
-        }
+        },
+        "title": "StaticCronJobFrequencyList"
       },
       "StaticEnvironmentType": {
         "type": "object",
@@ -25959,14 +26430,16 @@
           "value",
           "human_readable",
           "hint"
-        ]
+        ],
+        "title": "StaticEnvironmentType"
       },
       "StaticEnvironmentTypeList": {
         "description": "The supported environments types",
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/StaticEnvironmentType"
-        }
+        },
+        "title": "StaticEnvironmentTypeList"
       },
       "StaticLanguageList": {
         "type": "array",
@@ -25974,7 +26447,8 @@
         "items": {
           "type": "string",
           "example": "PT-BR"
-        }
+        },
+        "title": "StaticLanguageList"
       },
       "StaticNetworkRuleDirection": {
         "type": "object",
@@ -25995,14 +26469,16 @@
           "value",
           "human_readable",
           "hint"
-        ]
+        ],
+        "title": "StaticNetworkRuleDirection"
       },
       "StaticNetworkRuleDirectionList": {
         "description": "The supported network rule's traffic directions",
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/StaticNetworkRuleDirection"
-        }
+        },
+        "title": "StaticNetworkRuleDirectionList"
       },
       "StaticNetworkRuleProtocol": {
         "type": "object",
@@ -26023,7 +26499,8 @@
           "value",
           "human_readable",
           "defaults"
-        ]
+        ],
+        "title": "StaticNetworkRuleProtocol"
       },
       "StaticNetworkRuleProtocolDefaults": {
         "description": "List of default values for this protocol",
@@ -26038,14 +26515,16 @@
         },
         "required": [
           "port"
-        ]
+        ],
+        "title": "StaticNetworkRuleProtocolDefaults"
       },
       "StaticNetworkRuleProtocolList": {
         "description": "The supported network rule's protocols",
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/StaticNetworkRuleProtocol"
-        }
+        },
+        "title": "StaticNetworkRuleProtocolList"
       },
       "StaticPermission": {
         "type": "object",
@@ -26071,14 +26550,16 @@
           "name",
           "human_readable",
           "hint"
-        ]
+        ],
+        "title": "StaticPermission"
       },
       "StaticPermissionList": {
         "type": "array",
         "description": "List of permissions available for this resource",
         "items": {
           "$ref": "#/components/schemas/StaticPermission"
-        }
+        },
+        "title": "StaticPermissionList"
       },
       "StaticRequiredPermissions": {
         "type": "array",
@@ -26088,7 +26569,8 @@
         "description": "List of permissions the role must have before receiving this one",
         "example": [
           "application:read"
-        ]
+        ],
+        "title": "StaticRequiredPermissions"
       },
       "StaticServiceType": {
         "type": "object",
@@ -26127,14 +26609,16 @@
           "human_readable",
           "hint",
           "supported_versions"
-        ]
+        ],
+        "title": "StaticServiceType"
       },
       "StaticServiceTypeList": {
         "type": "array",
         "description": "List of service types",
         "items": {
           "$ref": "#/components/schemas/StaticServiceType"
-        }
+        },
+        "title": "StaticServiceTypeList"
       },
       "StaticTimeZoneList": {
         "type": "array",
@@ -26142,7 +26626,8 @@
         "items": {
           "type": "string",
           "example": "America/Sao_Paulo"
-        }
+        },
+        "title": "StaticTimeZoneList"
       },
       "StaticVirtualHostType": {
         "type": "object",
@@ -26163,13 +26648,15 @@
           "name",
           "name_human_readable",
           "hint"
-        ]
+        ],
+        "title": "StaticVirtualHostType"
       },
       "StaticVirtualHostTypeList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/StaticVirtualHostType"
-        }
+        },
+        "title": "StaticVirtualHostTypeList"
       },
       "Step": {
         "type": "object",
@@ -26258,13 +26745,15 @@
           "is_default_step",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Step"
       },
       "StepList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/Step"
-        }
+        },
+        "title": "StepList"
       },
       "StepPipelineCreate": {
         "type": "object",
@@ -26301,7 +26790,8 @@
         "required": [
           "command",
           "runner"
-        ]
+        ],
+        "title": "StepPipelineCreate"
       },
       "StepPipelineUpdate": {
         "type": "object",
@@ -26349,7 +26839,8 @@
           "id",
           "command",
           "runner"
-        ]
+        ],
+        "title": "StepPipelineUpdate"
       },
       "Subnet": {
         "type": "object",
@@ -26376,22 +26867,28 @@
             "$ref": "#/components/schemas/SubnetProvisionInput"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "network": {
-            "$ref": "#/components/schemas/NetworkRelation"
+            "$ref": "#/components/schemas/NetworkRelation",
+            "nullable": true
           },
           "credential": {
-            "$ref": "#/components/schemas/CredentialRelation"
+            "$ref": "#/components/schemas/CredentialRelation",
+            "nullable": true
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelation"
+            "$ref": "#/components/schemas/ActionRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -26418,13 +26915,16 @@
           "last_action",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Subnet"
       },
       "SubnetList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/SubnetRelation"
-        }
+          "$ref": "#/components/schemas/SubnetRelation",
+          "nullable": true
+        },
+        "title": "SubnetList"
       },
       "SubnetNetworkCreate": {
         "type": "object",
@@ -26451,7 +26951,8 @@
           "type",
           "provision_input",
           "credential_id"
-        ]
+        ],
+        "title": "SubnetNetworkCreate"
       },
       "SubnetProvisionInput": {
         "type": "object",
@@ -26463,7 +26964,8 @@
         },
         "required": [
           "settings"
-        ]
+        ],
+        "title": "SubnetProvisionInput"
       },
       "SubnetProvisionInputSettings": {
         "type": "object",
@@ -26480,7 +26982,8 @@
           {
             "$ref": "#/components/schemas/SubnetProvisionInputSettingsGcp"
           }
-        ]
+        ],
+        "title": "SubnetProvisionInputSettings"
       },
       "SubnetProvisionInputSettingsAws": {
         "type": "object",
@@ -26509,7 +27012,8 @@
         "required": [
           "zone",
           "cidr_block"
-        ]
+        ],
+        "title": "SubnetProvisionInputSettingsAws"
       },
       "SubnetProvisionInputSettingsAzure": {
         "type": "object",
@@ -26532,7 +27036,8 @@
         },
         "required": [
           "cidr_block"
-        ]
+        ],
+        "title": "SubnetProvisionInputSettingsAzure"
       },
       "SubnetProvisionInputSettingsDigitalOcean": {
         "type": "object",
@@ -26556,7 +27061,8 @@
         "required": [
           "region",
           "cidr_block"
-        ]
+        ],
+        "title": "SubnetProvisionInputSettingsDigitalOcean"
       },
       "SubnetProvisionInputSettingsGcp": {
         "type": "object",
@@ -26580,7 +27086,8 @@
         "required": [
           "region",
           "cidr_block"
-        ]
+        ],
+        "title": "SubnetProvisionInputSettingsGcp"
       },
       "SubnetRelation": {
         "type": "object",
@@ -26606,7 +27113,8 @@
             "type": "integer"
           },
           "network": {
-            "$ref": "#/components/schemas/NetworkRelation"
+            "$ref": "#/components/schemas/NetworkRelation",
+            "nullable": true
           },
           "name": {
             "description": "The subnet's name",
@@ -26647,7 +27155,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "SubnetRelation"
       },
       "SubnetType": {
         "type": "string",
@@ -26655,11 +27163,11 @@
         "example": "public",
         "enum": [
           "public"
-        ]
+        ],
+        "title": "SubnetType"
       },
       "Subscription": {
         "type": "object",
-        "nullable": true,
         "description": "The user's active subscription",
         "properties": {
           "id": {
@@ -26728,16 +27236,17 @@
             "example": "2019-09-25T13:52:04.000000Z"
           },
           "current_balance": {
-            "$ref": "#/components/schemas/SubscriptionBalance"
+            "$ref": "#/components/schemas/SubscriptionBalance",
+            "nullable": true
           },
           "balances": {
             "$ref": "#/components/schemas/SubscriptionBalanceList"
           }
-        }
+        },
+        "title": "Subscription"
       },
       "SubscriptionBalance": {
         "type": "object",
-        "nullable": true,
         "description": "The user's active subscription balance",
         "properties": {
           "credits": {
@@ -26772,18 +27281,20 @@
             "description": "The date and time when the record was last updated",
             "example": "2023-04-12T00:22:48.000000Z"
           }
-        }
+        },
+        "title": "SubscriptionBalance"
       },
       "SubscriptionBalanceList": {
         "description": "The list of subscription balances",
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/SubscriptionBalance"
-        }
+          "$ref": "#/components/schemas/SubscriptionBalance",
+          "nullable": true
+        },
+        "title": "SubscriptionBalanceList"
       },
       "SubscriptionPlan": {
         "type": "object",
-        "nullable": true,
         "description": "A subscription plan",
         "properties": {
           "provider_plan_id": {
@@ -26798,14 +27309,17 @@
             "type": "boolean",
             "example": true
           }
-        }
+        },
+        "title": "SubscriptionPlan"
       },
       "SubscriptionPlanList": {
         "description": "The list of subscription plans",
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/SubscriptionPlan"
-        }
+          "$ref": "#/components/schemas/SubscriptionPlan",
+          "nullable": true
+        },
+        "title": "SubscriptionPlanList"
       },
       "Team": {
         "type": "object",
@@ -26830,10 +27344,12 @@
             "$ref": "#/components/schemas/UserList"
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -26855,7 +27371,8 @@
           "created_by_user",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Team"
       },
       "TeamEnvironmentLink": {
         "type": "object",
@@ -26868,13 +27385,16 @@
         },
         "required": [
           "role_id"
-        ]
+        ],
+        "title": "TeamEnvironmentLink"
       },
       "TeamInvitationList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/TeamInvitationRelation"
-        }
+          "$ref": "#/components/schemas/TeamInvitationRelation",
+          "nullable": true
+        },
+        "title": "TeamInvitationList"
       },
       "TeamInvitationRelation": {
         "type": "object",
@@ -26914,13 +27434,16 @@
             "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "team": {
-            "$ref": "#/components/schemas/TeamRelation"
+            "$ref": "#/components/schemas/TeamRelation",
+            "nullable": true
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "accepted_at": {
             "description": "The date and time when the invitation was accepted",
@@ -26960,7 +27483,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "TeamInvitationRelation"
       },
       "TeamInvitationStatus": {
         "type": "string",
@@ -26972,7 +27495,8 @@
           "rejected",
           "active"
         ],
-        "example": "accepted"
+        "example": "accepted",
+        "title": "TeamInvitationStatus"
       },
       "TeamInvitationType": {
         "type": "string",
@@ -26981,13 +27505,16 @@
           "private",
           "public"
         ],
-        "example": "private"
+        "example": "private",
+        "title": "TeamInvitationType"
       },
       "TeamList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/TeamRelation"
-        }
+          "$ref": "#/components/schemas/TeamRelation",
+          "nullable": true
+        },
+        "title": "TeamList"
       },
       "TeamMembershipFilterBy": {
         "type": "string",
@@ -26997,31 +27524,39 @@
           "project",
           "environment"
         ],
-        "example": "environment"
+        "example": "environment",
+        "title": "TeamMembershipFilterBy"
       },
       "TeamMembershipList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/TeamMembershipRelation"
-        }
+          "$ref": "#/components/schemas/TeamMembershipRelation",
+          "nullable": true
+        },
+        "title": "TeamMembershipList"
       },
       "TeamMembershipRelation": {
         "type": "object",
         "properties": {
           "team": {
-            "$ref": "#/components/schemas/TeamRelation"
+            "$ref": "#/components/schemas/TeamRelation",
+            "nullable": true
           },
           "role": {
-            "$ref": "#/components/schemas/RoleRelation"
+            "$ref": "#/components/schemas/RoleRelation",
+            "nullable": true
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "project": {
-            "$ref": "#/components/schemas/ProjectRelation"
+            "$ref": "#/components/schemas/ProjectRelation",
+            "nullable": true
           },
           "environment": {
-            "$ref": "#/components/schemas/EnvironmentRelation"
+            "$ref": "#/components/schemas/EnvironmentRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -27043,7 +27578,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "TeamMembershipRelation"
       },
       "TeamOrganizationCreate": {
         "type": "object",
@@ -27061,7 +27596,8 @@
         },
         "required": [
           "name"
-        ]
+        ],
+        "title": "TeamOrganizationCreate"
       },
       "TeamOrganizationLink": {
         "type": "object",
@@ -27074,7 +27610,8 @@
         },
         "required": [
           "role_id"
-        ]
+        ],
+        "title": "TeamOrganizationLink"
       },
       "TeamProjectLink": {
         "type": "object",
@@ -27087,7 +27624,8 @@
         },
         "required": [
           "role_id"
-        ]
+        ],
+        "title": "TeamProjectLink"
       },
       "TeamRelation": {
         "type": "object",
@@ -27109,10 +27647,12 @@
             "nullable": true
           },
           "organization": {
-            "$ref": "#/components/schemas/OrganizationRelation"
+            "$ref": "#/components/schemas/OrganizationRelation",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -27133,7 +27673,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "TeamRelation"
       },
       "TeamUpdate": {
         "type": "object",
@@ -27157,7 +27697,8 @@
         "required": [
           "id",
           "name"
-        ]
+        ],
+        "title": "TeamUpdate"
       },
       "Template": {
         "type": "object",
@@ -27200,19 +27741,22 @@
           "name",
           "title",
           "version"
-        ]
+        ],
+        "title": "Template"
       },
       "TemplateInputs": {
         "description": "Key/value pairs used to fill template placeholders before an application is created. Each template decides which inputs it accepts.",
         "type": "object",
-        "additionalProperties": true
+        "additionalProperties": true,
+        "title": "TemplateInputs"
       },
       "TemplateList": {
         "type": "array",
         "description": "The list of templates users can choose from.",
         "items": {
           "$ref": "#/components/schemas/Template"
-        }
+        },
+        "title": "TemplateList"
       },
       "TriggerEvent": {
         "type": "string",
@@ -27225,7 +27769,8 @@
           "install-dependencies",
           "remove-old-releases"
         ],
-        "example": "install-dependencies"
+        "example": "install-dependencies",
+        "title": "TriggerEvent"
       },
       "TriggerWhenCondition": {
         "type": "object",
@@ -27276,14 +27821,16 @@
           "type",
           "path",
           "accepted_values"
-        ]
+        ],
+        "title": "TriggerWhenCondition"
       },
       "TriggerWhenConditionType": {
         "type": "string",
         "description": "The type of the condition to define where the values to be validated should be retrieved from. Example: `request_body` - Validate the condition using values of attributes sent in the request body.",
         "enum": [
           "request_body"
-        ]
+        ],
+        "title": "TriggerWhenConditionType"
       },
       "TriggeredActionStats": {
         "type": "object",
@@ -27312,13 +27859,15 @@
           "summary": {
             "$ref": "#/components/schemas/TriggeredActionSummary"
           }
-        }
+        },
+        "title": "TriggeredActionStats"
       },
       "TriggeredActionStatsList": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/TriggeredActionStats"
-        }
+        },
+        "title": "TriggeredActionStatsList"
       },
       "TriggeredActionSummary": {
         "type": "object",
@@ -27354,7 +27903,8 @@
             "description": "Total of actions that were triggered by the user with status failed",
             "example": 1
           }
-        }
+        },
+        "title": "TriggeredActionSummary"
       },
       "TriggeredActions": {
         "type": "object",
@@ -27365,7 +27915,8 @@
           "operations": {
             "$ref": "#/components/schemas/TriggeredActionStatsList"
           }
-        }
+        },
+        "title": "TriggeredActions"
       },
       "User": {
         "type": "object",
@@ -27387,7 +27938,8 @@
         "required": [
           "id",
           "type"
-        ]
+        ],
+        "title": "User"
       },
       "UserActivity": {
         "type": "object",
@@ -27410,18 +27962,21 @@
           "environments",
           "teams",
           "triggered_actions"
-        ]
+        ],
+        "title": "UserActivity"
       },
       "UserBilling": {
         "type": "object",
         "properties": {
           "active_subscription": {
-            "$ref": "#/components/schemas/Subscription"
+            "$ref": "#/components/schemas/Subscription",
+            "nullable": true
           }
         },
         "required": [
           "active_subscription"
-        ]
+        ],
+        "title": "UserBilling"
       },
       "UserEnvironmentStats": {
         "type": "object",
@@ -27437,14 +27992,17 @@
             "description": "Total number of environments that user has access to, as team member.",
             "example": 6
           }
-        }
+        },
+        "title": "UserEnvironmentStats"
       },
       "UserList": {
         "description": "The list of users",
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/UserRelation"
-        }
+          "$ref": "#/components/schemas/UserRelation",
+          "nullable": true
+        },
+        "title": "UserList"
       },
       "UserLoginResponse": {
         "type": "object",
@@ -27475,7 +28033,8 @@
           "expires_in",
           "access_token",
           "refresh_token"
-        ]
+        ],
+        "title": "UserLoginResponse"
       },
       "UserMe": {
         "type": "object",
@@ -27501,7 +28060,8 @@
             "type": "string"
           },
           "language": {
-            "$ref": "#/components/schemas/Language"
+            "$ref": "#/components/schemas/Language",
+            "nullable": true
           },
           "active": {
             "description": "Tells if the user is active or not",
@@ -27531,7 +28091,8 @@
           "social_accounts",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "UserMe"
       },
       "UserProfileOptions": {
         "type": "object",
@@ -27550,7 +28111,8 @@
           "billing",
           "languages",
           "timezones"
-        ]
+        ],
+        "title": "UserProfileOptions"
       },
       "UserProjectStats": {
         "type": "object",
@@ -27566,7 +28128,8 @@
             "description": "Total number of projects that user has access to, as team member.",
             "example": 6
           }
-        }
+        },
+        "title": "UserProjectStats"
       },
       "UserRefreshToken": {
         "type": "object",
@@ -27579,7 +28142,8 @@
         },
         "required": [
           "refresh_token"
-        ]
+        ],
+        "title": "UserRefreshToken"
       },
       "UserRefreshTokenResponse": {
         "type": "object",
@@ -27610,7 +28174,8 @@
           "expires_in",
           "access_token",
           "refresh_token"
-        ]
+        ],
+        "title": "UserRefreshTokenResponse"
       },
       "UserRelation": {
         "type": "object",
@@ -27637,7 +28202,8 @@
             "example": "someone"
           },
           "language": {
-            "$ref": "#/components/schemas/Language"
+            "$ref": "#/components/schemas/Language",
+            "nullable": true
           },
           "active": {
             "type": "boolean",
@@ -27662,7 +28228,7 @@
           "name",
           "url_slug"
         ],
-        "nullable": true
+        "title": "UserRelation"
       },
       "UserResendVerification": {
         "type": "object",
@@ -27675,7 +28241,8 @@
         },
         "required": [
           "email"
-        ]
+        ],
+        "title": "UserResendVerification"
       },
       "UserTeamStats": {
         "type": "object",
@@ -27691,7 +28258,8 @@
             "description": "Total number of teams that user has access to, as team member.",
             "example": 6
           }
-        }
+        },
+        "title": "UserTeamStats"
       },
       "UserType": {
         "type": "string",
@@ -27700,7 +28268,8 @@
           "user",
           "org"
         ],
-        "example": "user"
+        "example": "user",
+        "title": "UserType"
       },
       "UserUrl": {
         "type": "object",
@@ -27713,7 +28282,8 @@
         },
         "required": [
           "billing_management_url"
-        ]
+        ],
+        "title": "UserUrl"
       },
       "Variable": {
         "type": "object",
@@ -27768,7 +28338,8 @@
             "type": "boolean"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -27794,7 +28365,8 @@
           "hidden",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "Variable"
       },
       "VariableApplicationCreate": {
         "type": "object",
@@ -27832,7 +28404,8 @@
           "target",
           "type",
           "hidden"
-        ]
+        ],
+        "title": "VariableApplicationCreate"
       },
       "VariableCreate": {
         "type": "object",
@@ -27870,13 +28443,16 @@
           "target",
           "type",
           "hidden"
-        ]
+        ],
+        "title": "VariableCreate"
       },
       "VariableList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/VariableRelation"
-        }
+          "$ref": "#/components/schemas/VariableRelation",
+          "nullable": true
+        },
+        "title": "VariableList"
       },
       "VariableRelation": {
         "type": "object",
@@ -27931,7 +28507,8 @@
             "type": "boolean"
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -27958,7 +28535,7 @@
           "created_at",
           "updated_at"
         ],
-        "nullable": true
+        "title": "VariableRelation"
       },
       "VariableServiceCreate": {
         "type": "object",
@@ -27996,7 +28573,8 @@
           "target",
           "type",
           "hidden"
-        ]
+        ],
+        "title": "VariableServiceCreate"
       },
       "VariableTarget": {
         "description": "The target defining how the variable key/value pair will be deployed",
@@ -28018,14 +28596,16 @@
           "supervisord-conf",
           "sysctl-conf"
         ],
-        "example": "resource-config-file"
+        "example": "resource-config-file",
+        "title": "VariableTarget"
       },
       "VariableTargetList": {
         "type": "array",
         "description": "The list of VariableTarget",
         "items": {
           "$ref": "#/components/schemas/VariableTargets"
-        }
+        },
+        "title": "VariableTargetList"
       },
       "VariableTargets": {
         "type": "object",
@@ -28042,7 +28622,8 @@
           "hint": {
             "$ref": "#/components/schemas/FieldHint"
           }
-        }
+        },
+        "title": "VariableTargets"
       },
       "VariableType": {
         "description": "The type of the key/value pair",
@@ -28052,7 +28633,8 @@
           "symlink",
           "variable"
         ],
-        "example": "file"
+        "example": "file",
+        "title": "VariableType"
       },
       "VariableUpdate": {
         "type": "object",
@@ -28096,7 +28678,8 @@
           "target",
           "type",
           "hidden"
-        ]
+        ],
+        "title": "VariableUpdate"
       },
       "VirtualHost": {
         "type": "object",
@@ -28120,7 +28703,8 @@
             "type": "string"
           },
           "application": {
-            "$ref": "#/components/schemas/ApplicationRelation"
+            "$ref": "#/components/schemas/ApplicationRelation",
+            "nullable": true
           },
           "root_directory": {
             "description": "The document root location served by this virtual host. When the virtual host is linked to an application, the value is relative to that application directory. When no application is linked, the value is an absolute path",
@@ -28135,13 +28719,16 @@
             "nullable": true
           },
           "ssl_certificate": {
-            "$ref": "#/components/schemas/SslCertificateRelation"
+            "$ref": "#/components/schemas/SslCertificateRelation",
+            "nullable": true
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelation"
+            "$ref": "#/components/schemas/ActionRelation",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -28167,7 +28754,8 @@
           "created_by_user",
           "created_at",
           "updated_at"
-        ]
+        ],
+        "title": "VirtualHost"
       },
       "VirtualHostDeploy": {
         "type": "object",
@@ -28175,7 +28763,8 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "VirtualHostDeploy"
       },
       "VirtualHostEnvironmentCreate": {
         "type": "object",
@@ -28214,7 +28803,8 @@
         "required": [
           "type",
           "name"
-        ]
+        ],
+        "title": "VirtualHostEnvironmentCreate"
       },
       "VirtualHostGetStatus": {
         "type": "object",
@@ -28222,13 +28812,16 @@
           "servers": {
             "$ref": "#/components/schemas/ResourceIdList"
           }
-        }
+        },
+        "title": "VirtualHostGetStatus"
       },
       "VirtualHostList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/VirtualHostRelation"
-        }
+          "$ref": "#/components/schemas/VirtualHostRelation",
+          "nullable": true
+        },
+        "title": "VirtualHostList"
       },
       "VirtualHostOptions": {
         "type": "object",
@@ -28243,7 +28836,8 @@
         "required": [
           "variable_targets",
           "virtual_host_types"
-        ]
+        ],
+        "title": "VirtualHostOptions"
       },
       "VirtualHostRelation": {
         "type": "object",
@@ -28267,7 +28861,8 @@
             "type": "string"
           },
           "application": {
-            "$ref": "#/components/schemas/ApplicationRelation"
+            "$ref": "#/components/schemas/ApplicationRelation",
+            "nullable": true
           },
           "root_directory": {
             "description": "The document root location served by this virtual host. When the virtual host is linked to an application, the value is relative to that application directory. When no application is linked, the value is an absolute path",
@@ -28282,13 +28877,16 @@
             "nullable": true
           },
           "ssl_certificate": {
-            "$ref": "#/components/schemas/SslCertificateRelation"
+            "$ref": "#/components/schemas/SslCertificateRelation",
+            "nullable": true
           },
           "last_action": {
-            "$ref": "#/components/schemas/ActionRelationShallow"
+            "$ref": "#/components/schemas/ActionRelationShallow",
+            "nullable": true
           },
           "created_by_user": {
-            "$ref": "#/components/schemas/UserRelation"
+            "$ref": "#/components/schemas/UserRelation",
+            "nullable": true
           },
           "created_at": {
             "description": "The date and time when the record was created",
@@ -28310,7 +28908,7 @@
           "application_listen_address",
           "ssl_certificate"
         ],
-        "nullable": true
+        "title": "VirtualHostRelation"
       },
       "VirtualHostType": {
         "type": "string",
@@ -28319,7 +28917,8 @@
           "ip-based",
           "name-based"
         ],
-        "example": "name-based"
+        "example": "name-based",
+        "title": "VirtualHostType"
       },
       "VirtualHostUpdate": {
         "type": "object",
@@ -28355,7 +28954,8 @@
         "required": [
           "id",
           "name"
-        ]
+        ],
+        "title": "VirtualHostUpdate"
       },
       "WebhookConditionOperator": {
         "type": "string",
@@ -28365,7 +28965,8 @@
           "contains",
           "not_contains"
         ],
-        "example": "contains"
+        "example": "contains",
+        "title": "WebhookConditionOperator"
       },
       "ListActionsFilterParameter": {
         "type": "object",
@@ -28405,7 +29006,8 @@
             "example": "deploy",
             "type": "string"
           }
-        }
+        },
+        "title": "ListActionsFilterParameter"
       },
       "ListEnvironmentActionsFilterParameter": {
         "type": "object",
@@ -28430,7 +29032,8 @@
             "example": "deploy",
             "type": "string"
           }
-        }
+        },
+        "title": "ListEnvironmentActionsFilterParameter"
       },
       "ListEnvironmentActionsByResourceTypeFilterParameter": {
         "type": "object",
@@ -28450,7 +29053,8 @@
             "example": "deploy",
             "type": "string"
           }
-        }
+        },
+        "title": "ListEnvironmentActionsByResourceTypeFilterParameter"
       },
       "ListEnvironmentApplicationsFilterParameter": {
         "type": "object",
@@ -28460,7 +29064,8 @@
             "example": "app",
             "type": "string"
           }
-        }
+        },
+        "title": "ListEnvironmentApplicationsFilterParameter"
       }
     },
     "responses": {
