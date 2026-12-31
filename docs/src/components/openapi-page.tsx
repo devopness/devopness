@@ -57,7 +57,7 @@ export const OpenAPIPage = createOpenAPIPage({
           {slots.authSchemes}
           {slots.parameters}
           {permissionsSection}
-          {slots.body}
+          <div>{slots.body}</div>
           {slots.responses}
           {slots.callbacks}
           {examplesSection}
