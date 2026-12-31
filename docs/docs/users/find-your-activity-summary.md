@@ -1,6 +1,5 @@
 ---
 title: Find your Devopness Activity Summary
-intro: Curious about how much have Devopness impacted your infraestructure management related work? Why not check how much have we accomplished together using your activity summary information.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+Curious about how much have Devopness impacted your infraestructure management related work? Why not check how much have we accomplished together using your activity summary information.
 
 1. Obtain a `Personal Access Token` by following the instructions in [/docs/api-tokens/personal-access-tokens]
 1. On your local machine, in a terminal window, submit a request to Devopness API endpoint `GET /users/me`, replacing `<personal_access_token>` with the value of your `Personal Access Token`

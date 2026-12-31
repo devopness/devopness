@@ -1,6 +1,5 @@
 ---
 title: Rotate the server's machine credential key
-intro: The server's machine credential is the key used by Devopness to connect to your server.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+The server's machine credential is the key used by Devopness to connect to your server.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Servers` card

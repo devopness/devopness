@@ -1,6 +1,5 @@
 ---
 title: Add an SSH key
-intro: Sometimes you and your team members need to connect to your servers to run commands from the terminal. Add SSH keys to environment servers to ensure secure server access by only the authorized SSH keys.
 links:
   overview:
   quickstart:
@@ -14,6 +13,8 @@ links:
 required_permissions:
   - ssh-key:create
 ---
+
+Sometimes you and your team members need to connect to your servers to run commands from the terminal. Add SSH keys to environment servers to ensure secure server access by only the authorized SSH keys.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `SSH Keys` card

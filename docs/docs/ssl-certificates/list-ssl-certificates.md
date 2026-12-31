@@ -1,6 +1,5 @@
 ---
 title: List SSL Certificates
-intro: View and manage all SSL certificates associated with your project.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
     - ssl-certificates/view-ssl-certificate
   featured:
 ---
+
+View and manage all SSL certificates associated with your project.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `SSL Certificates` card

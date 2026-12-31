@@ -1,4 +1,8 @@
-import { getCanonicalDocsPageUrl, getPagesForLlmExport } from "@/lib/source";
+import {
+  getCanonicalDocsPageUrl,
+  getGuideMetaDescription,
+  getPagesForLlmExport,
+} from "@/lib/source";
 
 export const revalidate = false;
 
@@ -7,7 +11,8 @@ export async function GET() {
   lines.push("# Documentation");
   lines.push("");
   for (const page of getPagesForLlmExport()) {
-    const description = page.data.description ?? "";
+    const description = await getGuideMetaDescription(page);
+    // Omit the suffix when undefined so list lines do not inherit the site-wide tagline text.
     const descriptionSuffix = description ? `: ${description}` : "";
     lines.push(`- [${page.data.title}](${getCanonicalDocsPageUrl(page.url)})${descriptionSuffix}`);
   }

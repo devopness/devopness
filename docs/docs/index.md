@@ -5,6 +5,8 @@ description: Deploy applications and provision cloud infrastructure from scratch
 pagination_next: organizations/add-organization
 ---
 
+Deploy applications and provision cloud infrastructure from scratch in your cloud accounts with Devopness. Networks, servers, deploys, permissions per environment, and AI-ready DevOps through MCP.
+
 ## About
 
 Devopness helps you deploy apps and provision cloud infrastructure from scratch in your own accounts on AWS, Azure, Google Cloud, DigitalOcean, Hetzner, and others: networks, subnets, static IPs, servers, Linux configuration, and deploys — without SSH for routine tasks.

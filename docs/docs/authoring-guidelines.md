@@ -123,11 +123,12 @@ Omit sections that do not apply to the operation type.
 - Use the same heading set where possible
 - Use `## What you see` or `## What you can change` for the main content, then explain what the user sees or can change inside that section
 
-## 2) Intro and frontmatter behavior
+## 2) Opening paragraph and `description` frontmatter
 
-- Do not add `intro` in frontmatter. Write page context in the markdown body
-- `index.md`: use the first paragraph for one conceptual sentence
-- Operation pages: use the first paragraph to state the outcome of the action
+- Write the opening context in the markdown body, not in frontmatter
+- Optional `description` in frontmatter is a search and link-preview summary only. It is not shown on the page. When it is missing, the site builds a short summary from the first body paragraph
+- `index.md`: use the first body paragraph for one conceptual sentence
+- Operation pages: use the first body paragraph to state the outcome of the action
 - Keep one clear meaning for each core concept:
   - **organization:** top-level workspace for one company, legal entity, or client portfolio
   - **project:** groups environments and resources for one product or client inside an organization
@@ -271,7 +272,8 @@ For a small fix to a legacy page, such as a sentence, a link, or a warning, chec
 - [ ] `required_permissions` in frontmatter when the operation is permission-gated
 - [ ] one **Common issues** section on operation pages
 - [ ] **What to do next** as the last section when follow-up links exist
-- [ ] no `intro` in frontmatter
+- [ ] no `intro` in frontmatter; write the opening paragraph in the body
+- [ ] optional `description` only when a custom search summary is needed
 
 ## 9) What to include
 

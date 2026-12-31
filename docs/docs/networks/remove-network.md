@@ -1,6 +1,5 @@
 ---
 title: Remove a Network
-intro: Learn how to remove a network when it's no longer needed
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - network:delete
 ---
+
+Learn how to remove a network when it's no longer needed
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Networks` card

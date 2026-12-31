@@ -1,6 +1,5 @@
 ---
 title: Remove an SSH Key
-intro: Learn how to remove an SSH Key when it's no longer needed
 links:
   overview:
   quickstart:
@@ -13,6 +12,8 @@ links:
 required_permissions:
   - ssh-key:delete
 ---
+
+Learn how to remove an SSH Key when it's no longer needed
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `SSH Keys` card
