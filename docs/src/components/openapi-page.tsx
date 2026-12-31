@@ -6,6 +6,7 @@ import { createOpenAPIPage } from "fumadocs-openapi/ui";
 
 import { EndpointExamples } from "@/components/endpoint-examples";
 import { EndpointPermissions } from "@/components/endpoint-permissions";
+import { MediaTypeNotice } from "@/components/media-type-notice";
 import { getOperationPermissionEntries, hasOperationAuthHeader } from "@/lib/openapi-metadata";
 import { generateSdkCodeUsages } from "@/lib/sdk-code-usages";
 import { devopnessSchemaTransform } from "@/lib/schema-constraints";
@@ -46,6 +47,10 @@ export const OpenAPIPage = createOpenAPIPage({
       );
 
       const examplesSection = <EndpointExamples example={slots.apiExample} />;
+      const mediaTypeNotice = (
+        <MediaTypeNotice requestBody={operation.requestBody} responses={operation.responses} />
+      );
+      const bodySection = <div>{slots.body}</div>;
 
       return (
         <div className="flex flex-col gap-y-4 min-w-0 prose-no-margin">
@@ -55,7 +60,8 @@ export const OpenAPIPage = createOpenAPIPage({
           {slots.authSchemes}
           {slots.parameters}
           {permissionsSection}
-          <div>{slots.body}</div>
+          {mediaTypeNotice}
+          {bodySection}
           {slots.responses}
           {slots.callbacks}
           {examplesSection}
