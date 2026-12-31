@@ -146,7 +146,8 @@ interface ParsedArg {
  */
 function parseArgs(args: string[]): ParsedArg[] {
   return args.map((arg) => {
-    const [name, location, required, type] = arg.split(":");
+    const [name, location, required, rawType] = arg.split(":");
+    const type = rawType.replace(/^Optional\[(.+)\]$/, "$1 | None");
     return { name, location, required, type };
   });
 }

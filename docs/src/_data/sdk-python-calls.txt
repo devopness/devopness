@@ -8,7 +8,7 @@
 # Models: from devopness.models import <ModelName>
 #
 # Format: operationId;METHOD;path;call;args[name:in:required:type, ...]
-acceptTeamInvitation;POST;/team-invitations/{team_invitation_id}/accept;devopness.teams.invitations.accept_team_invitation;team_invitation_id:path:1:str, token:query:0:str | None
+acceptTeamInvitation;POST;/team-invitations/{team_invitation_id}/accept;devopness.teams.invitations.accept_team_invitation;team_invitation_id:path:1:str, token:query:0:Optional[str]
 addApplicationDeployment;POST;/applications/{application_id}/deployments;devopness.applications.add_application_deployment;application_id:path:1:int, deployment_application_create:body:1:DeploymentApplicationCreate | DeploymentApplicationCreatePlain
 addEnvironmentApplication;POST;/environments/{environment_id}/applications;devopness.applications.add_environment_application;environment_id:path:1:int, application_environment_create:body:1:ApplicationEnvironmentCreate | ApplicationEnvironmentCreatePlain
 addEnvironmentCronJob;POST;/environments/{environment_id}/cron-jobs;devopness.cron_jobs.add_environment_cron_job;environment_id:path:1:int, cron_job_environment_create:body:1:CronJobEnvironmentCreate | CronJobEnvironmentCreatePlain
@@ -54,7 +54,7 @@ deleteOrganization;DELETE;/organizations/{organization_id};devopness.organizatio
 deletePipeline;DELETE;/pipelines/{pipeline_id};devopness.pipelines.delete_pipeline;pipeline_id:path:1:int
 deleteProject;DELETE;/projects/{project_id};devopness.projects.delete_project;project_id:path:1:int
 deleteRole;DELETE;/roles/{role_id};devopness.roles.delete_role;role_id:path:1:int
-deleteServer;DELETE;/servers/{server_id};devopness.servers.delete_server;server_id:path:1:int, destroy_server_disks:query:0:bool | None
+deleteServer;DELETE;/servers/{server_id};devopness.servers.delete_server;server_id:path:1:int, destroy_server_disks:query:0:Optional[bool]
 deleteService;DELETE;/services/{service_id};devopness.services.delete_service;service_id:path:1:int
 deleteSocialAccount;DELETE;/social-accounts/{social_account_id};devopness.social_accounts.delete_social_account;social_account_id:path:1:int
 deleteSshKey;DELETE;/ssh-keys/{ssh_key_id};devopness.ssh_keys.delete_ssh_key;ssh_key_id:path:1:int
@@ -81,13 +81,13 @@ getCredentialRepository;GET;/credentials/{credential_id}/repositories/{repositor
 getCronJob;GET;/cron-jobs/{cron_job_id};devopness.cron_jobs.get_cron_job;cron_job_id:path:1:int
 getDaemon;GET;/daemons/{daemon_id};devopness.daemons.get_daemon;daemon_id:path:1:int
 getEnvironment;GET;/environments/{environment_id};devopness.environments.get_environment;environment_id:path:1:int
-getEnvironmentCredentialSettings;GET;/environments/{environment_id}/credentials/{provider_code}/settings;devopness.credentials.get_environment_credential_settings;environment_id:path:1:int, provider_code:path:1:str, state:query:0:str | None
+getEnvironmentCredentialSettings;GET;/environments/{environment_id}/credentials/{provider_code}/settings;devopness.credentials.get_environment_credential_settings;environment_id:path:1:int, provider_code:path:1:str, state:query:0:Optional[str]
 getHook;GET;/hooks/{hook_type}/{hook_id};devopness.hooks.get_hook;hook_id:path:1:str, hook_type:path:1:HookTypeParam | HookTypeParamPlain
 getHookRequest;GET;/hook-requests/{hook_request_id};devopness.hooks.get_hook_request;hook_request_id:path:1:str
 getNetwork;GET;/networks/{network_id};devopness.networks.get_network;network_id:path:1:int
 getNetworkRule;GET;/network-rules/{network_rule_id};devopness.network_rules.get_network_rule;network_rule_id:path:1:int
 getOrganization;GET;/organizations/{organization_id};devopness.organizations.get_organization;organization_id:path:1:str
-getOrganizationCredentialSettings;GET;/organizations/{organization_id}/credentials/{provider_code}/settings;devopness.credentials.get_organization_credential_settings;organization_id:path:1:str, provider_code:path:1:str, state:query:0:str | None
+getOrganizationCredentialSettings;GET;/organizations/{organization_id}/credentials/{provider_code}/settings;devopness.credentials.get_organization_credential_settings;organization_id:path:1:str, provider_code:path:1:str, state:query:0:Optional[str]
 getPipeline;GET;/pipelines/{pipeline_id};devopness.pipelines.get_pipeline;pipeline_id:path:1:int
 getProject;GET;/projects/{project_id};devopness.projects.get_project;project_id:path:1:int
 getProjectApiToken;GET;/projects/{project_id}/tokens/{token_id};devopness.api_tokens.get_project_api_token;project_id:path:1:int, token_id:path:1:str
@@ -133,59 +133,59 @@ linkStepToPipeline;POST;/pipelines/{pipeline_id}/steps/{step_id}/link;devopness.
 linkTeamToEnvironment;POST;/environments/{environment_id}/teams/{team_id}/link;devopness.teams.link_team_to_environment;environment_id:path:1:int, team_id:path:1:int, team_environment_link:body:1:TeamEnvironmentLink | TeamEnvironmentLinkPlain
 linkTeamToOrganization;POST;/organizations/{organization_id}/teams/{team_id}/link;devopness.teams.link_team_to_organization;organization_id:path:1:str, team_id:path:1:int, team_organization_link:body:1:TeamOrganizationLink | TeamOrganizationLinkPlain
 linkTeamToProject;POST;/projects/{project_id}/teams/{team_id}/link;devopness.teams.link_team_to_project;project_id:path:1:int, team_id:path:1:int, team_project_link:body:1:TeamProjectLink | TeamProjectLinkPlain
-listActions;GET;/actions;devopness.actions.list_actions;page:query:0:int | None, per_page:query:0:int | None, filter:query:0:ListActionsFilterParameter | ListActionsFilterParameterPlain | None
-listActionsByResourceType;GET;/actions/{resource_type}/{resource_id};devopness.actions.list_actions_by_resource_type;resource_id:path:1:int, resource_type:path:1:str, page:query:0:int | None, per_page:query:0:int | None
-listActionsByTargetResourceType;GET;/actions/targets/{target_resource_type}/{target_resource_id};devopness.actions.list_actions_by_target_resource_type;target_resource_id:path:1:int, target_resource_type:path:1:str, page:query:0:int | None, per_page:query:0:int | None
-listApplicationHooks;GET;/applications/{application_id}/hooks;devopness.hooks.list_application_hooks;application_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listCredentialRepositories;GET;/credentials/{credential_id}/repositories;devopness.credentials.list_credential_repositories;credential_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listEnvironmentActions;GET;/environments/{environment_id}/actions;devopness.actions.list_environment_actions;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None, filter:query:0:ListEnvironmentActionsFilterParameter | ListEnvironmentActionsFilterParameterPlain | None
-listEnvironmentActionsByResourceType;GET;/environments/{environment_id}/actions/{resource_type};devopness.actions.list_environment_actions_by_resource_type;environment_id:path:1:int, resource_type:path:1:str, page:query:0:int | None, per_page:query:0:int | None, filter:query:0:ListEnvironmentActionsByResourceTypeFilterParameter | ListEnvironmentActionsByResourceTypeFilterParameterPlain | None
-listEnvironmentApplications;GET;/environments/{environment_id}/applications;devopness.applications.list_environment_applications;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None, filter:query:0:ListEnvironmentApplicationsFilterParameter | ListEnvironmentApplicationsFilterParameterPlain | None
-listEnvironmentCredentials;GET;/environments/{environment_id}/credentials;devopness.credentials.list_environment_credentials;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None, provider_code:query:0:ProviderCode | ProviderCodePlain | None, provider_type:query:0:ProviderType | ProviderTypePlain | None
-listEnvironmentCronJobs;GET;/environments/{environment_id}/cron-jobs;devopness.cron_jobs.list_environment_cron_jobs;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listEnvironmentDaemons;GET;/environments/{environment_id}/daemons;devopness.daemons.list_environment_daemons;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listEnvironmentNetworkRules;GET;/environments/{environment_id}/network-rules;devopness.network_rules.list_environment_network_rules;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listEnvironmentNetworks;GET;/environments/{environment_id}/networks;devopness.networks.list_environment_networks;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None, include_default_network:query:0:bool | None, provider_name:query:0:str | None, region:query:0:str | None
-listEnvironmentServers;GET;/environments/{environment_id}/servers;devopness.servers.list_environment_servers;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listEnvironmentServices;GET;/environments/{environment_id}/services;devopness.services.list_environment_services;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listEnvironmentSshKeys;GET;/environments/{environment_id}/ssh-keys;devopness.ssh_keys.list_environment_ssh_keys;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listEnvironmentSslCertificates;GET;/environments/{environment_id}/ssl-certificates;devopness.ssl_certificates.list_environment_ssl_certificates;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listEnvironmentSubnets;GET;/environments/{environment_id}/subnets;devopness.subnets.list_environment_subnets;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listEnvironmentTeamMemberships;GET;/environments/{environment_id}/team-memberships;devopness.teams.list_environment_team_memberships;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listEnvironmentVirtualHosts;GET;/environments/{environment_id}/virtual-hosts;devopness.virtual_hosts.list_environment_virtual_hosts;environment_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listHookRequestsByHookType;GET;/hooks/{hook_type}/{hook_id}/requests;devopness.hooks.list_hook_requests_by_hook_type;hook_id:path:1:str, hook_type:path:1:HookTypeParam | HookTypeParamPlain, page:query:0:int | None, per_page:query:0:int | None
-listNetworkSubnets;GET;/networks/{network_id}/subnets;devopness.subnets.list_network_subnets;network_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None, region:query:0:str | None, zone:query:0:str | None
-listOrganizationCredentials;GET;/organizations/{organization_id}/credentials;devopness.credentials.list_organization_credentials;organization_id:path:1:str, page:query:0:int | None, per_page:query:0:int | None, provider_code:query:0:ProviderCode | ProviderCodePlain | None, provider_type:query:0:ProviderType | ProviderTypePlain | None
-listOrganizationRoles;GET;/organizations/{organization_id}/roles;devopness.roles.list_organization_roles;organization_id:path:1:str, page:query:0:int | None, per_page:query:0:int | None
-listOrganizationTeamMemberships;GET;/organizations/{organization_id}/team-memberships;devopness.teams.list_organization_team_memberships;organization_id:path:1:str, page:query:0:int | None, per_page:query:0:int | None
-listOrganizationTeams;GET;/organizations/{organization_id}/teams;devopness.teams.list_organization_teams;organization_id:path:1:str, page:query:0:int | None, per_page:query:0:int | None
-listOrganizations;GET;/organizations;devopness.organizations.list_organizations;page:query:0:int | None, per_page:query:0:int | None
-listPipelineActions;GET;/pipelines/{pipeline_id}/actions;devopness.actions.list_pipeline_actions;pipeline_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listPipelineHooks;GET;/pipelines/{pipeline_id}/hooks;devopness.hooks.list_pipeline_hooks;pipeline_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listPipelinesByResourceType;GET;/pipelines/{resource_type}/{resource_id};devopness.pipelines.list_pipelines_by_resource_type;resource_id:path:1:int, resource_type:path:1:str, page:query:0:int | None, per_page:query:0:int | None
-listProjectActionsByResourceType;GET;/projects/{project_id}/actions/{resource_type};devopness.actions.list_project_actions_by_resource_type;project_id:path:1:int, resource_type:path:1:str, page:query:0:int | None, per_page:query:0:int | None
-listProjectApiTokens;GET;/projects/{project_id}/tokens;devopness.api_tokens.list_project_api_tokens;project_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listProjectArchivedEnvironments;GET;/projects/{project_id}/environments/archived;devopness.environments.list_project_archived_environments;project_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listProjectEnvironments;GET;/projects/{project_id}/environments;devopness.environments.list_project_environments;project_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listProjectTeamMemberships;GET;/projects/{project_id}/team-memberships;devopness.teams.list_project_team_memberships;project_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listProjects;GET;/projects;devopness.projects.list_projects;page:query:0:int | None, per_page:query:0:int | None, owner:query:0:str | None
-listResourceEventsByResourceType;GET;/events/{resource_type}/{resource_id};devopness.resource_events.list_resource_events_by_resource_type;resource_id:path:1:int, resource_type:path:1:str, page:query:0:int | None, per_page:query:0:int | None
-listResourceLinksByResourceType;GET;/resource-links/{resource_type}/{resource_id};devopness.resource_links.list_resource_links_by_resource_type;resource_id:path:1:int, resource_type:path:1:str, page:query:0:int | None, per_page:query:0:int | None
-listResourceLinksByResourceTypeAndLinkType;GET;/resource-links/{resource_type}/{resource_id}/{link_type};devopness.resource_links.list_resource_links_by_resource_type_and_link_type;link_type:path:1:str, resource_id:path:1:int, resource_type:path:1:str, page:query:0:int | None, per_page:query:0:int | None, linked_resource_type:query:0:str | None
-listSearchResources;GET;/search;devopness.search.list_search_resources;organization_id:query:1:str, q:query:1:str, resource_type:query:1:SearchResourceType | SearchResourceTypePlain, page:query:0:int | None, per_page:query:0:int | None
-listSocialAccounts;GET;/social-accounts;devopness.social_accounts.list_social_accounts;page:query:0:int | None, per_page:query:0:int | None
-listStaticBillingPlansOptions;GET;/static/billing-plans-options;devopness.static.list_static_billing_plans_options;page:query:0:int | None, per_page:query:0:int | None
-listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode;GET;/static/cloud-provider-service-options/{cloud_provider_service_code}/regions/{region_code}/instances;devopness.static.list_static_cloud_instances_by_cloud_provider_service_code_and_region_code;cloud_provider_service_code:path:1:str, region_code:path:1:str, page:query:0:int | None, per_page:query:0:int | None
-listStaticPermissions;GET;/static/permissions;devopness.static.list_static_permissions;page:query:0:int | None, per_page:query:0:int | None
-listStaticResourceTypes;GET;/static/resource-types;devopness.static.list_static_resource_types;page:query:0:int | None, per_page:query:0:int | None
-listTeamInvitations;GET;/teams/{team_id}/invitations;devopness.teams.invitations.list_team_invitations;team_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listTeamMembers;GET;/teams/{team_id}/members;devopness.teams.members.list_team_members;team_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None
-listTeamMemberships;GET;/teams/{team_id}/memberships;devopness.teams.list_team_memberships;team_id:path:1:int, page:query:0:int | None, per_page:query:0:int | None, filter_by:query:0:TeamMembershipFilterBy | TeamMembershipFilterByPlain | None
-listUserEnvironments;GET;/users/{user_id}/environments;devopness.environments.list_user_environments;user_id:path:1:str, page:query:0:int | None, per_page:query:0:int | None, subscription_id:query:0:int | None
-listUserPersonalAccessTokens;GET;/users/personal-access-tokens;devopness.api_tokens.list_user_personal_access_tokens;page:query:0:int | None, per_page:query:0:int | None
-listUserProjects;GET;/users/{user_id}/projects;devopness.projects.list_user_projects;user_id:path:1:str, page:query:0:int | None, per_page:query:0:int | None, subscription_id:query:0:int | None
-listUserTeamInvitations;GET;/users/team-invitations;devopness.teams.invitations.list_user_team_invitations;page:query:0:int | None, per_page:query:0:int | None
-listVariablesByResourceType;GET;/variables/{resource_type}/{resource_id};devopness.variables.list_variables_by_resource_type;resource_id:path:1:int, resource_type:path:1:str, page:query:0:int | None, per_page:query:0:int | None, include_virtual_variables:query:0:bool | None, variable_target:query:0:str | None
+listActions;GET;/actions;devopness.actions.list_actions;page:query:0:Optional[int], per_page:query:0:Optional[int], filter:query:0:Optional[ListActionsFilterParameter | ListActionsFilterParameterPlain]
+listActionsByResourceType;GET;/actions/{resource_type}/{resource_id};devopness.actions.list_actions_by_resource_type;resource_id:path:1:int, resource_type:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listActionsByTargetResourceType;GET;/actions/targets/{target_resource_type}/{target_resource_id};devopness.actions.list_actions_by_target_resource_type;target_resource_id:path:1:int, target_resource_type:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listApplicationHooks;GET;/applications/{application_id}/hooks;devopness.hooks.list_application_hooks;application_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listCredentialRepositories;GET;/credentials/{credential_id}/repositories;devopness.credentials.list_credential_repositories;credential_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listEnvironmentActions;GET;/environments/{environment_id}/actions;devopness.actions.list_environment_actions;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int], filter:query:0:Optional[ListEnvironmentActionsFilterParameter | ListEnvironmentActionsFilterParameterPlain]
+listEnvironmentActionsByResourceType;GET;/environments/{environment_id}/actions/{resource_type};devopness.actions.list_environment_actions_by_resource_type;environment_id:path:1:int, resource_type:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int], filter:query:0:Optional[ListEnvironmentActionsByResourceTypeFilterParameter | ListEnvironmentActionsByResourceTypeFilterParameterPlain]
+listEnvironmentApplications;GET;/environments/{environment_id}/applications;devopness.applications.list_environment_applications;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int], filter:query:0:Optional[ListEnvironmentApplicationsFilterParameter | ListEnvironmentApplicationsFilterParameterPlain]
+listEnvironmentCredentials;GET;/environments/{environment_id}/credentials;devopness.credentials.list_environment_credentials;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int], provider_code:query:0:Optional[ProviderCode | ProviderCodePlain], provider_type:query:0:Optional[ProviderType | ProviderTypePlain]
+listEnvironmentCronJobs;GET;/environments/{environment_id}/cron-jobs;devopness.cron_jobs.list_environment_cron_jobs;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listEnvironmentDaemons;GET;/environments/{environment_id}/daemons;devopness.daemons.list_environment_daemons;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listEnvironmentNetworkRules;GET;/environments/{environment_id}/network-rules;devopness.network_rules.list_environment_network_rules;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listEnvironmentNetworks;GET;/environments/{environment_id}/networks;devopness.networks.list_environment_networks;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int], include_default_network:query:0:Optional[bool], provider_name:query:0:Optional[str], region:query:0:Optional[str]
+listEnvironmentServers;GET;/environments/{environment_id}/servers;devopness.servers.list_environment_servers;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listEnvironmentServices;GET;/environments/{environment_id}/services;devopness.services.list_environment_services;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listEnvironmentSshKeys;GET;/environments/{environment_id}/ssh-keys;devopness.ssh_keys.list_environment_ssh_keys;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listEnvironmentSslCertificates;GET;/environments/{environment_id}/ssl-certificates;devopness.ssl_certificates.list_environment_ssl_certificates;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listEnvironmentSubnets;GET;/environments/{environment_id}/subnets;devopness.subnets.list_environment_subnets;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listEnvironmentTeamMemberships;GET;/environments/{environment_id}/team-memberships;devopness.teams.list_environment_team_memberships;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listEnvironmentVirtualHosts;GET;/environments/{environment_id}/virtual-hosts;devopness.virtual_hosts.list_environment_virtual_hosts;environment_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listHookRequestsByHookType;GET;/hooks/{hook_type}/{hook_id}/requests;devopness.hooks.list_hook_requests_by_hook_type;hook_id:path:1:str, hook_type:path:1:HookTypeParam | HookTypeParamPlain, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listNetworkSubnets;GET;/networks/{network_id}/subnets;devopness.subnets.list_network_subnets;network_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int], region:query:0:Optional[str], zone:query:0:Optional[str]
+listOrganizationCredentials;GET;/organizations/{organization_id}/credentials;devopness.credentials.list_organization_credentials;organization_id:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int], provider_code:query:0:Optional[ProviderCode | ProviderCodePlain], provider_type:query:0:Optional[ProviderType | ProviderTypePlain]
+listOrganizationRoles;GET;/organizations/{organization_id}/roles;devopness.roles.list_organization_roles;organization_id:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listOrganizationTeamMemberships;GET;/organizations/{organization_id}/team-memberships;devopness.teams.list_organization_team_memberships;organization_id:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listOrganizationTeams;GET;/organizations/{organization_id}/teams;devopness.teams.list_organization_teams;organization_id:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listOrganizations;GET;/organizations;devopness.organizations.list_organizations;page:query:0:Optional[int], per_page:query:0:Optional[int]
+listPipelineActions;GET;/pipelines/{pipeline_id}/actions;devopness.actions.list_pipeline_actions;pipeline_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listPipelineHooks;GET;/pipelines/{pipeline_id}/hooks;devopness.hooks.list_pipeline_hooks;pipeline_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listPipelinesByResourceType;GET;/pipelines/{resource_type}/{resource_id};devopness.pipelines.list_pipelines_by_resource_type;resource_id:path:1:int, resource_type:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listProjectActionsByResourceType;GET;/projects/{project_id}/actions/{resource_type};devopness.actions.list_project_actions_by_resource_type;project_id:path:1:int, resource_type:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listProjectApiTokens;GET;/projects/{project_id}/tokens;devopness.api_tokens.list_project_api_tokens;project_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listProjectArchivedEnvironments;GET;/projects/{project_id}/environments/archived;devopness.environments.list_project_archived_environments;project_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listProjectEnvironments;GET;/projects/{project_id}/environments;devopness.environments.list_project_environments;project_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listProjectTeamMemberships;GET;/projects/{project_id}/team-memberships;devopness.teams.list_project_team_memberships;project_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listProjects;GET;/projects;devopness.projects.list_projects;page:query:0:Optional[int], per_page:query:0:Optional[int], owner:query:0:Optional[str]
+listResourceEventsByResourceType;GET;/events/{resource_type}/{resource_id};devopness.resource_events.list_resource_events_by_resource_type;resource_id:path:1:int, resource_type:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listResourceLinksByResourceType;GET;/resource-links/{resource_type}/{resource_id};devopness.resource_links.list_resource_links_by_resource_type;resource_id:path:1:int, resource_type:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listResourceLinksByResourceTypeAndLinkType;GET;/resource-links/{resource_type}/{resource_id}/{link_type};devopness.resource_links.list_resource_links_by_resource_type_and_link_type;link_type:path:1:str, resource_id:path:1:int, resource_type:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int], linked_resource_type:query:0:Optional[str]
+listSearchResources;GET;/search;devopness.search.list_search_resources;organization_id:query:1:str, q:query:1:str, resource_type:query:1:SearchResourceType | SearchResourceTypePlain, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listSocialAccounts;GET;/social-accounts;devopness.social_accounts.list_social_accounts;page:query:0:Optional[int], per_page:query:0:Optional[int]
+listStaticBillingPlansOptions;GET;/static/billing-plans-options;devopness.static.list_static_billing_plans_options;page:query:0:Optional[int], per_page:query:0:Optional[int]
+listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode;GET;/static/cloud-provider-service-options/{cloud_provider_service_code}/regions/{region_code}/instances;devopness.static.list_static_cloud_instances_by_cloud_provider_service_code_and_region_code;cloud_provider_service_code:path:1:str, region_code:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listStaticPermissions;GET;/static/permissions;devopness.static.list_static_permissions;page:query:0:Optional[int], per_page:query:0:Optional[int]
+listStaticResourceTypes;GET;/static/resource-types;devopness.static.list_static_resource_types;page:query:0:Optional[int], per_page:query:0:Optional[int]
+listTeamInvitations;GET;/teams/{team_id}/invitations;devopness.teams.invitations.list_team_invitations;team_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listTeamMembers;GET;/teams/{team_id}/members;devopness.teams.members.list_team_members;team_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int]
+listTeamMemberships;GET;/teams/{team_id}/memberships;devopness.teams.list_team_memberships;team_id:path:1:int, page:query:0:Optional[int], per_page:query:0:Optional[int], filter_by:query:0:Optional[TeamMembershipFilterBy | TeamMembershipFilterByPlain]
+listUserEnvironments;GET;/users/{user_id}/environments;devopness.environments.list_user_environments;user_id:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int], subscription_id:query:0:Optional[int]
+listUserPersonalAccessTokens;GET;/users/personal-access-tokens;devopness.api_tokens.list_user_personal_access_tokens;page:query:0:Optional[int], per_page:query:0:Optional[int]
+listUserProjects;GET;/users/{user_id}/projects;devopness.projects.list_user_projects;user_id:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int], subscription_id:query:0:Optional[int]
+listUserTeamInvitations;GET;/users/team-invitations;devopness.teams.invitations.list_user_team_invitations;page:query:0:Optional[int], per_page:query:0:Optional[int]
+listVariablesByResourceType;GET;/variables/{resource_type}/{resource_id};devopness.variables.list_variables_by_resource_type;resource_id:path:1:int, resource_type:path:1:str, page:query:0:Optional[int], per_page:query:0:Optional[int], include_virtual_variables:query:0:Optional[bool], variable_target:query:0:Optional[str]
 loginUser;POST;/users/login;devopness.users.login_user;
 refreshTokenUser;POST;/users/refresh-token;devopness.users.refresh_token_user;user_refresh_token:body:1:UserRefreshToken | UserRefreshTokenPlain
 rejectTeamInvitation;POST;/team-invitations/{team_invitation_id}/reject;devopness.teams.invitations.reject_team_invitation;team_invitation_id:path:1:str
@@ -209,7 +209,7 @@ startService;POST;/services/{service_id}/start;devopness.services.start_service;
 stopDaemon;POST;/daemons/{daemon_id}/stop;devopness.daemons.stop_daemon;daemon_id:path:1:int, daemon_stop:body:1:DaemonStop | DaemonStopPlain
 stopServer;POST;/servers/{server_id}/stop;devopness.servers.stop_server;server_id:path:1:int
 stopService;POST;/services/{service_id}/stop;devopness.services.stop_service;service_id:path:1:int, service_stop:body:1:ServiceStop | ServiceStopPlain
-triggerHook;POST;/hooks/{hook_id}/trigger;devopness.hooks.trigger_hook;hook_id:path:1:str, request_body:body:1:dict[str,object]
+triggerHook;POST;/hooks/{hook_id}/trigger;devopness.hooks.trigger_hook;hook_id:path:1:str, request_body:body:1:Dict[str,object]
 unarchiveEnvironment;POST;/environments/{environment_id}/unarchive;devopness.environments.unarchive_environment;environment_id:path:1:int
 unlinkCredentialFromEnvironment;DELETE;/environments/{environment_id}/credentials/{credential_id}/unlink;devopness.credentials.unlink_credential_from_environment;credential_id:path:1:int, environment_id:path:1:int
 unlinkResourceLinkFromResourceLink;DELETE;/resource-links/{resource_type}/{resource_id}/{child_type}/{child_id}/unlink;devopness.resource_links.unlink_resource_link_from_resource_link;child_id:path:1:int, child_type:path:1:str, resource_id:path:1:int, resource_type:path:1:str
