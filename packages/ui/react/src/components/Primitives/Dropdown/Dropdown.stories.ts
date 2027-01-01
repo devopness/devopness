@@ -72,6 +72,7 @@ const Primary: Story = {
     hideDropdownIcon: false,
     onToggle: fn(),
     onSelect: fn(),
+    header: 'Select provider',
     anchorOrigin: {
       vertical: 'bottom',
       horizontal: 'left',

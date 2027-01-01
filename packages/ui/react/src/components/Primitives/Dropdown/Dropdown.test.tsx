@@ -46,6 +46,49 @@ describe('Dropdown', () => {
    */
   const user = userEvent.setup()
 
+  describe('menu header', () => {
+    it('renders header correctly when `header` props is passed', async () => {
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          header="Recent organizations"
+          options={[{ label: 'Organization' }]}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+
+      const header = screen.getByText('Recent organizations')
+      expect(header).toHaveTextContent('Recent organizations')
+      expect(header).toHaveAttribute('role', 'presentation')
+      expect(header).not.toHaveAttribute('data-dropdown-option')
+      expect(header).toHaveStyle({ color: getColor('blue.800') })
+      expect(
+        screen.queryByRole('menuitem', { name: 'Recent organizations' })
+      ).not.toBeInTheDocument()
+      expect(
+        screen.getByRole('menuitem', { name: 'Organization' })
+      ).toBeInTheDocument()
+    })
+
+    it('does not render header when `header` props is not passed', async () => {
+      render(
+        <Dropdown
+          id="test-dropdown"
+          anchorType="button"
+          label="Menu"
+          options={[{ label: 'Organization' }]}
+        />
+      )
+
+      await user.click(screen.getByText('Menu'))
+
+      expect(screen.queryByTestId('dropdown-header')).not.toBeInTheDocument()
+    })
+  })
+
   describe('badges', () => {
     it('renders icon badge correctly', async () => {
       render(

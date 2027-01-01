@@ -39,6 +39,14 @@ const MenuContainer = styled.div`
   background-color: ${getColor('white')};
 `
 
+const MenuHeader = styled.div`
+  padding: 10px 15px 6px;
+  font-family: ${getFont('roboto')};
+  font-size: 12px;
+  font-weight: 600;
+  color: ${getColor('blue.800')};
+`
+
 const MenuOption = styled.div<
   Pick<
     StyledProps,
@@ -146,6 +154,7 @@ const Wrapper = styled.div`
 
 export {
   MenuContainer,
+  MenuHeader,
   MenuOption,
   Text,
   ContentBadge,
