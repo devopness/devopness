@@ -25,7 +25,7 @@ function CertificateDetailsForm() {
 }
 
 describe('SSL certificate details', () => {
-  it('shows the virtual host DNS prerequisite and links to the setup guide', () => {
+  it('shows the DNS prerequisite and opens the setup guide in a new tab', () => {
     render(<CertificateDetailsForm />)
 
     expect(
@@ -33,11 +33,12 @@ describe('SSL certificate details', () => {
         /domain must point to the public IP addresses of the servers linked to the virtual host/i
       )
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole('link', { name: /DNS setup guide/i })
-    ).toHaveAttribute(
+    const guideLink = screen.getByRole('link', { name: /DNS setup guide/i })
+
+    expect(guideLink).toHaveAttribute(
       'href',
       `${import.meta.env.VITE_DEVOPNESS_URL_DOCS}/virtual-hosts/add-virtual-host/`
     )
+    expect(guideLink).toHaveAttribute('target', '_blank')
   })
 })
