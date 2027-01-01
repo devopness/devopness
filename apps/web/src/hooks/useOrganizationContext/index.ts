@@ -13,15 +13,7 @@ import int from 'src/utils/int'
 
 import { resolveOrganizationUrlSlug } from './resolveOrganizationUrlSlug'
 
-const DEFAULT_ORGANIZATIONS_PER_PAGE = 3
-
-type UseOrganizationContextProps = {
-  perPage?: number
-}
-
-function useOrganizationContext({
-  perPage = DEFAULT_ORGANIZATIONS_PER_PAGE,
-}: UseOrganizationContextProps = {}) {
+function useOrganizationContext() {
   const params = useParams({ strict: false })
   const routeProjectId = int(params.projectId)
   const actionId = int(params.actionId)
@@ -37,7 +29,7 @@ function useOrganizationContext({
   const { data: organizations, isLoading: isLoadingOrganizations } =
     useOrganizations({
       page: 1,
-      perPage: perPage,
+      perPage: 3,
     })
 
   // Do not auto-pick org on neutral routes without a project parent (e.g. /organizations, /profile/*).

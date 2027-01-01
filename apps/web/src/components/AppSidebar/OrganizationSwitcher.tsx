@@ -29,7 +29,7 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
     organizations,
     isLoading,
     isLoadingOrganizations,
-  } = useOrganizationContext({ perPage: 20 })
+  } = useOrganizationContext()
 
   const organizationIcon = resourceTypeToIcon.organization
   const organizationColor = getColor(resourceTypeToColor.organization)
@@ -59,7 +59,7 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
     return [
       ...organizationOptions,
       {
-        label: 'All organizations',
+        label: 'View all organizations',
         brokenSequence: organizationOptions.length > 0,
         badge: {
           icon: true,
@@ -127,6 +127,7 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
             id="sidebar-organization-switcher"
             anchorType="content"
             options={options}
+            header="Recent organizations"
             content={trigger}
             transformOrigin={{
               vertical: 'top',
