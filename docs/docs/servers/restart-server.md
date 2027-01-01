@@ -1,6 +1,5 @@
 ---
 title: Restart a Server
-intro: Sometimes running many concurrent pipelines may slow down your servers. Restart your server to force all running tasks to end and start the server again in the same action.
 links:
     overview:
     quickstart:
@@ -10,6 +9,8 @@ links:
     related:
     featured:
 ---
+
+Sometimes running many concurrent pipelines may slow down your servers. Restart your server to force all running tasks to end and start the server again in the same action.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Servers` card

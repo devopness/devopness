@@ -1,6 +1,5 @@
 ---
 title: FAQ
-intro:
 links:
   overview:
   quickstart:

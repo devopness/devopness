@@ -1,13 +1,7 @@
 import type { ComponentProps } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  DocsBody,
-  DocsDescription,
-  DocsPage,
-  DocsTitle,
-  EditOnGitHub,
-} from "fumadocs-ui/layouts/notebook/page";
+import { DocsBody, DocsPage, DocsTitle, EditOnGitHub } from "fumadocs-ui/layouts/notebook/page";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 
 import { LLMCopyButton, ViewOptions } from "@/components/ai/page-actions";
@@ -15,7 +9,7 @@ import { RelatedLinks } from "@/components/related-links";
 import { RequiredPermissions } from "@/components/required-permissions";
 import { getGithubDocsEditUrl, getGithubDocsRawUrl, mainDocsCollectionDir } from "@/lib/constants";
 import { isRedundantDocsHref, normalizeInternalDocUrl } from "@/lib/internal-doc-links";
-import { getLLMText, getPageImage, source } from "@/lib/source";
+import { getGuideMetaDescription, getLLMText, getPageImage, source } from "@/lib/source";
 import { getMDXComponents } from "@/mdx-components";
 
 export default async function Page(props: { params: Promise<{ slug: string[] }> }) {
@@ -45,9 +39,6 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
   return (
     <DocsPage toc={doc.toc} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription className="mb-0">
-        {!page.data.intro ? page.data.description : undefined}
-      </DocsDescription>
       <div className="flex flex-row gap-2 items-center border-b pb-6">
         <LLMCopyButton markdown={markdown} />
         <ViewOptions
@@ -56,7 +47,6 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
         />
       </div>
       <DocsBody>
-        {page.data.intro && <p>{page.data.intro}</p>}
         <MDX
           components={getMDXComponents({
             a: DocsLink,
@@ -83,9 +73,10 @@ export async function generateMetadata(props: {
 
   const canonicalPath = page.url.endsWith("/") ? page.url : `${page.url}/`;
 
+  // Leave description unset when none resolves so the root layout tagline is not reused as this guide's summary.
   return {
     title: page.data.title,
-    description: page.data.description,
+    description: await getGuideMetaDescription(page),
     alternates: {
       canonical: canonicalPath,
     },

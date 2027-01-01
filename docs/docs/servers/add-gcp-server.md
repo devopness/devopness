@@ -1,6 +1,5 @@
 ---
 title: Add a Server to Google Cloud Platform (GCP)
-intro: Devopness allows you to provision a server on GCP using Google Compute Engine (GCE) and manage it through Devopness.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+Devopness allows you to provision a server on GCP using Google Compute Engine (GCE) and manage it through Devopness.
 
 > If you don't have a GCP credential, please follow the guide [/docs/credentials/add-gcp-credential]
 

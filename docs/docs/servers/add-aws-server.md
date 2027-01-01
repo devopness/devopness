@@ -1,6 +1,5 @@
 ---
 title: Add a Server to Amazon Web Services (AWS)
-intro: Devopness allows you to provision a server on AWS using Elastic Compute Cloud (EC2) and manage it through Devopness.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+Devopness allows you to provision a server on AWS using Elastic Compute Cloud (EC2) and manage it through Devopness.
 
 > If you don't have an AWS credential, please follow the guide [/docs/credentials/add-aws-credential]
 

@@ -1,6 +1,5 @@
 ---
 title: Billing and Plans
-intro: Learn how to manage your subscription plan on Devopness.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
     - users/subscriptions/cancel-subscription
   featured:
 ---
+
+Learn how to manage your subscription plan on Devopness.
 
 ## About billing for Devopness plans and actions
 

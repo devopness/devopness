@@ -1,6 +1,5 @@
 ---
 title: Edit a Pipeline
-intro: Editing a pipeline is crucial as it provides a clear and concise way to identify and differentiate between pipelines in your environment.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - application:update
 ---
+
+Editing a pipeline is crucial as it provides a clear and concise way to identify and differentiate between pipelines in your environment.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Applications` card

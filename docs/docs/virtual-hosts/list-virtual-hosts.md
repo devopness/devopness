@@ -1,6 +1,5 @@
 ---
 title: List Virtual Hosts
-intro: View and manage all virtual hosts associated with your project.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
     - virtual-hosts/view-virtual-host
   featured:
 ---
+
+View and manage all virtual hosts associated with your project.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Virtual hosts` card

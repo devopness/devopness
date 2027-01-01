@@ -1,6 +1,5 @@
 ---
 title: View a Pipeline
-intro: Learn how to view the details of a pipeline in your application, including its configuration and steps.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+Learn how to view the details of a pipeline in your application, including its configuration and steps.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Applications` card
