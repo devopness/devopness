@@ -59,7 +59,7 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
     return [
       ...organizationOptions,
       {
-        label: 'All organizations',
+        label: 'View all organizations',
         brokenSequence: organizationOptions.length > 0,
         badge: {
           icon: true,
@@ -127,6 +127,7 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
             id="sidebar-organization-switcher"
             anchorType="content"
             options={options}
+            header="Recent organizations"
             content={trigger}
             transformOrigin={{
               vertical: 'top',
