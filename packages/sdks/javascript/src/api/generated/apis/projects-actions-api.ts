@@ -28,6 +28,9 @@ export class ProjectsActionsApiService extends ApiBaseService {
      * @param {string} resourceType The resource type to get related actions.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listProjectActionsByResourceType(projectId: number, resourceType: string, page?: number, perPage?: number): Promise<ApiResponse<Array<ActionRelation>>> {
         if (projectId === null || projectId === undefined) {

@@ -34,6 +34,9 @@ class ActionsApiService(DevopnessBaseService):
         Attributes:
             action_id (int): The ID of the action.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -62,6 +65,9 @@ class ActionsApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
             filter (Optional[Union[ListActionsFilterParameter, ListActionsFilterParameterPlain,]]): Filter the results using the available fields. Multiple filters can be combined.  Example: &#x60;?filter[organization_id]&#x3D;123&amp;filter[project_id]&#x3D;456&#x60;
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -102,6 +108,9 @@ class ActionsApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -140,6 +149,9 @@ class ActionsApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -172,6 +184,9 @@ class ActionsApiService(DevopnessBaseService):
         Attributes:
             action_id (int): The ID of the action.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -202,6 +217,9 @@ class ActionsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             action_id (int): The ID of the action.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -230,6 +248,9 @@ class ActionsApiServiceAsync(DevopnessBaseServiceAsync):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
             filter (Optional[Union[ListActionsFilterParameter, ListActionsFilterParameterPlain,]]): Filter the results using the available fields. Multiple filters can be combined.  Example: &#x60;?filter[organization_id]&#x3D;123&amp;filter[project_id]&#x3D;456&#x60;
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -270,6 +291,9 @@ class ActionsApiServiceAsync(DevopnessBaseServiceAsync):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -308,6 +332,9 @@ class ActionsApiServiceAsync(DevopnessBaseServiceAsync):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -339,6 +366,9 @@ class ActionsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             action_id (int): The ID of the action.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

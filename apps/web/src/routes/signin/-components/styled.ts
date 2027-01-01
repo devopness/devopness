@@ -1,4 +1,3 @@
-import { getColor } from '@devopness/ui-react'
 import styled from 'styled-components'
 
 export const Main = styled.main`
@@ -8,30 +7,6 @@ export const Main = styled.main`
 
   @media (min-width: 1024px) {
     grid-template-columns: 1fr 1fr;
-  }
-`
-
-export const CoverBlock = styled.div`
-  display: none;
-
-  @media (min-width: 1024px) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: ${getColor('purple.800')};
-    position: relative;
-    overflow: hidden;
-
-    /* Fill the left column so the cover background reaches the viewport edge instead of shrinking to the illustration width. */
-    & > div {
-      width: 100%;
-    }
-
-    img.starship {
-      max-width: 100%;
-      height: auto;
-      object-fit: contain;
-    }
   }
 `
 

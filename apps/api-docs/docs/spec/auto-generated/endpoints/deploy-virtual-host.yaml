@@ -50,3 +50,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/VirtualHostDeploy'
+x-devopness-permissions:
+  - 'virtual-host:deploy'
+  - 'virtual-host:read'

@@ -43,3 +43,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/SshKeyUpdate'
+x-devopness-permissions:
+  - 'ssh-key:read'
+  - 'ssh-key:update'

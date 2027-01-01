@@ -55,3 +55,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/HookPipelineCreate'
+x-devopness-permissions:
+  - 'hook:create'
+  - 'hook:read'

@@ -38,3 +38,5 @@ responses:
           type: string
         description: "Link header with `first`, `last`, `previous` and `next` page's links"
 deprecated: true
+x-devopness-permissions:
+  - 'application:read'

@@ -1,28 +1,14 @@
 import { SignIn as ClerkSignIn } from '@clerk/clerk-react'
-import { Cover } from '@devopness/ui-react'
 import { Link } from '@tanstack/react-router'
-import { getImageAssetURLFor } from 'src/helpers/assets'
+import { AuthCover } from 'src/components/AuthCover'
 import { getCookie } from 'src/helpers/cookie'
 
-import { CoverBlock, FormBlock, FormContent, Main } from './styled'
-
-const LOGIN_STARSHIP = getImageAssetURLFor('login_starship.gif')
+import { FormBlock, FormContent, Main } from './styled'
 
 function Signin() {
   return (
     <Main>
-      <CoverBlock>
-        <Cover
-          backgroundColor="purple.800"
-          logo="white"
-        >
-          <img
-            src={LOGIN_STARSHIP}
-            className="starship"
-            alt=""
-          />
-        </Cover>
-      </CoverBlock>
+      <AuthCover page="signin" />
 
       <FormBlock>
         <FormContent>

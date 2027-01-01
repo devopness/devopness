@@ -601,6 +601,8 @@ ServerProvisionInput:
   $ref: ./auto-generated/models/server-provision-input.yaml
 ServerRelation:
   $ref: ./auto-generated/models/server-relation.yaml
+ServerRunCommand:
+  $ref: ./auto-generated/models/server-run-command.yaml
 ServerStatus:
   $ref: ./auto-generated/models/server-status.yaml
 ServerUpdate:

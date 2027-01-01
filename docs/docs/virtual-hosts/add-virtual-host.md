@@ -1,6 +1,5 @@
 ---
 title: Add a Virtual host
-intro: Add a Virtual Host to make an application accessible on the internet, by server IP address or a domain name
 links:
   overview:
   quickstart:
@@ -14,6 +13,8 @@ links:
 required_permissions:
   - virtual-host:create
 ---
+
+Add a Virtual Host to make an application accessible on the internet, by server IP address or a domain name
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Virtual hosts` card

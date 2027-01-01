@@ -37,3 +37,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/ApplicationUpdate'
+x-devopness-permissions:
+  - 'application:read'
+  - 'application:update'

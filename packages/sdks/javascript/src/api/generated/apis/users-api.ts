@@ -46,6 +46,9 @@ export class UsersApiService extends ApiBaseService {
      * 
      * @summary Get public details of a user
      * @param {string} userId The URL Slug of a user.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getUser(userId: string): Promise<ApiResponse<User>> {
         if (userId === null || userId === undefined) {
@@ -62,6 +65,9 @@ export class UsersApiService extends ApiBaseService {
      * 
      * @summary Get activity summary for a user
      * @param {string} userId The numeric ID or URL Slug of a user.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getUserActivity(userId: string): Promise<ApiResponse<UserActivity>> {
         if (userId === null || userId === undefined) {
@@ -77,6 +83,9 @@ export class UsersApiService extends ApiBaseService {
     /**
      * 
      * @summary Get current user\'s billing info for active subscription
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getUserBilling(): Promise<ApiResponse<UserBilling>> {
         const requestUrl = '/users/billing';
@@ -89,6 +98,9 @@ export class UsersApiService extends ApiBaseService {
      * 
      * @deprecated
      * @summary Logout/revoke an existing token
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getUserLogout(): Promise<ApiResponse<void>> {
         const requestUrl = '/users/logout';
@@ -100,6 +112,9 @@ export class UsersApiService extends ApiBaseService {
     /**
      * 
      * @summary Get details of the current user
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getUserMe(): Promise<ApiResponse<UserMe>> {
         const requestUrl = '/users/me';
@@ -111,6 +126,9 @@ export class UsersApiService extends ApiBaseService {
     /**
      * 
      * @summary Get the authenticated user\'s URLs
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getUserUrls(): Promise<ApiResponse<UserUrl>> {
         const requestUrl = '/users/urls';
@@ -169,6 +187,9 @@ export class UsersApiService extends ApiBaseService {
      * @deprecated
      * @summary Update an existing user
      * @param {string} userId The ID of the user.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async updateUser(userId: string): Promise<ApiResponse<void>> {
         if (userId === null || userId === undefined) {

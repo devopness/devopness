@@ -113,5 +113,7 @@ This usually applies to **public** apps that still need routing:
 
 ## What to do next
 
+- [Add a virtual host](/docs/virtual-hosts/add-virtual-host) to use your own domain for a public website or API
+- [Add an SSL certificate](/docs/ssl-certificates/add-ssl-certificate) to turn on HTTPS after adding a virtual host for your domain
 - [Add a daemon](/docs/daemons/add-daemon): for long-running background processes
 - [Deploy using an Incoming Hook](/docs/applications/deploy-application-using-incoming-hook): trigger deploys from git events

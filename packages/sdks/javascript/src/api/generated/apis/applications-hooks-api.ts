@@ -27,6 +27,9 @@ export class ApplicationsHooksApiService extends ApiBaseService {
      * @param {number} applicationId The ID of the application.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `application:read`
      */
     public async listApplicationHooks(applicationId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<HookRelation>>> {
         if (applicationId === null || applicationId === undefined) {

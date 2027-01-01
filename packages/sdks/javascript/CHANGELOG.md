@@ -1,5 +1,42 @@
 # @devopness/sdk-js
 
+## 3.6.17
+
+### Patch Changes
+
+- [#4194](https://github.com/devopness/devopness/pull/4194) [`dd312db`](https://github.com/devopness/devopness/commit/dd312dbd75b4d82afb99e1983b87fd62c081d3ca) Thanks [@Diegiwg](https://github.com/Diegiwg)! - Show the effective RBAC permissions required by each API operation in `@requiredPermissions` JSDoc on generated service methods. Developers can see the requirements in their editor before calling an endpoint, including dynamic placeholders and endpoints with no RBAC requirement.
+
+  ```ts
+  import { DevopnessApiClient } from "@devopness/sdk-js";
+
+  const devopness = new DevopnessApiClient();
+  // Hover `devopness.applications.deleteApplication` to see:
+  // @requiredPermissions
+  // - application:delete
+  // - application:read
+  // - application:update
+  ```
+
+## 3.6.16
+
+### Patch Changes
+
+- [#4170](https://github.com/devopness/devopness/pull/4170) [`050c3b9`](https://github.com/devopness/devopness/commit/050c3b99f10184dc6b30e63b90df7a16e8697c8e) Thanks [@Diegiwg](https://github.com/Diegiwg)! - Run a non-interactive shell command on a server with `devopness.servers.runCommandServer(serverId, serverRunCommand)`. Pass `command` (required string), `run_as_user` (`"devopness"`), and optionally `trigger_comment`. The `204` response has no body; `actionId` on `ApiResponse` gives the new Action ID. `SdkModels.ActionType.RunCommand` (`"run_command"`) is available for Action type checks.
+
+  ```ts
+  import { DevopnessApiClient, SdkModels } from "@devopness/sdk-js";
+
+  const devopness = new DevopnessApiClient();
+
+  const response = await devopness.servers.runCommandServer(serverId, {
+    command: "df -h",
+    run_as_user: "devopness",
+    trigger_comment: "Checking disk space before the release.",
+  });
+
+  console.log(response.actionId);
+  ```
+
 ## 3.6.15
 
 ### Patch Changes

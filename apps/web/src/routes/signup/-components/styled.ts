@@ -10,29 +10,6 @@ export const Main = styled.main`
   }
 `
 
-export const CoverBlock = styled.div`
-  display: none;
-
-  @media (min-width: 1024px) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-
-    /* Fill the left column so the cover background reaches the viewport edge instead of shrinking to the illustration width. */
-    & > div {
-      width: 100%;
-    }
-
-    img.starship {
-      max-width: 100%;
-      height: auto;
-      object-fit: contain;
-    }
-  }
-`
-
 export const FormBlock = styled.div`
   background-color: white;
   display: flex;

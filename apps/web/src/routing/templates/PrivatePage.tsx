@@ -13,7 +13,10 @@ import {
 import SidebarBrandToggle from 'src/components/AppSidebar/SidebarBrandToggle'
 import { NotificationsPopover } from 'src/components/Notifications/NotificationsPopover'
 import Submenu from 'src/components/SubMenu'
-import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
+import {
+  getActionMenuOperations,
+  resolveResourceActions,
+} from 'src/constants/action'
 import {
   formatResourceTypePluralToHumanReadable,
   organizationOwnerOnlyResourceTypes,
@@ -274,13 +277,19 @@ function PrivatePageContent({ children }: PropsWithChildren) {
   const { data: staticResourceTypeData } =
     useStaticResourceType(resourceTypePlural)
 
-  /**
-   * List with all supported resource type operations
-   */
-  const supportedOperations =
-    staticResourceTypeData?.supported_operations.filter(
-      ({ operation }) => !IGNORED_OPERATIONS_ACTIONS_MENU.includes(operation)
-    ) ?? []
+  // Pages without a main button list every action in the menu, because there is
+  // no other place on the page to run them from.
+  const { primaryAction, menuActions } = submenuButtons.primaryAction
+    ? resolveResourceActions(
+        resourceTypePlural,
+        staticResourceTypeData?.supported_operations
+      )
+    : {
+        primaryAction: undefined,
+        menuActions: getActionMenuOperations(
+          staticResourceTypeData?.supported_operations
+        ),
+      }
 
   useEffect(() => {
     // Here analytics is tracking direct access to a page by typing the browser
@@ -375,25 +384,10 @@ function PrivatePageContent({ children }: PropsWithChildren) {
                 showHomeButton={!isDesktop}
                 navigateCrumbs={submenuNavigateCrumbs}
                 navigateButtons={currentBreadcrumb.meta.submenuButtons}
-                deploy={{
-                  enable: isDefined(submenuButtons.deploy) ? true : undefined,
-                  errors:
-                    submenuButtons.deploy === false
-                      ? {
-                          message: `This ${lastSegmentResourceTypeHumanReadable} cannot be deployed`,
-                        }
-                      : undefined,
-                }}
+                primaryAction={primaryAction}
                 actions={{
                   enable: isDefined(submenuButtons.actions),
-                  operations: isDefined(resourceId)
-                    ? supportedOperations.map(
-                        ({ operation, operation_human_readable: label }) => ({
-                          label,
-                          name: operation?.replaceAll('_', '-') ?? '',
-                        })
-                      )
-                    : undefined,
+                  operations: isDefined(resourceId) ? menuActions : undefined,
                   errors:
                     submenuButtons.actions === false
                       ? {

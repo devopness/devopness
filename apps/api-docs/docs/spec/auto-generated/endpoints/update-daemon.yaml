@@ -45,3 +45,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/DaemonUpdate'
+x-devopness-permissions:
+  - 'daemon:read'
+  - 'daemon:update'

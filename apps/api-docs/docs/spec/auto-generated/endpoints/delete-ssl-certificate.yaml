@@ -35,3 +35,6 @@ responses:
       application/json:
         schema:
           $ref: '#/components/schemas/ApiError'
+x-devopness-permissions:
+  - 'ssl-certificate:read'
+  - 'ssl-certificate:update'

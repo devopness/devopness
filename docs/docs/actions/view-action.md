@@ -1,6 +1,5 @@
 ---
 title: View details of an Action
-intro: In this section you will learn how to find and understand details of a Devopness action
 links:
   overview:
   quickstart:
@@ -11,6 +10,8 @@ links:
     - actions/index
   featured:
 ---
+
+In this section you will learn how to find and understand details of a Devopness action
 
 You can access details of all actions executed in an environment to which you have access.
 

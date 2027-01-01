@@ -50,3 +50,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/NetworkRuleDeploy'
+x-devopness-permissions:
+  - 'network-rule:deploy'
+  - 'network-rule:read'

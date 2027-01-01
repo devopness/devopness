@@ -24,6 +24,10 @@ Follow the repo-wide rules in [`AGENTS.md`](../../../AGENTS.md), the bump matrix
 - Prefer editing source inputs and let generation drive changes to `src/api/generated`.
 - For generated-file updates, run `npm run build-api-models`.
 - Do not hand-edit generated outputs unless a change is explicitly requested and justified.
+- `SDK_CALLS.txt` is generated at the end of `npm run build-api-models` by `node scripts/generate-sdk-calls.mjs`. It is a plain-text map of every call path exposed by `DevopnessApiClient` (including nested services) and its generated argument order, following the `llms.txt` principle so LLMs and coding agents can understand the public SDK from the repository. It is a repo artifact and is not published to npm.
+  - Format: `operationId;METHOD;path;call;args[name:in:required:type, ...]`. Semicolon separates columns so union types containing `|` stay intact; `args` follows the generated TypeScript method signature order (path, query, body; headers excluded).
+  - The generator parses `src/api/generated/apis/*.ts`, `src/services/*.ts`, `src/DevopnessApiClient.ts`, and `../common/spec.json`; it fails if any spec operation has no generated method.
+  - Do not hand-edit `SDK_CALLS.txt`; regenerate with `npm run build-api-models`. Contract tests live in `tests/generate-sdk-calls.spec.ts`, and CI checks that generated output matches committed files.
 
 ## Additional notes
 

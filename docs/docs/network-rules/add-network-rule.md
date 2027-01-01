@@ -1,6 +1,5 @@
 ---
 title: Add a Network Rule
-intro: Add network rules to control incoming and outgoing network traffic that is allowed to and from your servers, based on network port and source/destination IP address range.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - network-rule:create
 ---
+
+Add network rules to control incoming and outgoing network traffic that is allowed to and from your servers, based on network port and source/destination IP address range.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Network Rules` card

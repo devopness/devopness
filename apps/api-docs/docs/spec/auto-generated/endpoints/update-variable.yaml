@@ -43,3 +43,5 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/VariableUpdate'
+x-devopness-permissions:
+  - '{resource_type}:update'

@@ -52,3 +52,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/NetworkEnvironmentCreate'
+x-devopness-permissions:
+  - 'network:create'
+  - 'network:read'

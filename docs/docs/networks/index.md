@@ -1,6 +1,5 @@
 ---
 title: Networks
-intro: Learn how to provision and manage cloud networks, also known as Virtual Private Clouds (VPCs)
 links:
   overview:
   quickstart:
@@ -10,3 +9,5 @@ links:
   related:
   featured:
 ---
+
+Learn how to provision and manage cloud networks, also known as Virtual Private Clouds (VPCs)

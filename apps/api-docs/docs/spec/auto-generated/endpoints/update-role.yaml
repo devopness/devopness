@@ -39,3 +39,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/RoleUpdate'
+x-devopness-permissions:
+  - 'role:read'
+  - 'role:update'

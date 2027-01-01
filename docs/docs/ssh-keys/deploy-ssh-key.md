@@ -1,6 +1,5 @@
 ---
 title: Deploy SSH Key
-intro: Deploy your SSH Keys to each of the servers you want to give access to using those keys.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - ssh-key:deploy
 ---
+
+Deploy your SSH Keys to each of the servers you want to give access to using those keys.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `SSH Keys` card

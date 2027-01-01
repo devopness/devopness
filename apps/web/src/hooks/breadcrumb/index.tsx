@@ -65,7 +65,8 @@ interface Route {
      * Submenu settings
      */
     submenu?: {
-      deploy?: boolean
+      /** Shows the main action of the resource, when it has one */
+      primaryAction?: boolean
       actions?: boolean
       add?: boolean
       settings?: Omit<NonNullable<SubMenuProps['settings']>, 'errors'> | false

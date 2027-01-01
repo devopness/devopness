@@ -1,6 +1,5 @@
 ---
 title: Remove a Service
-intro: Remove a Service when it is no longer needed.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - service:delete
 ---
+
+Remove a Service when it is no longer needed.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Services` card

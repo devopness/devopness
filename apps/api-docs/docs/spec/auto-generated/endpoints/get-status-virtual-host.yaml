@@ -50,3 +50,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/VirtualHostGetStatus'
+x-devopness-permissions:
+  - 'virtual-host:get_status'
+  - 'virtual-host:read'

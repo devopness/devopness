@@ -42,6 +42,10 @@ class NetworkRulesApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             network_rule_environment_create (Union[NetworkRuleEnvironmentCreate, NetworkRuleEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `network-rule:create`
+            - `network-rule:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -65,6 +69,11 @@ class NetworkRulesApiService(DevopnessBaseService):
 
         Attributes:
             network_rule_id (int): The ID of the network rule.
+
+        ## Required Permissions:
+            - `network-rule:delete`
+            - `network-rule:read`
+            - `network-rule:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -95,6 +104,10 @@ class NetworkRulesApiService(DevopnessBaseService):
             network_rule_id (int): The ID of the network rule.
             network_rule_deploy (Union[NetworkRuleDeploy, NetworkRuleDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `network-rule:deploy`
+            - `network-rule:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -118,6 +131,9 @@ class NetworkRulesApiService(DevopnessBaseService):
 
         Attributes:
             network_rule_id (int): The ID of the network rule.
+
+        ## Required Permissions:
+            - `network-rule:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -146,6 +162,9 @@ class NetworkRulesApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `network-rule:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -184,6 +203,10 @@ class NetworkRulesApiService(DevopnessBaseService):
             network_rule_id (int): The ID of the network rule.
             network_rule_update (Union[NetworkRuleUpdate, NetworkRuleUpdatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `network-rule:read`
+            - `network-rule:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -219,6 +242,10 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             network_rule_environment_create (Union[NetworkRuleEnvironmentCreate, NetworkRuleEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `network-rule:create`
+            - `network-rule:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -242,6 +269,11 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             network_rule_id (int): The ID of the network rule.
+
+        ## Required Permissions:
+            - `network-rule:delete`
+            - `network-rule:read`
+            - `network-rule:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -272,6 +304,10 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
             network_rule_id (int): The ID of the network rule.
             network_rule_deploy (Union[NetworkRuleDeploy, NetworkRuleDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `network-rule:deploy`
+            - `network-rule:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -295,6 +331,9 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             network_rule_id (int): The ID of the network rule.
+
+        ## Required Permissions:
+            - `network-rule:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -323,6 +362,9 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `network-rule:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -360,6 +402,10 @@ class NetworkRulesApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             network_rule_id (int): The ID of the network rule.
             network_rule_update (Union[NetworkRuleUpdate, NetworkRuleUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `network-rule:read`
+            - `network-rule:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

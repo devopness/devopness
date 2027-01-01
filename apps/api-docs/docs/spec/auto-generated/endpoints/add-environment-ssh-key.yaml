@@ -47,3 +47,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/SshKeyEnvironmentCreate'
+x-devopness-permissions:
+  - 'ssh-key:create'
+  - 'ssh-key:read'

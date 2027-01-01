@@ -58,13 +58,14 @@ export const MobileButton = ({
   ) => {
     const buttons = []
 
-    if (actions.deploy?.enable) {
+    if (isDefined(actions.primaryAction)) {
       buttons.push(
         <GenericSubmenuButton
-          key="deploy"
-          label="Deploy"
-          url={navigateUrl('deploy')}
-          {...actions.deploy}
+          key="primary_action"
+          label={actions.primaryAction.label}
+          url={navigateUrl(actions.primaryAction.name)}
+          errors={actions.primaryAction.errors}
+          enable
           buttonType="Default"
         />
       )
@@ -85,7 +86,7 @@ export const MobileButton = ({
         buttons.push(
           <AccordionExpand
             key="actions_accordion"
-            label="Actions"
+            label="More actions"
             isDisabled={isDefined(actions.actions.errors)}
             tooltip={actions.actions.errors?.message}
             items={[

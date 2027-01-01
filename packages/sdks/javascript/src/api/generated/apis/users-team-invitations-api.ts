@@ -26,6 +26,9 @@ export class UsersTeamInvitationsApiService extends ApiBaseService {
      * @summary Return a list of all pending team invitations for the authenticated user
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listUserTeamInvitations(page?: number, perPage?: number): Promise<ApiResponse<Array<TeamInvitationRelation>>> {
         let queryString = parseQueryString({

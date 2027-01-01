@@ -35,3 +35,6 @@ npm run sync:extract
 
 # Generated endpoint YAMLs $ref a description file by endpoint name, so new endpoints need an empty placeholder.
 npm run sync:descriptions
+
+# Keep the docs permissions snapshot in sync with the generated catalog.
+(cd "${ROOT_DIR}/docs" && npm run permissions:sync)

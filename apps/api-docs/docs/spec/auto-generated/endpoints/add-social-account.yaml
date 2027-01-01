@@ -32,3 +32,4 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/SocialAccountCreate'
+x-devopness-permissions: []

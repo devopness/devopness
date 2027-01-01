@@ -1,6 +1,5 @@
 ---
 title: List Servers
-intro: View the list of servers in your environment
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+View the list of servers in your environment
 
 1. On the Devopness home page, navigate to a project and select your desired environment.
 1. If there are no servers, create one. Refer to the `Add a Server` documentation page.

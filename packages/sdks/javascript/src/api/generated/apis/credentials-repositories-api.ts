@@ -29,6 +29,9 @@ export class CredentialsRepositoriesApiService extends ApiBaseService {
      * @param {number} credentialId The ID of the credential.
      * @param {string} repositoryName The repository name
      * @param {string} repositoryOwner The owner of the repository
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getCredentialRepository(credentialId: number, repositoryName: string, repositoryOwner: string): Promise<ApiResponse<Repository>> {
         if (credentialId === null || credentialId === undefined) {
@@ -55,6 +58,9 @@ export class CredentialsRepositoriesApiService extends ApiBaseService {
      * @param {number} credentialId The ID of the credential.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listCredentialRepositories(credentialId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<RepositoryRelation>>> {
         if (credentialId === null || credentialId === undefined) {
