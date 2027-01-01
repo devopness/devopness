@@ -27,6 +27,9 @@ const config = {
   images: { unoptimized: true },
   turbopack: {
     root: resolve(import.meta.dirname, "."),
+    rules: {
+      "*.txt": { condition: { query: "?raw" }, type: "text" },
+    },
   },
 };
 
