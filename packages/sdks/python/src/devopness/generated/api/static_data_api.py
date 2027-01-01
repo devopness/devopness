@@ -39,6 +39,9 @@ class StaticDataApiService(DevopnessBaseService):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -63,6 +66,9 @@ class StaticDataApiService(DevopnessBaseService):
         Attributes:
             cloud_provider_service_code (str): The cloud provider service code.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -84,6 +90,9 @@ class StaticDataApiService(DevopnessBaseService):
         List `Credential` resource options
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -107,6 +116,9 @@ class StaticDataApiService(DevopnessBaseService):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -128,6 +140,9 @@ class StaticDataApiService(DevopnessBaseService):
         List `Environment` options
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -151,6 +166,9 @@ class StaticDataApiService(DevopnessBaseService):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -172,6 +190,9 @@ class StaticDataApiService(DevopnessBaseService):
         List `Server` options
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -195,6 +216,9 @@ class StaticDataApiService(DevopnessBaseService):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -217,6 +241,9 @@ class StaticDataApiService(DevopnessBaseService):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -238,6 +265,9 @@ class StaticDataApiService(DevopnessBaseService):
         List `Virtual Host` options
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -264,6 +294,9 @@ class StaticDataApiService(DevopnessBaseService):
         Attributes:
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -303,6 +336,9 @@ class StaticDataApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -337,6 +373,9 @@ class StaticDataApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -370,6 +409,9 @@ class StaticDataApiService(DevopnessBaseService):
         Attributes:
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -407,6 +449,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -431,6 +476,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             cloud_provider_service_code (str): The cloud provider service code.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -452,6 +500,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
         List `Credential` resource options
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -475,6 +526,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -496,6 +550,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
         List `Environment` options
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -519,6 +576,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -540,6 +600,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
         List `Server` options
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -563,6 +626,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -585,6 +651,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -606,6 +675,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
         List `Virtual Host` options
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -632,6 +704,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -673,6 +748,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -707,6 +785,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -740,6 +821,9 @@ class StaticDataApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

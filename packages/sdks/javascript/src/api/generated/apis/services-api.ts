@@ -36,6 +36,10 @@ export class ServicesApiService extends ApiBaseService {
      * @summary Add a Service to the given environment
      * @param {number} environmentId The ID of the environment.
      * @param {ServiceEnvironmentCreate} serviceEnvironmentCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `service:create`
+     * - `service:read`
      */
     public async addEnvironmentService(environmentId: number, serviceEnvironmentCreate: ServiceEnvironmentCreate): Promise<ApiResponse<Service>> {
         if (environmentId === null || environmentId === undefined) {
@@ -56,6 +60,11 @@ export class ServicesApiService extends ApiBaseService {
      * 
      * @summary Delete a given service
      * @param {number} serviceId The ID of the service.
+     * 
+     * @requiredPermissions
+     * - `service:delete`
+     * - `service:read`
+     * - `service:update`
      */
     public async deleteService(serviceId: number): Promise<ApiResponse<void>> {
         if (serviceId === null || serviceId === undefined) {
@@ -73,6 +82,10 @@ export class ServicesApiService extends ApiBaseService {
      * @summary Deploy a Service
      * @param {number} serviceId The ID of the service.
      * @param {ServiceDeploy} serviceDeploy A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `service:deploy`
+     * - `service:read`
      */
     public async deployService(serviceId: number, serviceDeploy: ServiceDeploy): Promise<ApiResponse<void>> {
         if (serviceId === null || serviceId === undefined) {
@@ -93,6 +106,9 @@ export class ServicesApiService extends ApiBaseService {
      * 
      * @summary Get details of a single service
      * @param {number} serviceId The ID of the service.
+     * 
+     * @requiredPermissions
+     * - `service:read`
      */
     public async getService(serviceId: number): Promise<ApiResponse<Service>> {
         if (serviceId === null || serviceId === undefined) {
@@ -110,6 +126,10 @@ export class ServicesApiService extends ApiBaseService {
      * @summary Get current status of a service
      * @param {number} serviceId The ID of the service.
      * @param {ServiceGetStatus} serviceGetStatus A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `service:get_status`
+     * - `service:read`
      */
     public async getStatusService(serviceId: number, serviceGetStatus: ServiceGetStatus): Promise<ApiResponse<void>> {
         if (serviceId === null || serviceId === undefined) {
@@ -132,6 +152,9 @@ export class ServicesApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `service:read`
      */
     public async listEnvironmentServices(environmentId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<ServiceRelation>>> {
         if (environmentId === null || environmentId === undefined) {
@@ -154,6 +177,10 @@ export class ServicesApiService extends ApiBaseService {
      * @summary Reload a service
      * @param {number} serviceId The ID of the service.
      * @param {ServiceReload} serviceReload A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `service:read`
+     * - `service:reload`
      */
     public async reloadService(serviceId: number, serviceReload: ServiceReload): Promise<ApiResponse<void>> {
         if (serviceId === null || serviceId === undefined) {
@@ -175,6 +202,10 @@ export class ServicesApiService extends ApiBaseService {
      * @summary Restart a service
      * @param {number} serviceId The ID of the service.
      * @param {ServiceRestart} serviceRestart A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `service:read`
+     * - `service:restart`
      */
     public async restartService(serviceId: number, serviceRestart: ServiceRestart): Promise<ApiResponse<void>> {
         if (serviceId === null || serviceId === undefined) {
@@ -196,6 +227,10 @@ export class ServicesApiService extends ApiBaseService {
      * @summary Start a service
      * @param {number} serviceId The ID of the service.
      * @param {ServiceStart} serviceStart A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `service:read`
+     * - `service:start`
      */
     public async startService(serviceId: number, serviceStart: ServiceStart): Promise<ApiResponse<void>> {
         if (serviceId === null || serviceId === undefined) {
@@ -217,6 +252,10 @@ export class ServicesApiService extends ApiBaseService {
      * @summary Stop a service
      * @param {number} serviceId The ID of the service.
      * @param {ServiceStop} serviceStop A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `service:read`
+     * - `service:stop`
      */
     public async stopService(serviceId: number, serviceStop: ServiceStop): Promise<ApiResponse<void>> {
         if (serviceId === null || serviceId === undefined) {
@@ -238,6 +277,10 @@ export class ServicesApiService extends ApiBaseService {
      * @summary Update an existing service
      * @param {number} serviceId The ID of the service.
      * @param {ServiceUpdate} serviceUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `service:read`
+     * - `service:update`
      */
     public async updateService(serviceId: number, serviceUpdate: ServiceUpdate): Promise<ApiResponse<void>> {
         if (serviceId === null || serviceId === undefined) {

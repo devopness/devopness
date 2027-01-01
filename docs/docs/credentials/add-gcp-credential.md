@@ -1,6 +1,5 @@
 ---
 title: Add Google Cloud Platform (GCP) Credential
-intro: In order to allow Devopness to manage GCP resources on your behalf, Service Account key has to be provided.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+In order to allow Devopness to manage GCP resources on your behalf, Service Account key has to be provided.
 
 > If you don't have access to a GCP account, you can create an account for free following the cloud provider specific guide [Google Cloud Free Tier](https://cloud.google.com/free)
 

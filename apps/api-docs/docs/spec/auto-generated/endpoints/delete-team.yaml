@@ -32,3 +32,7 @@ responses:
           $ref: '#/components/schemas/ApiError'
   404:
     description: 'The specified resource was not found'
+x-devopness-permissions:
+  - 'team:delete'
+  - 'team:read'
+  - 'team:update'

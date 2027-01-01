@@ -50,3 +50,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/HookUpdate'
+x-devopness-permissions:
+  - 'hook:read'
+  - 'hook:update'

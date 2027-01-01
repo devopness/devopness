@@ -26,6 +26,9 @@ export class TeamInvitationsApiService extends ApiBaseService {
      * @summary Accept a team invitation
      * @param {string} teamInvitationId The ID of the team invitation.
      * @param {string} [token] The token to authorize the acceptance of public invitations.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async acceptTeamInvitation(teamInvitationId: string, token?: string): Promise<ApiResponse<void>> {
         if (teamInvitationId === null || teamInvitationId === undefined) {
@@ -46,6 +49,12 @@ export class TeamInvitationsApiService extends ApiBaseService {
      * 
      * @summary Delete a pending team invitation
      * @param {string} teamInvitationId The ID of the team invitation.
+     * 
+     * @requiredPermissions
+     * - `team:delete_invitation`
+     * - `team:read`
+     * - `team:read_invitation`
+     * - `team:update`
      */
     public async deleteTeamInvitation(teamInvitationId: string): Promise<ApiResponse<void>> {
         if (teamInvitationId === null || teamInvitationId === undefined) {
@@ -62,6 +71,9 @@ export class TeamInvitationsApiService extends ApiBaseService {
      * 
      * @summary Reject a pending private team invitation
      * @param {string} teamInvitationId The ID of the team invitation.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async rejectTeamInvitation(teamInvitationId: string): Promise<ApiResponse<void>> {
         if (teamInvitationId === null || teamInvitationId === undefined) {

@@ -52,3 +52,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/SubnetNetworkCreate'
+x-devopness-permissions:
+  - 'network:read'
+  - 'network:update'

@@ -1,6 +1,5 @@
 ---
 title: Add Hetzner Credential
-intro: To allow Devopness to manage Hetzner Cloud resources on your behalf, an API token must be provided.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+To allow Devopness to manage Hetzner Cloud resources on your behalf, an API token must be provided.
 
 > If you don't have access to a Hetzner account, you can create an account for free following the Hetzner Cloud [Sign Up](https://accounts.hetzner.com/signUp) page.
 

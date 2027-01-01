@@ -39,6 +39,9 @@ class SearchApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -90,6 +93,9 @@ class SearchApiServiceAsync(DevopnessBaseServiceAsync):
             resource_type (Union[SearchResourceType,SearchResourceTypePlain,]): The resource family to search.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

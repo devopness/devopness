@@ -27,6 +27,9 @@ export class ActionsLogsApiService extends ApiBaseService {
      * @param {number} actionId The ID of the action.
      * @param {number} actionStepOrder The action step order.
      * @param {number} actionTargetId The ID of the action target.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getActionLog(actionId: number, actionStepOrder: number, actionTargetId: number): Promise<ApiResponse<Log>> {
         if (actionId === null || actionId === undefined) {

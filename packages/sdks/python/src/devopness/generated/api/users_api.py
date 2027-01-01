@@ -71,6 +71,9 @@ class UsersApiService(DevopnessBaseService):
         Attributes:
             user_id (str): The URL Slug of a user.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -95,6 +98,9 @@ class UsersApiService(DevopnessBaseService):
         Attributes:
             user_id (str): The numeric ID or URL Slug of a user.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -117,6 +123,9 @@ class UsersApiService(DevopnessBaseService):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -138,6 +147,9 @@ class UsersApiService(DevopnessBaseService):
         Logout/revoke an existing token
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -169,6 +181,9 @@ class UsersApiService(DevopnessBaseService):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -190,6 +205,9 @@ class UsersApiService(DevopnessBaseService):
         Get the authenticated user's URLs
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -307,6 +325,9 @@ class UsersApiService(DevopnessBaseService):
         Attributes:
             user_id (str): The ID of the user.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -405,6 +426,9 @@ class UsersApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             user_id (str): The URL Slug of a user.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -429,6 +453,9 @@ class UsersApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             user_id (str): The numeric ID or URL Slug of a user.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -451,6 +478,9 @@ class UsersApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -472,6 +502,9 @@ class UsersApiServiceAsync(DevopnessBaseServiceAsync):
         Logout/revoke an existing token
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -503,6 +536,9 @@ class UsersApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -524,6 +560,9 @@ class UsersApiServiceAsync(DevopnessBaseServiceAsync):
         Get the authenticated user's URLs
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -640,6 +679,9 @@ class UsersApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             user_id (str): The ID of the user.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

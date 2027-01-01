@@ -1,6 +1,5 @@
 ---
 title: Add a Network
-intro: Add a network to your environment when you need to define custom network topology. Resources (such as Servers and Applications) deployed to different networks, will be completely isolated from each other.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - network:create
 ---
+
+Add a network to your environment when you need to define custom network topology. Resources (such as Servers and Applications) deployed to different networks, will be completely isolated from each other.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Networks` card

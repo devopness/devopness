@@ -28,6 +28,9 @@ class ResourceEventsApiService(DevopnessBaseService):
             resource_id (str): The resource ID.
             resource_type (str): The resource type to create events for.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -57,6 +60,9 @@ class ResourceEventsApiService(DevopnessBaseService):
             resource_type (str): The resource type to get related events.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -98,6 +104,9 @@ class ResourceEventsApiServiceAsync(DevopnessBaseServiceAsync):
             resource_id (str): The resource ID.
             resource_type (str): The resource type to create events for.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -127,6 +136,9 @@ class ResourceEventsApiServiceAsync(DevopnessBaseServiceAsync):
             resource_type (str): The resource type to get related events.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

@@ -48,3 +48,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/DeploymentApplicationCreate'
+x-devopness-permissions:
+  - 'application:deploy'
+  - 'application:read'

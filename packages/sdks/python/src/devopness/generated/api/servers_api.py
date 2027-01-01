@@ -15,6 +15,8 @@ from ..models import (
     ServerEnvironmentCreate,
     ServerEnvironmentCreatePlain,
     ServerRelation,
+    ServerRunCommand,
+    ServerRunCommandPlain,
     ServerUpdate,
     ServerUpdatePlain,
 )
@@ -40,6 +42,10 @@ class ServersApiService(DevopnessBaseService):
         Attributes:
             environment_id (int): The ID of the environment.
             server_environment_create (Union[ServerEnvironmentCreate, ServerEnvironmentCreatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `server:create`
+            - `server:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -93,6 +99,11 @@ class ServersApiService(DevopnessBaseService):
             server_id (int): The ID of the server.
             destroy_server_disks (Optional[bool]): Indicates whether disks associated with a cloud server should be deleted after the server is destroyed
 
+        ## Required Permissions:
+            - `server:delete`
+            - `server:read`
+            - `server:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -124,6 +135,10 @@ class ServersApiService(DevopnessBaseService):
         Attributes:
             server_id (int): The ID of the server.
 
+        ## Required Permissions:
+            - `server:deploy`
+            - `server:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -147,6 +162,9 @@ class ServersApiService(DevopnessBaseService):
 
         Attributes:
             server_id (int): The ID of the server.
+
+        ## Required Permissions:
+            - `server:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -172,6 +190,9 @@ class ServersApiService(DevopnessBaseService):
         Attributes:
             server_id (int): The ID of the server.
 
+        ## Required Permissions:
+            - `server:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -195,6 +216,10 @@ class ServersApiService(DevopnessBaseService):
 
         Attributes:
             server_id (int): The ID of the server.
+
+        ## Required Permissions:
+            - `server:get_status`
+            - `server:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -223,6 +248,9 @@ class ServersApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `server:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -256,6 +284,10 @@ class ServersApiService(DevopnessBaseService):
         Attributes:
             server_id (int): The ID of the server.
 
+        ## Required Permissions:
+            - `server:read`
+            - `server:restart`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -280,6 +312,11 @@ class ServersApiService(DevopnessBaseService):
         Attributes:
             server_id (int): The ID of the server.
 
+        ## Required Permissions:
+            - `server:read`
+            - `server:rotate_key`
+            - `server:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -294,6 +331,39 @@ class ServersApiService(DevopnessBaseService):
 
         return DevopnessResponse(response, None)
 
+    def run_command_server(
+        self,
+        server_id: int,
+        server_run_command: Union[
+            ServerRunCommand,
+            ServerRunCommandPlain,
+        ],
+    ) -> DevopnessResponse[None]:
+        """
+        Run a non-interactive command on a server
+
+        Attributes:
+            server_id (int): The ID of the server.
+            server_run_command (Union[ServerRunCommand, ServerRunCommandPlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `server:read`
+            - `server:run_command`
+
+        Raises:
+            DevopnessApiError: If an API request error occurs.
+            DevopnessNetworkError: If a network error occurs.
+        """
+
+        endpoint_parts = [
+            f"/servers/{encode_path_parameter(server_id)}/run-command",
+        ]
+
+        endpoint: str = "".join(endpoint_parts)
+        response = self._post(endpoint, server_run_command)
+
+        return DevopnessResponse(response, None)
+
     def start_server(
         self,
         server_id: int,
@@ -303,6 +373,10 @@ class ServersApiService(DevopnessBaseService):
 
         Attributes:
             server_id (int): The ID of the server.
+
+        ## Required Permissions:
+            - `server:read`
+            - `server:start`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -327,6 +401,10 @@ class ServersApiService(DevopnessBaseService):
 
         Attributes:
             server_id (int): The ID of the server.
+
+        ## Required Permissions:
+            - `server:read`
+            - `server:stop`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -356,6 +434,10 @@ class ServersApiService(DevopnessBaseService):
         Attributes:
             server_id (int): The ID of the server.
             server_update (Union[ServerUpdate, ServerUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `server:read`
+            - `server:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -391,6 +473,10 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             environment_id (int): The ID of the environment.
             server_environment_create (Union[ServerEnvironmentCreate, ServerEnvironmentCreatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `server:create`
+            - `server:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -444,6 +530,11 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
             server_id (int): The ID of the server.
             destroy_server_disks (Optional[bool]): Indicates whether disks associated with a cloud server should be deleted after the server is destroyed
 
+        ## Required Permissions:
+            - `server:delete`
+            - `server:read`
+            - `server:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -475,6 +566,10 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             server_id (int): The ID of the server.
 
+        ## Required Permissions:
+            - `server:deploy`
+            - `server:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -498,6 +593,9 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             server_id (int): The ID of the server.
+
+        ## Required Permissions:
+            - `server:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -523,6 +621,9 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             server_id (int): The ID of the server.
 
+        ## Required Permissions:
+            - `server:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -546,6 +647,10 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             server_id (int): The ID of the server.
+
+        ## Required Permissions:
+            - `server:get_status`
+            - `server:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -574,6 +679,9 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `server:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -607,6 +715,10 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             server_id (int): The ID of the server.
 
+        ## Required Permissions:
+            - `server:read`
+            - `server:restart`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -631,6 +743,11 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             server_id (int): The ID of the server.
 
+        ## Required Permissions:
+            - `server:read`
+            - `server:rotate_key`
+            - `server:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -645,6 +762,39 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
 
         return await DevopnessResponse.from_async(response, None)
 
+    async def run_command_server(
+        self,
+        server_id: int,
+        server_run_command: Union[
+            ServerRunCommand,
+            ServerRunCommandPlain,
+        ],
+    ) -> DevopnessResponse[None]:
+        """
+        Run a non-interactive command on a server
+
+        Attributes:
+            server_id (int): The ID of the server.
+            server_run_command (Union[ServerRunCommand, ServerRunCommandPlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `server:read`
+            - `server:run_command`
+
+        Raises:
+            DevopnessApiError: If an API request error occurs.
+            DevopnessNetworkError: If a network error occurs.
+        """
+
+        endpoint_parts = [
+            f"/servers/{encode_path_parameter(server_id)}/run-command",
+        ]
+
+        endpoint: str = "".join(endpoint_parts)
+        response = await self._post(endpoint, server_run_command)
+
+        return await DevopnessResponse.from_async(response, None)
+
     async def start_server(
         self,
         server_id: int,
@@ -654,6 +804,10 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             server_id (int): The ID of the server.
+
+        ## Required Permissions:
+            - `server:read`
+            - `server:start`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -678,6 +832,10 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             server_id (int): The ID of the server.
+
+        ## Required Permissions:
+            - `server:read`
+            - `server:stop`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -707,6 +865,10 @@ class ServersApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             server_id (int): The ID of the server.
             server_update (Union[ServerUpdate, ServerUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `server:read`
+            - `server:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

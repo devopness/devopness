@@ -32,6 +32,11 @@ class ResourceLinksApiService(DevopnessBaseService):
             resource_id (int): The parent resource ID.
             resource_type (str): The resource type of the parent resource.
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -61,6 +66,11 @@ class ResourceLinksApiService(DevopnessBaseService):
             resource_type (str): The resource type to get linked resources.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -104,6 +114,11 @@ class ResourceLinksApiService(DevopnessBaseService):
             per_page (Optional[int]): Number of items returned per page
             linked_resource_type (Optional[str]): Filter only linked resources of this resource type.
 
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -143,6 +158,11 @@ class ResourceLinksApiService(DevopnessBaseService):
             resource_id (int): The parent resource ID.
             resource_type (str): The resource type of the parent resource.
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -179,6 +199,11 @@ class ResourceLinksApiServiceAsync(DevopnessBaseServiceAsync):
             resource_id (int): The parent resource ID.
             resource_type (str): The resource type of the parent resource.
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -208,6 +233,11 @@ class ResourceLinksApiServiceAsync(DevopnessBaseServiceAsync):
             resource_type (str): The resource type to get linked resources.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -251,6 +281,11 @@ class ResourceLinksApiServiceAsync(DevopnessBaseServiceAsync):
             per_page (Optional[int]): Number of items returned per page
             linked_resource_type (Optional[str]): Filter only linked resources of this resource type.
 
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -289,6 +324,11 @@ class ResourceLinksApiServiceAsync(DevopnessBaseServiceAsync):
             child_type (str): The resource type of the child resource.
             resource_id (int): The parent resource ID.
             resource_type (str): The resource type of the parent resource.
+
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

@@ -1,6 +1,5 @@
 ---
 title: Terms of Service
-intro:
 links:
   overview:
   quickstart:

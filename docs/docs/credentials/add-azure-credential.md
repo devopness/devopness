@@ -1,6 +1,5 @@
 ---
 title: Add Microsoft Azure Credential
-intro: In order to allow Devopness to manage Azure resources on your behalf, Service Principal credentials have to be provided.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+In order to allow Devopness to manage Azure resources on your behalf, Service Principal credentials have to be provided.
 
 > If you don't have access to an Azure account, you can create an account for free following the cloud provider specific guide [Azure Free Services](https://azure.microsoft.com/en-us/pricing/free-services)
 

@@ -41,6 +41,10 @@ class ProjectsApiService(DevopnessBaseService):
             organization_id (str): The numeric ID or URL Slug of an organization.
             project_organization_create (Union[ProjectOrganizationCreate, ProjectOrganizationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `project:create`
+            - `project:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -62,6 +66,9 @@ class ProjectsApiService(DevopnessBaseService):
         Create a project for the authenticated user
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -95,6 +102,11 @@ class ProjectsApiService(DevopnessBaseService):
         Attributes:
             project_id (int): The ID of the project.
 
+        ## Required Permissions:
+            - `project:delete`
+            - `project:read`
+            - `project:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -118,6 +130,9 @@ class ProjectsApiService(DevopnessBaseService):
 
         Attributes:
             project_id (int): The ID of the project.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -146,6 +161,9 @@ class ProjectsApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
             owner (Optional[str]): Filter by project&#39;s owner ID or URL Slug. If not provided, projects accessible by currently authenticated user are returned.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -185,6 +203,10 @@ class ProjectsApiService(DevopnessBaseService):
             project_id (int): The ID of the project.
             project_update (Union[ProjectUpdate, ProjectUpdatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `project:read`
+            - `project:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -220,6 +242,10 @@ class ProjectsApiServiceAsync(DevopnessBaseServiceAsync):
             organization_id (str): The numeric ID or URL Slug of an organization.
             project_organization_create (Union[ProjectOrganizationCreate, ProjectOrganizationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `project:create`
+            - `project:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -241,6 +267,9 @@ class ProjectsApiServiceAsync(DevopnessBaseServiceAsync):
         Create a project for the authenticated user
 
         Attributes:
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -274,6 +303,11 @@ class ProjectsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             project_id (int): The ID of the project.
 
+        ## Required Permissions:
+            - `project:delete`
+            - `project:read`
+            - `project:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -297,6 +331,9 @@ class ProjectsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             project_id (int): The ID of the project.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -325,6 +362,9 @@ class ProjectsApiServiceAsync(DevopnessBaseServiceAsync):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
             owner (Optional[str]): Filter by project&#39;s owner ID or URL Slug. If not provided, projects accessible by currently authenticated user are returned.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -363,6 +403,10 @@ class ProjectsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             project_id (int): The ID of the project.
             project_update (Union[ProjectUpdate, ProjectUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `project:read`
+            - `project:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

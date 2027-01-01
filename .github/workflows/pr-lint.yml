@@ -6,14 +6,16 @@ on:
       - opened
       - edited
       - synchronize
+  merge_group:
 
 permissions: {}
 
 jobs:
   validate_pr_title:
     name: Validate PR title
+    # Skipped on merge_group because the title was already validated on the pull request.
     runs-on: ubuntu-latest
-    if: ${{ !contains('dependabot[bot],devopness-automations,github-actions[bot]', github.event.pull_request.user.login) }}
+    if: ${{ github.event_name == 'pull_request_target' && !contains('dependabot[bot],devopness-automations,github-actions[bot]', github.event.pull_request.user.login) }}
     permissions:
       pull-requests: read
     steps:
@@ -25,7 +27,7 @@ jobs:
   validate_pr_description:
     name: Validate PR Description
     runs-on: ubuntu-latest
-    if: ${{ !contains('dependabot[bot],devopness-automations,github-actions[bot]', github.event.pull_request.user.login) }}
+    if: ${{ github.event_name == 'pull_request_target' && !contains('dependabot[bot],devopness-automations,github-actions[bot]', github.event.pull_request.user.login) }}
     permissions:
       contents: read
     steps:

@@ -114,15 +114,15 @@ function ProgressViewerHeader({
         ),
       },
       {
-        content: progressViewerHeader?.data?.commit.message,
-        link: progressViewerHeader?.data?.commit.url,
+        content: progressViewerHeader?.data?.commit?.message,
+        link: progressViewerHeader?.data?.commit?.url,
       },
     ],
     [
       progressViewerHeader.moduleName,
       progressViewerHeader.actionTypeHumanReadable,
-      progressViewerHeader?.data?.commit.message,
-      progressViewerHeader?.data?.commit.url,
+      progressViewerHeader?.data?.commit?.message,
+      progressViewerHeader?.data?.commit?.url,
     ]
   )
 

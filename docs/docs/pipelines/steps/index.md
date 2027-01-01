@@ -1,6 +1,5 @@
 ---
 title: Pipeline Steps
-intro:
 links:
   overview:
   quickstart:

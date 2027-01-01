@@ -27,6 +27,12 @@ export class TeamsMembersApiService extends ApiBaseService {
      * @summary Remove a member from a team
      * @param {number} teamId The ID of the team.
      * @param {number} userId The ID of the user.
+     * 
+     * @requiredPermissions
+     * - `team:delete_member`
+     * - `team:read`
+     * - `team:read_member`
+     * - `team:update`
      */
     public async deleteTeamMember(teamId: number, userId: number): Promise<ApiResponse<void>> {
         if (teamId === null || teamId === undefined) {
@@ -48,6 +54,10 @@ export class TeamsMembersApiService extends ApiBaseService {
      * @summary Get a member of team by ID
      * @param {number} teamId The ID of the team.
      * @param {number} userId The ID of the user.
+     * 
+     * @requiredPermissions
+     * - `team:read`
+     * - `team:read_member`
      */
     public async getTeamMember(teamId: number, userId: number): Promise<ApiResponse<Member>> {
         if (teamId === null || teamId === undefined) {
@@ -70,6 +80,10 @@ export class TeamsMembersApiService extends ApiBaseService {
      * @param {number} teamId The ID of the team.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `team:read`
+     * - `team:read_member`
      */
     public async listTeamMembers(teamId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<MemberRelation>>> {
         if (teamId === null || teamId === undefined) {

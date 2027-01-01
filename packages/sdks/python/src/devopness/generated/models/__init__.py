@@ -497,6 +497,7 @@ from .server_provision_input_settings import (
     ServerProvisionInputSettingsPlain,
 )
 from .server_relation import ServerRelation, ServerRelationPlain
+from .server_run_command import ServerRunCommand, ServerRunCommandPlain
 from .server_status import ServerStatus, ServerStatusPlain
 from .server_update import ServerUpdate, ServerUpdatePlain
 from .service import Service, ServicePlain
@@ -1215,6 +1216,8 @@ __all__ = [
     "ServerProvisionInputSettingsPlain",
     "ServerRelation",
     "ServerRelationPlain",
+    "ServerRunCommand",
+    "ServerRunCommandPlain",
     "ServerStatus",
     "ServerStatusPlain",
     "ServerUpdate",

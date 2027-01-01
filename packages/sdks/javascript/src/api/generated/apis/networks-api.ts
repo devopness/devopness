@@ -30,6 +30,10 @@ export class NetworksApiService extends ApiBaseService {
      * @summary Create a new network for the given environment
      * @param {number} environmentId The ID of the environment.
      * @param {NetworkEnvironmentCreate} networkEnvironmentCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `network:create`
+     * - `network:read`
      */
     public async addEnvironmentNetwork(environmentId: number, networkEnvironmentCreate: NetworkEnvironmentCreate): Promise<ApiResponse<Network>> {
         if (environmentId === null || environmentId === undefined) {
@@ -50,6 +54,11 @@ export class NetworksApiService extends ApiBaseService {
      * 
      * @summary Delete a given network
      * @param {number} networkId The ID of the network.
+     * 
+     * @requiredPermissions
+     * - `network:delete`
+     * - `network:read`
+     * - `network:update`
      */
     public async deleteNetwork(networkId: number): Promise<ApiResponse<void>> {
         if (networkId === null || networkId === undefined) {
@@ -66,6 +75,9 @@ export class NetworksApiService extends ApiBaseService {
      * 
      * @summary Get a network by ID
      * @param {number} networkId The ID of the network.
+     * 
+     * @requiredPermissions
+     * - `network:read`
      */
     public async getNetwork(networkId: number): Promise<ApiResponse<Network>> {
         if (networkId === null || networkId === undefined) {
@@ -82,6 +94,10 @@ export class NetworksApiService extends ApiBaseService {
      * 
      * @summary Get current status of a network
      * @param {number} networkId The ID of the network.
+     * 
+     * @requiredPermissions
+     * - `network:get_status`
+     * - `network:read`
      */
     public async getStatusNetwork(networkId: number): Promise<ApiResponse<void>> {
         if (networkId === null || networkId === undefined) {
@@ -103,6 +119,9 @@ export class NetworksApiService extends ApiBaseService {
      * @param {boolean} [includeDefaultNetwork] If true, include a \&#39;default\&#39; network in the list.
      * @param {string} [providerName] Filter by network\&#39;s cloud provider.
      * @param {string} [region] Filter by network\&#39;s region.
+     * 
+     * @requiredPermissions
+     * - `network:read`
      */
     public async listEnvironmentNetworks(environmentId: number, page?: number, perPage?: number, includeDefaultNetwork?: boolean, providerName?: string, region?: string): Promise<ApiResponse<Array<NetworkRelation>>> {
         if (environmentId === null || environmentId === undefined) {
@@ -128,6 +147,10 @@ export class NetworksApiService extends ApiBaseService {
      * @summary Update an existing Network
      * @param {number} networkId The ID of the network.
      * @param {NetworkUpdate} networkUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `network:read`
+     * - `network:update`
      */
     public async updateNetwork(networkId: number, networkUpdate: NetworkUpdate): Promise<ApiResponse<void>> {
         if (networkId === null || networkId === undefined) {

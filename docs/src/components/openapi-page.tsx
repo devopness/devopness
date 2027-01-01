@@ -1,11 +1,14 @@
 "use client";
 
-import { Heading } from "fumadocs-ui/components/heading";
 import { createCodeUsageGeneratorRegistry } from "fumadocs-openapi/requests/generators";
 import { curl } from "fumadocs-openapi/requests/generators/curl";
-import { javascript } from "fumadocs-openapi/requests/generators/javascript";
-import { python } from "fumadocs-openapi/requests/generators/python";
 import { createOpenAPIPage } from "fumadocs-openapi/ui";
+
+import { EndpointExamples } from "@/components/endpoint-examples";
+import { EndpointPermissions } from "@/components/endpoint-permissions";
+import { getOperationPermissionEntries, hasOperationAuthHeader } from "@/lib/openapi-metadata";
+import { generateSdkCodeUsages } from "@/lib/sdk-code-usages";
+import { devopnessSchemaTransform } from "@/lib/schema-constraints";
 
 /**
  * Registry of example code tabs shown in the API docs.
@@ -16,16 +19,16 @@ import { createOpenAPIPage } from "fumadocs-openapi/ui";
 const codeUsages = createCodeUsageGeneratorRegistry();
 
 codeUsages.add("curl", curl);
-// TODO: Add custom generators so these examples use the Devopness SDK
-// instead of raw JS and Python.
-codeUsages.add("js", javascript);
-codeUsages.add("python", python);
 
 /**
  * Client wrapper for the generated OpenAPI page component.
  */
 export const OpenAPIPage = createOpenAPIPage({
   codeUsages,
+  generateCodeSamples: (options) => generateSdkCodeUsages(options),
+  // Keep schema headers focused on the examples; generated TS types add noise.
+  generateTypeScriptDefinitions: false,
+  schemaUI: { transform: devopnessSchemaTransform, showExample: true },
   // Disabled until the playground can clone free-form JSON bodies safely.
   // Upstream issue: https://github.com/fuma-nama/fumadocs/issues/3882
   // Upstream fix: https://github.com/fuma-nama/fumadocs/pull/3883
@@ -33,7 +36,18 @@ export const OpenAPIPage = createOpenAPIPage({
   content: {
     // Keep one reading column and give request/response examples their own H2
     // so readers can find and link to them.
-    renderOperationLayout(slots) {
+    renderOperationLayout(slots, { path, method, operation }) {
+      const permissions = getOperationPermissionEntries(operation, path, method);
+      const permissionsSection = (
+        <EndpointPermissions
+          entries={permissions}
+          hasAuthHeader={hasOperationAuthHeader(operation)}
+        />
+      );
+
+      const examplesSection = <EndpointExamples example={slots.apiExample} />;
+      const bodySection = <div>{slots.body}</div>;
+
       return (
         <div className="flex flex-col gap-y-4 min-w-0 prose-no-margin">
           {slots.header}
@@ -41,17 +55,11 @@ export const OpenAPIPage = createOpenAPIPage({
           {slots.apiPlayground}
           {slots.authSchemes}
           {slots.parameters}
-          {slots.body}
+          {permissionsSection}
+          {bodySection}
           {slots.responses}
           {slots.callbacks}
-          <section className="devopness-examples flex min-w-0 flex-col gap-y-4">
-            <div className="flex flex-wrap items-center gap-2 mt-10 mb-3 first:mt-0">
-              <Heading as="h2" id="examples" className="my-0!">
-                Examples
-              </Heading>
-            </div>
-            {slots.apiExample}
-          </section>
+          {examplesSection}
         </div>
       );
     },

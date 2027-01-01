@@ -1,5 +1,45 @@
 # @devopness/sdk-python
 
+## 2.8.21
+
+### Patch Changes
+
+- [#4194](https://github.com/devopness/devopness/pull/4194) [`dd312db`](https://github.com/devopness/devopness/commit/dd312dbd75b4d82afb99e1983b87fd62c081d3ca) Thanks [@Diegiwg](https://github.com/Diegiwg)! - Show the effective RBAC permissions required by each API operation in the generated service method docstrings. Developers can check the requirements in their editor or with `help()` before calling an endpoint, including dynamic placeholders and authenticated endpoints with no RBAC requirement.
+
+  ```py
+  from devopness.services.application_service import ApplicationService
+
+  help(ApplicationService.delete_application)
+  ## Required Permissions:
+  #     - `application:delete`
+  #     - `application:read`
+  #     - `application:update`
+  ```
+
+## 2.8.20
+
+### Patch Changes
+
+- [#4170](https://github.com/devopness/devopness/pull/4170) [`050c3b9`](https://github.com/devopness/devopness/commit/050c3b99f10184dc6b30e63b90df7a16e8697c8e) Thanks [@Diegiwg](https://github.com/Diegiwg)! - Run a non-interactive shell command on a server with `devopness.servers.run_command_server(server_id, server_run_command)` (sync and async). Pass `command` (required string), `run_as_user` (`"devopness"`), and optionally `trigger_comment`. The `204` response has no body; `action_id` on `DevopnessResponse` gives the new Action ID. `ActionType.RUN_COMMAND` (`"run_command"`) is available for Action type checks.
+
+  ```py
+  from devopness import DevopnessClient
+  from devopness.models import ServerRunCommand
+
+  devopness = DevopnessClient()
+
+  response = devopness.servers.run_command_server(
+      server_id,
+      ServerRunCommand(
+          command="df -h",
+          run_as_user="devopness",
+          trigger_comment="Checking disk space before the release.",
+      ),
+  )
+
+  print(response.action_id)
+  ```
+
 ## 2.8.19
 
 ### Patch Changes

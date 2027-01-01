@@ -29,6 +29,9 @@ export class OrganizationsApiService extends ApiBaseService {
      * 
      * @summary Create a new organization
      * @param {OrganizationCreate} organizationCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async addOrganization(organizationCreate: OrganizationCreate): Promise<ApiResponse<Organization>> {
         if (organizationCreate === null || organizationCreate === undefined) {
@@ -45,6 +48,9 @@ export class OrganizationsApiService extends ApiBaseService {
      * 
      * @summary Delete a given organization
      * @param {string} organizationId The numeric ID or URL Slug of an organization.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async deleteOrganization(organizationId: string): Promise<ApiResponse<void>> {
         if (organizationId === null || organizationId === undefined) {
@@ -61,6 +67,9 @@ export class OrganizationsApiService extends ApiBaseService {
      * 
      * @summary Get an organization by ID or URL Slug
      * @param {string} organizationId The numeric ID or URL Slug of an organization.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getOrganization(organizationId: string): Promise<ApiResponse<Organization>> {
         if (organizationId === null || organizationId === undefined) {
@@ -78,6 +87,9 @@ export class OrganizationsApiService extends ApiBaseService {
      * @summary List all organizations of authenticated user
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listOrganizations(page?: number, perPage?: number): Promise<ApiResponse<Array<OrganizationRelation>>> {
         let queryString = parseQueryString({
@@ -96,6 +108,9 @@ export class OrganizationsApiService extends ApiBaseService {
      * @summary Update an existing organization
      * @param {string} organizationId The numeric ID or URL Slug of an organization.
      * @param {OrganizationUpdate} organizationUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async updateOrganization(organizationId: string, organizationUpdate: OrganizationUpdate): Promise<ApiResponse<void>> {
         if (organizationId === null || organizationId === undefined) {

@@ -15,6 +15,7 @@ It helps keep docs clear for readers and easy to process by documentation tools 
 ## Scope
 
 - Apply this guide to all files under `docs/docs/`
+- For a small fix to a legacy page, such as a sentence, a link, or a warning, you do not need to migrate the whole page. Check only the content you change (see section 8)
 - Goal: clear pages, predictable structure, and outcomes that work in the web app, in MCP sessions, and in automation scripts
 
 ## 0) Audiences and interface priority
@@ -60,6 +61,7 @@ If an operation is **API-only today** (some webhooks and automation flows), say 
 
 - Keep operation pages outcome-driven
 - Use one follow-up heading that matches the action. Do not use `## After you save` on deploy, list, or view pages
+- For other actions, such as delete or remove, use `## After you` followed by the action's verb, for example `## After you delete` or `## After you remove`
 - Keep this section order on every operation page:
 
 ```markdown
@@ -71,13 +73,21 @@ If an operation is **API-only today** (some webhooks and automation flows), say 
 
                           (or ## What you see on list/view pages)
 
+## Steps (optional, for short procedures)
+
 ## Using Devopness MCP (or a note when MCP is not available)
+
+## Using the API (optional)
 
 ## After you save (add/edit only)
 
 ## Verify
 
 ## After deploy (deploy only)
+
+## After you delete (or ## After you remove, for other actions)
+
+## One extra task-specific H2 (optional, for example a recovery procedure)
 
 ## Common issues
 
@@ -87,8 +97,10 @@ If an operation is **API-only today** (some webhooks and automation flows), say 
 Omit sections that do not apply to the operation type.
 
 - Group content by decision and outcome first, not by UI position
-- Do not open with numbered navigation steps when the doc is linked from the matching form
-- In `## What you need`, say what the reader needs to provide or choose in order to complete the action
+- Use `## Steps` only when readers need a short procedure to complete the action. Always put **Goal** first
+- Do not open with numbered navigation steps when the doc is linked from the matching form. On those pages, focus on the outcome and field decisions, because the reader may already be on the form
+- In `## What you need`, say what the reader needs to provide or choose in order to complete the action. Omit this section when the reader has nothing to provide or choose
+- Put permissions in `## Prerequisites`, not in `## What you need`
 
 ### Deploy pages
 
@@ -111,11 +123,12 @@ Omit sections that do not apply to the operation type.
 - Use the same heading set where possible
 - Use `## What you see` or `## What you can change` for the main content, then explain what the user sees or can change inside that section
 
-## 2) Intro and frontmatter behavior
+## 2) Opening paragraph and `description` frontmatter
 
-- Do not add `intro` in frontmatter. Write page context in the markdown body
-- `index.md`: use the first paragraph for one conceptual sentence
-- Operation pages: use the first paragraph to state the outcome of the action
+- Write the opening context in the markdown body, not in frontmatter
+- Optional `description` in frontmatter is a search and link-preview summary only. It is not shown on the page. When it is missing, the site builds a short summary from the first body paragraph
+- `index.md`: use the first body paragraph for one conceptual sentence
+- Operation pages: use the first body paragraph to state the outcome of the action
 - Keep one clear meaning for each core concept:
   - **organization:** top-level workspace for one company, legal entity, or client portfolio
   - **project:** groups environments and resources for one product or client inside an organization
@@ -180,7 +193,8 @@ Place `link-server-to-application` outside the default pagination chain, or afte
 
 - Use clear verbs: set, create, add, configure, select, verify, confirm, save, deploy
 - Avoid abstract jargon and enterprise language
-- Use plain English and familiar words
+- Use plain English and familiar words that readers without DevOps knowledge understand
+- Name the thing you refer to, for example "the environment you selected" instead of "this environment"
 - Avoid awkward wording, overloaded terms, and phrases that sound unnatural in everyday English
 - Avoid product-jargon terms that the docs do not otherwise use; prefer the plain user-facing phrase `package manager file` and explain the subfolder when root directory matters
 - Use `access` for user-facing outcomes and `permission(s)` for RBAC rules
@@ -196,7 +210,8 @@ Place `link-server-to-application` outside the default pagination chain, or afte
   - what people can do next
   - what changes after the action
   - what to check next
-- In `## Goal`, state the result of the action, not the waiting, clicking, or verification steps
+- In `## Goal`, state the full result of the one action and what Devopness does for the reader, not the waiting, clicking, or verification steps
+- In `## Verify`, give a concrete way to check that the result stated in **Goal** happened
 - Add decision support where needed:
   - when to start a new project
   - when to split environments
@@ -211,11 +226,14 @@ Place `link-server-to-application` outside the default pagination chain, or afte
 - Prefer clarity over extreme brevity. Write enough detail so a newcomer can act without follow-up questions.
 - Keep sentences short and direct
 - Keep **Verify** on every operation page with a concrete success signal
-- Place **Verify** after the follow-up section on `add-*` and `edit-*` pages, and before **After deploy** on `deploy-*` pages
-- Place **Common issues** after **Verify** (and after **After deploy** on deploy pages)
+- Place **Verify** after the follow-up section on `add-*` and `edit-*` pages. Place it before **After deploy** on `deploy-*` pages and before the follow-up section for other actions, such as **After you delete**
+- Place **Common issues** after **Verify** and after any follow-up section
+- When needed, add one extra H2 for a task-specific topic, such as a recovery procedure. Give it a descriptive heading and place it before **Common issues**, usually right before it
 - End the page with **What to do next** when follow-up links exist. Do not place sections after it
 - Keep naming, meaning, and sequence consistent across sibling pages
 - On **Using Devopness MCP** sections, include a short lead-in like `Try these examples in Devopness MCP:` when it helps the reader
+- Under the example prompts in **Using Devopness MCP**, you may list the MCP tool names and the order to call them
+- Add `## Using the API` only for behavior that the API reference does not explain, such as waiting for an action or reading logs. Keep it to a few lines and link to the exact API operation
 - On `What you need` sections, map UI labels to plain-language descriptions when helpful
 - Do not put navigation-only steps at the top of pages used as in-app help
 
@@ -238,24 +256,28 @@ Place `link-server-to-application` outside the default pagination chain, or afte
 - Prefer a colon, period, or parentheses instead of an em dash when adding an explanation or example
 - If you use an em dash, put spaces around it: `applications — your API, frontend`
 - In numbered steps, put the explanation after the link on a new phrase or use a colon, not an em dash:
-  - Good: `1. Add an application: connect your repository to this environment`
+  - Good: `1. Add an application: connect your repository to your environment`
   - Avoid: `1. Add an application — connect your repository`
 
-## 8) Minimum checklist (every doc change)
+## 8) Minimum checklist (new pages, rewrites, and larger changes)
+
+Use the full checklist for new pages and for pages you rewrite or change substantially.
+For a small fix to a legacy page, such as a sentence, a link, or a warning, check only the content you change against this guide. Reviewers should not ask for the whole page to be migrated in that case.
 
 - [ ] one clear outcome in the opening sentence
-- [ ] **Verify** with a concrete success signal, in the order defined for that operation type
+- [ ] **Verify** with a concrete success signal for the outcome in **Goal**, in the order defined for that operation type
 - [ ] **Using Devopness MCP** when the operation is available through MCP, or a brief note when MCP is not available
 - [ ] follow-up heading matches the operation type (`After you save`, `After deploy`, etc.)
-- [ ] **What you need** section on operation pages, not navigation steps
+- [ ] **What you need** lists what the reader provides or chooses, and is omitted when there is nothing to list (permissions go in **Prerequisites**)
 - [ ] `required_permissions` in frontmatter when the operation is permission-gated
 - [ ] one **Common issues** section on operation pages
 - [ ] **What to do next** as the last section when follow-up links exist
-- [ ] no `intro` in frontmatter
+- [ ] no `intro` in frontmatter; write the opening paragraph in the body
+- [ ] optional `description` only when a custom search summary is needed
 
 ## 9) What to include
 
-- Document outcomes and field decisions, not menu paths
+- Document outcomes and field decisions. Use `## Steps` for short procedures, and keep navigation in other sections to a minimum
 - For concept pages, keep enough context for first-time readers and discovery, including practical examples and decision signals
 - Add what changes after each action
 - Add one practical example for each major concept
@@ -266,8 +288,8 @@ Place `link-server-to-application` outside the default pagination chain, or afte
 - Avoid repeating API validation details already shown by the API or OpenAPI
 - Avoid long policy essays in setup guides
 - Avoid abstract terms without a concrete example
-- Avoid opening form help topics with "navigate to… click Add…"
-- Avoid long API blocks on MCP-primary pages. Link to the API reference site instead.
+- Avoid opening form help topics with "navigate to… click Add…". If the page needs a procedure, put it in `## Steps` after the outcome
+- Avoid long API blocks on MCP-primary pages. Link to the API reference site instead, or use a short `## Using the API` section for behavior the API reference does not explain
 
 ## 11) Canonical location
 

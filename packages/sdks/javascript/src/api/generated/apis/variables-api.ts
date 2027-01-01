@@ -31,6 +31,11 @@ export class VariablesApiService extends ApiBaseService {
      * @param {number} resourceId The resource ID.
      * @param {string} resourceType The resource type to get variables from.
      * @param {VariableCreate} variableCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async addVariable(resourceId: number, resourceType: string, variableCreate: VariableCreate): Promise<ApiResponse<Variable>> {
         if (resourceId === null || resourceId === undefined) {
@@ -55,6 +60,11 @@ export class VariablesApiService extends ApiBaseService {
      * 
      * @summary Delete a variable by ID
      * @param {number} variableId The ID of the variable.
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async deleteVariable(variableId: number): Promise<ApiResponse<void>> {
         if (variableId === null || variableId === undefined) {
@@ -71,6 +81,11 @@ export class VariablesApiService extends ApiBaseService {
      * 
      * @summary Get a variable by ID
      * @param {number} variableId The ID of the variable.
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:read` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async getVariable(variableId: number): Promise<ApiResponse<Variable>> {
         if (variableId === null || variableId === undefined) {
@@ -92,6 +107,11 @@ export class VariablesApiService extends ApiBaseService {
      * @param {number} [perPage] Number of items returned per page
      * @param {boolean} [includeVirtualVariables] If true, include all &#x60;virtual variables&#x60; in the list. Defaults to true.
      * @param {string} [variableTarget] Filter by variable\&#39;s target.
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:read` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async listVariablesByResourceType(resourceId: number, resourceType: string, page?: number, perPage?: number, includeVirtualVariables?: boolean, variableTarget?: string): Promise<ApiResponse<Array<VariableRelation>>> {
         if (resourceId === null || resourceId === undefined) {
@@ -120,6 +140,11 @@ export class VariablesApiService extends ApiBaseService {
      * @summary Update an existing variable
      * @param {number} variableId The ID of the variable.
      * @param {VariableUpdate} variableUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:update` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async updateVariable(variableId: number, variableUpdate: VariableUpdate): Promise<ApiResponse<void>> {
         if (variableId === null || variableId === undefined) {

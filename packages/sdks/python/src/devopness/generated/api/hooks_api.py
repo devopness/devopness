@@ -40,6 +40,11 @@ class HooksApiService(DevopnessBaseService):
             hook_id (str): The ID of the hook.
             hook_type (Union[HookTypeParam,HookTypeParamPlain,]): The type of the hook.
 
+        ## Required Permissions:
+            - `hook:delete`
+            - `hook:read`
+            - `hook:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -68,6 +73,9 @@ class HooksApiService(DevopnessBaseService):
         Attributes:
             hook_id (str): The ID of the hook.
             hook_type (Union[HookTypeParam,HookTypeParamPlain,]): The type of the hook.
+
+        ## Required Permissions:
+            - `hook:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -129,6 +137,10 @@ class HooksApiService(DevopnessBaseService):
             hook_type (Union[HookTypeParam,HookTypeParamPlain,]): The type of the hook.
             hook_update (Union[HookUpdate, HookUpdatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `hook:read`
+            - `hook:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -164,6 +176,11 @@ class HooksApiServiceAsync(DevopnessBaseServiceAsync):
             hook_id (str): The ID of the hook.
             hook_type (Union[HookTypeParam,HookTypeParamPlain,]): The type of the hook.
 
+        ## Required Permissions:
+            - `hook:delete`
+            - `hook:read`
+            - `hook:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -192,6 +209,9 @@ class HooksApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             hook_id (str): The ID of the hook.
             hook_type (Union[HookTypeParam,HookTypeParamPlain,]): The type of the hook.
+
+        ## Required Permissions:
+            - `hook:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -252,6 +272,10 @@ class HooksApiServiceAsync(DevopnessBaseServiceAsync):
             hook_id (str): The ID of the hook.
             hook_type (Union[HookTypeParam,HookTypeParamPlain,]): The type of the hook.
             hook_update (Union[HookUpdate, HookUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `hook:read`
+            - `hook:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

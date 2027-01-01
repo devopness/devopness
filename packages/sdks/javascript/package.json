@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@devopness/sdk-js",
-  "version": "3.6.15",
+  "version": "3.6.17",
   "publishConfig": {
     "access": "public"
   },
@@ -19,7 +19,7 @@
   ],
   "scripts": {
     "build": "rm -Rf ./dist && npm run build-api-models && npm run lint && tsc",
-    "build-api-models": "rm -Rf ./src/api/generated && JAVA_OPTS=\"${JAVA_OPTS} -Dlog.level=warn\" openapi-generator-cli generate",
+    "build-api-models": "rm -Rf ./src/api/generated && JAVA_OPTS=\"${JAVA_OPTS} -Dlog.level=warn\" openapi-generator-cli generate && node scripts/generate-sdk-calls.mjs",
     "docs-remove-service-index": "rm -f src/services/index.ts",
     "docs-export-service-index": "find src/services/ ! -name 'index.ts' -name '*.ts' -type f | sort -k3 -t'/' | xargs -I'{}' bash -c 'echo \"export * from $(echo -e \"\\x27\")./$(basename $0 .ts)$(echo -e \"\\x27\")\" >> src/services/index.ts' {} \\;",
     "docs-update-service-index": "npm run docs-remove-service-index && npm run docs-export-service-index",

@@ -47,3 +47,8 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/InvitationTeamCreate'
+x-devopness-permissions:
+  - 'team:create_invitation'
+  - 'team:read'
+  - 'team:read_invitation'
+  - 'team:update'

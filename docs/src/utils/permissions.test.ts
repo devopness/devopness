@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatPermissionHumanReadable } from "./permissions";
+import { formatPermissionHumanReadable, getPermissionHint } from "./permissions";
 
 describe("formatPermissionHumanReadable", () => {
   it("formats a known permission using the static permissions data", () => {
@@ -50,5 +50,16 @@ describe("formatPermissionHumanReadable", () => {
       resource_type: "Server X",
       permission: "Read",
     });
+  });
+});
+
+describe("getPermissionHint", () => {
+  it("returns the catalog hint for a known permission", () => {
+    expect(getPermissionHint("application:delete")).toBe("Allow to delete/remove applications");
+  });
+
+  it("returns undefined for dynamic placeholders and unknown permissions", () => {
+    expect(getPermissionHint("{resource_type}:update")).toBeUndefined();
+    expect(getPermissionHint("unknown:read")).toBeUndefined();
   });
 });

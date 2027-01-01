@@ -49,3 +49,5 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/ActionPipelineCreate'
+x-devopness-permissions:
+  - '{resource_type}:{operation}'

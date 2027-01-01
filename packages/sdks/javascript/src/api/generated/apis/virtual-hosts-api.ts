@@ -32,6 +32,10 @@ export class VirtualHostsApiService extends ApiBaseService {
      * @summary Create a new virtual host
      * @param {number} environmentId The ID of the environment.
      * @param {VirtualHostEnvironmentCreate} virtualHostEnvironmentCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `virtual-host:create`
+     * - `virtual-host:read`
      */
     public async addEnvironmentVirtualHost(environmentId: number, virtualHostEnvironmentCreate: VirtualHostEnvironmentCreate): Promise<ApiResponse<VirtualHost>> {
         if (environmentId === null || environmentId === undefined) {
@@ -52,6 +56,11 @@ export class VirtualHostsApiService extends ApiBaseService {
      * 
      * @summary Delete a given virtual host
      * @param {number} virtualHostId The ID of the virtual host.
+     * 
+     * @requiredPermissions
+     * - `virtual-host:delete`
+     * - `virtual-host:read`
+     * - `virtual-host:update`
      */
     public async deleteVirtualHost(virtualHostId: number): Promise<ApiResponse<void>> {
         if (virtualHostId === null || virtualHostId === undefined) {
@@ -69,6 +78,10 @@ export class VirtualHostsApiService extends ApiBaseService {
      * @summary Deploy a Virtual Host
      * @param {number} virtualHostId The ID of the virtual host.
      * @param {VirtualHostDeploy} virtualHostDeploy A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `virtual-host:deploy`
+     * - `virtual-host:read`
      */
     public async deployVirtualHost(virtualHostId: number, virtualHostDeploy: VirtualHostDeploy): Promise<ApiResponse<void>> {
         if (virtualHostId === null || virtualHostId === undefined) {
@@ -90,6 +103,10 @@ export class VirtualHostsApiService extends ApiBaseService {
      * @summary Get current status of a virtual host
      * @param {number} virtualHostId The ID of the virtual host.
      * @param {VirtualHostGetStatus} virtualHostGetStatus A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `virtual-host:get_status`
+     * - `virtual-host:read`
      */
     public async getStatusVirtualHost(virtualHostId: number, virtualHostGetStatus: VirtualHostGetStatus): Promise<ApiResponse<void>> {
         if (virtualHostId === null || virtualHostId === undefined) {
@@ -110,6 +127,9 @@ export class VirtualHostsApiService extends ApiBaseService {
      * 
      * @summary Get a virtual host by ID
      * @param {number} virtualHostId The ID of the virtual host.
+     * 
+     * @requiredPermissions
+     * - `virtual-host:read`
      */
     public async getVirtualHost(virtualHostId: number): Promise<ApiResponse<VirtualHost>> {
         if (virtualHostId === null || virtualHostId === undefined) {
@@ -128,6 +148,9 @@ export class VirtualHostsApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `virtual-host:read`
      */
     public async listEnvironmentVirtualHosts(environmentId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<VirtualHostRelation>>> {
         if (environmentId === null || environmentId === undefined) {
@@ -150,6 +173,10 @@ export class VirtualHostsApiService extends ApiBaseService {
      * @summary Update an existing virtual host
      * @param {number} virtualHostId The ID of the virtual host.
      * @param {VirtualHostUpdate} virtualHostUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `virtual-host:read`
+     * - `virtual-host:update`
      */
     public async updateVirtualHost(virtualHostId: number, virtualHostUpdate: VirtualHostUpdate): Promise<ApiResponse<void>> {
         if (virtualHostId === null || virtualHostId === undefined) {

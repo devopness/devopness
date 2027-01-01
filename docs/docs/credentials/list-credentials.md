@@ -1,6 +1,5 @@
 ---
 title: List Credentials
-intro: View the list of credentials linked to a project environment.
 
 links:
   overview:
@@ -11,6 +10,8 @@ links:
   related:
   featured:
 ---
+
+View the list of credentials linked to a project environment.
 
 1. On Devopness, navigate to a project and select an environment.
 1. On the `Environment` page, click the **Credentials** card or click in `VIEW_ALL` button in card.

@@ -47,3 +47,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/VirtualHostEnvironmentCreate'
+x-devopness-permissions:
+  - 'virtual-host:create'
+  - 'virtual-host:read'

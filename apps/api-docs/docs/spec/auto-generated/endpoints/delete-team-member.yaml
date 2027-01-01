@@ -35,3 +35,8 @@ responses:
     description: 'No Content'
   404:
     description: 'The specified resource was not found'
+x-devopness-permissions:
+  - 'team:delete_member'
+  - 'team:read'
+  - 'team:read_member'
+  - 'team:update'

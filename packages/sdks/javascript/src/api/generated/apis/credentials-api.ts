@@ -33,6 +33,10 @@ export class CredentialsApiService extends ApiBaseService {
      * @summary Add a Credential to the given organization
      * @param {string} organizationId The numeric ID or URL Slug of an organization.
      * @param {CredentialOrganizationCreate} credentialOrganizationCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `credential:create`
+     * - `credential:read`
      */
     public async addOrganizationCredential(organizationId: string, credentialOrganizationCreate: CredentialOrganizationCreate): Promise<ApiResponse<Credential>> {
         if (organizationId === null || organizationId === undefined) {
@@ -53,6 +57,11 @@ export class CredentialsApiService extends ApiBaseService {
      * 
      * @summary Delete a given credential
      * @param {number} credentialId The ID of the credential.
+     * 
+     * @requiredPermissions
+     * - `credential:delete`
+     * - `credential:read`
+     * - `credential:update`
      */
     public async deleteCredential(credentialId: number): Promise<ApiResponse<void>> {
         if (credentialId === null || credentialId === undefined) {
@@ -69,6 +78,9 @@ export class CredentialsApiService extends ApiBaseService {
      * 
      * @summary Get a credential by ID
      * @param {number} credentialId The ID of the credential.
+     * 
+     * @requiredPermissions
+     * - `credential:read`
      */
     public async getCredential(credentialId: number): Promise<ApiResponse<Credential>> {
         if (credentialId === null || credentialId === undefined) {
@@ -87,6 +99,10 @@ export class CredentialsApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {string} providerCode The code of the provider.
      * @param {string} [state] Optional base64-encoded JSON state to be included in connect URLs.
+     * 
+     * @requiredPermissions
+     * - `credential:create`
+     * - `credential:read`
      */
     public async getEnvironmentCredentialSettings(environmentId: number, providerCode: string, state?: string): Promise<ApiResponse<CredentialSetting>> {
         if (environmentId === null || environmentId === undefined) {
@@ -113,6 +129,10 @@ export class CredentialsApiService extends ApiBaseService {
      * @param {string} organizationId The ID or slug of the organization.
      * @param {string} providerCode The code of the provider.
      * @param {string} [state] Optional base64-encoded JSON state to be included in connect URLs.
+     * 
+     * @requiredPermissions
+     * - `credential:create`
+     * - `credential:read`
      */
     public async getOrganizationCredentialSettings(organizationId: string, providerCode: string, state?: string): Promise<ApiResponse<CredentialSetting>> {
         if (organizationId === null || organizationId === undefined) {
@@ -137,6 +157,10 @@ export class CredentialsApiService extends ApiBaseService {
      * 
      * @summary Get current status of a credential on its provider
      * @param {number} credentialId The ID of the credential.
+     * 
+     * @requiredPermissions
+     * - `credential:get_status`
+     * - `credential:read`
      */
     public async getStatusCredential(credentialId: number): Promise<ApiResponse<void>> {
         if (credentialId === null || credentialId === undefined) {
@@ -154,6 +178,11 @@ export class CredentialsApiService extends ApiBaseService {
      * @summary Link a credential to an environment
      * @param {number} credentialId The credential ID.
      * @param {number} environmentId The environment ID.
+     * 
+     * @requiredPermissions
+     * - `credential:link`
+     * - `credential:read`
+     * - `credential:update`
      */
     public async linkCredentialToEnvironment(credentialId: number, environmentId: number): Promise<ApiResponse<void>> {
         if (credentialId === null || credentialId === undefined) {
@@ -178,6 +207,9 @@ export class CredentialsApiService extends ApiBaseService {
      * @param {number} [perPage] Number of items returned per page
      * @param {ProviderCode} [providerCode] Filter credentials by provider code.
      * @param {ProviderType} [providerType] Filter credentials by provider type.
+     * 
+     * @requiredPermissions
+     * - `credential:read`
      */
     public async listEnvironmentCredentials(environmentId: number, page?: number, perPage?: number, providerCode?: ProviderCode, providerType?: ProviderType): Promise<ApiResponse<Array<CredentialRelation>>> {
         if (environmentId === null || environmentId === undefined) {
@@ -205,6 +237,9 @@ export class CredentialsApiService extends ApiBaseService {
      * @param {number} [perPage] Number of items returned per page
      * @param {ProviderCode} [providerCode] Filter credentials by provider code.
      * @param {ProviderType} [providerType] Filter credentials by provider type.
+     * 
+     * @requiredPermissions
+     * - `credential:read`
      */
     public async listOrganizationCredentials(organizationId: string, page?: number, perPage?: number, providerCode?: ProviderCode, providerType?: ProviderType): Promise<ApiResponse<Array<CredentialRelation>>> {
         if (organizationId === null || organizationId === undefined) {
@@ -229,6 +264,11 @@ export class CredentialsApiService extends ApiBaseService {
      * @summary Unlink a credential from an environment
      * @param {number} credentialId The credential ID.
      * @param {number} environmentId The environment ID.
+     * 
+     * @requiredPermissions
+     * - `credential:read`
+     * - `credential:unlink`
+     * - `credential:update`
      */
     public async unlinkCredentialFromEnvironment(credentialId: number, environmentId: number): Promise<ApiResponse<void>> {
         if (credentialId === null || credentialId === undefined) {
@@ -250,6 +290,10 @@ export class CredentialsApiService extends ApiBaseService {
      * @summary Update an existing Credential
      * @param {number} credentialId The ID of the credential.
      * @param {CredentialUpdate} credentialUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `credential:read`
+     * - `credential:update`
      */
     public async updateCredential(credentialId: number, credentialUpdate: CredentialUpdate): Promise<ApiResponse<void>> {
         if (credentialId === null || credentialId === undefined) {

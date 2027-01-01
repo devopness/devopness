@@ -1,6 +1,5 @@
 ---
 title: Remove a Pipeline
-intro: Learn how to remove a pipeline when it's no longer needed
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - application:update
 ---
+
+Learn how to remove a pipeline when it's no longer needed
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Applications` card

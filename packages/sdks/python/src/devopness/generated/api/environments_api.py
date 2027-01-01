@@ -28,6 +28,11 @@ class EnvironmentsApiService(DevopnessBaseService):
         Attributes:
             environment_id (int): The ID of the environment.
 
+        ## Required Permissions:
+            - `environment:archive`
+            - `environment:read`
+            - `environment:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -51,6 +56,11 @@ class EnvironmentsApiService(DevopnessBaseService):
 
         Attributes:
             environment_id (int): The ID of the environment.
+
+        ## Required Permissions:
+            - `environment:delete`
+            - `environment:read`
+            - `environment:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -76,6 +86,9 @@ class EnvironmentsApiService(DevopnessBaseService):
         Attributes:
             environment_id (int): The ID of the environment.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -99,6 +112,11 @@ class EnvironmentsApiService(DevopnessBaseService):
 
         Attributes:
             environment_id (int): The ID of the environment.
+
+        ## Required Permissions:
+            - `environment:read`
+            - `environment:unarchive`
+            - `environment:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -128,6 +146,10 @@ class EnvironmentsApiService(DevopnessBaseService):
         Attributes:
             environment_id (int): The ID of the environment.
             environment_update (Union[EnvironmentUpdate, EnvironmentUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `environment:read`
+            - `environment:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -159,6 +181,11 @@ class EnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             environment_id (int): The ID of the environment.
 
+        ## Required Permissions:
+            - `environment:archive`
+            - `environment:read`
+            - `environment:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -182,6 +209,11 @@ class EnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             environment_id (int): The ID of the environment.
+
+        ## Required Permissions:
+            - `environment:delete`
+            - `environment:read`
+            - `environment:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -207,6 +239,9 @@ class EnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             environment_id (int): The ID of the environment.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -230,6 +265,11 @@ class EnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             environment_id (int): The ID of the environment.
+
+        ## Required Permissions:
+            - `environment:read`
+            - `environment:unarchive`
+            - `environment:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -259,6 +299,10 @@ class EnvironmentsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             environment_id (int): The ID of the environment.
             environment_update (Union[EnvironmentUpdate, EnvironmentUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `environment:read`
+            - `environment:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

@@ -29,3 +29,4 @@ responses:
           $ref: '#/components/schemas/PersonalAccessToken'
   404:
     description: 'The specified resource was not found'
+x-devopness-permissions: []

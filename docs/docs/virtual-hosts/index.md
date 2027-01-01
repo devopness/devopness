@@ -1,6 +1,5 @@
 ---
 title: Virtual Hosts
-intro: Learn how to configure Virtual Hosts to have one or more applications accessible on the internet, by server IP address or a domain name
 links:
   overview:
   quickstart:
@@ -15,6 +14,8 @@ links:
   featured:
 required_permissions:
 ---
+
+Learn how to configure Virtual Hosts to have one or more applications accessible on the internet, by server IP address or a domain name
 
 ## When to add a virtual host
 

@@ -3,21 +3,23 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "next build && tsc --noEmit -p tsconfig.json && node scripts/post-build.mjs",
-    "dev": "next dev",
+    "build": "npm run sdk-calls:sync && next build && tsc --noEmit -p tsconfig.json && node scripts/post-build.mjs",
+    "dev": "npm run sdk-calls:sync && next dev",
     "lint": "vp check",
     "lint:fix": "vp check --fix",
-    "test": "vitest run src/lib",
+    "test": "vitest run src/lib src/utils",
     "start": "next start",
-    "smoke:docs": "node scripts/smoke-test-docs.mjs"
+    "smoke:docs": "node scripts/smoke-test-docs.mjs",
+    "permissions:sync": "cp ../apps/api-docs/docs/spec/auto-generated/permissions.json src/_data/static_permissions.json && vp check --fix src/_data/static_permissions.json",
+    "sdk-calls:sync": "cp ../packages/sdks/javascript/SDK_CALLS.txt src/_data/sdk-js-calls.txt 2>/dev/null || true; cp ../packages/sdks/python/SDK_CALLS.txt src/_data/sdk-python-calls.txt 2>/dev/null || true"
   },
   "dependencies": {
     "dotenv-expand": "^1000.0.0",
-    "fumadocs-core": "17.0.2",
-    "fumadocs-mdx": "16.1.6",
-    "fumadocs-openapi": "^13.0.0",
-    "fumadocs-ui": "17.0.2",
-    "lucide-react": "^1.94.0",
+    "fumadocs-core": "17.0.7",
+    "fumadocs-mdx": "16.1.7",
+    "fumadocs-openapi": "^13.0.3",
+    "fumadocs-ui": "17.0.7",
+    "lucide-react": "^1.96.0",
     "next": "16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -34,7 +36,7 @@
     "postcss": "^8.5.35",
     "tailwindcss": "^4.2.4",
     "typescript": "^7.1.2",
-    "vite-plus": "1.11.1",
+    "vite-plus": "1.12.0",
     "vitest": "5.1.2"
   }
 }

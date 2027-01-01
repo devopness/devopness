@@ -32,6 +32,9 @@ class UsersProjectsApiService(DevopnessBaseService):
             per_page (Optional[int]): Number of items returned per page
             subscription_id (Optional[int]): ID of a user subscription to calculate the amount of credits used from that subscription on each user project. If provided, and being a valid subscription belonging to current user, the &#39;used_credits&#39; field will be added to the response.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -76,6 +79,9 @@ class UsersProjectsApiServiceAsync(DevopnessBaseServiceAsync):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
             subscription_id (Optional[int]): ID of a user subscription to calculate the amount of credits used from that subscription on each user project. If provided, and being a valid subscription belonging to current user, the &#39;used_credits&#39; field will be added to the response.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
