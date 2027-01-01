@@ -18,17 +18,10 @@ export const CoverBlock = styled.div`
     align-items: center;
     justify-content: center;
     position: relative;
-    overflow: hidden;
 
     /* Fill the left column so the cover background reaches the viewport edge instead of shrinking to the illustration width. */
     & > div {
       width: 100%;
-    }
-
-    img.starship {
-      max-width: 100%;
-      height: auto;
-      object-fit: contain;
     }
   }
 `
