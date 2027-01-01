@@ -149,6 +149,35 @@ test("Problem with only Evidence subsection that is HTML comments fails", () => 
   assert.strictEqual(result.field, "## Evidence");
 });
 
+test("Evidence of the problem section with substance passes", () => {
+  const result = validatePrDescription(fixture.validEvidenceOfTheProblem);
+  assert.strictEqual(result.ok, true);
+});
+
+test("legacy Evidence heading still passes", () => {
+  const result = validatePrDescription(fixture.validFull);
+  assert.strictEqual(result.ok, true);
+});
+
+test("missing Evidence section fails with new heading in message", () => {
+  const result = validatePrDescription(fixture.missingEvidenceSection);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Evidence of the problem");
+  assert.match(result.message, /Evidence of the problem/);
+});
+
+test("empty new Evidence section passes when legacy Evidence has proof", () => {
+  const result = validatePrDescription(fixture.newEvidenceEmptyLegacyHasProof);
+  assert.strictEqual(result.ok, true);
+});
+
+test("empty legacy Evidence fails with legacy heading in message", () => {
+  const result = validatePrDescription(fixture.legacyEvidenceEmpty);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Evidence");
+  assert.match(result.message, /`## Evidence`/);
+});
+
 test("unfilled PULL_REQUEST_TEMPLATE.md fails validation", () => {
   const templateBody = fs.readFileSync(TEMPLATE_PATH, "utf8");
   const visible = stripHtmlComments(templateBody).trim();
@@ -244,7 +273,7 @@ test("multiple validation failures reported at once", () => {
     "",
     "## Problem and impact",
     "",
-    "## Evidence",
+    "## Evidence of the problem",
     "",
     "## Changes",
     "",
@@ -269,9 +298,9 @@ test("multiple validation failures reported at once", () => {
         "In `## Problem and impact`, explain who is affected and what they cannot do today or what breaks for them.",
     },
     {
-      field: "## Evidence",
+      field: "## Evidence of the problem",
       message:
-        "In `## Evidence`, add proof of the problem: logs, error output, a link, or a screenshot.",
+        "In `## Evidence of the problem`, add proof that the problem exists before this change: logs, error output, a link, or a screenshot. Describe what this PR does under Changes, not here.",
     },
     {
       field: "## Changes",
@@ -355,7 +384,7 @@ test("escapeWorkflowCommandMessage encodes percent and line breaks for Actions",
 test("formatValidationFailureOutput escapes annotation message", () => {
   const problems = [
     {
-      field: "## Evidence",
+      field: "## Evidence of the problem",
       message: "Line1\nLine2% done",
     },
   ];

@@ -10,10 +10,13 @@ const path = require("path");
 
 const TEMPLATE_PLACEHOLDER_ISSUE_NUM = 123;
 const ISSUES_RESOLVED_SECTION = "Issues resolved by this PR";
+const EVIDENCE_SECTION = "Evidence of the problem";
+/** Legacy heading accepted so open PRs still pass when someone edits the description. */
+const LEGACY_EVIDENCE_SECTION = "Evidence";
 const REQUIRED_SECTIONS = [
   ISSUES_RESOLVED_SECTION,
   "Problem and impact",
-  "Evidence",
+  EVIDENCE_SECTION,
   "Changes",
   "Success criteria",
   "Verification",
@@ -57,7 +60,7 @@ function validatePrDescription(body) {
     const sectionResult =
       name === "Problem and impact"
         ? validateProblemSection(sections)
-        : name === "Evidence"
+        : name === EVIDENCE_SECTION
           ? validateEvidenceSection(sections)
           : name === "Success criteria"
             ? validateSuccessCriteriaSection(sections)
@@ -236,16 +239,36 @@ function validateProblemSection(sections) {
 }
 
 function validateEvidenceSection(sections) {
-  const content = sections.get("Evidence") ?? "";
-  if (!problemSectionHasSubstance(content)) {
+  const hasNew = sections.has(EVIDENCE_SECTION);
+  const hasLegacy = sections.has(LEGACY_EVIDENCE_SECTION);
+  if (!hasNew && !hasLegacy) {
+    const field = `## ${EVIDENCE_SECTION}`;
     return {
       ok: false,
-      field: "## Evidence",
-      message:
-        "In `## Evidence`, add proof of the problem: logs, error output, a link, or a screenshot.",
+      field,
+      message: `Missing required section \`${field}\`.`,
     };
   }
-  return { ok: true };
+
+  const newContent = hasNew ? sections.get(EVIDENCE_SECTION) ?? "" : "";
+  const legacyContent = hasLegacy
+    ? sections.get(LEGACY_EVIDENCE_SECTION) ?? ""
+    : "";
+  if (
+    problemSectionHasSubstance(newContent) ||
+    problemSectionHasSubstance(legacyContent)
+  ) {
+    return { ok: true };
+  }
+
+  const field = hasNew
+    ? `## ${EVIDENCE_SECTION}`
+    : `## ${LEGACY_EVIDENCE_SECTION}`;
+  return {
+    ok: false,
+    field,
+    message: `In \`${field}\`, add proof that the problem exists before this change: logs, error output, a link, or a screenshot. Describe what this PR does under Changes, not here.`,
+  };
 }
 
 function validateRequiredSection(sections, sectionName) {
