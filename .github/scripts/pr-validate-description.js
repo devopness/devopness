@@ -10,10 +10,13 @@ const path = require("path");
 
 const TEMPLATE_PLACEHOLDER_ISSUE_NUM = 123;
 const ISSUES_RESOLVED_SECTION = "Issues resolved by this PR";
+const EVIDENCE_SECTION = "Evidence of the problem";
+/** Legacy heading accepted so open PRs still pass when someone edits the description. */
+const LEGACY_EVIDENCE_SECTION = "Evidence";
 const REQUIRED_SECTIONS = [
   ISSUES_RESOLVED_SECTION,
   "Problem and impact",
-  "Evidence",
+  EVIDENCE_SECTION,
   "Changes",
   "Success criteria",
   "Verification",
@@ -57,7 +60,7 @@ function validatePrDescription(body) {
     const sectionResult =
       name === "Problem and impact"
         ? validateProblemSection(sections)
-        : name === "Evidence"
+        : name === EVIDENCE_SECTION
           ? validateEvidenceSection(sections)
           : name === "Success criteria"
             ? validateSuccessCriteriaSection(sections)
@@ -235,14 +238,31 @@ function validateProblemSection(sections) {
   return { ok: true };
 }
 
+function evidenceSectionContent(sections) {
+  if (sections.has(EVIDENCE_SECTION)) {
+    return sections.get(EVIDENCE_SECTION) ?? "";
+  }
+  if (sections.has(LEGACY_EVIDENCE_SECTION)) {
+    return sections.get(LEGACY_EVIDENCE_SECTION) ?? "";
+  }
+  return null;
+}
+
 function validateEvidenceSection(sections) {
-  const content = sections.get("Evidence") ?? "";
+  const field = `## ${EVIDENCE_SECTION}`;
+  const content = evidenceSectionContent(sections);
+  if (content === null) {
+    return {
+      ok: false,
+      field,
+      message: `Missing required section \`${field}\`.`,
+    };
+  }
   if (!problemSectionHasSubstance(content)) {
     return {
       ok: false,
-      field: "## Evidence",
-      message:
-        "In `## Evidence`, add proof of the problem: logs, error output, a link, or a screenshot.",
+      field,
+      message: `In \`${field}\`, add proof that the problem exists before this change: logs, error output, a link, or a screenshot.`,
     };
   }
   return { ok: true };
