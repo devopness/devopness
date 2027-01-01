@@ -17,9 +17,14 @@ export const FormBlock = styled.div`
   justify-content: center;
   min-width: 0;
   padding: 32px 24px;
+
+  @media (width < 768px) {
+    padding: 12px;
+  }
 `
 
 export const FormContent = styled.div`
+  position: relative;
   width: 100%;
   max-width: 360px;
   margin: 0 auto;
