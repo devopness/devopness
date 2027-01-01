@@ -10,3 +10,37 @@
 .prose :where(p, li, td) a:hover {
   text-decoration: underline;
 }
+
+.devopness-http-method {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  /* DELETE is the longest verb; matching its width aligns all sidebar titles. */
+  width: 3.125rem;
+  height: 1.25rem;
+  padding: 0 0.38rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.25rem;
+  background: var(--color-fd-secondary);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.devopness-sidebar-page {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.devopness-sidebar-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

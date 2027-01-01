@@ -27,6 +27,9 @@ class TeamInvitationsApiService(DevopnessBaseService):
             team_invitation_id (str): The ID of the team invitation.
             token (Optional[str]): The token to authorize the acceptance of public invitations.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -58,6 +61,12 @@ class TeamInvitationsApiService(DevopnessBaseService):
         Attributes:
             team_invitation_id (str): The ID of the team invitation.
 
+        ## Required Permissions:
+            - `team:delete_invitation`
+            - `team:read`
+            - `team:read_invitation`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -81,6 +90,9 @@ class TeamInvitationsApiService(DevopnessBaseService):
 
         Attributes:
             team_invitation_id (str): The ID of the team invitation.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -114,6 +126,9 @@ class TeamInvitationsApiServiceAsync(DevopnessBaseServiceAsync):
             team_invitation_id (str): The ID of the team invitation.
             token (Optional[str]): The token to authorize the acceptance of public invitations.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -145,6 +160,12 @@ class TeamInvitationsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             team_invitation_id (str): The ID of the team invitation.
 
+        ## Required Permissions:
+            - `team:delete_invitation`
+            - `team:read`
+            - `team:read_invitation`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -168,6 +189,9 @@ class TeamInvitationsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             team_invitation_id (str): The ID of the team invitation.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

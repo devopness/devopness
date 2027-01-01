@@ -1,6 +1,5 @@
 ---
 title: Add a service
-intro: Often applications rely on background processes, such as web servers or databases, to deliver results. Add a Service to manage linux services, such as web servers or databases to all servers and applications that depend on them.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - service:create
 ---
+
+Often applications rely on background processes, such as web servers or databases, to deliver results. Add a Service to manage linux services, such as web servers or databases to all servers and applications that depend on them.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Services` card

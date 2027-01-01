@@ -1,6 +1,5 @@
 ---
 title: Network Rules
-intro: Manage your firewall’s network rules
 links:
   overview:
   quickstart:
@@ -12,3 +11,5 @@ links:
   featured:
 required_permissions:
 ---
+
+Manage your firewall’s network rules

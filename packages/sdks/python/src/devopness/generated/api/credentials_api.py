@@ -45,6 +45,10 @@ class CredentialsApiService(DevopnessBaseService):
             organization_id (str): The numeric ID or URL Slug of an organization.
             credential_organization_create (Union[CredentialOrganizationCreate, CredentialOrganizationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `credential:create`
+            - `credential:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -69,6 +73,11 @@ class CredentialsApiService(DevopnessBaseService):
         Attributes:
             credential_id (int): The ID of the credential.
 
+        ## Required Permissions:
+            - `credential:delete`
+            - `credential:read`
+            - `credential:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -92,6 +101,9 @@ class CredentialsApiService(DevopnessBaseService):
 
         Attributes:
             credential_id (int): The ID of the credential.
+
+        ## Required Permissions:
+            - `credential:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -120,6 +132,10 @@ class CredentialsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             provider_code (str): The code of the provider.
             state (Optional[str]): Optional base64-encoded JSON state to be included in connect URLs.
+
+        ## Required Permissions:
+            - `credential:create`
+            - `credential:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -156,6 +172,10 @@ class CredentialsApiService(DevopnessBaseService):
             provider_code (str): The code of the provider.
             state (Optional[str]): Optional base64-encoded JSON state to be included in connect URLs.
 
+        ## Required Permissions:
+            - `credential:create`
+            - `credential:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -187,6 +207,10 @@ class CredentialsApiService(DevopnessBaseService):
         Attributes:
             credential_id (int): The ID of the credential.
 
+        ## Required Permissions:
+            - `credential:get_status`
+            - `credential:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -212,6 +236,11 @@ class CredentialsApiService(DevopnessBaseService):
         Attributes:
             credential_id (int): The credential ID.
             environment_id (int): The environment ID.
+
+        ## Required Permissions:
+            - `credential:link`
+            - `credential:read`
+            - `credential:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -244,6 +273,9 @@ class CredentialsApiService(DevopnessBaseService):
             per_page (Optional[int]): Number of items returned per page
             provider_code (Optional[Union[ProviderCode,ProviderCodePlain,]]): Filter credentials by provider code.
             provider_type (Optional[Union[ProviderType,ProviderTypePlain,]]): Filter credentials by provider type.
+
+        ## Required Permissions:
+            - `credential:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -287,6 +319,9 @@ class CredentialsApiService(DevopnessBaseService):
             provider_code (Optional[Union[ProviderCode,ProviderCodePlain,]]): Filter credentials by provider code.
             provider_type (Optional[Union[ProviderType,ProviderTypePlain,]]): Filter credentials by provider type.
 
+        ## Required Permissions:
+            - `credential:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -323,6 +358,11 @@ class CredentialsApiService(DevopnessBaseService):
             credential_id (int): The credential ID.
             environment_id (int): The environment ID.
 
+        ## Required Permissions:
+            - `credential:read`
+            - `credential:unlink`
+            - `credential:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -351,6 +391,10 @@ class CredentialsApiService(DevopnessBaseService):
         Attributes:
             credential_id (int): The ID of the credential.
             credential_update (Union[CredentialUpdate, CredentialUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `credential:read`
+            - `credential:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -387,6 +431,10 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
             organization_id (str): The numeric ID or URL Slug of an organization.
             credential_organization_create (Union[CredentialOrganizationCreate, CredentialOrganizationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `credential:create`
+            - `credential:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -411,6 +459,11 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             credential_id (int): The ID of the credential.
 
+        ## Required Permissions:
+            - `credential:delete`
+            - `credential:read`
+            - `credential:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -434,6 +487,9 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             credential_id (int): The ID of the credential.
+
+        ## Required Permissions:
+            - `credential:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -462,6 +518,10 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             provider_code (str): The code of the provider.
             state (Optional[str]): Optional base64-encoded JSON state to be included in connect URLs.
+
+        ## Required Permissions:
+            - `credential:create`
+            - `credential:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -498,6 +558,10 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
             provider_code (str): The code of the provider.
             state (Optional[str]): Optional base64-encoded JSON state to be included in connect URLs.
 
+        ## Required Permissions:
+            - `credential:create`
+            - `credential:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -529,6 +593,10 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             credential_id (int): The ID of the credential.
 
+        ## Required Permissions:
+            - `credential:get_status`
+            - `credential:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -554,6 +622,11 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             credential_id (int): The credential ID.
             environment_id (int): The environment ID.
+
+        ## Required Permissions:
+            - `credential:link`
+            - `credential:read`
+            - `credential:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -586,6 +659,9 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
             per_page (Optional[int]): Number of items returned per page
             provider_code (Optional[Union[ProviderCode,ProviderCodePlain,]]): Filter credentials by provider code.
             provider_type (Optional[Union[ProviderType,ProviderTypePlain,]]): Filter credentials by provider type.
+
+        ## Required Permissions:
+            - `credential:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -629,6 +705,9 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
             provider_code (Optional[Union[ProviderCode,ProviderCodePlain,]]): Filter credentials by provider code.
             provider_type (Optional[Union[ProviderType,ProviderTypePlain,]]): Filter credentials by provider type.
 
+        ## Required Permissions:
+            - `credential:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -665,6 +744,11 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
             credential_id (int): The credential ID.
             environment_id (int): The environment ID.
 
+        ## Required Permissions:
+            - `credential:read`
+            - `credential:unlink`
+            - `credential:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -693,6 +777,10 @@ class CredentialsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             credential_id (int): The ID of the credential.
             credential_update (Union[CredentialUpdate, CredentialUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `credential:read`
+            - `credential:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

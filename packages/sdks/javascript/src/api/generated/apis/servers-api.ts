@@ -20,6 +20,7 @@ import { Server } from '../../generated/models';
 import { ServerCommand } from '../../generated/models';
 import { ServerEnvironmentCreate } from '../../generated/models';
 import { ServerRelation } from '../../generated/models';
+import { ServerRunCommand } from '../../generated/models';
 import { ServerUpdate } from '../../generated/models';
 
 /**
@@ -31,6 +32,10 @@ export class ServersApiService extends ApiBaseService {
      * @summary Creates a server and link it to the given environment
      * @param {number} environmentId The ID of the environment.
      * @param {ServerEnvironmentCreate} serverEnvironmentCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `server:create`
+     * - `server:read`
      */
     public async addEnvironmentServer(environmentId: number, serverEnvironmentCreate: ServerEnvironmentCreate): Promise<ApiResponse<Server>> {
         if (environmentId === null || environmentId === undefined) {
@@ -73,6 +78,11 @@ export class ServersApiService extends ApiBaseService {
      * @summary Delete a given server
      * @param {number} serverId The ID of the server.
      * @param {boolean} [destroyServerDisks] Indicates whether disks associated with a cloud server should be deleted after the server is destroyed
+     * 
+     * @requiredPermissions
+     * - `server:delete`
+     * - `server:read`
+     * - `server:update`
      */
     public async deleteServer(serverId: number, destroyServerDisks?: boolean): Promise<ApiResponse<void>> {
         if (serverId === null || serverId === undefined) {
@@ -93,6 +103,10 @@ export class ServersApiService extends ApiBaseService {
      * 
      * @summary Deploy a Server
      * @param {number} serverId The ID of the server.
+     * 
+     * @requiredPermissions
+     * - `server:deploy`
+     * - `server:read`
      */
     public async deployServer(serverId: number): Promise<ApiResponse<void>> {
         if (serverId === null || serverId === undefined) {
@@ -109,6 +123,9 @@ export class ServersApiService extends ApiBaseService {
      * 
      * @summary Get a server by ID
      * @param {number} serverId The ID of the server.
+     * 
+     * @requiredPermissions
+     * - `server:read`
      */
     public async getServer(serverId: number): Promise<ApiResponse<Server>> {
         if (serverId === null || serverId === undefined) {
@@ -125,6 +142,9 @@ export class ServersApiService extends ApiBaseService {
      * 
      * @summary Get commands to be executed on the given server
      * @param {number} serverId The ID of the server.
+     * 
+     * @requiredPermissions
+     * - `server:read`
      */
     public async getServerCommands(serverId: number): Promise<ApiResponse<ServerCommand>> {
         if (serverId === null || serverId === undefined) {
@@ -141,6 +161,10 @@ export class ServersApiService extends ApiBaseService {
      * 
      * @summary Get current status of the server on the cloud provider
      * @param {number} serverId The ID of the server.
+     * 
+     * @requiredPermissions
+     * - `server:get_status`
+     * - `server:read`
      */
     public async getStatusServer(serverId: number): Promise<ApiResponse<void>> {
         if (serverId === null || serverId === undefined) {
@@ -159,6 +183,9 @@ export class ServersApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `server:read`
      */
     public async listEnvironmentServers(environmentId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<ServerRelation>>> {
         if (environmentId === null || environmentId === undefined) {
@@ -180,6 +207,10 @@ export class ServersApiService extends ApiBaseService {
      * 
      * @summary Restart a current running server
      * @param {number} serverId The ID of the server.
+     * 
+     * @requiredPermissions
+     * - `server:read`
+     * - `server:restart`
      */
     public async restartServer(serverId: number): Promise<ApiResponse<void>> {
         if (serverId === null || serverId === undefined) {
@@ -196,6 +227,11 @@ export class ServersApiService extends ApiBaseService {
      * 
      * @summary Rotate the key used to access the server
      * @param {number} serverId The ID of the server.
+     * 
+     * @requiredPermissions
+     * - `server:read`
+     * - `server:rotate_key`
+     * - `server:update`
      */
     public async rotateKeyServer(serverId: number): Promise<ApiResponse<void>> {
         if (serverId === null || serverId === undefined) {
@@ -210,8 +246,37 @@ export class ServersApiService extends ApiBaseService {
 
     /**
      * 
+     * @summary Run a non-interactive command on a server
+     * @param {number} serverId The ID of the server.
+     * @param {ServerRunCommand} serverRunCommand A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `server:read`
+     * - `server:run_command`
+     */
+    public async runCommandServer(serverId: number, serverRunCommand: ServerRunCommand): Promise<ApiResponse<void>> {
+        if (serverId === null || serverId === undefined) {
+            throw new ArgumentNullException('serverId', 'runCommandServer');
+        }
+
+        if (serverRunCommand === null || serverRunCommand === undefined) {
+            throw new ArgumentNullException('serverRunCommand', 'runCommandServer');
+        }
+
+        const requestUrl = '/servers/{server_id}/run-command';
+
+        const response = await this.post <void, ServerRunCommand>(requestUrl.replace(`{${"server_id"}}`, encodeURIComponent(String(serverId))), serverRunCommand);
+        return new ApiResponse(response);
+    }
+
+    /**
+     * 
      * @summary Start a previously stopped server
      * @param {number} serverId The ID of the server.
+     * 
+     * @requiredPermissions
+     * - `server:read`
+     * - `server:start`
      */
     public async startServer(serverId: number): Promise<ApiResponse<void>> {
         if (serverId === null || serverId === undefined) {
@@ -228,6 +293,10 @@ export class ServersApiService extends ApiBaseService {
      * 
      * @summary Stop a running server
      * @param {number} serverId The ID of the server.
+     * 
+     * @requiredPermissions
+     * - `server:read`
+     * - `server:stop`
      */
     public async stopServer(serverId: number): Promise<ApiResponse<void>> {
         if (serverId === null || serverId === undefined) {
@@ -245,6 +314,10 @@ export class ServersApiService extends ApiBaseService {
      * @summary Update an existing server
      * @param {number} serverId The ID of the server.
      * @param {ServerUpdate} serverUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `server:read`
+     * - `server:update`
      */
     public async updateServer(serverId: number, serverUpdate: ServerUpdate): Promise<ApiResponse<void>> {
         if (serverId === null || serverId === undefined) {

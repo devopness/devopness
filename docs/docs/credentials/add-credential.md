@@ -1,6 +1,5 @@
 ---
 title: Add a Credential
-intro: Devopness allows you to manage multiple provider accounts from a single platform. Add Cloud Provider and Source Provider credentials to your environment to allow you and your team to provision, manage cloud infrastructure resources and deploy your applications with increased productivity.
 links:
   overview:
   quickstart:
@@ -15,6 +14,8 @@ links:
     - credentials/remove-credential
   featured:
 ---
+
+Devopness allows you to manage multiple provider accounts from a single platform. Add Cloud Provider and Source Provider credentials to your environment to allow you and your team to provision, manage cloud infrastructure resources and deploy your applications with increased productivity.
 
 1. On Devopness, navigate to a project and select an environment.
 1. Find the `Credentials` card.

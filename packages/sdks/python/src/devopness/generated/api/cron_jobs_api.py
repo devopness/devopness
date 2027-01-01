@@ -42,6 +42,10 @@ class CronJobsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             cron_job_environment_create (Union[CronJobEnvironmentCreate, CronJobEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `cronjob:create`
+            - `cronjob:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -65,6 +69,11 @@ class CronJobsApiService(DevopnessBaseService):
 
         Attributes:
             cron_job_id (int): The ID of the cron job.
+
+        ## Required Permissions:
+            - `cronjob:delete`
+            - `cronjob:read`
+            - `cronjob:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -95,6 +104,10 @@ class CronJobsApiService(DevopnessBaseService):
             cron_job_id (int): The ID of the cron job.
             cron_job_deploy (Union[CronJobDeploy, CronJobDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `cronjob:deploy`
+            - `cronjob:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -118,6 +131,9 @@ class CronJobsApiService(DevopnessBaseService):
 
         Attributes:
             cron_job_id (int): The ID of the cron job.
+
+        ## Required Permissions:
+            - `cronjob:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -146,6 +162,9 @@ class CronJobsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `cronjob:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -184,6 +203,10 @@ class CronJobsApiService(DevopnessBaseService):
             cron_job_id (int): The ID of the cron job.
             cron_job_update (Union[CronJobUpdate, CronJobUpdatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `cronjob:read`
+            - `cronjob:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -219,6 +242,10 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             cron_job_environment_create (Union[CronJobEnvironmentCreate, CronJobEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `cronjob:create`
+            - `cronjob:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -242,6 +269,11 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             cron_job_id (int): The ID of the cron job.
+
+        ## Required Permissions:
+            - `cronjob:delete`
+            - `cronjob:read`
+            - `cronjob:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -272,6 +304,10 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
             cron_job_id (int): The ID of the cron job.
             cron_job_deploy (Union[CronJobDeploy, CronJobDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `cronjob:deploy`
+            - `cronjob:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -295,6 +331,9 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             cron_job_id (int): The ID of the cron job.
+
+        ## Required Permissions:
+            - `cronjob:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -323,6 +362,9 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `cronjob:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -360,6 +402,10 @@ class CronJobsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             cron_job_id (int): The ID of the cron job.
             cron_job_update (Union[CronJobUpdate, CronJobUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `cronjob:read`
+            - `cronjob:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

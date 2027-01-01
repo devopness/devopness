@@ -1,6 +1,5 @@
 ---
 title: View SSL Certificate
-intro: View detailed information about a specific SSL certificate and manage its lifecycle.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
     - ssl-certificates/add-ssl-certificate
   featured:
 ---
+
+View detailed information about a specific SSL certificate and manage its lifecycle.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `SSL Certificates` card

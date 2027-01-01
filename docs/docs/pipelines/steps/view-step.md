@@ -1,6 +1,5 @@
 ---
 title: View Step in Pipeline
-intro: Learn how to view the details of a specific step within a pipeline, including its action, order, and configuration.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+Learn how to view the details of a specific step within a pipeline, including its action, order, and configuration.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Applications` card

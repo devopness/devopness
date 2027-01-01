@@ -29,6 +29,12 @@ export class TeamsInvitationsApiService extends ApiBaseService {
      * @summary Create a new invitation for a team
      * @param {number} teamId The ID of the team.
      * @param {InvitationTeamCreate} invitationTeamCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `team:create_invitation`
+     * - `team:read`
+     * - `team:read_invitation`
+     * - `team:update`
      */
     public async addTeamInvitation(teamId: number, invitationTeamCreate: InvitationTeamCreate): Promise<ApiResponse<Invitation>> {
         if (teamId === null || teamId === undefined) {
@@ -51,6 +57,10 @@ export class TeamsInvitationsApiService extends ApiBaseService {
      * @param {number} teamId The ID of the team.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `team:read`
+     * - `team:read_invitation`
      */
     public async listTeamInvitations(teamId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<InvitationRelation>>> {
         if (teamId === null || teamId === undefined) {

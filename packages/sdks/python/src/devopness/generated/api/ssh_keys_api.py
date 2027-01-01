@@ -42,6 +42,10 @@ class SSHKeysApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             ssh_key_environment_create (Union[SshKeyEnvironmentCreate, SshKeyEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `ssh-key:create`
+            - `ssh-key:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -65,6 +69,11 @@ class SSHKeysApiService(DevopnessBaseService):
 
         Attributes:
             ssh_key_id (int): The ID of the ssh key.
+
+        ## Required Permissions:
+            - `ssh-key:delete`
+            - `ssh-key:read`
+            - `ssh-key:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -95,6 +104,10 @@ class SSHKeysApiService(DevopnessBaseService):
             ssh_key_id (int): The ID of the ssh key.
             ssh_key_deploy (Union[SshKeyDeploy, SshKeyDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `ssh-key:deploy`
+            - `ssh-key:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -118,6 +131,9 @@ class SSHKeysApiService(DevopnessBaseService):
 
         Attributes:
             ssh_key_id (int): The ID of the ssh key.
+
+        ## Required Permissions:
+            - `ssh-key:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -146,6 +162,9 @@ class SSHKeysApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `ssh-key:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -184,6 +203,10 @@ class SSHKeysApiService(DevopnessBaseService):
             ssh_key_id (int): The ID of the ssh key.
             ssh_key_update (Union[SshKeyUpdate, SshKeyUpdatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `ssh-key:read`
+            - `ssh-key:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -219,6 +242,10 @@ class SSHKeysApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             ssh_key_environment_create (Union[SshKeyEnvironmentCreate, SshKeyEnvironmentCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `ssh-key:create`
+            - `ssh-key:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -242,6 +269,11 @@ class SSHKeysApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             ssh_key_id (int): The ID of the ssh key.
+
+        ## Required Permissions:
+            - `ssh-key:delete`
+            - `ssh-key:read`
+            - `ssh-key:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -272,6 +304,10 @@ class SSHKeysApiServiceAsync(DevopnessBaseServiceAsync):
             ssh_key_id (int): The ID of the ssh key.
             ssh_key_deploy (Union[SshKeyDeploy, SshKeyDeployPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `ssh-key:deploy`
+            - `ssh-key:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -295,6 +331,9 @@ class SSHKeysApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             ssh_key_id (int): The ID of the ssh key.
+
+        ## Required Permissions:
+            - `ssh-key:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -323,6 +362,9 @@ class SSHKeysApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `ssh-key:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -360,6 +402,10 @@ class SSHKeysApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             ssh_key_id (int): The ID of the ssh key.
             ssh_key_update (Union[SshKeyUpdate, SshKeyUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `ssh-key:read`
+            - `ssh-key:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

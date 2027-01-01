@@ -26,6 +26,9 @@ class HookRequestsApiService(DevopnessBaseService):
         Attributes:
             hook_request_id (str): The ID of the hook request.
 
+        ## Required Permissions:
+            - `hook:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -55,6 +58,9 @@ class HookRequestsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             hook_request_id (str): The ID of the hook request.
+
+        ## Required Permissions:
+            - `hook:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

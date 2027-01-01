@@ -34,6 +34,10 @@ export class ApplicationsApiService extends ApiBaseService {
      * @summary Trigger a new deployment for current application
      * @param {number} applicationId The ID of the application.
      * @param {DeploymentApplicationCreate} deploymentApplicationCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `application:deploy`
+     * - `application:read`
      */
     public async addApplicationDeployment(applicationId: number, deploymentApplicationCreate: DeploymentApplicationCreate): Promise<ApiResponse<void>> {
         if (applicationId === null || applicationId === undefined) {
@@ -55,6 +59,10 @@ export class ApplicationsApiService extends ApiBaseService {
      * @summary Create an application
      * @param {number} environmentId The ID of the environment.
      * @param {ApplicationEnvironmentCreate} applicationEnvironmentCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `application:create`
+     * - `application:read`
      */
     public async addEnvironmentApplication(environmentId: number, applicationEnvironmentCreate: ApplicationEnvironmentCreate): Promise<ApiResponse<Application>> {
         if (environmentId === null || environmentId === undefined) {
@@ -76,6 +84,10 @@ export class ApplicationsApiService extends ApiBaseService {
      * @summary Create applications from a template
      * @param {number} environmentId The ID of the environment.
      * @param {ApplicationEnvironmentApplyTemplate} applicationEnvironmentApplyTemplate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `application:create`
+     * - `application:read`
      */
     public async applyTemplateEnvironmentApplication(environmentId: number, applicationEnvironmentApplyTemplate: ApplicationEnvironmentApplyTemplate): Promise<ApiResponse<ApplicationApplyTemplateResponse>> {
         if (environmentId === null || environmentId === undefined) {
@@ -96,6 +108,11 @@ export class ApplicationsApiService extends ApiBaseService {
      * 
      * @summary Delete a given application
      * @param {number} applicationId The ID of the application.
+     * 
+     * @requiredPermissions
+     * - `application:delete`
+     * - `application:read`
+     * - `application:update`
      */
     public async deleteApplication(applicationId: number): Promise<ApiResponse<void>> {
         if (applicationId === null || applicationId === undefined) {
@@ -112,6 +129,9 @@ export class ApplicationsApiService extends ApiBaseService {
      * 
      * @summary Get an application by ID
      * @param {number} applicationId The ID of the application.
+     * 
+     * @requiredPermissions
+     * - `application:read`
      */
     public async getApplication(applicationId: number): Promise<ApiResponse<Application>> {
         if (applicationId === null || applicationId === undefined) {
@@ -131,6 +151,9 @@ export class ApplicationsApiService extends ApiBaseService {
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
      * @param {ListEnvironmentApplicationsFilterParameter} [filter] Filter the results using the available fields. Multiple filters can be combined.  Example: &#x60;?filter[name]&#x3D;app&#x60;
+     * 
+     * @requiredPermissions
+     * - `application:read`
      */
     public async listEnvironmentApplications(environmentId: number, page?: number, perPage?: number, filter?: ListEnvironmentApplicationsFilterParameter): Promise<ApiResponse<Array<ApplicationRelation>>> {
         if (environmentId === null || environmentId === undefined) {
@@ -154,6 +177,10 @@ export class ApplicationsApiService extends ApiBaseService {
      * @summary Update an existing application
      * @param {number} applicationId The ID of the application.
      * @param {ApplicationUpdate} applicationUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `application:read`
+     * - `application:update`
      */
     public async updateApplication(applicationId: number, applicationUpdate: ApplicationUpdate): Promise<ApiResponse<void>> {
         if (applicationId === null || applicationId === undefined) {

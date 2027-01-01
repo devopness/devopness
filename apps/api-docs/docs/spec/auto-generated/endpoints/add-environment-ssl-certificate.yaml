@@ -47,3 +47,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/SslCertificateEnvironmentCreate'
+x-devopness-permissions:
+  - 'ssl-certificate:create'
+  - 'ssl-certificate:read'

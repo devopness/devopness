@@ -47,3 +47,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/ServiceEnvironmentCreate'
+x-devopness-permissions:
+  - 'service:create'
+  - 'service:read'

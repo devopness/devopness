@@ -50,6 +50,10 @@ class TeamsApiService(DevopnessBaseService):
             organization_id (str): The numeric ID or URL Slug of an organization.
             team_organization_create (Union[TeamOrganizationCreate, TeamOrganizationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `team:create`
+            - `team:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -74,6 +78,11 @@ class TeamsApiService(DevopnessBaseService):
         Attributes:
             team_id (int): The ID of the team.
 
+        ## Required Permissions:
+            - `team:delete`
+            - `team:read`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -97,6 +106,9 @@ class TeamsApiService(DevopnessBaseService):
 
         Attributes:
             team_id (int): The ID of the team.
+
+        ## Required Permissions:
+            - `team:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -129,6 +141,12 @@ class TeamsApiService(DevopnessBaseService):
             team_id (int): The ID of the team.
             team_environment_link (Union[TeamEnvironmentLink, TeamEnvironmentLinkPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `team:create_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -159,6 +177,12 @@ class TeamsApiService(DevopnessBaseService):
             organization_id (str): The ID of the organization.
             team_id (int): The ID of the team.
             team_organization_link (Union[TeamOrganizationLink, TeamOrganizationLinkPlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `team:create_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -191,6 +215,12 @@ class TeamsApiService(DevopnessBaseService):
             team_id (int): The ID of the team.
             team_project_link (Union[TeamProjectLink, TeamProjectLinkPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `team:create_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -218,6 +248,10 @@ class TeamsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_membership`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -255,6 +289,10 @@ class TeamsApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_membership`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -291,6 +329,9 @@ class TeamsApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            - `team:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -326,6 +367,10 @@ class TeamsApiService(DevopnessBaseService):
             project_id (int): The ID of the project.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_membership`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -366,6 +411,10 @@ class TeamsApiService(DevopnessBaseService):
             per_page (Optional[int]): Number of items returned per page
             filter_by (Optional[Union[TeamMembershipFilterBy,TeamMembershipFilterByPlain,]]): Returns only memberships associated with the given link type.
 
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_membership`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -401,6 +450,12 @@ class TeamsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             team_id (int): The ID of the team.
 
+        ## Required Permissions:
+            - `team:delete_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -427,6 +482,12 @@ class TeamsApiService(DevopnessBaseService):
             organization_id (str): The ID of the organization.
             team_id (int): The ID of the team.
 
+        ## Required Permissions:
+            - `team:delete_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -452,6 +513,12 @@ class TeamsApiService(DevopnessBaseService):
         Attributes:
             project_id (int): The ID of the project.
             team_id (int): The ID of the team.
+
+        ## Required Permissions:
+            - `team:delete_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -481,6 +548,10 @@ class TeamsApiService(DevopnessBaseService):
         Attributes:
             team_id (int): The ID of the team.
             team_update (Union[TeamUpdate, TeamUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -517,6 +588,10 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             organization_id (str): The numeric ID or URL Slug of an organization.
             team_organization_create (Union[TeamOrganizationCreate, TeamOrganizationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `team:create`
+            - `team:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -541,6 +616,11 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             team_id (int): The ID of the team.
 
+        ## Required Permissions:
+            - `team:delete`
+            - `team:read`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -564,6 +644,9 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             team_id (int): The ID of the team.
+
+        ## Required Permissions:
+            - `team:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -596,6 +679,12 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             team_id (int): The ID of the team.
             team_environment_link (Union[TeamEnvironmentLink, TeamEnvironmentLinkPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `team:create_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -626,6 +715,12 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             organization_id (str): The ID of the organization.
             team_id (int): The ID of the team.
             team_organization_link (Union[TeamOrganizationLink, TeamOrganizationLinkPlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `team:create_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -658,6 +753,12 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             team_id (int): The ID of the team.
             team_project_link (Union[TeamProjectLink, TeamProjectLinkPlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `team:create_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -685,6 +786,10 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_membership`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -724,6 +829,10 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_membership`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -762,6 +871,9 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
 
+        ## Required Permissions:
+            - `team:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -797,6 +909,10 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             project_id (int): The ID of the project.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_membership`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -839,6 +955,10 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             per_page (Optional[int]): Number of items returned per page
             filter_by (Optional[Union[TeamMembershipFilterBy,TeamMembershipFilterByPlain,]]): Returns only memberships associated with the given link type.
 
+        ## Required Permissions:
+            - `team:read`
+            - `team:read_membership`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -874,6 +994,12 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             team_id (int): The ID of the team.
 
+        ## Required Permissions:
+            - `team:delete_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -900,6 +1026,12 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
             organization_id (str): The ID of the organization.
             team_id (int): The ID of the team.
 
+        ## Required Permissions:
+            - `team:delete_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -925,6 +1057,12 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             project_id (int): The ID of the project.
             team_id (int): The ID of the team.
+
+        ## Required Permissions:
+            - `team:delete_membership`
+            - `team:read`
+            - `team:read_membership`
+            - `team:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -954,6 +1092,10 @@ class TeamsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             team_id (int): The ID of the team.
             team_update (Union[TeamUpdate, TeamUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `team:read`
+            - `team:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

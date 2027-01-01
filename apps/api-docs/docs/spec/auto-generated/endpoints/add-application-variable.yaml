@@ -48,3 +48,6 @@ requestBody:
       schema:
         $ref: '#/components/schemas/VariableApplicationCreate'
 deprecated: true
+x-devopness-permissions:
+  - 'application:read'
+  - 'application:update'

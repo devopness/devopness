@@ -29,6 +29,10 @@ export class NetworksSubnetsApiService extends ApiBaseService {
      * @summary Create a new subnet for the given network
      * @param {number} networkId The ID of the network.
      * @param {SubnetNetworkCreate} subnetNetworkCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `network:read`
+     * - `network:update`
      */
     public async addNetworkSubnet(networkId: number, subnetNetworkCreate: SubnetNetworkCreate): Promise<ApiResponse<Subnet>> {
         if (networkId === null || networkId === undefined) {
@@ -53,6 +57,9 @@ export class NetworksSubnetsApiService extends ApiBaseService {
      * @param {number} [perPage] Number of items returned per page
      * @param {string} [region] Filter by subnet\&#39;s region.
      * @param {string} [zone] Filter by subnet\&#39;s zone.
+     * 
+     * @requiredPermissions
+     * - `network:read`
      */
     public async listNetworkSubnets(networkId: number, page?: number, perPage?: number, region?: string, zone?: string): Promise<ApiResponse<Array<SubnetRelation>>> {
         if (networkId === null || networkId === undefined) {

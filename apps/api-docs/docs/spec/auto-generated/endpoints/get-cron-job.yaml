@@ -34,3 +34,5 @@ responses:
       application/json:
         schema:
           $ref: '#/components/schemas/ApiError'
+x-devopness-permissions:
+  - 'cronjob:read'

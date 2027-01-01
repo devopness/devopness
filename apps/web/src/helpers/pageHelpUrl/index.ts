@@ -64,6 +64,7 @@ const SUPPORTED_OPERATIONS = [
   'pipeline-change-step-user',
   'rotate-key',
   'retry',
+  'run-command',
 ] as const
 
 type MODEL_OPERATIONS = (typeof SUPPORTED_OPERATIONS)[number]
@@ -90,6 +91,7 @@ const OPERATIONS_ON_EXISTING_INSTANCE = [
   'pipeline-change-step-user',
   'rotate-key',
   'retry',
+  'run-command',
 ] as const satisfies MODEL_OPERATIONS[]
 
 const MODEL_TO_DOC_SECTION_MAPPER = {

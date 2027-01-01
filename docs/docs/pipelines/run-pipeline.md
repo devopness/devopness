@@ -1,6 +1,5 @@
 ---
 title: Run a Pipeline
-intro: Run a deploy pipeline to apply a network rule to a server.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - network-rule:deploy
 ---
+
+Run a deploy pipeline to apply a network rule to a server.
 
 :::note
 

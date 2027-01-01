@@ -39,3 +39,6 @@ responses:
           $ref: '#/components/schemas/Member'
   404:
     description: 'The specified resource was not found'
+x-devopness-permissions:
+  - 'team:read'
+  - 'team:read_member'

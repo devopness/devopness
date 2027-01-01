@@ -30,6 +30,10 @@ export class ProjectsApiService extends ApiBaseService {
      * @summary Create a project to a given organization
      * @param {string} organizationId The numeric ID or URL Slug of an organization.
      * @param {ProjectOrganizationCreate} projectOrganizationCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `project:create`
+     * - `project:read`
      */
     public async addOrganizationProject(organizationId: string, projectOrganizationCreate: ProjectOrganizationCreate): Promise<ApiResponse<Project>> {
         if (organizationId === null || organizationId === undefined) {
@@ -50,6 +54,9 @@ export class ProjectsApiService extends ApiBaseService {
      * 
      * @deprecated
      * @summary Create a project for the authenticated user
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async addProject(): Promise<ApiResponse<Project>> {
         const requestUrl = '/projects';
@@ -62,6 +69,11 @@ export class ProjectsApiService extends ApiBaseService {
      * 
      * @summary Delete a given project
      * @param {number} projectId The ID of the project.
+     * 
+     * @requiredPermissions
+     * - `project:delete`
+     * - `project:read`
+     * - `project:update`
      */
     public async deleteProject(projectId: number): Promise<ApiResponse<void>> {
         if (projectId === null || projectId === undefined) {
@@ -78,6 +90,9 @@ export class ProjectsApiService extends ApiBaseService {
      * 
      * @summary Get a Project by ID
      * @param {number} projectId The ID of the project.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async getProject(projectId: number): Promise<ApiResponse<Project>> {
         if (projectId === null || projectId === undefined) {
@@ -96,6 +111,9 @@ export class ProjectsApiService extends ApiBaseService {
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
      * @param {string} [owner] Filter by project\&#39;s owner ID or URL Slug. If not provided, projects accessible by currently authenticated user are returned.
+     * 
+     * @requiredPermissions
+     *   No RBAC permissions are required for this endpoint.
      */
     public async listProjects(page?: number, perPage?: number, owner?: string): Promise<ApiResponse<Array<ProjectRelation>>> {
         let queryString = parseQueryString({
@@ -115,6 +133,10 @@ export class ProjectsApiService extends ApiBaseService {
      * @summary Update an existing Project
      * @param {number} projectId The ID of the project.
      * @param {ProjectUpdate} projectUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `project:read`
+     * - `project:update`
      */
     public async updateProject(projectId: number, projectUpdate: ProjectUpdate): Promise<ApiResponse<void>> {
         if (projectId === null || projectId === undefined) {

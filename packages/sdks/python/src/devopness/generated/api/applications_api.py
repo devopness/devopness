@@ -47,6 +47,10 @@ class ApplicationsApiService(DevopnessBaseService):
             application_id (int): The ID of the application.
             deployment_application_create (Union[DeploymentApplicationCreate, DeploymentApplicationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `application:deploy`
+            - `application:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -75,6 +79,10 @@ class ApplicationsApiService(DevopnessBaseService):
         Attributes:
             environment_id (int): The ID of the environment.
             application_environment_create (Union[ApplicationEnvironmentCreate, ApplicationEnvironmentCreatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `application:create`
+            - `application:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -105,6 +113,10 @@ class ApplicationsApiService(DevopnessBaseService):
             environment_id (int): The ID of the environment.
             application_environment_apply_template (Union[ApplicationEnvironmentApplyTemplate, ApplicationEnvironmentApplyTemplatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `application:create`
+            - `application:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -129,6 +141,11 @@ class ApplicationsApiService(DevopnessBaseService):
         Attributes:
             application_id (int): The ID of the application.
 
+        ## Required Permissions:
+            - `application:delete`
+            - `application:read`
+            - `application:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -152,6 +169,9 @@ class ApplicationsApiService(DevopnessBaseService):
 
         Attributes:
             application_id (int): The ID of the application.
+
+        ## Required Permissions:
+            - `application:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -186,6 +206,9 @@ class ApplicationsApiService(DevopnessBaseService):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
             filter (Optional[Union[ListEnvironmentApplicationsFilterParameter, ListEnvironmentApplicationsFilterParameterPlain,]]): Filter the results using the available fields. Multiple filters can be combined.  Example: &#x60;?filter[name]&#x3D;app&#x60;
+
+        ## Required Permissions:
+            - `application:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -225,6 +248,10 @@ class ApplicationsApiService(DevopnessBaseService):
             application_id (int): The ID of the application.
             application_update (Union[ApplicationUpdate, ApplicationUpdatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `application:read`
+            - `application:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -260,6 +287,10 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
             application_id (int): The ID of the application.
             deployment_application_create (Union[DeploymentApplicationCreate, DeploymentApplicationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `application:deploy`
+            - `application:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -288,6 +319,10 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             environment_id (int): The ID of the environment.
             application_environment_create (Union[ApplicationEnvironmentCreate, ApplicationEnvironmentCreatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `application:create`
+            - `application:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -318,6 +353,10 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
             environment_id (int): The ID of the environment.
             application_environment_apply_template (Union[ApplicationEnvironmentApplyTemplate, ApplicationEnvironmentApplyTemplatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `application:create`
+            - `application:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -344,6 +383,11 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             application_id (int): The ID of the application.
 
+        ## Required Permissions:
+            - `application:delete`
+            - `application:read`
+            - `application:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -367,6 +411,9 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             application_id (int): The ID of the application.
+
+        ## Required Permissions:
+            - `application:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -401,6 +448,9 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
             filter (Optional[Union[ListEnvironmentApplicationsFilterParameter, ListEnvironmentApplicationsFilterParameterPlain,]]): Filter the results using the available fields. Multiple filters can be combined.  Example: &#x60;?filter[name]&#x3D;app&#x60;
+
+        ## Required Permissions:
+            - `application:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -439,6 +489,10 @@ class ApplicationsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             application_id (int): The ID of the application.
             application_update (Union[ApplicationUpdate, ApplicationUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `application:read`
+            - `application:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

@@ -4,6 +4,7 @@ on:
     types:
       - opened
       - synchronize
+  merge_group:
 
 permissions:
   contents: read
@@ -16,11 +17,21 @@ jobs:
   detect-changes:
     name: Detect changes in SDK-JS
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
     permissions:
+      contents: read
       pull-requests: read
     outputs:
       changes: ${{ steps.filter.outputs.changes }}
     steps:
+      # merge_group filtering uses git diff, so the repo must be checked out before paths-filter runs.
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.event_name == 'merge_group' && github.repository || github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event_name == 'merge_group' && github.event.merge_group.head_sha || github.head_ref }}
+          fetch-depth: 0
       - uses: dorny/paths-filter@v4
         id: filter
         with:
@@ -30,6 +41,9 @@ jobs:
               - 'package-lock.json'
               - 'packages/sdks/common/**'
               - 'packages/sdks/javascript/**'
+          # merge_group has no pull_request payload; compare the queued merge commit to the queue base.
+          base: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          ref: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
 
   build:
     name: Build SDK-JS
@@ -47,9 +61,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.head_ref }}
-          persist-credentials: true
+          repository: ${{ github.event_name == 'merge_group' && github.repository || github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event_name == 'merge_group' && github.event.merge_group.head_sha || github.head_ref }}
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Use node ${{ matrix.node }}
@@ -70,7 +84,30 @@ jobs:
       - name: test
         run: npm test
 
+      - name: Fail if generated models are out of date on fork PRs
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- packages/sdks/javascript && [ -z "$(git status --porcelain --untracked-files=all -- packages/sdks/javascript)" ]; then
+            exit 0
+          fi
+          echo "Generated SDK JavaScript output differs from the committed files:"
+          git status --short --untracked-files=all -- packages/sdks/javascript
+          git diff --stat -- packages/sdks/javascript
+          echo "Fork pull requests cannot auto-commit. Regenerate locally and push the result."
+          exit 1
+
+      # Push with the automation PAT so the auto-commit retriggers CI.
+      # GitHub suppresses downstream workflow events for pushes made with GITHUB_TOKEN
+      # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
+      - name: Set up the Devopness Automation to auto-commit
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        working-directory: ${{ github.workspace }}
+        run: git remote set-url origin https://x-access-token:${{ secrets.DEVOPNESS_AUTOMATION_PAT }}@github.com/${{ github.repository }}
+
       - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.0 Pinned to a commit because this action commits and pushes generated changes back to the repository.
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         with:
           commit_message: 'docs: Update auto generated models'
           file_pattern: 'packages/sdks/javascript/*'
@@ -82,14 +119,11 @@ jobs:
     needs: [build, detect-changes]
     if: always()
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
 
     steps:
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.head_ref }}
-          fetch-depth: 0
-
       - name: Fail if build did not succeed
         run: |
           if [ "${{ needs.build.result }}" = "failure" ] || [ "${{ needs.build.result }}" = "cancelled" ]; then

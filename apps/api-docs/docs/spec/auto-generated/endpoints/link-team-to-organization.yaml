@@ -51,3 +51,8 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/TeamOrganizationLink'
+x-devopness-permissions:
+  - 'team:create_membership'
+  - 'team:read'
+  - 'team:read_membership'
+  - 'team:update'

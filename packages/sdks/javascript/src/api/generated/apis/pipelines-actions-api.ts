@@ -29,6 +29,11 @@ export class PipelinesActionsApiService extends ApiBaseService {
      * @summary Create an action to run a Pipeline
      * @param {number} pipelineId The ID of the pipeline that will be executed by the created action
      * @param {ActionPipelineCreate} actionPipelineCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:{operation}` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async addPipelineAction(pipelineId: number, actionPipelineCreate: ActionPipelineCreate): Promise<ApiResponse<Action>> {
         if (pipelineId === null || pipelineId === undefined) {
@@ -51,6 +56,11 @@ export class PipelinesActionsApiService extends ApiBaseService {
      * @param {number} pipelineId The ID of the pipeline.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `{resource_type}:read` (dynamic)
+     * 
+     *   Placeholders like `{...}` are resolved from the target resource at request time.
      */
     public async listPipelineActions(pipelineId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<ActionRelation>>> {
         if (pipelineId === null || pipelineId === undefined) {

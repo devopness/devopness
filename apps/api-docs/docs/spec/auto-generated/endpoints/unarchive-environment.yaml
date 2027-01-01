@@ -30,3 +30,7 @@ responses:
       application/json:
         schema:
           $ref: '#/components/schemas/ApiError'
+x-devopness-permissions:
+  - 'environment:read'
+  - 'environment:unarchive'
+  - 'environment:update'

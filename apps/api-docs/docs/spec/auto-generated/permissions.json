@@ -1,0 +1,1056 @@
+[
+    {
+        "resource_type": "application",
+        "human_readable": "Application",
+        "permissions": [
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new applications",
+                "required_permissions": [
+                    "application:read"
+                ]
+            },
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see applications"
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing applications",
+                "required_permissions": [
+                    "application:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove applications",
+                "required_permissions": [
+                    "application:read",
+                    "application:update"
+                ]
+            },
+            {
+                "name": "deploy",
+                "human_readable": "Deploy",
+                "hint": "Allow to deploy applications on servers",
+                "required_permissions": [
+                    "application:read"
+                ]
+            },
+            {
+                "name": "custom",
+                "human_readable": "Custom pipeline",
+                "hint": "Allow to run custom pipelines for this resource type",
+                "required_permissions": [
+                    "application:read"
+                ]
+            },
+            {
+                "name": "pipeline_change_step_user",
+                "human_readable": "Pipeline change step user",
+                "hint": "Allow team members to change the user account under which the pipeline step runs",
+                "required_permissions": [
+                    "application:read",
+                    "application:update"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "credential",
+        "human_readable": "Credential",
+        "permissions": [
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new credentials",
+                "required_permissions": [
+                    "credential:read"
+                ]
+            },
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see credentials"
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing credentials",
+                "required_permissions": [
+                    "credential:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove credentials",
+                "required_permissions": [
+                    "credential:read",
+                    "credential:update"
+                ]
+            },
+            {
+                "name": "get_status",
+                "human_readable": "Get status",
+                "hint": "Allow to get status of credentials",
+                "required_permissions": [
+                    "credential:read"
+                ]
+            },
+            {
+                "name": "link",
+                "human_readable": "Link",
+                "hint": "Allow to link credentials to environments",
+                "required_permissions": [
+                    "credential:read",
+                    "credential:update"
+                ]
+            },
+            {
+                "name": "unlink",
+                "human_readable": "Unlink",
+                "hint": "Allow to unlink credentials from environments",
+                "required_permissions": [
+                    "credential:read",
+                    "credential:update"
+                ]
+            },
+            {
+                "name": "custom",
+                "human_readable": "Custom pipeline",
+                "hint": "Allow to run custom pipelines for this resource type",
+                "required_permissions": [
+                    "credential:read"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "cronjob",
+        "human_readable": "Cron Job",
+        "permissions": [
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new cron jobs",
+                "required_permissions": [
+                    "cronjob:read"
+                ]
+            },
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see cron jobs"
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing cron jobs",
+                "required_permissions": [
+                    "cronjob:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove cron jobs",
+                "required_permissions": [
+                    "cronjob:read",
+                    "cronjob:update"
+                ]
+            },
+            {
+                "name": "deploy",
+                "human_readable": "Deploy",
+                "hint": "Allow to deploy cron jobs on servers",
+                "required_permissions": [
+                    "cronjob:read"
+                ]
+            },
+            {
+                "name": "custom",
+                "human_readable": "Custom pipeline",
+                "hint": "Allow to run custom pipelines for this resource type",
+                "required_permissions": [
+                    "cronjob:read"
+                ]
+            },
+            {
+                "name": "pipeline_change_step_user",
+                "human_readable": "Pipeline change step user",
+                "hint": "Allow team members to change the user account under which the pipeline step runs",
+                "required_permissions": [
+                    "cronjob:read",
+                    "cronjob:update"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "daemon",
+        "human_readable": "Daemon",
+        "permissions": [
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new daemons",
+                "required_permissions": [
+                    "daemon:read"
+                ]
+            },
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see daemons"
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing daemons",
+                "required_permissions": [
+                    "daemon:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove daemons",
+                "required_permissions": [
+                    "daemon:read",
+                    "daemon:update"
+                ]
+            },
+            {
+                "name": "restart",
+                "human_readable": "Restart",
+                "hint": "Allow to restart daemons",
+                "required_permissions": [
+                    "daemon:read"
+                ]
+            },
+            {
+                "name": "start",
+                "human_readable": "Start",
+                "hint": "Allow to start daemons",
+                "required_permissions": [
+                    "daemon:update"
+                ]
+            },
+            {
+                "name": "stop",
+                "human_readable": "Stop",
+                "hint": "Allow to stop daemons",
+                "required_permissions": [
+                    "daemon:update"
+                ]
+            },
+            {
+                "name": "deploy",
+                "human_readable": "Deploy",
+                "hint": "Allow to deploy daemons on servers",
+                "required_permissions": [
+                    "daemon:read"
+                ]
+            },
+            {
+                "name": "custom",
+                "human_readable": "Custom pipeline",
+                "hint": "Allow to run custom pipelines for this resource type",
+                "required_permissions": [
+                    "daemon:read"
+                ]
+            },
+            {
+                "name": "get_status",
+                "human_readable": "Get status",
+                "hint": "Allow to get status of daemons",
+                "required_permissions": [
+                    "daemon:read"
+                ]
+            },
+            {
+                "name": "pipeline_change_step_user",
+                "human_readable": "Pipeline change step user",
+                "hint": "Allow team members to change the user account under which the pipeline step runs",
+                "required_permissions": [
+                    "daemon:read",
+                    "daemon:update"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "environment",
+        "human_readable": "Environment",
+        "permissions": [
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see environments"
+            },
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new environments",
+                "required_permissions": [
+                    "environment:read"
+                ]
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing environments",
+                "required_permissions": [
+                    "environment:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove environments",
+                "required_permissions": [
+                    "environment:read",
+                    "environment:update"
+                ]
+            },
+            {
+                "name": "archive",
+                "human_readable": "Archive",
+                "hint": "Allow to archive environments",
+                "required_permissions": [
+                    "environment:read",
+                    "environment:update"
+                ]
+            },
+            {
+                "name": "unarchive",
+                "human_readable": "Unarchive",
+                "hint": "Allow to unarchive environments",
+                "required_permissions": [
+                    "environment:read",
+                    "environment:update"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "hook",
+        "human_readable": "Hook",
+        "permissions": [
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new hooks",
+                "required_permissions": [
+                    "hook:read"
+                ]
+            },
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see hooks"
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing hooks",
+                "required_permissions": [
+                    "hook:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove hooks",
+                "required_permissions": [
+                    "hook:read",
+                    "hook:update"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "network",
+        "human_readable": "Network",
+        "permissions": [
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new networks",
+                "required_permissions": [
+                    "network:read"
+                ]
+            },
+            {
+                "name": "get_status",
+                "human_readable": "Get Status",
+                "hint": "Allow to get status of the networks",
+                "required_permissions": [
+                    "network:read"
+                ]
+            },
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see networks"
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing networks",
+                "required_permissions": [
+                    "network:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove networks",
+                "required_permissions": [
+                    "network:read",
+                    "network:update"
+                ]
+            },
+            {
+                "name": "provision",
+                "human_readable": "Provision",
+                "hint": "Allow to provision networks",
+                "required_permissions": [
+                    "network:read"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "network-rule",
+        "human_readable": "Network Rule",
+        "permissions": [
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new network rules",
+                "required_permissions": [
+                    "network-rule:read"
+                ]
+            },
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see network rules"
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing network rules",
+                "required_permissions": [
+                    "network-rule:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove network rules",
+                "required_permissions": [
+                    "network-rule:read",
+                    "network-rule:update"
+                ]
+            },
+            {
+                "name": "deploy",
+                "human_readable": "Deploy",
+                "hint": "Allow to deploy network rules on servers",
+                "required_permissions": [
+                    "network-rule:read"
+                ]
+            },
+            {
+                "name": "custom",
+                "human_readable": "Custom pipeline",
+                "hint": "Allow to run custom pipelines for this resource type",
+                "required_permissions": [
+                    "network-rule:read"
+                ]
+            },
+            {
+                "name": "pipeline_change_step_user",
+                "human_readable": "Pipeline change step user",
+                "hint": "Allow team members to change the user account under which the pipeline step runs",
+                "required_permissions": [
+                    "network-rule:read",
+                    "network-rule:update"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "project",
+        "human_readable": "Project",
+        "permissions": [
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see projects"
+            },
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new projects",
+                "required_permissions": [
+                    "project:read"
+                ]
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing projects",
+                "required_permissions": [
+                    "project:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove projects",
+                "required_permissions": [
+                    "project:read",
+                    "project:update"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "role",
+        "human_readable": "Role",
+        "permissions": [
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see roles"
+            },
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new roles",
+                "required_permissions": [
+                    "role:read"
+                ]
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing roles",
+                "required_permissions": [
+                    "role:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove roles",
+                "required_permissions": [
+                    "role:read",
+                    "role:update"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "server",
+        "human_readable": "Server",
+        "permissions": [
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new servers",
+                "required_permissions": [
+                    "server:read"
+                ]
+            },
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see servers"
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing servers",
+                "required_permissions": [
+                    "server:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove servers",
+                "required_permissions": [
+                    "server:read",
+                    "server:update"
+                ]
+            },
+            {
+                "name": "get_status",
+                "human_readable": "Get status",
+                "hint": "Allow to get status of the servers",
+                "required_permissions": [
+                    "server:read"
+                ]
+            },
+            {
+                "name": "restart",
+                "human_readable": "Restart",
+                "hint": "Allow to restart servers",
+                "required_permissions": [
+                    "server:read"
+                ]
+            },
+            {
+                "name": "rotate_key",
+                "human_readable": "Rotate Key",
+                "hint": "Allow to rotate the key used to access the server",
+                "required_permissions": [
+                    "server:read",
+                    "server:update"
+                ]
+            },
+            {
+                "name": "run_command",
+                "human_readable": "Run command",
+                "hint": "Allow running non-interactive shell commands on servers as the devopness user",
+                "required_permissions": [
+                    "server:read"
+                ]
+            },
+            {
+                "name": "run_command_change_user",
+                "human_readable": "Run command as another user",
+                "hint": "Allow changing the OS user that runs Run Command actions",
+                "required_permissions": [
+                    "server:run_command"
+                ]
+            },
+            {
+                "name": "start",
+                "human_readable": "Start",
+                "hint": "Allow to start servers",
+                "required_permissions": [
+                    "server:read"
+                ]
+            },
+            {
+                "name": "stop",
+                "human_readable": "Stop",
+                "hint": "Allow to stop servers",
+                "required_permissions": [
+                    "server:read"
+                ]
+            },
+            {
+                "name": "deploy",
+                "human_readable": "Deploy",
+                "hint": "Allow to deploy servers",
+                "required_permissions": [
+                    "server:read"
+                ]
+            },
+            {
+                "name": "custom",
+                "human_readable": "Custom pipeline",
+                "hint": "Allow to run custom pipelines for this resource type",
+                "required_permissions": [
+                    "server:read"
+                ]
+            },
+            {
+                "name": "pipeline_change_step_user",
+                "human_readable": "Pipeline change step user",
+                "hint": "Allow team members to change the user account under which the pipeline step runs",
+                "required_permissions": [
+                    "server:read",
+                    "server:update"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "service",
+        "human_readable": "Service",
+        "permissions": [
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new services",
+                "required_permissions": [
+                    "service:read"
+                ]
+            },
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see services"
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing services",
+                "required_permissions": [
+                    "service:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove services",
+                "required_permissions": [
+                    "service:read",
+                    "service:update"
+                ]
+            },
+            {
+                "name": "reload",
+                "human_readable": "Reload",
+                "hint": "Allow to reload services",
+                "required_permissions": [
+                    "service:read"
+                ]
+            },
+            {
+                "name": "restart",
+                "human_readable": "Restart",
+                "hint": "Allow to restart services",
+                "required_permissions": [
+                    "service:read"
+                ]
+            },
+            {
+                "name": "start",
+                "human_readable": "Start",
+                "hint": "Allow to start services",
+                "required_permissions": [
+                    "service:read"
+                ]
+            },
+            {
+                "name": "stop",
+                "human_readable": "Stop",
+                "hint": "Allow to stop services",
+                "required_permissions": [
+                    "service:read"
+                ]
+            },
+            {
+                "name": "get_status",
+                "human_readable": "Get status",
+                "hint": "Allow to get status of the services",
+                "required_permissions": [
+                    "service:read"
+                ]
+            },
+            {
+                "name": "deploy",
+                "human_readable": "Deploy",
+                "hint": "Allow to deploy services on servers",
+                "required_permissions": [
+                    "service:read"
+                ]
+            },
+            {
+                "name": "custom",
+                "human_readable": "Custom pipeline",
+                "hint": "Allow to run custom pipelines for this resource type",
+                "required_permissions": [
+                    "service:read"
+                ]
+            },
+            {
+                "name": "pipeline_change_step_user",
+                "human_readable": "Pipeline change step user",
+                "hint": "Allow team members to change the user account under which the pipeline step runs",
+                "required_permissions": [
+                    "service:read",
+                    "service:update"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "ssh-key",
+        "human_readable": "SSH Keys",
+        "permissions": [
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new SSH keys",
+                "required_permissions": [
+                    "ssh-key:read"
+                ]
+            },
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see SSH keys"
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing SSH keys",
+                "required_permissions": [
+                    "ssh-key:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove SSH keys",
+                "required_permissions": [
+                    "ssh-key:read",
+                    "ssh-key:update"
+                ]
+            },
+            {
+                "name": "deploy",
+                "human_readable": "Deploy",
+                "hint": "Allow to deploy SSH keys on servers",
+                "required_permissions": [
+                    "ssh-key:read"
+                ]
+            },
+            {
+                "name": "custom",
+                "human_readable": "Custom pipeline",
+                "hint": "Allow to run custom pipelines for this resource type",
+                "required_permissions": [
+                    "ssh-key:read"
+                ]
+            },
+            {
+                "name": "pipeline_change_step_user",
+                "human_readable": "Pipeline change step user",
+                "hint": "Allow team members to change the user account under which the pipeline step runs",
+                "required_permissions": [
+                    "ssh-key:read",
+                    "ssh-key:update"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "ssl-certificate",
+        "human_readable": "SSL Certificate",
+        "permissions": [
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see SSL certificates"
+            },
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new SSL certificate",
+                "required_permissions": [
+                    "ssl-certificate:read"
+                ]
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing SSL certificate",
+                "required_permissions": [
+                    "ssl-certificate:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove SSL certificate",
+                "required_permissions": [
+                    "ssl-certificate:read",
+                    "ssl-certificate:update"
+                ]
+            },
+            {
+                "name": "deploy",
+                "human_readable": "Deploy",
+                "hint": "Allow to deploy SSL certificate on servers",
+                "required_permissions": [
+                    "ssl-certificate:read"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "team",
+        "human_readable": "Team",
+        "permissions": [
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see Teams"
+            },
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new Teams",
+                "required_permissions": [
+                    "team:read"
+                ]
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing Teams",
+                "required_permissions": [
+                    "team:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove Teams",
+                "required_permissions": [
+                    "team:read",
+                    "team:update"
+                ]
+            },
+            {
+                "name": "read_invitation",
+                "human_readable": "View Invitations",
+                "hint": "Allow to see team invitations",
+                "required_permissions": [
+                    "team:read"
+                ]
+            },
+            {
+                "name": "create_invitation",
+                "human_readable": "Create Invitation",
+                "hint": "Allow to create team invitations",
+                "required_permissions": [
+                    "team:read",
+                    "team:update",
+                    "team:read_invitation"
+                ]
+            },
+            {
+                "name": "delete_invitation",
+                "human_readable": "Delete Invitation",
+                "hint": "Allow to delete team invitations",
+                "required_permissions": [
+                    "team:read",
+                    "team:update",
+                    "team:read_invitation"
+                ]
+            },
+            {
+                "name": "read_member",
+                "human_readable": "View Members",
+                "hint": "Allow to see team members",
+                "required_permissions": [
+                    "team:read"
+                ]
+            },
+            {
+                "name": "delete_member",
+                "human_readable": "Remove Member",
+                "hint": "Allow to remove team members",
+                "required_permissions": [
+                    "team:read",
+                    "team:update",
+                    "team:read_member"
+                ]
+            },
+            {
+                "name": "read_membership",
+                "human_readable": "View Memberships",
+                "hint": "Allow to see team memberships",
+                "required_permissions": [
+                    "team:read"
+                ]
+            },
+            {
+                "name": "create_membership",
+                "human_readable": "Create Membership",
+                "hint": "Allow to create team memberships",
+                "required_permissions": [
+                    "team:read",
+                    "team:update",
+                    "team:read_membership"
+                ]
+            },
+            {
+                "name": "delete_membership",
+                "human_readable": "Delete Membership",
+                "hint": "Allow to delete team memberships",
+                "required_permissions": [
+                    "team:read",
+                    "team:update",
+                    "team:read_membership"
+                ]
+            }
+        ]
+    },
+    {
+        "resource_type": "virtual-host",
+        "human_readable": "Virtual Host",
+        "permissions": [
+            {
+                "name": "create",
+                "human_readable": "Add",
+                "hint": "Allow to create new Virtual Host",
+                "required_permissions": [
+                    "virtual-host:read"
+                ]
+            },
+            {
+                "name": "read",
+                "human_readable": "View",
+                "hint": "Allow to see Virtual Hosts"
+            },
+            {
+                "name": "update",
+                "human_readable": "Edit",
+                "hint": "Allow to modify existing Virtual Host",
+                "required_permissions": [
+                    "virtual-host:read"
+                ]
+            },
+            {
+                "name": "delete",
+                "human_readable": "Remove",
+                "hint": "Allow to delete/remove Virtual Host",
+                "required_permissions": [
+                    "virtual-host:read",
+                    "virtual-host:update"
+                ]
+            },
+            {
+                "name": "deploy",
+                "human_readable": "Deploy",
+                "hint": "Allow to deploy Virtual Host on servers",
+                "required_permissions": [
+                    "virtual-host:read"
+                ]
+            },
+            {
+                "name": "custom",
+                "human_readable": "Custom pipeline",
+                "hint": "Allow to run custom pipelines for this resource type",
+                "required_permissions": [
+                    "virtual-host:read"
+                ]
+            },
+            {
+                "name": "get_status",
+                "human_readable": "Get status",
+                "hint": "Allow to get status of the Virtual Host",
+                "required_permissions": [
+                    "virtual-host:read"
+                ]
+            }
+        ]
+    }
+]

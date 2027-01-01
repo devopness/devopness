@@ -40,6 +40,10 @@ class RolesApiService(DevopnessBaseService):
             organization_id (str): The numeric ID or URL Slug of an organization.
             role_organization_create (Union[RoleOrganizationCreate, RoleOrganizationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `role:create`
+            - `role:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -64,6 +68,11 @@ class RolesApiService(DevopnessBaseService):
         Attributes:
             role_id (int): The ID of a role.
 
+        ## Required Permissions:
+            - `role:delete`
+            - `role:read`
+            - `role:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -87,6 +96,9 @@ class RolesApiService(DevopnessBaseService):
 
         Attributes:
             role_id (int): The ID of a role.
+
+        ## Required Permissions:
+            - `role:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -115,6 +127,9 @@ class RolesApiService(DevopnessBaseService):
             organization_id (str): The numeric ID or URL Slug of an organization.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `role:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -153,6 +168,10 @@ class RolesApiService(DevopnessBaseService):
             role_id (int): The ID of a role.
             role_update (Union[RoleUpdate, RoleUpdatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `role:read`
+            - `role:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -188,6 +207,10 @@ class RolesApiServiceAsync(DevopnessBaseServiceAsync):
             organization_id (str): The numeric ID or URL Slug of an organization.
             role_organization_create (Union[RoleOrganizationCreate, RoleOrganizationCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `role:create`
+            - `role:read`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -212,6 +235,11 @@ class RolesApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             role_id (int): The ID of a role.
 
+        ## Required Permissions:
+            - `role:delete`
+            - `role:read`
+            - `role:update`
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -235,6 +263,9 @@ class RolesApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             role_id (int): The ID of a role.
+
+        ## Required Permissions:
+            - `role:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -263,6 +294,9 @@ class RolesApiServiceAsync(DevopnessBaseServiceAsync):
             organization_id (str): The numeric ID or URL Slug of an organization.
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            - `role:read`
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -300,6 +334,10 @@ class RolesApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             role_id (int): The ID of a role.
             role_update (Union[RoleUpdate, RoleUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `role:read`
+            - `role:update`
 
         Raises:
             DevopnessApiError: If an API request error occurs.

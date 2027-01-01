@@ -15,6 +15,7 @@ on:
     types:
       - opened
       - synchronize
+  merge_group:
   push:
     paths:
       - '**/package*.json'
@@ -35,7 +36,8 @@ jobs:
     name: Detect changes in package.json files
     if: >
       (github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]') ||
-      github.event_name == 'push'
+      github.event_name == 'push' ||
+      github.event_name == 'merge_group'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: read
@@ -56,6 +58,8 @@ jobs:
               - '**/package*.json'
               - 'packages/**/CHANGELOG.md'
               - '.changeset/**'
+          base: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          ref: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
 
   load-pypi-projects:
     name: Load Python packages matrix
@@ -108,7 +112,8 @@ jobs:
 
       - name: Set up git identity
         # Reconfigure the remote with a PAT so the pushed commit triggers downstream CI.
-        # Commits pushed with GITHUB_TOKEN are suppressed by GitHub to prevent loops.
+        # Commits pushed with GITHUB_TOKEN are suppressed by GitHub to prevent loops
+        # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
         # The PAT is set via remote URL rather than actions/checkout's token: input due to
         # a bug in actions/checkout@v6 where custom tokens are not applied correctly.
         run: |
@@ -183,7 +188,8 @@ jobs:
 
       - name: Set up git identity
         # Reconfigure the remote with a PAT so the pushed commit triggers downstream CI.
-        # Commits pushed with GITHUB_TOKEN are suppressed by GitHub to prevent loops.
+        # Commits pushed with GITHUB_TOKEN are suppressed by GitHub to prevent loops
+        # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
         # The PAT is set via remote URL rather than actions/checkout's token: input due to
         # a bug in actions/checkout@v6 where custom tokens are not applied correctly.
         run: |
@@ -202,12 +208,14 @@ jobs:
         run: npx --yes npm@11.17.0 install --workspaces
 
       - name: Rebase onto latest remote to avoid non-fast-forward push
+        env:
+          REBASE_REF: ${{ github.head_ref || github.ref_name }}
         run: |
           if ! git diff --quiet || ! git diff --cached --quiet; then
             git stash --include-untracked
             STASHED=true
           fi
-          git pull --rebase origin ${{ github.head_ref || github.ref_name }}
+          git pull --rebase origin "$REBASE_REF"
           if [ "$STASHED" = "true" ]; then
             git stash pop
           fi
@@ -223,21 +231,27 @@ jobs:
     name: Verify sync of package versions
     needs: [detect-changes, sync-pypi-package-versions, sync-main-lockfile]
     if: >
-      ((github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]') ||
-       github.event_name == 'push')
-      && (needs.detect-changes.outputs.has_package_changes == 'true' || needs.detect-changes.outputs.should_sync_lockfile == 'true')
-      && always()
+      always() && (
+        github.event_name == 'merge_group' ||
+        (
+          ((github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]') ||
+           github.event_name == 'push') &&
+          (needs.detect-changes.outputs.has_package_changes == 'true' ||
+           needs.detect-changes.outputs.should_sync_lockfile == 'true')
+        )
+      )
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          ref: ${{ github.head_ref || github.ref_name }}
+          repository: ${{ github.event_name == 'merge_group' && github.repository || github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event_name == 'merge_group' && github.event.merge_group.head_sha || github.head_ref || github.ref_name }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
       # For non-fork PRs and pushes: the sync jobs ran — fail if they did not succeed
       - name: Fail if sync-pypi-package-versions did not succeed
         if: >
+          github.event_name != 'merge_group' &&
           needs.detect-changes.outputs.has_package_changes == 'true' &&
           (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
         run: |
@@ -247,28 +261,36 @@ jobs:
           fi
 
       - name: Fail if sync-main-lockfile did not succeed
-        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        if: >
+          github.event_name != 'merge_group' &&
+          (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
         run: |
           if [ "${{ needs.sync-main-lockfile.result }}" = "failure" ] || [ "${{ needs.sync-main-lockfile.result }}" = "cancelled" ]; then
             echo "❌ Job 'sync-main-lockfile' failed or was cancelled"
             exit 1
           fi
 
-      # For fork PRs: the sync jobs were skipped (can't push to a fork), so validate read-only instead
-      - name: Set up Node (fork PR lockfile check)
+      # Merge queue and fork PRs do not run sync jobs, so validate the merged tree read-only instead.
+      - name: Set up Node (read-only lockfile check)
         if: >
-          needs.detect-changes.outputs.should_sync_lockfile == 'true' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name != github.repository
+          github.event_name == 'merge_group' ||
+          (
+            needs.detect-changes.outputs.should_sync_lockfile == 'true' &&
+            github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name != github.repository
+          )
         uses: actions/setup-node@v7
         with:
           node-version: '24.x'
 
-      - name: Fail if package-lock.json is out of sync (fork PR)
+      - name: Fail if package-lock.json is out of sync (read-only check)
         if: >
-          needs.detect-changes.outputs.should_sync_lockfile == 'true' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name != github.repository
+          github.event_name == 'merge_group' ||
+          (
+            needs.detect-changes.outputs.should_sync_lockfile == 'true' &&
+            github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name != github.repository
+          )
         run: |
           npm install --workspaces
           if ! git diff --exit-code package-lock.json; then
@@ -276,11 +298,14 @@ jobs:
             exit 1
           fi
 
-      - name: Fail if pyproject.toml versions are out of sync (fork PR)
+      - name: Fail if pyproject.toml versions are out of sync (read-only check)
         if: >
-          needs.detect-changes.outputs.has_package_changes == 'true' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name != github.repository
+          github.event_name == 'merge_group' ||
+          (
+            needs.detect-changes.outputs.has_package_changes == 'true' &&
+            github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name != github.repository
+          )
         run: |
           PACKAGES=$(cat .github/configs/python-packages.json | jq -r '.[].path')
           FAILED=false

@@ -1,6 +1,5 @@
 ---
 title: View SSH Key
-intro: After adding SSH keys to your environment, you may want to review the details of a specific key, such as its label, fingerprint, or creation date. This helps in managing and auditing server access effectively.
 links:
   overview:
   quickstart:
@@ -11,6 +10,8 @@ links:
     - ssh-keys/add-ssh-key
   featured:
 ---
+
+After adding SSH keys to your environment, you may want to review the details of a specific key, such as its label, fingerprint, or creation date. This helps in managing and auditing server access effectively.
 
 ## How to View Details of an SSH Key
 

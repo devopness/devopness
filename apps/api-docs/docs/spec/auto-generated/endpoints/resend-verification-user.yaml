@@ -28,3 +28,4 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/UserResendVerification'
+x-devopness-permissions: []

@@ -1,6 +1,5 @@
 ---
 title: Link an SSH Key to a Server
-intro: Link an SSH Key to a server to select which SSH keys a server can have deployed.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+Link an SSH Key to a server to select which SSH keys a server can have deployed.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `SSH Keys` card

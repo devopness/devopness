@@ -30,6 +30,9 @@ class ActionsLogsApiService(DevopnessBaseService):
             action_step_order (int): The action step order.
             action_target_id (int): The ID of the action target.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -63,6 +66,9 @@ class ActionsLogsApiServiceAsync(DevopnessBaseServiceAsync):
             action_id (int): The ID of the action.
             action_step_order (int): The action step order.
             action_target_id (int): The ID of the action target.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

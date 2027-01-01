@@ -35,3 +35,7 @@ responses:
       application/json:
         schema:
           $ref: '#/components/schemas/ApiError'
+x-devopness-permissions:
+  - 'application:delete'
+  - 'application:read'
+  - 'application:update'

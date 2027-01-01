@@ -3,7 +3,15 @@ import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
 import { z } from "zod";
 
 const docsSchema = pageSchema.extend({
-  intro: z.string().nullable().optional(),
+  // Opening text belongs in the markdown body; non-empty `intro` is invalid frontmatter.
+  intro: z
+    .string()
+    .nullable()
+    .optional()
+    .refine((value) => value === undefined || value === null || value === "", {
+      message:
+        "Remove intro from frontmatter and write the opening paragraph in the markdown body.",
+    }),
   slug: z.string().nullable().optional(),
   sidebar_position: z.number().nullable().optional(),
   required_permissions: z.array(z.string()).nullable().optional(),

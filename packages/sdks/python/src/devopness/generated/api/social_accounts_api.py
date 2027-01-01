@@ -37,6 +37,9 @@ class SocialAccountsApiService(DevopnessBaseService):
         Attributes:
             social_account_create (Union[SocialAccountCreate, SocialAccountCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -60,6 +63,9 @@ class SocialAccountsApiService(DevopnessBaseService):
 
         Attributes:
             social_account_id (int): The ID of the social account.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -85,6 +91,9 @@ class SocialAccountsApiService(DevopnessBaseService):
         Attributes:
             social_account_provider (str): The social account provider name.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -108,6 +117,9 @@ class SocialAccountsApiService(DevopnessBaseService):
 
         Attributes:
             social_account_provider (str): The social account provider name.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -134,6 +146,9 @@ class SocialAccountsApiService(DevopnessBaseService):
         Attributes:
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -176,6 +191,9 @@ class SocialAccountsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             social_account_create (Union[SocialAccountCreate, SocialAccountCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -199,6 +217,9 @@ class SocialAccountsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             social_account_id (int): The ID of the social account.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -224,6 +245,9 @@ class SocialAccountsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             social_account_provider (str): The social account provider name.
 
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -247,6 +271,9 @@ class SocialAccountsApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             social_account_provider (str): The social account provider name.
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -273,6 +300,9 @@ class SocialAccountsApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             page (Optional[int]): Number of the page to be retrieved
             per_page (Optional[int]): Number of items returned per page
+
+        ## Required Permissions:
+            No RBAC permissions are required for this endpoint.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

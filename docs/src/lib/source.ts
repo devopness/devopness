@@ -1,8 +1,12 @@
 import { loader, type InferPageType } from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
 import { docs } from "@/lib/collections";
+import { getCanonicalDocsPageUrl, isPageExcludedFromLlmExport } from "@/lib/llm-export";
 
+import { resolveGuideMetaDescription } from "@/lib/meta-description";
 import { acronymSpacingPlugin } from "@/lib/page-tree";
+
+export { getCanonicalDocsPageUrl, isPageExcludedFromLlmExport } from "@/lib/llm-export";
 
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader({
@@ -30,14 +34,36 @@ export function getPageImage(page: InferPageType<typeof source>) {
 }
 
 /**
- * Build the LLM text version of a docs page.
- *
- * The processed body is the best source for downstream tools, and the intro
- * stays separate so we can keep the page title and lead paragraph intact.
+ * Docs pages included in LLM export endpoints.
+ */
+export function getPagesForLlmExport() {
+  return source.getPages().filter((page) => !isPageExcludedFromLlmExport(page.slugs));
+}
+
+/**
+ * Build the LLM text version of a docs page from its title, canonical URL, and processed body.
  */
 export async function getLLMText(page: InferPageType<typeof source>) {
   const processed = await page.data.getText("processed");
-  const intro = page.data.intro ? `${page.data.intro}\n\n` : "";
+  const canonicalUrl = getCanonicalDocsPageUrl(page.url);
 
-  return `# ${page.data.title}\n\n${intro}${processed}`;
+  return `# ${page.data.title}\n\n${canonicalUrl}\n\n${processed}`;
+}
+
+/**
+ * Resolves the plain-text meta description for one Fumadocs guide page.
+ *
+ * Maps page frontmatter and processed body into {@link resolveGuideMetaDescription}
+ * so HTML metadata and `/docs/llms.txt` share the same string. See `meta-description.ts`
+ * for source priority, legal exclusions, and truncation rules.
+ */
+export async function getGuideMetaDescription(page: InferPageType<typeof source>) {
+  const getProcessedMarkdown =
+    typeof page.data.getText === "function" ? () => page.data.getText!("processed") : undefined;
+
+  return resolveGuideMetaDescription({
+    description: page.data.description,
+    slugs: page.slugs,
+    getProcessedMarkdown,
+  });
 }

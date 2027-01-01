@@ -44,3 +44,6 @@ requestBody:
     application/json:
       schema:
         $ref: '#/components/schemas/ServiceGetStatus'
+x-devopness-permissions:
+  - 'service:get_status'
+  - 'service:read'

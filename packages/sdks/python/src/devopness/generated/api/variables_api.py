@@ -42,6 +42,11 @@ class VariablesApiService(DevopnessBaseService):
             resource_type (str): The resource type to get variables from.
             variable_create (Union[VariableCreate, VariableCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -66,6 +71,11 @@ class VariablesApiService(DevopnessBaseService):
         Attributes:
             variable_id (int): The ID of the variable.
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -89,6 +99,11 @@ class VariablesApiService(DevopnessBaseService):
 
         Attributes:
             variable_id (int): The ID of the variable.
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -123,6 +138,11 @@ class VariablesApiService(DevopnessBaseService):
             per_page (Optional[int]): Number of items returned per page
             include_virtual_variables (Optional[bool]): If true, include all &#x60;virtual variables&#x60; in the list. Defaults to true.
             variable_target (Optional[str]): Filter by variable&#39;s target.
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -163,6 +183,11 @@ class VariablesApiService(DevopnessBaseService):
             variable_id (int): The ID of the variable.
             variable_update (Union[VariableUpdate, VariableUpdatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -200,6 +225,11 @@ class VariablesApiServiceAsync(DevopnessBaseServiceAsync):
             resource_type (str): The resource type to get variables from.
             variable_create (Union[VariableCreate, VariableCreatePlain,]): A JSON object containing the resource data
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -224,6 +254,11 @@ class VariablesApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             variable_id (int): The ID of the variable.
 
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
+
         Raises:
             DevopnessApiError: If an API request error occurs.
             DevopnessNetworkError: If a network error occurs.
@@ -247,6 +282,11 @@ class VariablesApiServiceAsync(DevopnessBaseServiceAsync):
 
         Attributes:
             variable_id (int): The ID of the variable.
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -281,6 +321,11 @@ class VariablesApiServiceAsync(DevopnessBaseServiceAsync):
             per_page (Optional[int]): Number of items returned per page
             include_virtual_variables (Optional[bool]): If true, include all &#x60;virtual variables&#x60; in the list. Defaults to true.
             variable_target (Optional[str]): Filter by variable&#39;s target.
+
+        ## Required Permissions:
+            - `{resource_type}:read` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.
@@ -320,6 +365,11 @@ class VariablesApiServiceAsync(DevopnessBaseServiceAsync):
         Attributes:
             variable_id (int): The ID of the variable.
             variable_update (Union[VariableUpdate, VariableUpdatePlain,]): A JSON object containing the resource data
+
+        ## Required Permissions:
+            - `{resource_type}:update` (dynamic)
+
+            Placeholders like `{...}` are resolved from the target resource at request time.
 
         Raises:
             DevopnessApiError: If an API request error occurs.

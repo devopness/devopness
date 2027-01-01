@@ -1,6 +1,5 @@
 ---
 title: List Links
-intro: Learn how to view existing links that associate resources (such as SSH Keys to Servers or Servers to Applications) within your environment.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+Learn how to view existing links that associate resources (such as SSH Keys to Servers or Servers to Applications) within your environment.
 
 1. On Devopness, navigate to a project then select an environment
 1. Open the resource where links are managed (for example, `SSH Keys` or `Applications`)

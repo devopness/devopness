@@ -69,7 +69,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/actions/targets/{target_resource_type}/{target_resource_id}": {
@@ -136,7 +138,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/actions/{action_id}": {
@@ -192,7 +196,9 @@
           "404": {
             "description": "The specified resource was not found"
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/actions/{action_id}/retry": {
@@ -245,7 +251,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/actions/{action_id}/targets/{action_target_id}/steps/{action_step_order}/logs": {
@@ -310,7 +318,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/actions/{resource_type}/{resource_id}": {
@@ -377,7 +387,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/applications/{application_id}": {
@@ -431,6 +443,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "application:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "application:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "application:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -482,6 +511,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "application:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -537,6 +575,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "application:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "application:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -612,6 +663,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "application:deploy",
+              "is_dynamic": false
+            },
+            {
+              "name": "application:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -669,6 +733,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "application:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -727,7 +800,16 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "application:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
+        }
       },
       "post": {
         "summary": "Create a new variable linked to an application",
@@ -800,7 +882,20 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "application:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "application:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
+        }
       }
     },
     "/credentials/{credential_id}": {
@@ -839,6 +934,23 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "credential:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "credential:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "credential:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -883,6 +995,15 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "credential:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -948,6 +1069,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "credential:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "credential:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -1015,6 +1149,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "credential:get_status",
+              "is_dynamic": false
+            },
+            {
+              "name": "credential:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -1074,7 +1221,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/credentials/{credential_id}/repositories/{repository_owner}/{repository_name}": {
@@ -1140,7 +1289,9 @@
           "404": {
             "description": "The specified resource was not found"
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/cron-jobs/{cron_job_id}": {
@@ -1194,6 +1345,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "cronjob:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "cronjob:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "cronjob:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -1245,6 +1413,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "cronjob:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -1310,6 +1487,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "cronjob:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "cronjob:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -1388,6 +1578,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "cronjob:deploy",
+              "is_dynamic": false
+            },
+            {
+              "name": "cronjob:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -1445,6 +1648,23 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "daemon:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "daemon:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "daemon:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -1499,6 +1719,15 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "daemon:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -1567,6 +1796,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "daemon:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "daemon:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -1645,6 +1887,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "daemon:deploy",
+              "is_dynamic": false
+            },
+            {
+              "name": "daemon:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -1723,6 +1978,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "daemon:get_status",
+              "is_dynamic": false
+            },
+            {
+              "name": "daemon:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -1801,6 +2069,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "daemon:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "daemon:restart",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -1879,6 +2160,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "daemon:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "daemon:start",
+              "is_dynamic": false
+            },
+            {
+              "name": "daemon:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -1957,6 +2255,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "daemon:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "daemon:stop",
+              "is_dynamic": false
+            },
+            {
+              "name": "daemon:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -2003,6 +2318,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "environment:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "environment:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "environment:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -2054,7 +2386,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "put": {
         "summary": "Update a given environment",
@@ -2119,6 +2453,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "environment:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "environment:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -2187,7 +2534,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/environments/{environment_id}/actions/{resource_type}": {
@@ -2265,7 +2614,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/environments/{environment_id}/applications": {
@@ -2333,6 +2684,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "application:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -2395,6 +2755,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "application:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "application:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -2462,6 +2835,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "application:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "application:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -2508,6 +2894,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "environment:archive",
+              "is_dynamic": false
+            },
+            {
+              "name": "environment:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "environment:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -2585,6 +2988,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "credential:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -2652,6 +3064,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "credential:link",
+              "is_dynamic": false
+            },
+            {
+              "name": "credential:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "credential:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -2709,6 +3138,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "credential:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "credential:unlink",
+              "is_dynamic": false
+            },
+            {
+              "name": "credential:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -2785,6 +3231,19 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "credential:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "credential:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -2842,6 +3301,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "cronjob:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -2914,6 +3382,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "cronjob:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "cronjob:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -2971,6 +3452,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "daemon:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -3043,6 +3533,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "daemon:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "daemon:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -3100,6 +3603,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network-rule:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -3172,6 +3684,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network-rule:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "network-rule:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -3259,6 +3784,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -3339,6 +3873,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "network:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -3396,6 +3943,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -3476,6 +4032,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -3533,6 +4102,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -3605,6 +4183,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -3672,6 +4263,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "ssh-key:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -3744,6 +4344,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "ssh-key:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "ssh-key:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -3801,6 +4414,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "ssl-certificate:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -3873,6 +4495,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "ssl-certificate:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "ssl-certificate:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -3930,6 +4565,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -3987,6 +4631,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_membership",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -4065,6 +4722,27 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:create_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -4132,6 +4810,27 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:delete_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -4178,6 +4877,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "environment:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "environment:unarchive",
+              "is_dynamic": false
+            },
+            {
+              "name": "environment:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -4235,6 +4951,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "virtual-host:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -4307,6 +5032,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "virtual-host:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "virtual-host:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -4374,7 +5112,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Process event for a resource",
@@ -4444,7 +5184,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/hook-requests/{hook_request_id}": {
@@ -4499,6 +5241,15 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "hook:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -4580,7 +5331,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-public-endpoint": true
       }
     },
     "/hooks/{hook_type}/{hook_id}": {
@@ -4635,6 +5388,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "hook:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "hook:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "hook:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -4695,6 +5465,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "hook:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -4769,6 +5548,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "hook:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "hook:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -4835,6 +5627,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "hook:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -4889,6 +5690,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network-rule:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "network-rule:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "network-rule:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -4940,6 +5758,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network-rule:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -5005,6 +5832,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network-rule:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "network-rule:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -5083,6 +5923,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network-rule:deploy",
+              "is_dynamic": false
+            },
+            {
+              "name": "network-rule:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -5137,6 +5990,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "network:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "network:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -5188,6 +6058,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -5253,6 +6132,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "network:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -5320,6 +6212,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network:get_status",
+              "is_dynamic": false
+            },
+            {
+              "name": "network:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -5397,6 +6302,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -5477,6 +6391,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "network:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -5523,7 +6450,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Create a new organization",
@@ -5584,7 +6513,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/organizations/{organization_id}": {
@@ -5629,7 +6560,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "get": {
         "summary": "Get an organization by ID or URL Slug",
@@ -5679,7 +6612,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "put": {
         "summary": "Update an existing organization",
@@ -5743,7 +6678,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/organizations/{organization_id}/credentials": {
@@ -5819,6 +6756,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "credential:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -5890,6 +6836,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "credential:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "credential:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -5965,6 +6924,19 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "credential:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "credential:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -6038,6 +7010,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "project:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "project:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -6094,6 +7079,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "role:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -6165,6 +7159,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "role:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "role:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -6221,6 +7228,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_membership",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -6277,6 +7297,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -6348,6 +7377,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -6425,6 +7467,27 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:create_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -6491,6 +7554,27 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:delete_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -6540,6 +7624,15 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       },
       "get": {
@@ -6594,6 +7687,15 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:read",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       },
       "put": {
@@ -6662,6 +7764,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -6719,6 +7830,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:read",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       },
       "post": {
@@ -6794,6 +7914,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:{operation}",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -6861,6 +7990,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:read",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -6945,6 +8083,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "hook:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "hook:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -7019,6 +8170,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -7097,6 +8257,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -7154,6 +8323,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -7211,6 +8389,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -7278,6 +8465,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:read",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       },
       "post": {
@@ -7360,6 +8556,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -7416,7 +8621,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Create a project for the authenticated user",
@@ -7467,7 +8674,9 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}": {
@@ -7513,6 +8722,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "project:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "project:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "project:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -7564,7 +8790,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "put": {
         "summary": "Update an existing Project",
@@ -7629,6 +8857,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "project:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "project:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -7696,7 +8937,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}/environments": {
@@ -7763,7 +9006,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Create a new environment on the current project",
@@ -7825,6 +9070,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "environment:create",
+              "is_dynamic": false
+            },
+            {
+              "name": "environment:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -7892,7 +9150,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}/team-memberships": {
@@ -7949,6 +9209,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_membership",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -8027,6 +9300,27 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:create_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -8094,6 +9388,27 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:delete_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_membership",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -8151,7 +9466,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Create a new API token for specific project.",
@@ -8223,7 +9540,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}/tokens/{token_id}": {
@@ -8279,7 +9598,9 @@
           "404": {
             "description": "The specified resource was not found"
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}/tokens/{token_id}/revoke": {
@@ -8338,7 +9659,9 @@
           "404": {
             "description": "The specified resource was not found"
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/projects/{project_id}/tokens/{token_id}/rotate": {
@@ -8415,7 +9738,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/resource-links/{resource_type}/{resource_id}": {
@@ -8482,6 +9807,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:read",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -8569,6 +9903,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -8646,6 +9989,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -8733,6 +10085,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:read",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -8782,6 +10143,23 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "role:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "role:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "role:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -8836,6 +10214,15 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "role:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -8894,6 +10281,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "role:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "role:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -8990,7 +10390,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/servers/{server_id}": {
@@ -9054,6 +10456,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -9105,6 +10524,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -9170,6 +10598,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -9223,6 +10664,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -9292,7 +10742,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-public-endpoint": true
       }
     },
     "/servers/{server_id}/deploy": {
@@ -9359,6 +10811,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:deploy",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -9413,6 +10878,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:get_status",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -9467,6 +10945,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:restart",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -9524,6 +11015,114 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:rotate_key",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
+        }
+      }
+    },
+    "/servers/{server_id}/run-command": {
+      "post": {
+        "summary": "Run a non-interactive command on a server",
+        "operationId": "runCommandServer",
+        "tags": [
+          "Servers"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/acceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/authHeader"
+          },
+          {
+            "$ref": "#/components/parameters/contentTypeHeader"
+          },
+          {
+            "in": "path",
+            "name": "server_id",
+            "description": "The ID of the server.",
+            "example": 123,
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "X-Devopness-Action-Id": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "The dispatched action ID of the resource"
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden/Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource was not found"
+          },
+          "422": {
+            "description": "Unprocessable Entity/Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "A JSON object containing the resource data",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServerRunCommand"
+              }
+            }
+          }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:run_command",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -9578,6 +11177,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:start",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -9632,6 +11244,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "server:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "server:stop",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -9689,6 +11314,23 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "service:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -9743,6 +11385,15 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -9808,6 +11459,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "service:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -9886,6 +11550,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:deploy",
+              "is_dynamic": false
+            },
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -9954,6 +11631,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:get_status",
+              "is_dynamic": false
+            },
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -10032,6 +11722,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "service:reload",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -10110,6 +11813,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "service:restart",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -10188,6 +11904,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "service:start",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -10266,6 +11995,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "service:stop",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -10324,7 +12066,16 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
+        }
       },
       "post": {
         "summary": "Create a new variable linked to a service",
@@ -10397,7 +12148,20 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "service:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "service:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
+        }
       }
     },
     "/social-accounts": {
@@ -10443,7 +12207,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Add a social account",
@@ -10494,7 +12260,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/social-accounts/{social_account_id}": {
@@ -10533,7 +12301,9 @@
           "404": {
             "description": "The specified resource was not found"
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/social-accounts/{social_account_provider}": {
@@ -10578,7 +12348,9 @@
           "404": {
             "description": "The specified resource was not found"
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/social-accounts/{social_account_provider}/status": {
@@ -10623,7 +12395,9 @@
           "404": {
             "description": "The specified resource was not found"
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/ssh-keys/{ssh_key_id}": {
@@ -10677,6 +12451,23 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "ssh-key:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "ssh-key:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "ssh-key:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -10728,6 +12519,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "ssh-key:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -10793,6 +12593,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "ssh-key:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "ssh-key:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -10871,6 +12684,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "ssh-key:deploy",
+              "is_dynamic": false
+            },
+            {
+              "name": "ssh-key:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -10925,6 +12751,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "ssl-certificate:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "ssl-certificate:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -10976,6 +12815,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "ssl-certificate:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -11054,6 +12902,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "ssl-certificate:deploy",
+              "is_dynamic": false
+            },
+            {
+              "name": "ssl-certificate:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -11086,7 +12947,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/billing-plans-options": {
@@ -11124,7 +12987,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/cloud-provider-service-options/{cloud_provider_service_code}": {
@@ -11169,7 +13034,9 @@
           "404": {
             "description": "The specified resource was not found"
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/cloud-provider-service-options/{cloud_provider_service_code}/regions/{region_code}/instances": {
@@ -11227,7 +13094,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/credential-options": {
@@ -11259,7 +13128,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/cronjob-options": {
@@ -11291,7 +13162,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/environment-options": {
@@ -11323,7 +13196,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/network-rule-options": {
@@ -11355,7 +13230,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/permissions": {
@@ -11393,7 +13270,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/resource-types": {
@@ -11431,7 +13310,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/server-options": {
@@ -11463,7 +13344,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/service-options": {
@@ -11495,7 +13378,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/user-profile-options": {
@@ -11527,7 +13412,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/static/virtual-host-options": {
@@ -11559,7 +13446,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/subnets/{subnet_id}": {
@@ -11613,6 +13502,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "network:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -11664,6 +13566,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "network:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -11712,6 +13623,27 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:delete_invitation",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_invitation",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -11767,7 +13699,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/team-invitations/{team_invitation_id}/reject": {
@@ -11815,7 +13749,9 @@
           "404": {
             "description": "The specified resource was not found"
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/teams/{team_id}": {
@@ -11864,6 +13800,23 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -11918,6 +13871,15 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -11983,6 +13945,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -12040,6 +14015,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_invitation",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "post": {
@@ -12112,6 +14100,27 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:create_invitation",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_invitation",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -12169,6 +14178,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_member",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -12219,6 +14241,27 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:delete_member",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_member",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -12274,6 +14317,19 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_member",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -12354,6 +14410,19 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "team:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "team:read_membership",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -12387,7 +14456,9 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": [],
+        "x-devopness-public-endpoint": true
       }
     },
     "/users/account/resend-verification": {
@@ -12433,7 +14504,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-public-endpoint": true
       }
     },
     "/users/account/verify": {
@@ -12476,7 +14549,9 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": [],
+        "x-devopness-public-endpoint": true
       }
     },
     "/users/billing": {
@@ -12508,7 +14583,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/login": {
@@ -12568,7 +14645,9 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": [],
+        "x-devopness-public-endpoint": true
       }
     },
     "/users/logout": {
@@ -12604,7 +14683,9 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/me": {
@@ -12636,7 +14717,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/password/reset": {
@@ -12687,7 +14770,9 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": [],
+        "x-devopness-public-endpoint": true
       }
     },
     "/users/password/send-reset-link": {
@@ -12720,7 +14805,9 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": [],
+        "x-devopness-public-endpoint": true
       }
     },
     "/users/personal-access-tokens": {
@@ -12766,7 +14853,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "post": {
         "summary": "Create a new personal access token for the authenticated user.",
@@ -12827,7 +14916,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/personal-access-tokens/{personal_access_token_id}": {
@@ -12872,7 +14963,9 @@
           "404": {
             "description": "The specified resource was not found"
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/personal-access-tokens/{personal_access_token_id}/revoke": {
@@ -12920,7 +15013,9 @@
           "404": {
             "description": "The specified resource was not found"
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/personal-access-tokens/{personal_access_token_id}/rotate": {
@@ -12986,7 +15081,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/refresh-token": {
@@ -13047,7 +15144,9 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": [],
+        "x-devopness-public-endpoint": true
       }
     },
     "/users/team-invitations": {
@@ -13093,7 +15192,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/urls": {
@@ -13125,7 +15226,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/{user_id}": {
@@ -13177,7 +15280,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       },
       "put": {
         "summary": "Update an existing user",
@@ -13231,7 +15336,9 @@
             }
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/{user_id}/activity": {
@@ -13283,7 +15390,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/{user_id}/environments": {
@@ -13351,7 +15460,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/users/{user_id}/projects": {
@@ -13419,7 +15530,9 @@
               }
             }
           }
-        }
+        },
+        "x-devopness-permissions": [],
+        "x-devopness-no-rbac-permissions": true
       }
     },
     "/variables/{resource_type}/{resource_id}": {
@@ -13506,6 +15619,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:read",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       },
       "post": {
@@ -13588,6 +15710,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -13634,6 +15765,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       },
       "get": {
@@ -13685,6 +15825,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:read",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       },
       "put": {
@@ -13750,6 +15899,15 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "{resource_type}:update",
+              "is_dynamic": true
+            }
+          ],
+          "has_dynamic": true
         }
       }
     },
@@ -13807,6 +15965,23 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "virtual-host:delete",
+              "is_dynamic": false
+            },
+            {
+              "name": "virtual-host:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "virtual-host:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "get": {
@@ -13861,6 +16036,15 @@
           "404": {
             "description": "The specified resource was not found"
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "virtual-host:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       },
       "put": {
@@ -13929,6 +16113,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "virtual-host:read",
+              "is_dynamic": false
+            },
+            {
+              "name": "virtual-host:update",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -14007,6 +16204,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "virtual-host:deploy",
+              "is_dynamic": false
+            },
+            {
+              "name": "virtual-host:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     },
@@ -14085,6 +16295,19 @@
               }
             }
           }
+        },
+        "x-devopness-permissions": {
+          "entries": [
+            {
+              "name": "virtual-host:get_status",
+              "is_dynamic": false
+            },
+            {
+              "name": "virtual-host:read",
+              "is_dynamic": false
+            }
+          ],
+          "has_dynamic": false
         }
       }
     }
@@ -15786,6 +18009,7 @@
           "remove",
           "restart",
           "rotate_key",
+          "run_command",
           "start",
           "stop"
         ],
@@ -23831,6 +26055,30 @@
           "status"
         ],
         "nullable": true
+      },
+      "ServerRunCommand": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "description": "Non-interactive shell command to run on the server. Must be at least 1 character. Must not be greater than 10000 characters.",
+            "example": "df -h",
+            "type": "string"
+          },
+          "run_as_user": {
+            "description": "OS user that runs the command.",
+            "example": "devopness",
+            "type": "string"
+          },
+          "trigger_comment": {
+            "description": "Optional comment provided when triggering this action. Must not be greater than 255 characters.",
+            "example": "Checking disk space before the release.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command",
+          "run_as_user"
+        ]
       },
       "ServerStatus": {
         "type": "string",

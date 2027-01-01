@@ -31,6 +31,10 @@ export class CronJobsApiService extends ApiBaseService {
      * @summary Add a Cron Job to the given environment
      * @param {number} environmentId The ID of the environment.
      * @param {CronJobEnvironmentCreate} cronJobEnvironmentCreate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `cronjob:create`
+     * - `cronjob:read`
      */
     public async addEnvironmentCronJob(environmentId: number, cronJobEnvironmentCreate: CronJobEnvironmentCreate): Promise<ApiResponse<CronJob>> {
         if (environmentId === null || environmentId === undefined) {
@@ -51,6 +55,11 @@ export class CronJobsApiService extends ApiBaseService {
      * 
      * @summary Delete a given Cron Job
      * @param {number} cronJobId The ID of the cron job.
+     * 
+     * @requiredPermissions
+     * - `cronjob:delete`
+     * - `cronjob:read`
+     * - `cronjob:update`
      */
     public async deleteCronJob(cronJobId: number): Promise<ApiResponse<void>> {
         if (cronJobId === null || cronJobId === undefined) {
@@ -68,6 +77,10 @@ export class CronJobsApiService extends ApiBaseService {
      * @summary Deploy a Cron Job
      * @param {number} cronJobId The ID of the cron job.
      * @param {CronJobDeploy} cronJobDeploy A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `cronjob:deploy`
+     * - `cronjob:read`
      */
     public async deployCronJob(cronJobId: number, cronJobDeploy: CronJobDeploy): Promise<ApiResponse<void>> {
         if (cronJobId === null || cronJobId === undefined) {
@@ -88,6 +101,9 @@ export class CronJobsApiService extends ApiBaseService {
      * 
      * @summary Get a Cron Job by ID
      * @param {number} cronJobId The ID of the cron job.
+     * 
+     * @requiredPermissions
+     * - `cronjob:read`
      */
     public async getCronJob(cronJobId: number): Promise<ApiResponse<CronJob>> {
         if (cronJobId === null || cronJobId === undefined) {
@@ -106,6 +122,9 @@ export class CronJobsApiService extends ApiBaseService {
      * @param {number} environmentId The ID of the environment.
      * @param {number} [page] Number of the page to be retrieved
      * @param {number} [perPage] Number of items returned per page
+     * 
+     * @requiredPermissions
+     * - `cronjob:read`
      */
     public async listEnvironmentCronJobs(environmentId: number, page?: number, perPage?: number): Promise<ApiResponse<Array<CronJobRelation>>> {
         if (environmentId === null || environmentId === undefined) {
@@ -128,6 +147,10 @@ export class CronJobsApiService extends ApiBaseService {
      * @summary Update an existing Cron Job
      * @param {number} cronJobId The ID of the cron job.
      * @param {CronJobUpdate} cronJobUpdate A JSON object containing the resource data
+     * 
+     * @requiredPermissions
+     * - `cronjob:read`
+     * - `cronjob:update`
      */
     public async updateCronJob(cronJobId: number, cronJobUpdate: CronJobUpdate): Promise<ApiResponse<void>> {
         if (cronJobId === null || cronJobId === undefined) {

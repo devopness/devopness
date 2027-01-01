@@ -1,6 +1,5 @@
 ---
 title: Edit a Virtual host
-intro: Edit a Virtual Host to change how an application is accessible on the internet , by server IP address or a domain name
 links:
   overview:
   quickstart:
@@ -14,6 +13,8 @@ links:
 required_permissions:
   - virtual-host:update
 ---
+
+Edit a Virtual Host to change how an application is accessible on the internet , by server IP address or a domain name
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Virtual hosts` card

@@ -1,6 +1,5 @@
 ---
 title: List Actions
-intro: Learn how to view all actions executed in an environment and navigate to their details.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+Learn how to view all actions executed in an environment and navigate to their details.
 
 1. On Devopness, navigate to a project then select an environment
 1. On the upper-right corner, click `ACTIONS` to see a list of all actions created in the current environment
