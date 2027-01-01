@@ -300,7 +300,7 @@ test("multiple validation failures reported at once", () => {
     {
       field: "## Evidence of the problem",
       message:
-        "In `## Evidence of the problem`, add proof that the problem exists before this change: logs, error output, a link, or a screenshot.",
+        "In `## Evidence of the problem`, add proof that the problem exists before this change: logs, error output, a link, or a screenshot. Describe what this PR does under Changes, not here.",
     },
     {
       field: "## Changes",

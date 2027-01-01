@@ -267,7 +267,7 @@ function validateEvidenceSection(sections) {
   return {
     ok: false,
     field,
-    message: `In \`${field}\`, add proof that the problem exists before this change: logs, error output, a link, or a screenshot.`,
+    message: `In \`${field}\`, add proof that the problem exists before this change: logs, error output, a link, or a screenshot. Describe what this PR does under Changes, not here.`,
   };
 }
 

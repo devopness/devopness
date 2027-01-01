@@ -18,7 +18,7 @@ Closes #123 <!-- or a full GitHub issue URL, or N/A if there is none -->
 <!-- Start with what goes wrong or what cannot be done today, then say who is affected (Devopness users, contributors, or API and SDK clients). Example: "Users were unable to ...", "Client apps could not ...". -->
 
 ## Evidence of the problem
-<!-- Show proof that the problem exists before this PR: error output or logs in a fenced code block (```shell), a link to the issue or discussion, a BEFORE screenshot for visual changes, or what is missing today for a new feature. Describe this PR's own changes, tests, and story updates under Changes and Verification. -->
+<!-- Show proof that the problem exists before this PR: error output or logs in a fenced code block (```shell), a link to the issue or discussion, a BEFORE screenshot for visual changes, or what is missing today for a new feature. This is evidence of the problem, NOT evidence of what this PR does: describe this PR's own changes, tests, and story updates under Changes and Verification. -->
 
 ## Changes
 <!-- Describe what this PR changes, as users or contributors see it. Example: "The new feature adds page count and total results to the Projects pagination controls." Mark small mechanical edits, like renames, as mechanical. For visual changes, add an AFTER screenshot. -->
