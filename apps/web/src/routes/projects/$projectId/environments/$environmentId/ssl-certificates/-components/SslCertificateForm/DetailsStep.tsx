@@ -1,7 +1,14 @@
 import { useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Label, FormText, Select, type OptionProps } from '@devopness/ui-react'
+import {
+  Alert,
+  Label,
+  FormText,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
+import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useVirtualHosts } from 'src/services/hooks/virtualHost'
@@ -114,6 +121,29 @@ function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
         rules={{
           required: true,
         }}
+      />
+
+      <Alert
+        type="warning"
+        noPadding
+        alertDescription={
+          <span>
+            Before deploying the certificate, your domain must point to the
+            public IP addresses of the servers linked to the virtual host. See
+            the{' '}
+            <NavigationLink
+              to={`${import.meta.env.VITE_DEVOPNESS_URL_DOCS}/virtual-hosts/add-virtual-host/`}
+              isExternalUrl
+              style={{
+                display: 'inline',
+                margin: '0px',
+              }}
+            >
+              DNS setup guide
+            </NavigationLink>
+            .
+          </span>
+        }
       />
 
       <Label
