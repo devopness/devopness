@@ -1,6 +1,5 @@
 ---
 title: Add Step to Pipeline
-intro: Add a pipeline step to perform a specific task in a defined order during the resource deployment process of your pipeline.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - application:update
 ---
+
+Add a pipeline step to perform a specific task in a defined order during the resource deployment process of your pipeline.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Applications` card

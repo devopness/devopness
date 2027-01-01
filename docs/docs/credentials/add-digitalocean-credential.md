@@ -1,6 +1,5 @@
 ---
 title: Add DigitalOcean Credential
-intro: In order to allow Devopness to manage DigitalOcean resources on your behalf, API token has to be provided.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+In order to allow Devopness to manage DigitalOcean resources on your behalf, API token has to be provided.
 
 > If you don't have access to a DigitalOcean account, you can create an account for free following the cloud provider specific guide [DigitalOcean Free Trial Offer](https://www.digitalocean.com/try/free-trial-offer)
 

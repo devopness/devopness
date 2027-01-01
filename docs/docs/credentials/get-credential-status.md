@@ -1,6 +1,5 @@
 ---
 title: Get a Credential’s Status
-intro: Get a Credential's Status to validate if a credential is still active and remains accepted by its provider.
 links:
     overview:
     quickstart:
@@ -10,6 +9,8 @@ links:
     related:
     featured:
 ---
+
+Get a Credential's Status to validate if a credential is still active and remains accepted by its provider.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Credentials` card

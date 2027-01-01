@@ -1,6 +1,5 @@
 ---
 title: Devopness API Reference
-intro:
 links:
   overview:
   quickstart:

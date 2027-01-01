@@ -1,6 +1,5 @@
 ---
 title: List SSH Keys
-intro: At times, you or your team members may need to connect to your servers to execute commands directly from the terminal. To ensure secure access, you can add SSH keys to your environment servers, allowing connections only from authorized keys.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
     - ssh-keys/add-ssh-key
   featured:
 ---
+
+At times, you or your team members may need to connect to your servers to execute commands directly from the terminal. To ensure secure access, you can add SSH keys to your environment servers, allowing connections only from authorized keys.
 
 ## How to List SSH Keys
 

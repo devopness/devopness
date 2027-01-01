@@ -1,6 +1,5 @@
 ---
 title: View Virtual Host
-intro: View detailed information about a specific virtual host and manage its configuration.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
     - virtual-hosts/edit-virtual-host
   featured:
 ---
+
+View detailed information about a specific virtual host and manage its configuration.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Virtual hosts` card

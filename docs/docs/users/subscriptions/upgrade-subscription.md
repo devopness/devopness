@@ -1,6 +1,5 @@
 ---
 title: Upgrade your Devopness Subscription
-intro: Your projects can benefit from advanced features or need extra credits to reach its demands. Upgrade your subscription at any time to ensure your team can access all benefits of managing your projects with Devopness.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+Your projects can benefit from advanced features or need extra credits to reach its demands. Upgrade your subscription at any time to ensure your team can access all benefits of managing your projects with Devopness.
 
 1. On Devopness, in the upper-right corner of any page, click your profile icon then click `Billing & plans`
 1. Click `MANAGE YOUR PLAN`

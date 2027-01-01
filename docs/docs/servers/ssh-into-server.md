@@ -1,6 +1,5 @@
 ---
 title: Connect to your servers using SSH
-intro: Sometimes you and your team members need to connect to your servers to run commands from the terminal. Connect via SSH to ensure your servers only executes commands by authorized SSH keys.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
     - ssh-keys/remove-ssh-key
   featured:
 ---
+
+Sometimes you and your team members need to connect to your servers to run commands from the terminal. Connect via SSH to ensure your servers only executes commands by authorized SSH keys.
 
 1. On Devopness, copy the IP Address of the server you want to connect
    > Follow the [/docs/servers/find-server-ip-address] guide

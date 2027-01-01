@@ -1,6 +1,5 @@
 ---
 title: Add a Subnet
-intro: Add a subnet to your network when you need to define custom network topology within a network.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - subnet:create
 ---
+
+Add a subnet to your network when you need to define custom network topology within a network.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Networks` card

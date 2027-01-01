@@ -1,6 +1,5 @@
 ---
 title: Add a Server to Microsoft Azure
-intro: Devopness allows you to provision a server on Azure Resource Manager (RM) and manage it through Devopness.
 links:
   overview:
   quickstart:
@@ -10,6 +9,8 @@ links:
   related:
   featured:
 ---
+
+Devopness allows you to provision a server on Azure Resource Manager (RM) and manage it through Devopness.
 
 > If you don't have an Azure credential, please follow the guide [/docs/credentials/add-azure-credential]
 

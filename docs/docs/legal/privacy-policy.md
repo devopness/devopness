@@ -1,6 +1,5 @@
 ---
 title: Privacy Policy
-intro:
 links:
   overview:
   quickstart:

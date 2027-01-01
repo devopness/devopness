@@ -1,6 +1,5 @@
 ---
 title: Add a Pipeline
-intro: By adding a pipeline to your environment's resources, you can automate their deployment by using customized pipeline steps.
 links:
   overview:
   quickstart:
@@ -12,6 +11,8 @@ links:
 required_permissions:
   - application:update
 ---
+
+By adding a pipeline to your environment's resources, you can automate their deployment by using customized pipeline steps.
 
 1. On Devopness, navigate to a project then select an environment
 1. Find the `Applications` card

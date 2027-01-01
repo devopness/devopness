@@ -1,6 +1,5 @@
 ---
 title: Remove a Credential
-intro: Learn how to remove a credential when it's no longer needed
 links:
   overview:
   quickstart:
@@ -11,6 +10,8 @@ links:
     - credentials/add-credential
   featured:
 ---
+
+Learn how to remove a credential when it's no longer needed
 
 :::note
 
