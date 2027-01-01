@@ -10,18 +10,24 @@ import { ApiError, ArgumentNullException, NetworkError } from "../common/Excepti
 
 declare const window: unknown;
 
+const DEFAULT_TIMEOUT_MS = 30000;
+
 export interface ConfigurationOptions {
   apiToken?: string;
   baseURL?: string;
+  /** Request timeout in milliseconds. Defaults to 30000 (30 seconds). */
+  timeout?: number;
 }
 
 export class Configuration implements ConfigurationOptions {
   public apiToken?: string;
   public baseURL = "https://api.devopness.com";
+  public timeout = DEFAULT_TIMEOUT_MS;
 
   constructor(options: ConfigurationOptions) {
     this.apiToken = options.apiToken;
     this.baseURL = options.baseURL || this.baseURL;
+    this.timeout = options.timeout ?? this.timeout;
   }
 }
 
@@ -75,7 +81,7 @@ export class ApiBaseService {
   private static SDK_VERSION = "0.0.0-development";
 
   private defaultAxiosSettings: AxiosRequestConfig = {
-    timeout: 30000,
+    timeout: DEFAULT_TIMEOUT_MS,
     responseType: "json",
     headers: {
       Accept: "application/json",
@@ -102,8 +108,10 @@ export class ApiBaseService {
 
       clientState = legacy;
       settings.baseURL = ApiBaseService.configuration.baseURL;
+      settings.timeout = ApiBaseService.configuration.timeout ?? DEFAULT_TIMEOUT_MS;
     } else {
       settings.baseURL = clientState.configuration?.baseURL;
+      settings.timeout = clientState.configuration?.timeout ?? DEFAULT_TIMEOUT_MS;
     }
 
     this.clientState = clientState;

@@ -107,6 +107,23 @@ async function getUserProfile() {
 getUserProfile();
 ```
 
+### Request timeout
+
+Requests time out after 30 seconds by default. Pass `timeout` to change it for a client:
+
+| Option    | Type     | Default | Description                                                                                              |
+| --------- | -------- | ------- | -------------------------------------------------------------------------------------------------------- |
+| `timeout` | `number` | `30000` | Time in milliseconds to wait for a request before it fails with `NetworkError`. `0` disables the timeout. |
+
+```javascript
+import { DevopnessApiClient } from '@devopness/sdk-js'
+
+const devopnessApi = new DevopnessApiClient({
+  apiToken: process.env.DEVOPNESS_API_TOKEN,
+  timeout: 60000, // wait up to 60 seconds
+});
+```
+
 ### TypeScript support
 
 This package includes TypeScript declarations for every method.

@@ -3,7 +3,7 @@ import axios from "axios";
 import MockAdapter from "axios-mock-adapter";
 
 import { DevopnessApiClient } from "../src/DevopnessApiClient";
-import { ApiError } from "../src/common/Exceptions";
+import { ApiError, NetworkError } from "../src/common/Exceptions";
 
 const reqMock = new MockAdapter(axios);
 
@@ -52,6 +52,42 @@ test("base URL is configurable on initialization", () => {
   expect(apiClient.users).toHaveProperty("passwords");
 
   expect(apiClient).toHaveProperty("onTokenExpired");
+});
+
+test("request timeout defaults to 30 seconds", async () => {
+  const apiClient = new DevopnessApiClient();
+
+  let requestTimeout: number | undefined;
+  reqMock.onGet("/users/me").replyOnce((config) => {
+    requestTimeout = config.timeout;
+    return [200, {}];
+  });
+  await apiClient.users.getUserMe();
+
+  expect(requestTimeout).toBe(30000);
+});
+
+test("request timeout is configurable on initialization", async () => {
+  const apiClient = new DevopnessApiClient({ timeout: 5000 });
+
+  let requestTimeout: number | undefined;
+  reqMock.onGet("/users/me").replyOnce((config) => {
+    requestTimeout = config.timeout;
+    return [200, {}];
+  });
+  await apiClient.users.getUserMe();
+
+  expect(requestTimeout).toBe(5000);
+});
+
+test("request exceeding a custom timeout should reject with a NetworkError", async () => {
+  const apiClient = new DevopnessApiClient({ timeout: 5000 });
+
+  reqMock.onGet("/users/me").timeoutOnce();
+  const request = apiClient.users.getUserMe();
+
+  await expect(request).rejects.toThrow(NetworkError);
+  await expect(request).rejects.toThrow("timeout of 5000ms exceeded");
 });
 
 test("expired access_token should trigger callback function", async () => {
