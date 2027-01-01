@@ -238,34 +238,37 @@ function validateProblemSection(sections) {
   return { ok: true };
 }
 
-function evidenceSectionContent(sections) {
-  if (sections.has(EVIDENCE_SECTION)) {
-    return sections.get(EVIDENCE_SECTION) ?? "";
-  }
-  if (sections.has(LEGACY_EVIDENCE_SECTION)) {
-    return sections.get(LEGACY_EVIDENCE_SECTION) ?? "";
-  }
-  return null;
-}
-
 function validateEvidenceSection(sections) {
-  const field = `## ${EVIDENCE_SECTION}`;
-  const content = evidenceSectionContent(sections);
-  if (content === null) {
+  const hasNew = sections.has(EVIDENCE_SECTION);
+  const hasLegacy = sections.has(LEGACY_EVIDENCE_SECTION);
+  if (!hasNew && !hasLegacy) {
+    const field = `## ${EVIDENCE_SECTION}`;
     return {
       ok: false,
       field,
       message: `Missing required section \`${field}\`.`,
     };
   }
-  if (!problemSectionHasSubstance(content)) {
-    return {
-      ok: false,
-      field,
-      message: `In \`${field}\`, add proof that the problem exists before this change: logs, error output, a link, or a screenshot.`,
-    };
+
+  const newContent = hasNew ? sections.get(EVIDENCE_SECTION) ?? "" : "";
+  const legacyContent = hasLegacy
+    ? sections.get(LEGACY_EVIDENCE_SECTION) ?? ""
+    : "";
+  if (
+    problemSectionHasSubstance(newContent) ||
+    problemSectionHasSubstance(legacyContent)
+  ) {
+    return { ok: true };
   }
-  return { ok: true };
+
+  const field = hasNew
+    ? `## ${EVIDENCE_SECTION}`
+    : `## ${LEGACY_EVIDENCE_SECTION}`;
+  return {
+    ok: false,
+    field,
+    message: `In \`${field}\`, add proof that the problem exists before this change: logs, error output, a link, or a screenshot.`,
+  };
 }
 
 function validateRequiredSection(sections, sectionName) {

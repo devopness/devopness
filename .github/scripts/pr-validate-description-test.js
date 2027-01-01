@@ -140,13 +140,13 @@ test("new template style filled body passes", () => {
 test("Problem with only empty Evidence subsection fails", () => {
   const result = validatePrDescription(fixture.problemOnlyEmptyEvidence);
   assert.strictEqual(result.ok, false);
-  assert.strictEqual(result.field, "## Evidence of the problem");
+  assert.strictEqual(result.field, "## Evidence");
 });
 
 test("Problem with only Evidence subsection that is HTML comments fails", () => {
   const result = validatePrDescription(fixture.problemOnlyEmptyEvidenceWithComment);
   assert.strictEqual(result.ok, false);
-  assert.strictEqual(result.field, "## Evidence of the problem");
+  assert.strictEqual(result.field, "## Evidence");
 });
 
 test("Evidence of the problem section with substance passes", () => {
@@ -164,6 +164,18 @@ test("missing Evidence section fails with new heading in message", () => {
   assert.strictEqual(result.ok, false);
   assert.strictEqual(result.field, "## Evidence of the problem");
   assert.match(result.message, /Evidence of the problem/);
+});
+
+test("empty new Evidence section passes when legacy Evidence has proof", () => {
+  const result = validatePrDescription(fixture.newEvidenceEmptyLegacyHasProof);
+  assert.strictEqual(result.ok, true);
+});
+
+test("empty legacy Evidence fails with legacy heading in message", () => {
+  const result = validatePrDescription(fixture.legacyEvidenceEmpty);
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.field, "## Evidence");
+  assert.match(result.message, /`## Evidence`/);
 });
 
 test("unfilled PULL_REQUEST_TEMPLATE.md fails validation", () => {

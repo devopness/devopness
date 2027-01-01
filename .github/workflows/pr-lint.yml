@@ -36,5 +36,20 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Checkout PR validator script
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: .github/scripts/pr-validate-description.js
+          sparse-checkout-cone-mode: true
+          path: pr-description-validator
+          persist-credentials: false
+
       - name: Validate PR Description Fields
-        run: node .github/scripts/pr-validate-description.js
+        run: |
+          if [ -f pr-description-validator/.github/scripts/pr-validate-description.js ]; then
+            node pr-description-validator/.github/scripts/pr-validate-description.js
+          else
+            node .github/scripts/pr-validate-description.js
+          fi
