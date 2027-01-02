@@ -7,6 +7,7 @@ import PopupState, { bindTrigger, bindPopover } from 'material-ui-popup-state'
 
 import {
   MenuContainer,
+  MenuHeader,
   MenuOption,
   Text,
   ClickableContainer,
@@ -138,6 +139,10 @@ type DropdownSharedProps = {
    * @see {DropdownOption}
    */
   options: DropdownOption[] | undefined
+  /**
+   * Non-interactive heading displayed above the menu options.
+   */
+  header?: React.ReactNode
   /**
    * Tooltip's title
    *
@@ -389,6 +394,14 @@ const Dropdown = ({
                   id={props.id}
                   role="menu"
                 >
+                  {props.header && (
+                    <MenuHeader
+                      data-testid="dropdown-header"
+                      role="presentation"
+                    >
+                      {props.header}
+                    </MenuHeader>
+                  )}
                   {props.options.map((option, index) => (
                     <Tooltip
                       title={option.tooltip ?? ''}
