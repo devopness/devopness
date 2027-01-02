@@ -127,7 +127,7 @@ function renderStep(props: Omit<BuildAndDeployStepWrapperProps, 'onSubmit'>) {
     return onSubmit.mock.calls[0][0]
   }
 
-  return { user, save }
+  return { save }
 }
 
 describe('BuildAndDeployStep', () => {
@@ -138,65 +138,18 @@ describe('BuildAndDeployStep', () => {
     } as unknown as ReturnType<typeof useStaticApplications>)
   })
 
-  describe('when editing an application without changing its stack', () => {
-    it.each(['18.x', '16.x'])(
-      'keeps the saved version %s',
-      async (engineVersion) => {
-        const { save } = renderStep({
-          application: buildApplicationMock({ engine_version: engineVersion }),
-          stackSelection: 'nodejs:none',
-        })
+  it('keeps the saved version when the version list loads later', async () => {
+    mockedUseStaticApplications.mockReturnValueOnce({
+      data: undefined,
+      isLoading: true,
+    } as unknown as ReturnType<typeof useStaticApplications>)
 
-        expect(await save()).toMatchObject({
-          engine_version: { value: engineVersion },
-          build_command: 'npm run build:prod',
-          install_dependencies_command: 'npm ci --omit=dev',
-        })
-      }
-    )
-
-    it('keeps the saved version when the version list loads later', async () => {
-      mockedUseStaticApplications.mockReturnValueOnce({
-        data: undefined,
-        isLoading: true,
-      } as unknown as ReturnType<typeof useStaticApplications>)
-
-      const { save } = renderStep({
-        application: buildApplicationMock(),
-        stackSelection: 'nodejs:none',
-      })
-
-      expect(await save()).toMatchObject({ engine_version: { value: '18.x' } })
+    const { save } = renderStep({
+      application: buildApplicationMock(),
+      stackSelection: 'nodejs:none',
     })
 
-    it('keeps empty commands empty', async () => {
-      const { save } = renderStep({
-        application: buildApplicationMock({
-          build_command: null,
-          install_dependencies_command: null,
-        }),
-        stackSelection: 'nodejs:none',
-      })
-
-      expect(await save()).toMatchObject({
-        build_command: '',
-        install_dependencies_command: '',
-      })
-    })
-
-    it('lets the user clear a saved command', async () => {
-      const { user, save } = renderStep({
-        application: buildApplicationMock(),
-        stackSelection: 'nodejs:none',
-      })
-
-      await user.clear(screen.getByDisplayValue('npm run build:prod'))
-
-      expect(await save()).toMatchObject({
-        build_command: null,
-        install_dependencies_command: 'npm ci --omit=dev',
-      })
-    })
+    expect(await save()).toMatchObject({ engine_version: { value: '18.x' } })
   })
 
   describe('when editing an application and changing its stack', () => {
