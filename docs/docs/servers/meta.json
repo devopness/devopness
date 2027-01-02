@@ -6,6 +6,7 @@
     "add-azure-server",
     "add-digitalocean-server",
     "add-gcp-server",
+    "add-hetzner-server",
     "list-servers",
     "view-server",
     "start-server",

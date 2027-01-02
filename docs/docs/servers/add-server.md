@@ -11,6 +11,7 @@ links:
     - servers/add-azure-server
     - servers/add-digitalocean-server
     - servers/add-gcp-server
+    - servers/add-hetzner-server
     - servers/add-existing-server
   featured:
 required_permissions:
@@ -38,15 +39,13 @@ Choose this if you want Devopness to create the server for you. You pick the reg
 
 You need a [cloud provider credential](/docs/credentials/add-credential) for the provider you choose.
 
-| Provider                    | Guide                                                                |
-| --------------------------- | -------------------------------------------------------------------- |
-| Amazon Web Services (AWS)   | [Add an AWS server](/docs/servers/add-aws-server)                    |
-| Microsoft Azure             | [Add an Azure server](/docs/servers/add-azure-server)                |
-| DigitalOcean                | [Add a DigitalOcean server](/docs/servers/add-digitalocean-server)   |
-| Google Cloud Platform (GCP) | [Add a GCP server](/docs/servers/add-gcp-server)                     |
-| Hetzner                     | [Add a Hetzner credential](/docs/credentials/add-hetzner-credential) |
-
-For Hetzner, add the credential, then click **ADD SERVER** and choose `Hetzner` as the cloud provider. The rest of the steps are the same as in the other guides.
+| Provider                    | Guide                                                              |
+| --------------------------- | ------------------------------------------------------------------ |
+| Amazon Web Services (AWS)   | [Add an AWS server](/docs/servers/add-aws-server)                  |
+| Microsoft Azure             | [Add an Azure server](/docs/servers/add-azure-server)              |
+| DigitalOcean                | [Add a DigitalOcean server](/docs/servers/add-digitalocean-server) |
+| Google Cloud Platform (GCP) | [Add a GCP server](/docs/servers/add-gcp-server)                   |
+| Hetzner                     | [Add a Hetzner server](/docs/servers/add-hetzner-server)           |
 
 ### Connect an existing server
 
