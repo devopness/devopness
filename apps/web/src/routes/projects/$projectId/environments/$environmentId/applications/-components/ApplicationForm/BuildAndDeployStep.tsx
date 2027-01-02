@@ -118,6 +118,26 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
       )
   }, [parsedStackSelection, currentValues.stack_selection, staticApplications])
 
+  const isSavedLanguage =
+    isDefined(application) &&
+    application.programming_language ===
+      parsedStackSelection?.programmingLanguage
+  const isSavedStack =
+    isSavedLanguage && application.framework === parsedStackSelection?.framework
+
+  const defaultEngineVersion = useMemo<OptionProps<string> | null>(() => {
+    // Use the saved version even when it is no longer in the list, to prevent
+    // an unrelated edit from changing the version the application runs on
+    if (isSavedLanguage && application.engine_version) {
+      return {
+        label: application.engine_version,
+        value: application.engine_version,
+      }
+    }
+
+    return engineVersionOptions[0] ?? null
+  }, [application, engineVersionOptions, isSavedLanguage])
+
   const frameworkDefaults = useMemo(() => {
     if (!selectedLanguage) return undefined
 
@@ -131,16 +151,13 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
   useEffect(() => {
     if (
       !isDefined(currentValues.engine_version) &&
-      engineVersionOptions.length > 0
+      isDefined(defaultEngineVersion)
     ) {
-      const defaultEngineVersion = engineVersionOptions[0]
-      if (defaultEngineVersion) {
-        setValue('engine_version', defaultEngineVersion)
-      }
+      setValue('engine_version', defaultEngineVersion)
     }
 
     return () => {}
-  }, [currentValues.engine_version, engineVersionOptions, setValue])
+  }, [currentValues.engine_version, defaultEngineVersion, setValue])
 
   useEffect(() => {
     // Auto set the framework default values for the root directory and commands
@@ -151,6 +168,10 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
     ) {
       setValue('root_directory', frameworkDefaults.root_directory)
     }
+
+    // An empty command is a valid choice, so do not replace the one saved for
+    // this stack with the framework default
+    if (isSavedStack) return
 
     if (
       (!isDefined(currentValues.build_command) ||
@@ -177,6 +198,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
     currentValues.build_command,
     currentValues.install_dependencies_command,
     frameworkDefaults,
+    isSavedStack,
     setValue,
   ])
 
@@ -218,7 +240,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         rules={{
           required: true,
         }}
-        defaultValue={engineVersionOptions[0] ?? null}
+        defaultValue={defaultEngineVersion}
       />
       <Label
         key="root_directory_label"
