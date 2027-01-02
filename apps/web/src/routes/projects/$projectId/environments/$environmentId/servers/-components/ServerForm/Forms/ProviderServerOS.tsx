@@ -76,10 +76,14 @@ function ProviderServerOS() {
       const defaultOsVersion = supportedOsVersions[0]
       if (!isDefined(defaultOsVersion.os_version_code)) return
 
-      setValue('os_version_code', {
-        label: defaultOsVersion.name,
-        value: defaultOsVersion.os_version_code,
-      })
+      setValue(
+        'os_version_code',
+        {
+          label: defaultOsVersion.name,
+          value: defaultOsVersion.os_version_code,
+        },
+        { shouldValidate: true }
+      )
     }
   }, [supportedOsVersions, setValue])
 
@@ -103,7 +107,7 @@ function ProviderServerOS() {
   useEffect(() => {
     if (!isDefined(defaultServerName) || getValues('name')) return
 
-    setValue('name', defaultServerName)
+    setValue('name', defaultServerName, { shouldValidate: true })
   }, [defaultServerName, getValues, setValue])
 
   useEffect(() => {
