@@ -85,6 +85,7 @@ function RunPipelineForm({
     mode: 'onBlur',
     defaultValues: formDefaultValues,
   })
+  const { dirtyFields } = useFormMethods.formState
   const pipelineResourceId = resourceId
   const environmentUrl =
     `/projects/${projectId}/environments/${environmentId}` as '/projects/:projectId/environments/:environmentId'
@@ -162,7 +163,18 @@ function RunPipelineForm({
           })
 
           // Skip if user selected a source_type different from last deployment
-          if (formValues.source_type?.value !== lastDeployment.source_type)
+          if (
+            isDefined(dirtyFields.source_type) &&
+            formValues.source_type?.value !== lastDeployment.source_type
+          )
+            return
+
+          // Keep the default source type if the last deployed reference
+          // is not in the repository anymore, because there is nothing to select
+          if (
+            !isDefined(lastDeployedRef) &&
+            lastDeployment.source_type !== 'commit'
+          )
             return
 
           // Set the source type in the form
@@ -171,12 +183,11 @@ function RunPipelineForm({
             value: lastDeployment.source_type,
           })
 
-          // Skip if last deployed reference is not found or last deployment is a commit
-          if (
-            !isDefined(lastDeployedRef) ||
-            lastDeployment.source_type === 'commit'
-          )
+          // A commit is a text field, so it takes the hash instead of an option
+          if (!isDefined(lastDeployedRef)) {
+            useFormMethods.setValue('source_ref', lastDeployment.source_ref)
             return
+          }
 
           // Set the source reference in the form
           const commit =
@@ -229,9 +240,12 @@ function RunPipelineForm({
 
         if (!isDefined(defaultPipeline)) return
 
-        useFormMethods.reset({
-          pipeline: formatPipelineToFormOption(defaultPipeline),
-        })
+        // Set only the pipeline, because a reset would clear the source
+        // when the repository loads before the pipelines
+        useFormMethods.setValue(
+          'pipeline',
+          formatPipelineToFormOption(defaultPipeline)
+        )
       },
     },
   })
