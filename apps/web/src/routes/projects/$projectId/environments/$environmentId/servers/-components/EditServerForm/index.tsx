@@ -365,7 +365,9 @@ function EditServerForm({
       resourceId,
       {
         id: resourceId,
-        credential_id: String(formData.credential_id?.value),
+        credential_id: isDefined(formData.credential_id)
+          ? String(formData.credential_id.value)
+          : undefined,
         ip_address: formData.ip_address,
         ssh_port: Number(formData.ssh_port),
         max_parallel_actions: Number(formData.max_parallel_actions),
