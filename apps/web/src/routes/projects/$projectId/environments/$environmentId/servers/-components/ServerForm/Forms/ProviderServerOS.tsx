@@ -38,7 +38,8 @@ const SERVER_NAME_RANDOM_SUFFIX = getRandomCharacters('charactersAndNumbers')
 function ProviderServerOS() {
   const { projectId, environmentId } = useParams({ strict: false })
 
-  const { formState, register, control, setValue } = useFormContext<FormData>()
+  const { formState, register, control, getValues, setValue } =
+    useFormContext<FormData>()
   const {
     cloud_service: cloudService,
     credential_provider: credentialProvider,
@@ -96,6 +97,14 @@ function ProviderServerOS() {
     isDefined(project) && isDefined(environment)
       ? `${project.name} ${environment.name} ${SERVER_NAME_RANDOM_SUFFIX}`
       : undefined
+
+  // The project and environment can load after the field is registered. By then
+  // react-hook-form no longer reads `defaultValue`, so set the suggested name here.
+  useEffect(() => {
+    if (!isDefined(defaultServerName) || getValues('name')) return
+
+    setValue('name', defaultServerName)
+  }, [defaultServerName, getValues, setValue])
 
   useEffect(() => {
     register('cloud_service')
